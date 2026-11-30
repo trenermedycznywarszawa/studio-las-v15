@@ -8,7 +8,8 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $allowedBranches = @(
     'codex/isolated-qa-e2e-preparation-20261116',
     'codex/operation-finish-01b-qa',
-    'codex/track-a-release-candidate-20261130'
+    'codex/track-a-release-candidate-20261130',
+    'codex/combined-acceptance-20261130'
 )
 $previousLocation = Get-Location
 $oldRef = [Environment]::GetEnvironmentVariable('STUDIO_LAS_E2E_PROJECT_REF', 'Process')

@@ -9,6 +9,10 @@ on:
       - "scripts/build_studio_las_os_deploy.mjs"
       - "scripts/test_client_access_bootstrap.mjs"
       - "scripts/e2e_client_access_login.mjs"
+      - "scripts/e2e_guidance_context_local.mjs"
+      - "scripts/test_guidance_context_runner.mjs"
+      - "scripts/fixtures/guidance-context*"
+      - "assets/os/**"
       - ".github/workflows/client-access-bootstrap-check.yml"
 
 permissions:
@@ -41,3 +45,18 @@ jobs:
             sleep 0.5
           done
           exit 1
+      - name: Guidance fixture browser regression
+        env:
+          STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/guidance-context
+        run: node scripts/e2e_guidance_context_local.mjs
+      - name: Guidance runner negative security controls
+        env:
+          STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/guidance-controls
+        run: node scripts/test_guidance_context_runner.mjs
+      - name: Keep fictional Guidance screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guidance-context-${{ github.sha }}
+          path: output/playwright/guidance-*/
+          if-no-files-found: warn
