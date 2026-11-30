@@ -206,6 +206,8 @@ Every file that influences Studio Las should be classified as one of:
 
 Files should not remain ambiguous.
 
+**2026-11-30 — external benchmark library:** [docs/benchmarks/README.md](../benchmarks/README.md), [functional adaptation notes](../benchmarks/01_FUNCTIONAL_ADAPTATION_MOS_LONVIT.md) and [design references](../benchmarks/02_DESIGN_REFERENCE_LIBRARY.md) are classified as subordinate explanations / research references; their dated external observations are evidence, not product or implementation authority. No new Source of Truth Matrix owner, scope, AI provider, wearable ingestion, partnership, rollout, or constitutional exception is created. Current Master Spec, scoped decisions, security/provenance/publication contracts and owner gates remain binding.
+
 ## Current known high-risk duplicate truth
 
 The following areas require cleanup after this registry is accepted:

@@ -27,6 +27,14 @@ All decisions follow this order:
 
 A lower layer must never redefine a higher layer. Scoped owner decisions and accepted ADR apply only to their explicit subject; detailed security, provenance and publication contracts retain authority in their scope. See the [source registry](docs/governance/00_SOURCE_OF_TRUTH_REGISTRY.md) and [reconciliation report](docs/reviews/2026-09-07_MASTER_SPEC_1_1_RECONCILIATION.md).
 
+## Benchmarki i przyszły Design
+
+- [Katalog benchmarków, aplikacji i technologii](docs/benchmarks/README.md) — aktualizowane odnośniki do zewnętrznych inspiracji, w tym MOS Health, LonVit, LEIA, Liftly i ELEVATE 2026.
+- [Adaptacja funkcjonalna](docs/benchmarks/01_FUNCTIONAL_ADAPTATION_MOS_LONVIT.md) — KEEP / TEST / LATER / REJECT, z mapą istniejącego kodu.
+- [Biblioteka referencji Design / UX/UI](docs/benchmarks/02_DESIGN_REFERENCE_LIBRARY.md) — do wykorzystania po stabilizacji i potwierdzeniu działania systemu.
+
+These are subordinate research references, not product authority, implementation authorization, or a new roadmap. The authority hierarchy above remains binding.
+
 ## Current architecture
 
 The application uses:
