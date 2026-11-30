@@ -23,6 +23,9 @@ cztery workflow CI, istniejące syntetyczne skrypty SQL i dokumenty handoff/chec
 Pełną listę zawiera diff PR. Jedyna adaptacja względem końcowego stanu #119:
 dopisanie dokładnej nazwy nowej gałęzi do istniejącej allowlisty launchera PowerShell.
 Bez rozszerzania docelowych projektów, uprawnień lub warunków bramki.
+CI ujawniło dodatkowo odziedziczony błąd składni YAML: polecenie grep z dwukropkiem
+było zapisane jako plain scalar. Parser odtworzył błąd na linii 107; przeniesienie
+identycznego polecenia do bloku `run: |` naprawia parsowanie bez zmiany bramki.
 
 Nie dotykano czterech plików UI ani testów UI PR #121. Nie włączono #120/#121
 do kandydata; #121 jest niezależną pracą Antigravity. Semantyka odpowiedzi pozostaje KEEP.

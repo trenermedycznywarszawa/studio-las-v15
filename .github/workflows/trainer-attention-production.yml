@@ -104,7 +104,8 @@ jobs:
         run: node scripts/e2e_safety_gate.mjs --github-output --github-summary
       - name: Verify isolated QA preview after gate
         if: steps.gate.outputs.allowed == 'true' && github.event_name == 'workflow_dispatch'
-        run: grep -q '"mode": "qa"' .deploy/studio-las-os/studio-las-config.js
+        run: |
+          grep -q '"mode": "qa"' .deploy/studio-las-os/studio-las-config.js
       - name: Install browser runtime
         if: steps.gate.outputs.allowed == 'true' && github.event_name == 'workflow_dispatch'
         run: |
