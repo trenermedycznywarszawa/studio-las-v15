@@ -798,6 +798,8 @@ Każda nowa tabela wrażliwa:
 
 # 19. UX / PREMIUM
 
+**Odnośnik pomocniczy (2026-11-30):** [Biblioteka referencji Design / UX/UI](benchmarks/02_DESIGN_REFERENCE_LIBRARY.md) i [katalog benchmarków](benchmarks/README.md) zachowują inspiracje z MOS Health, LonVit i innych produktów. [Adaptacja funkcjonalna](benchmarks/01_FUNCTIONAL_ADAPTATION_MOS_LONVIT.md) mapuje kandydatów na istniejący system. Materiały są SUBORDINATE, nie zmieniają zakresu, bramek ani roadmapy 1.1. Pełny etap Design następuje po potwierdzeniu funkcjonalnej stabilności i odrębnej decyzji właściciela.
+
 Premium nie oznacza więcej ekranów.
 
 Premium = mniej tarcia + więcej właściwego kontekstu.
