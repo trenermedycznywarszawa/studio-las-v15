@@ -1,5 +1,5 @@
 // Run against scripts/fixtures/guidance-context.html (via playwright-cli run-code or scripts/e2e_guidance_context_local.mjs).
-export default async function runGuidanceContextSuite(page, origin = "http://127.0.0.1:8793") {
+export default async function runGuidanceContextSuite(page, origin = "http://127.0.0.1:8793", artifactDir = "output/playwright") {
   const base = `${origin}/scripts/fixtures/guidance-context.html`;
   const check = (value, message) => {
     if (!value) throw new Error(message);
@@ -121,7 +121,7 @@ export default async function runGuidanceContextSuite(page, origin = "http://127
       !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)),
       `Horizontal overflow on trainer view at ${width}px`
     );
-    await page.screenshot({ path: `output/playwright/guidance-context-trainer-${width}.png`, fullPage: true });
+    await page.screenshot({ path: `${artifactDir}/guidance-context-trainer-${width}.png`, fullPage: true });
   }
 
   // 2. Client view: channels (app/paper/hybrid), 360/390/768/1440px, comprehension, preserve-lines, XSS safety, response & question
@@ -167,7 +167,7 @@ export default async function runGuidanceContextSuite(page, origin = "http://127
       );
 
       if (channel === "app") {
-        await page.screenshot({ path: `output/playwright/guidance-context-client-${width}.png`, fullPage: true });
+        await page.screenshot({ path: `${artifactDir}/guidance-context-client-${width}.png`, fullPage: true });
       }
     }
   }
