@@ -1,59 +1,76 @@
 # Track B — Walidacja przeglądarkowa Guidance i trwała regresja
 
-Data: 2026-11-30  
-Bazowy PR: [#121](https://github.com/trenermedycznywarszawa/studio-las-v15/pull/121) (`753c906ed4bfd44271db1a518b6490119e1af248`)  
+Data: 2026-11-30
+Bazowy PR: [#121](https://github.com/trenermedycznywarszawa/studio-las-v15/pull/121) (`753c906ed4bfd44271db1a518b6490119e1af248`)
 Gałąź Track B: `antigravity/guidance-browser-regression-20261130`
 
 ## 1. Zakres prac
 
-W osobnym, czystym worktree utworzonym na dokładnym HEAD PR #121 (`753c906ed4bfd44271db1a518b6490119e1af248`) przygotowano trwałą regresję przeglądarkową dla adaptacji Guidance (bez modyfikacji plików produkcyjnych UI, SQL, CI ani `runtime.js`):
+W osobnym, czystym worktree utworzonym na dokładnym HEAD PR #121 (`753c906ed4bfd44271db1a518b6490119e1af248`) domknięto adaptację Guidance oraz utrwalono powtarzalną regresję przeglądarkową:
 
+- `assets/os/ui/trainer-guidance.js` — dodano istniejącą klasę `preserve-lines` do `plan.focus`, `plan.instructions`, `item.client_cue` i `item.stop_criteria` w podglądzie szkicu trenera (zachowując istniejące klasy, tekst, strukturę DOM i sposób renderowania).
 - `scripts/fixtures/guidance-context.html` — dedykowana strona fixture.
 - `scripts/fixtures/guidance-context.js` — fikcyjne dane i kontroler dla widoku trenera (`?view=trainer`) oraz klienta (`?view=client&channel=app|paper|hybrid`).
 - `scripts/fixtures/guidance-context.browser.js` — powtarzalny scenariusz Playwright (zgodny z konwencją `scripts/fixtures/*.browser.js`).
-- `scripts/e2e_guidance_context_local.mjs` — lokalny runner HTTP + Playwright (zero żądań zewnętrznych, zrzuty ekranu do `output/playwright/`).
+- `scripts/e2e_guidance_context_local.mjs` — lokalny runner HTTP + Playwright (brak ścieżek bezwzględnych, zero żądań zewnętrznych, zrzuty ekranu do ignorowanego przez Git `output/playwright/`, deterministyczne sprzątanie serwera i przeglądarki w `finally`).
 
-## 2. Wykonane testy i wyniki
+## 2. Uruchomienie z czystego checkoutu
 
-### PASS — lokalna regresja przeglądarkowa (Playwright / Edge `158.0.4370.45`)
+Wymagania: Node.js (testowano na `v24.11.0`) oraz pakiet `playwright` z przeglądarką Chromium lub Edge (`STUDIO_LAS_E2E_BROWSER_CHANNEL`, domyślnie `msedge` na Windows).
 
-Polecenie:
-
-```powershell
+```bash
+# Jeśli playwright nie jest jeszcze zainstalowany lokalnie:
+# npm install --no-save playwright && npx playwright install chromium
 node scripts/e2e_guidance_context_local.mjs
 ```
 
+Gdy `playwright` znajduje się w osobnym katalogu (np. cache `npx`), wystarczy wskazać `NODE_PATH` do tego katalogu `node_modules`.
+
+## 3. Wykonane testy i wyniki
+
+### PASS — lokalna regresja przeglądarkowa i testy Guidance
+
+Polecenia:
+
+- `node --check assets/os/ui/trainer-guidance.js`
+- `node --check scripts/fixtures/guidance-context.js`
+- `node --check scripts/fixtures/guidance-context.browser.js`
+- `node --check scripts/e2e_guidance_context_local.mjs`
+- `node scripts/e2e_guidance_context_local.mjs` → `GUIDANCE_CONTEXT_BROWSER_PASS` (`360`, `390`, `768`, `1440` px; kanały `app`, `paper`, `hybrid`)
+- `node scripts/test_first_guidance.mjs`
+- `node scripts/test_guidance_integrity_transport.mjs`
+
 Zweryfikowane obszary:
-- **Widok trenera (`360` px, `1440` px):**
+- **Widok trenera (`360`, `1440` px):**
   - Otwarcie `Przygotuj pierwszą wskazówkę z tej PWD` klawiaturą (`Enter`), weryfikacja placeholderów (`focus`, `frequency`), zapis pierwszej wskazówki z zachowaniem payloadu callbacku oraz potwierdzenie braku automatycznej publikacji (`status === 'draft'`, `published_at === null`).
-  - Edycja szkicu (`Edytuj szkic`) oraz działania (`Edytuj działanie`), w tym wielowierszowego wariantu na trudniejszy dzień w `client_cue`.
-  - Tworzenie nowego szkicu (`Utwórz szkic wskazówki`) i dodawanie działania (`Dodaj działanie do szkicu`) z testem sekwencji `Tab`.
-  - Brak poziomego overflow przy `360` i `1440` px.
-- **Widok klienta (`360`, `390`, `768`, `1440` px) i kanały (`app`, `paper`, `hybrid`):**
+  - Zachowanie akapitów (`.preserve-lines` z `white-space: pre-wrap`) w `#trainer-guidance .guidance-record` (`>= 2` elementy) oraz `#trainer-guidance .draft-items-group` (`>= 1` element).
+  - Edycja szkicu (`Edytuj szkic`) i działania (`Edytuj działanie`), tworzenie nowego szkicu i działania, sekwencja `Tab`, brak poziomego overflow.
+- **Widok klienta (`360`, `390`, `768`, `1440` px; kanały `app`, `paper`, `hybrid`):**
   - W kanale `paper` widoczny komunikat o ustaleniach papierowych; w `app` i `hybrid` brak komunikatu papierowego.
-  - Zrozumiałość pięciu elementów: działanie (`Wstawanie z krzesła`), dawka (`2 × 6 powtórzeń`), kiedy (`Po porannej kawie · wtorek i piątek`), po co (`Po co: żeby odciążyć kolano na schodach.`), wariant na trudniejszy dzień (`Wariant na trudniejszy dzień: 1 × 3 powtórzenia bez pośpiechu.`) oraz granica bezpieczeństwa (`Ustalona granica: ...`).
-  - Zachowanie podziału wierszy (`.preserve-lines` z `white-space: pre-wrap` na >=4 elementach) oraz bezpieczne renderowanie tekstu literalnego (`<script>alert(1)</script>` bez wstrzyknięcia znaczników).
-  - Przekazanie opcjonalnej odpowiedzi (`Zapisz odpowiedź` → potwierdzenie `Odpowiedź zapisana · ...`, `contactRequested === false`) oraz niezależnego pytania (`Mam pytanie / potrzebuję kontaktu` → `Wyślij pytanie` → `Pytanie zapisane. Jest dostępne dla Damiana.`).
-  - Brak poziomego overflow na wszystkich sprawdzonych szerokościach (`360`, `390`, `768`, `1440` px) i brak żądań zewnętrznych.
+  - Zrozumiałość: działanie, dawka, kiedy, po co, wariant na trudniejszy dzień, granica bezpieczeństwa (`Ustalona granica:`), bezpieczne renderowanie literalnego tekstu `<script>alert(1)</script>`, zachowanie akapitów (`.preserve-lines`), odpowiedź opcjonalna i osobne pytanie.
+  - Brak poziomego overflow i zero żądań zewnętrznych.
 
 ### PASS — kontrola negatywna (wykrywanie regresji)
 
-- Tymczasowe usunięcie klasy `preserve-lines` z `item.clientCue` w `assets/os/ui/client.js` spowodowało natychmiastowe zatrzymanie testu z błędem:
+- Tymczasowe usunięcie `preserve-lines` z `item.clientCue` w `assets/os/ui/client.js` zatrzymało test błędem:
   `Error: Expected >=4 .preserve-lines elements, got 3` (kod wyjścia `1`).
-- Po przywróceniu pliku (`git checkout -- assets/os/ui/client.js`) pełny test ponownie zakończył się wynikiem `GUIDANCE_CONTEXT_BROWSER_PASS` (kod wyjścia `0`).
+- Tymczasowe usunięcie `preserve-lines` z elementu listy działań w `assets/os/ui/trainer-guidance.js` zatrzymało test błędem:
+  `Error: Expected >=1 trainer .draft-items-group .preserve-lines, got 0` (kod wyjścia `1`).
+- Po przywróceniu poprawnego kodu pełna regresja przeszła ponownie z kodem wyjścia `0`.
 
 ### NOT RUN (poza zakresem Track B)
 
-- Integracja SQL/RLS/AAL2 oraz mutujące E2E na staging/produkcji (brak uruchomionego lokalnego Dockera/Supabase i zakaz łączenia z backendem staging/prod).
+- Integracja SQL/RLS/AAL2 oraz mutujące E2E na staging/produkcji.
 
-## 3. Obserwacje UX (nieblokujące dla PR #121)
+## 4. Rekomendacja włączenia do CI (dla Codexa)
 
-1. **Podgląd szkicu w panelu trenera (`assets/os/ui/trainer-guidance.js`):**
-   - W `guidancePlanCard` i `draftItemsGroup` akapity `plan.focus`, `plan.instructions`, `item.client_cue` i `item.stop_criteria` nie mają klasy `preserve-lines`, przez co wielowierszowy wariant na trudniejszy dzień zwija się w podglądzie trenera do jednej linii (choć w panelu klienta zachowuje akapity).
-   - **Najmniejsza przyszła poprawka (poza zakresem tego PR):** dodanie `preserve-lines` do tych elementów `<p>` w `assets/os/ui/trainer-guidance.js`.
-2. **Etykiety kontekstowe w widoku klienta (`assets/os/ui/client.js`):**
-   - Pola `focus`, `instructions` i `frequency` renderują się bez osobnych nagłówków/etykiet (w przeciwieństwie do `Ustalona granica:`), co działa poprawnie przy naturalnym stylu wpisu z placeholderów PR #121; ewentualne rozbicie wizualne warto ocenić w osobnym etapie P1/Design.
+Współdzielone workflow CI nie były modyfikowane w ramach Track B. Po integracji zmian z PR #121 Codex może dodać krok do joba `local-regressions` (bez dostępu do sekretów i bez mutacji stagingu):
 
-## 4. Rekomendacja odbioru PR #121
+1. Zainstalować `playwright` (`npm install --no-save playwright && npx playwright install chromium`).
+2. Uruchomić `STUDIO_LAS_E2E_BROWSER_CHANNEL= node scripts/e2e_guidance_context_local.mjs` (lub ustawić `chromium` bez kanału `msedge`).
+3. Opcjonalnie zachować `output/playwright/*.png` jako artefakt wyłącznie na wypadek awarii (`if: failure()`).
 
-**REKOMENDACJA: PR #121 gotowy do akceptacji właściciela** w zakresie zmian frontendowych UI (z zachowaniem zastrzeżenia z raportu PR #121, że testy SQL/staging E2E wymagają osobnego potwierdzenia na izolowanym środowisku backendowym).
+## 5. Ograniczenia
+
+- Etykiety `Po co:` / `Kiedy:` w widoku klienta pozostały poza zakresem (odłożone do P1).
+- Testy opierają się na fikcyjnym kontrolerze/repozytorium i nie zastępują testów z rzeczywistą bazą Supabase.

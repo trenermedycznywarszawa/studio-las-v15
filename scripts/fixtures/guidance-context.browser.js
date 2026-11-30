@@ -106,6 +106,17 @@ export default async function runGuidanceContextSuite(page, origin = "http://127
       check(afterItemCreate.createItems[0].values.frequency === "Po powrocie do domu", "Create item frequency payload mismatch");
     }
 
+    const trainerPreserveCheck = await page.evaluate(() => {
+      const planEls = Array.from(document.querySelectorAll("#trainer-guidance .guidance-record .preserve-lines"));
+      const itemEls = Array.from(document.querySelectorAll("#trainer-guidance .draft-items-group .preserve-lines"));
+      if (planEls.length < 2) return { ok: false, reason: `Expected >=2 trainer .guidance-record .preserve-lines, got ${planEls.length}` };
+      if (itemEls.length < 1) return { ok: false, reason: `Expected >=1 trainer .draft-items-group .preserve-lines, got ${itemEls.length}` };
+      const bad = [...planEls, ...itemEls].find(el => getComputedStyle(el).whiteSpace !== "pre-wrap");
+      if (bad) return { ok: false, reason: `Expected trainer white-space: pre-wrap, got ${getComputedStyle(bad).whiteSpace}` };
+      return { ok: true };
+    });
+    check(trainerPreserveCheck.ok, trainerPreserveCheck.reason);
+
     check(
       !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)),
       `Horizontal overflow on trainer view at ${width}px`

@@ -63,9 +63,9 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
 
   return create("article", { className: "record guidance-record" }, [
     create("strong", { text: plan.title || "Wskazówka" }),
-    create("p", { text: plan.focus || "Brak celu wskazówki" }),
+    create("p", { className: "preserve-lines", text: plan.focus || "Brak celu wskazówki" }),
     create("p", { text: [plan.frequency, plan.duration].filter(Boolean).join(" · ") }),
-    create("p", { text: plan.instructions || "" }),
+    create("p", { className: "preserve-lines", text: plan.instructions || "" }),
     plan.status === "draft" ? create("p", { text: plan.approved_at
       ? "Treść zatwierdzona i zamrożona. Publikacja jest osobną decyzją."
       : "Przejrzyj wszystkie działania poniżej. Zatwierdzenie zamrozi tę wersję." }) : null,
@@ -95,7 +95,7 @@ function draftItemsGroup(plan, items, model, gate) {
       create("strong", { text: item.name }),
       create("p", { text: item.status === "active" ? "Uwzględnione w publikacji" : "Wyłączone z publikacji" }),
       create("p", { text: [item.dosage, item.frequency].filter(Boolean).join(" · ") || "Brak dawkowania" }),
-      create("p", { className: "muted", text: [item.client_cue, item.stop_criteria].filter(Boolean).join(" · ") || "Brak celu lub granicy" }),
+      create("p", { className: "muted preserve-lines", text: [item.client_cue, item.stop_criteria].filter(Boolean).join(" · ") || "Brak celu lub granicy" }),
       create("p", { text: item.video_url || "" }),
       gate.allowed && !plan.approved_at ? detailsForm("Edytuj działanie", itemEditForm(item, model)) : null
     ]), "Brak działań w tym szkicu.")

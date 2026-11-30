@@ -5,7 +5,12 @@ import { extname, join, resolve } from "node:path";
 import runGuidanceContextSuite from "./fixtures/guidance-context.browser.js";
 
 const require = createRequire(import.meta.url);
-const { chromium } = require("playwright");
+let chromium;
+try {
+  ({ chromium } = require("playwright"));
+} catch {
+  throw new Error("Missing 'playwright' package. Install Playwright or set NODE_PATH to an existing Playwright node_modules directory.");
+}
 
 const ROOT = resolve(".");
 const ARTIFACT_DIR = process.env.STUDIO_LAS_E2E_ARTIFACT_DIR || "output/playwright";
