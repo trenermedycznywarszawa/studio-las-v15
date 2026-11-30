@@ -48,16 +48,16 @@ export function renderClient(root, model) {
   const plan = snapshot.homePlan
     ? create("div", {}, [
         create("h3", { text: snapshot.homePlan.title || "Plan" }),
-        create("p", { text: snapshot.homePlan.focus || "" }),
-        create("p", { text: snapshot.homePlan.instructions || "" }),
+        create("p", { className: "preserve-lines", text: snapshot.homePlan.focus || "" }),
+        create("p", { className: "preserve-lines", text: snapshot.homePlan.instructions || "" }),
         create("p", { text: [snapshot.homePlan.frequency,snapshot.homePlan.duration].filter(Boolean).join(" · ") }),
         snapshot.homePlan.guidanceChannel === "paper" ? create("p",{text:"Obowiązują ustalenia przekazane na papierze. Tutaj możesz do nich wrócić."}) : null,
         recordList(snapshot.homePlan.items, item => create("article", { className: "record client-record" }, [
           create("strong", { text: item.name }),
           create("p", { text: [item.dosage, item.frequency].filter(Boolean).join(" · ") }),
-          create("p", { text: item.clientCue || "" }),
+          create("p", { className: "preserve-lines", text: item.clientCue || "" }),
           item.stopCriteria
-            ? create("p", { className: "stop-note", text: `Ustalona granica: ${item.stopCriteria}` })
+            ? create("p", { className: "stop-note preserve-lines", text: `Ustalona granica: ${item.stopCriteria}` })
             : null,
           guidanceVideo(item.videoUrl),
           clientResponseForm(item, model),
