@@ -79,12 +79,12 @@ try {
  await t.locator(".trainer-questionnaire").screenshot({path:`${dir}/questionnaire-panel-desktop.png`});
  await t.setViewportSize({width:390,height:844});await screenshot(t,"questionnaire-assigned-mobile");
  await t.locator(".trainer-questionnaire").screenshot({path:`${dir}/questionnaire-panel-mobile.png`});
- const clientToken=await login(c,"attention.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
+ const clientToken=await login(c,"qa.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
  await c.getByRole("button",{name:"Wypełnij",exact:true}).click();await fillSafePath(c);
  await c.getByRole("button",{name:"Zamknij",exact:true}).click();
  await c.getByRole("button",{name:"Kontynuuj",exact:true}).waitFor();
  await c.getByRole("button",{name:"Wyloguj",exact:true}).click();
- await login(c,"attention.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
+ await login(c,"qa.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
  await c.getByRole("button",{name:"Kontynuuj",exact:true}).click();
  assert.equal(await c.locator('[name="q3_goal_ability"][value="6"]').isChecked(),true);
  await t.getByRole("button",{name:"Odśwież",exact:true}).click();

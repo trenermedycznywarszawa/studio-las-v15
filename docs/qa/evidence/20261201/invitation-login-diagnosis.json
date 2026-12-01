@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-01",
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "authUserId": "97869c82-cfff-4753-8ac9-184767ec9559",
+  "clientId": "233ffac3-fc15-4d6c-b070-afee42b20cc7",
+  "beforeAcceptance": {
+    "checkedAt": "2026-12-01T12:16:25.353276Z",
+    "emailConfirmed": false,
+    "passwordEstablished": false,
+    "pendingConfirmationToken": true,
+    "banned": false,
+    "invalidCredentialsLogMentions": 5,
+    "verifyLogMentions": 0
+  },
+  "afterAcceptance": {
+    "emailConfirmedAt": "2026-12-01T12:17:28.273534Z",
+    "lastSignInAt": "2026-12-01T12:17:28.279956Z",
+    "passwordEstablished": true,
+    "sessions": 1,
+    "activeLink": true
+  },
+  "authAudit": [
+    {
+      "action": "user_signedup",
+      "occurredAt": "2026-12-01T12:17:28.273430818Z"
+    },
+    {
+      "action": "user_updated_password",
+      "occurredAt": "2026-12-01T12:17:47.652127904Z"
+    },
+    {
+      "action": "user_modified",
+      "occurredAt": "2026-12-01T12:17:47.65219214Z"
+    }
+  ],
+  "ownerReportedSkippedPasswordForm": "NOT REPRODUCED; real browser window not read",
+  "realPasswordRelogin": {
+    "status": "PASS",
+    "occurredAt": "2026-12-01T12:29:45.092667Z",
+    "login_method": "password",
+    "grant_type": "password",
+    "ownerUiObserved": true,
+    "freshLoginAfterLaterProcessWrites": {
+      "status": "PASS",
+      "lastSignInAt": "2026-12-01T13:24:25.514830Z",
+      "loginMethod": "password",
+      "grantType": "password",
+      "sameResponseQuestionReportInUi": true
+    }
+  },
+  "adminConfirmationOrPasswordMutation": false,
+  "newRecoveryEmailSent": false,
+  "newQaOrProductionChanges": false,
+  "qaRecoveryRedirectFix": "PASS offline and scoped to exact localhost/root/ref",
+  "mockedBrowserCallbackPasswordLogoutLogin": "PASS"
+}

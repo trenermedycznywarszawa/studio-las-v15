@@ -5,7 +5,9 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { isolatedQaTarget } from "./e2e_qa_target.mjs";
 
 const root = resolve(process.cwd());
-const output = join(root, ".deploy", "studio-las-os");
+const qaPreviewProbe = process.env.STUDIO_LAS_QA_PREVIEW_PROBE === "1";
+if (qaPreviewProbe && !process.argv.includes("--qa")) throw new Error("QA preview probe requires --qa");
+const output = join(root, ".deploy", qaPreviewProbe ? "studio-las-os-qa-probe" : "studio-las-os");
 
 const files = [
   "studio-las-os.html",

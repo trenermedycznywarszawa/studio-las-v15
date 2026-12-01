@@ -1,0 +1,16 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "inquiryId": "eed1573d-1916-4e11-87c9-ba7249821e92",
+  "requestKey": "93819372-ce7f-4ae6-b57c-a7dfd0cf9935",
+  "syntheticName": "QA zaproszenie · dane fikcyjne",
+  "status": "PASS_TO_MAILBOX_HANDOFF",
+  "steps": [
+    "UI contact -> explicit fictional PWD decision -> separate conversion",
+    "Clean card and idempotent conversion confirmed"
+  ],
+  "clientId": "233ffac3-fc15-4d6c-b070-afee42b20cc7",
+  "invitationSent": true,
+  "invitationHttpStatus": 200,
+  "mailboxReceipt": "NOT RUN",
+  "trainerSessionCleanup": "PASS"
+}

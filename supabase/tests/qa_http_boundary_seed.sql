@@ -1,4 +1,4 @@
--- Only isolated Supabase QA yipsjvbgxdmdicijxcph.
+-- Only isolated Supabase QA chhwfanicscwmfbdcutt (M-1 verified bundle).
 -- Purpose: persistent but disposable synthetic rows for REAL signed-JWT browser/API test.
 -- No PWD, clients' health information, passwords, Auth mutations or RLS changes.
 -- Run as admin SQL once; after the test execute qa_http_boundary_cleanup.sql.
@@ -11,7 +11,7 @@ DECLARE
 BEGIN
   IF current_user <> 'postgres'
     OR (SELECT count(*) FROM supabase_migrations.schema_migrations
-        WHERE name = 'qa_20261114180429_first_guidance_pwd_gate') <> 1
+        WHERE name = 'qa_repo_012_through_01b') <> 1
     OR (SELECT count(*) FROM auth.users) <> 3
     OR (SELECT count(*) FROM public.profiles) <> 3
     OR (SELECT count(*) FROM public.clients) <> 0

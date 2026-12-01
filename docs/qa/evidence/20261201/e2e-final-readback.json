@@ -1,0 +1,23 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "observedAt": "2026-12-01T13:16:03.997894Z",
+  "clients": 2,
+  "profiles": 4,
+  "authUsers": 4,
+  "publicTables": 34,
+  "rlsTables": 34,
+  "publicPolicies": 103,
+  "migrations": 12,
+  "verifiedTotp": 1,
+  "managedSessions": 0,
+  "ownerClientSessions": 2,
+  "ownerLastSignInAt": "2026-12-01T12:29:45.092667Z",
+  "activeLinks": 2,
+  "storageObjects": 0,
+  "processObservedAt": "2026-12-01T13:16:31.361742Z",
+  "ownerGuidanceEvents": 2,
+  "ownerPublishedReports": 1,
+  "questionnaireAssignments": 0,
+  "activeQuestionnaireTemplates": 0,
+  "schema665Comparison": "prior M-2 evidence; no new DDL"
+}

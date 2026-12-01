@@ -16,7 +16,7 @@ const tc=await browser.newContext({viewport:{width:1440,height:1000}}), cc=await
 const t=await tc.newPage(), c=await cc.newPage();
 try {
  const token=await login(t,process.env.STUDIO_LAS_QA_EMAIL,process.env.STUDIO_LAS_QA_PASSWORD,true);
- const clientToken=await login(c,"attention.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
+ const clientToken=await login(c,"qa.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
  const snapshot=()=>api("/rest/v1/rpc/client_portal_snapshot",clientToken,"POST",{});
  const readGate=async()=>(await api("/rest/v1/rpc/trainer_guidance_snapshot",token,"POST",{p_client_id:id})).startGate;
  assert.equal((await snapshot()).homePlan,null,"The client must have no published guidance");
@@ -29,7 +29,7 @@ try {
  assert.equal(await openComposer.count(),0);
 
  async function savePwd(formLabel,decision,interpretation) {
-  await pwdSection.getByText(formLabel,{exact:true}).click();
+  await pwdSection.locator('summary').filter({hasText:formLabel}).click();
   const pwd=pwdSection.locator('form').filter({has:t.locator('[name="realLifeGoal"]')});
   const fields = {
    date: today,

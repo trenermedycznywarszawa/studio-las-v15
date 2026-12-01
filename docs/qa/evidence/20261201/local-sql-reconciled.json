@@ -1,0 +1,63 @@
+{
+  "scope": "LOCAL SQL HARNESS ONLY; no Supabase Auth/HTTP/SMTP",
+  "sourceHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "postgresVersion": "17.10",
+  "reusedExistingExecution": true,
+  "rerunPerformed": false,
+  "migrationsReplayed": 64,
+  "currentMigrationsMatchRecordedSourceHead": true,
+  "modifiedFixtureHashesMatch": {
+    "supabase\\tests\\client_contact_requests.sql": "0ba275630b1fbf514c3e415764935172a8fd25a90ea2d9b6a58a7c21a044d3cb",
+    "supabase\\tests\\client_observation_history.sql": "9707ef4a711db9791d104a4170c130090f46970b8b198a4a4cbd327852a34e5e",
+    "supabase\\tests\\client_response_contract.sql": "55fe5a881e7eeba1c8d0b5fd5231e79607a14d54d9b36c62d6032d8e49ed192b",
+    "supabase\\tests\\process_report_guidance_sources.sql": "ddc68bd43f0d26a099917f3efec980f47137e12923fbeec09c15a6385ca9e8c9"
+  },
+  "tests": [
+    {
+      "file": "first_guidance_pwd_gate.sql",
+      "status": "PASS",
+      "currentFileSha256": "c7d2febdea470ab3e2a455616fa9f6c8436ab3febcaf5aed91936c4c646f35af",
+      "logSha256": "cd9f5ebc241f1d54b651db85cb5e39012ab6c1abcb4cb2f5a03d1425f4faecd7"
+    },
+    {
+      "file": "client_response_contract.sql",
+      "status": "PASS",
+      "currentFileSha256": "55fe5a881e7eeba1c8d0b5fd5231e79607a14d54d9b36c62d6032d8e49ed192b",
+      "logSha256": "44d14f6709feb7a809ad02f43c12431e3109e296e1877ae3ee5f94d7bf82c9a0"
+    },
+    {
+      "file": "client_contact_requests.sql",
+      "status": "PASS",
+      "currentFileSha256": "0ba275630b1fbf514c3e415764935172a8fd25a90ea2d9b6a58a7c21a044d3cb",
+      "logSha256": "bf0472255fc2a111cd2c8d7329360659cec0f799899a878ca89b4174c7a38145"
+    },
+    {
+      "file": "client_observation_history.sql",
+      "status": "PASS",
+      "currentFileSha256": "9707ef4a711db9791d104a4170c130090f46970b8b198a4a4cbd327852a34e5e",
+      "logSha256": "f90a16ad5c52ae0a988ff2fd07de6e8e030c9c44756cc29f8795e872a1696002"
+    },
+    {
+      "file": "process_report_guidance_sources.sql",
+      "status": "PASS",
+      "currentFileSha256": "ddc68bd43f0d26a099917f3efec980f47137e12923fbeec09c15a6385ca9e8c9",
+      "logSha256": "eeeb4e8f5622209aa242c87a566ef0f6fc32f4db71f4085f0b2f327376d845d1"
+    },
+    {
+      "file": "post_audit_guidance_integrity.sql",
+      "status": "PASS",
+      "currentFileSha256": "dfeed324d05697f37f22a081e10febd95adb40a9db0c35b0ab837ea2812b23bc",
+      "logSha256": "3842b65971efac460e423bfc6fcf83a7bdb58f8996b40a033a648d3752588f82"
+    }
+  ],
+  "postRollback": {
+    "authUsers": 0,
+    "clients": 0,
+    "plans": 0,
+    "templateActive": false
+  },
+  "serverStopped": true,
+  "originalResultSha256": "05b15f2118e4e74ea5c8e58b002065d72c5533b2b69d4e7cf1374baeca823144",
+  "originalEvidence": "output/qa-unblock-approved-20261130/local-sql-result.json",
+  "doesNotProveLiveSupabaseAuthOrSmtp": true
+}

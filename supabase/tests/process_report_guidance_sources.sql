@@ -91,6 +91,10 @@ select pg_temp.expect_error($q$select public.client_portal_snapshot()$q$,'42501'
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"a1000000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal2"}',true);
+-- Use the supported PWD decision before creating the first Guidance draft.
+select public.save_pwd_workflow('c1000000-0000-4000-8000-000000000001',current_date,
+ 'Fictional goal','Fictional meaning','Agreed fictional boundaries',
+ 'Fictional trainer interpretation','continue_guidance','Prepare agreed Guidance','[]'::jsonb);
 insert into public.home_plans(id,client_id,title,focus,guidance_channel,status) values ('98000000-0000-4000-8000-000000000001','c1000000-0000-4000-8000-000000000001','Fictional guidance','Source goal','app','draft');
 insert into public.home_plan_items(client_id,home_plan_id,name,dosage,stop_criteria) values ('c1000000-0000-4000-8000-000000000001','98000000-0000-4000-8000-000000000001','Agreed task','2 repetitions','Agreed boundary');
 create function pg_temp.plan_sources() returns jsonb language sql as $$ select (pg_temp.report_sources()-2)||jsonb_build_array(jsonb_build_object('table','home_plans','id',id,'updated_at',updated_at,'excerpt','FORGED')) from public.home_plans where id='98000000-0000-4000-8000-000000000001' $$;

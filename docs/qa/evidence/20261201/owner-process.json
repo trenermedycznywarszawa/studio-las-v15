@@ -1,0 +1,152 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "clientId": "233ffac3-fc15-4d6c-b070-afee42b20cc7",
+  "inquiryId": "eed1573d-1916-4e11-87c9-ba7249821e92",
+  "marker": "ATTENTION-20261201-R1-01",
+  "checks": {
+    "pwd-draft": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "approve": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "publish": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "review-report-draft": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "report-approve": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "report-publish": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "security-api": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "revoke": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "restore": {
+      "status": "PASS",
+      "realTrainerUi": true
+    },
+    "technical-fixture": {
+      "status": "PASS",
+      "realTrainerUi": true
+    }
+  },
+  "trainerCleanup": "PASS",
+  "assignmentDenial": {
+    "status": 400,
+    "code": "22023",
+    "message": "active questionnaire version not found"
+  },
+  "missingPwdDenial": {
+    "status": 400,
+    "code": "23514",
+    "message": "first guidance requires a current permitting PWD decision"
+  },
+  "negativeGates": {
+    "inactiveQuestionnaire": {
+      "status": 400,
+      "code": "22023"
+    },
+    "missingPwd": {
+      "status": 400,
+      "code": "23514"
+    }
+  },
+  "deferredPwdBlocked": true,
+  "planId": "1fb7a019-9edd-4db4-a471-d7e50f4b33d8",
+  "pwdIds": [
+    "70603bf7-0491-404d-bd4f-a85253b9f1c8",
+    "7b53797f-b235-465f-bf48-8e28fb66649a"
+  ],
+  "itemId": "0c2e7253-9456-47af-86ee-ba3005b737d9",
+  "reviewDate": "2026-12-22",
+  "resolvedRunnerFailures": [
+    {
+      "phase": "pwd-draft",
+      "stage": "deferred PWD UI",
+      "errorType": "Error"
+    },
+    {
+      "phase": "restore",
+      "stage": "login",
+      "errorType": "TimeoutError"
+    },
+    {
+      "phase": "technical-fixture",
+      "stage": "fixed c720 regression fixture through real trainer RLS",
+      "errorType": "AssertionError"
+    }
+  ],
+  "questionId": "0604f3cb-de0b-4679-931f-75ca029f2c9f",
+  "answerId": "eb5b09f6-0aa3-41e6-a6d7-62f1b3acc9e0",
+  "contactReviewId": "430d5b46-3c36-4662-88ad-6397e83bd789",
+  "contactResolved": true,
+  "openingContextDidNotCloseQuestion": true,
+  "contactPersistedAfterReload": true,
+  "reviewSessionId": "f926a0a0-b8b2-4982-abda-e38de82842ba",
+  "cycleDecisionId": "a7b5dec9-2111-41fa-9060-d4f1f7536547",
+  "reportId": "4bbb382d-ae31-4d42-9028-81bae1d1b595",
+  "reportSourceIds": [
+    "7b53797f-b235-465f-bf48-8e28fb66649a",
+    "1fb7a019-9edd-4db4-a471-d7e50f4b33d8",
+    "0604f3cb-de0b-4679-931f-75ca029f2c9f",
+    "f926a0a0-b8b2-4982-abda-e38de82842ba"
+  ],
+  "reportWorkflowIsSyntheticNotElapsedTwelveWeeks": true,
+  "securityApi": [
+    {
+      "actor": "foreign managed client",
+      "publicationStatus": 403,
+      "code": "42501",
+      "ownedCardReadDenied": true,
+      "privateReviewReadDenied": true
+    },
+    {
+      "actor": "foreign managed client",
+      "publicationStatus": 403,
+      "code": "42501",
+      "ownedCardReadDenied": true,
+      "privateReviewReadDenied": true
+    },
+    {
+      "actor": "trainer AAL1",
+      "publicationStatus": 403,
+      "code": "42501",
+      "ownedCardReadDenied": true,
+      "privateReviewReadDenied": true
+    }
+  ],
+  "revoke": {
+    "httpStatus": 200,
+    "status": "revoked",
+    "newEmailSent": false
+  },
+  "restorationAttemptStarted": true,
+  "restore": {
+    "status": "active",
+    "existingAuthenticatedService": true,
+    "newEmailSent": false
+  },
+  "technicalClientId": "c7200000-0000-4000-8000-000000000001",
+  "technicalFixture": {
+    "administrativeFixtureSeed": true,
+    "ordinaryRlsInsert": "DENIED_42501_expected",
+    "existingManagedAccountLinked": true,
+    "emailSent": false,
+    "notOwnerInboxOnboardingEvidence": true
+  }
+}

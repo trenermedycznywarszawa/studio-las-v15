@@ -8,9 +8,9 @@ import { dirname, extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isolatedQaTarget } from "./e2e_qa_target.mjs";
 
-const QA_REF = "yipsjvbgxdmdicijxcph";
+const QA_REF = "chhwfanicscwmfbdcutt";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const output = resolve(root, ".deploy", "studio-las-os");
+const output = resolve(root, ".deploy", process.env.STUDIO_LAS_QA_PREVIEW_PROBE === "1" ? "studio-las-os-qa-probe" : "studio-las-os");
 const qa = isolatedQaTarget(process.env);
 if (qa.ref !== QA_REF) {
   throw new Error("BLOCKED: this preview is restricted to the verified Studio Las disposable QA project");
@@ -84,6 +84,21 @@ const server = createServer((req, res) => {
     return respond(400, "Invalid path");
   }
   if (pathname === "/") pathname = "/index.html";
+
+  // Exercise the existing public form in QA without copying it into the OS
+  // production artifact or ever allowing its production transport to execute.
+  if (pathname === "/__qa_contact/") {
+    if (String(req.headers.host || "") !== `127.0.0.1:${server.address()?.port}`) return respond(403, "QA preview hostname mismatch");
+    const productionIngress = "https://ufcumhbnuyernuwepcij.supabase.co/functions/v1/public-inquiry-ingress";
+    const original = readFileSync(resolve(root, "ankieta-kontakt.html"), "utf8");
+    if (original.split(productionIngress).length !== 3) return respond(503, "Public contact transport changed; review QA adapter");
+    const contact = original.replaceAll(productionIngress, `${qa.origin}/functions/v1/public-inquiry-ingress`);
+    res.writeHead(200, {...headers, "Content-Type": "text/html; charset=utf-8", "Content-Security-Policy": [
+      "default-src 'none'", "script-src 'unsafe-inline'", "style-src 'unsafe-inline'", `connect-src ${qa.origin}`,
+      "form-action 'none'", "base-uri 'none'", "frame-ancestors 'none'", "object-src 'none'", "img-src 'none'"
+    ].join("; ")});
+    return res.end(req.method === "HEAD" ? undefined : contact);
+  }
 
   // The signed-JWT security runner is local-only and NEVER copied to .deploy.
   // It has no login proxy: credentials go directly from the browser to QA GoTrue.

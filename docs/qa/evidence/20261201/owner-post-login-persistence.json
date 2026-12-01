@@ -1,0 +1,45 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "clientId": "233ffac3-fc15-4d6c-b070-afee42b20cc7",
+  "status": "PASS",
+  "observedAt": "2026-12-01T13:26:31.676909Z",
+  "lastSignInAt": "2026-12-01T13:24:25.514830Z",
+  "authLogWindow": {
+    "start": "2026-12-01T13:23:00Z",
+    "end": "2026-12-01T13:26:00Z",
+    "exactActorFiltered": true,
+    "auditAction": "login",
+    "grantType": "password",
+    "httpStatus": 200,
+    "loginMethod": "password"
+  },
+  "response": {
+    "id": "eb5b09f6-0aa3-41e6-a6d7-62f1b3acc9e0",
+    "createdAt": "2026-12-01T12:39:47.803654Z",
+    "sameIdInDatabase": true,
+    "sameTextInActualClientUi": true
+  },
+  "question": {
+    "id": "0604f3cb-de0b-4679-931f-75ca029f2c9f",
+    "createdAt": "2026-12-01T12:40:00.016303Z",
+    "sameIdInDatabase": true,
+    "sameTextInExpandedClientUi": true,
+    "visibleQuestionCount": 1
+  },
+  "report": {
+    "id": "4bbb382d-ae31-4d42-9028-81bae1d1b595",
+    "publishedAt": "2026-12-01T12:45:15.891946Z",
+    "status": "published",
+    "sameIdInDatabase": true,
+    "sameMaterialInExpandedClientUi": true
+  },
+  "newSignInAfterAllThreeRecords": true,
+  "ownerEvents": 2,
+  "ownerPublishedReports": 1,
+  "managedSessions": 0,
+  "ownerClientSessions": 1,
+  "questionnaireAssignments": 0,
+  "activeQuestionnaireTemplates": 0,
+  "passwordTokensOrPrivateAddressExported": false,
+  "noNewWriteOrTestRepeat": true
+}

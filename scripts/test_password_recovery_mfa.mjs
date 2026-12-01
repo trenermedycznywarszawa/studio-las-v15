@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { SupabaseAuth } from "../assets/os/data.js";
 import { TrainerMfaController } from "../assets/os/trainer-mfa.js";
-import { consumePasswordCallback, preparePasswordSetup, updatePassword } from "../assets/os/password-auth.js";
+import { consumePasswordCallback, preparePasswordSetup, updatePassword, requestPasswordRecovery } from "../assets/os/password-auth.js";
 import { getPasswordSetupContext, userSafeError, submitPasswordLogin, isInsufficientAal } from "../assets/os/runtime.js";
 
 const SESSION = "studio-las-auth-session";
@@ -25,7 +25,7 @@ globalThis.window = {
 };
 const response = (body, status = 200) => new Response(JSON.stringify(body), { status });
 let factors, calls, failVerify, rejectPut, expired, verifyAal;
-function fixture(withMfa = true) {
+function fixture(withMfa = true, callbackType = "recovery") {
   storage.clear(); calls = []; verifyAal = "aal2"; failVerify = false; rejectPut = false; expired = false;
   factors = withMfa ? [{ id: FACTOR, factor_type: "totp", status: "verified" }] : [];
   const auth = new SupabaseAuth({ supabaseUrl: "https://example.test", publishableKey: "fixture-key" });
@@ -48,7 +48,7 @@ function fixture(withMfa = true) {
     if (path === "/auth/v1/logout") return response({});
     throw new Error(`Unexpected fixture endpoint: ${method} ${path}`);
   };
-  window.location.hash = `#type=recovery&access_token=${jwt("aal1")}&refresh_token=fixture-refresh`;
+  window.location.hash = `#type=${callbackType}&access_token=${jwt("aal1")}&refresh_token=fixture-refresh`;
   consumePasswordCallback(auth);
   assert.equal(window.location.hash, "");
   assert.equal(storage.has(SESSION), false, "callback must not persist unknown-role AAL1");
@@ -158,3 +158,46 @@ assert.equal((await loginMfa.verify("123456")).status, "verified");
 assert.equal(storage.has(SESSION), true);
 assert.equal(getPasswordSetupContext(), null);
 console.log("PASS recovery: AAL1 -> TOTP -> AAL2 -> password; refusal, retry, reload, cancel, client and login regressions");
+
+// Invitation uses the same real callback/password gate, not ordinary login.
+const invited=fixture(false,"invite");
+assert.equal(getPasswordSetupContext(),"invite");
+assert.equal((await preparePasswordSetup(invited,new TrainerMfaController(invited))).status,"verified");
+assert.equal(getPasswordSetupContext(),"invite","Preparing client access must retain password setup");
+await updatePassword(invited,"synthetic-invite-password");
+assert.equal(getPasswordSetupContext(),null);
+assert.equal(calls.filter(c=>c==='PUT /auth/v1/user').length,1);
+for(const badHash of ['#error_description=Expired+invitation','#type=invite&access_token=synthetic-without-refresh','#type=signup&access_token=fixture&refresh_token=fixture']){
+ const invalid=fixture(false,'invite');invalid.session=null;storage.clear();window.location.hash=badHash;
+ assert.throws(()=>consumePasswordCallback(invalid),error=>error.status===401);
+ assert.equal(window.location.hash,'');assert.equal(invalid.session,null);assert.equal(calls.length,0);
+ assert.equal(getPasswordSetupContext(),null);
+}
+
+// Exactly the authorized QA root may use HTTP loopback. Preserve HTTPS and
+// same-origin everywhere else; no Auth request may precede a redirect refusal.
+const qaConfig={mode:'qa',projectRef:'chhwfanicscwmfbdcutt',supabaseUrl:'https://chhwfanicscwmfbdcutt.supabase.co'};
+let recoverCalls=0;
+const recoveryAuth={config:qaConfig,request:async(path,options,refresh)=>{
+ recoverCalls++;assert.equal(new URL('https://fixture.invalid'+path).pathname,'/auth/v1/recover');
+ assert.deepEqual(options.body,{email:'fixture@example.test'});assert.equal(refresh,false);
+}};
+window.location.origin='http://127.0.0.1:8790';
+await requestPasswordRecovery(recoveryAuth,' fixture@example.test ','http://127.0.0.1:8790/');
+assert.equal(recoverCalls,1);
+for(const [config,url] of [
+ [qaConfig,'http://127.0.0.1:8790/other'],
+ [qaConfig,'http://localhost:8790/'],
+ [qaConfig,'http://127.0.0.1:8791/'],
+ [qaConfig,'https://foreign.example/'],
+ [{...qaConfig,mode:'production'},'http://127.0.0.1:8790/'],
+ [{...qaConfig,mode:'staging'},'http://127.0.0.1:8790/'],
+ [{...qaConfig,projectRef:'another-disposable'},'http://127.0.0.1:8790/'],
+ [{...qaConfig,supabaseUrl:'https://ufcumhbnuyernuwepcij.supabase.co'},'http://127.0.0.1:8790/']
+])await assert.rejects(requestPasswordRecovery({...recoveryAuth,config},'fixture@example.test',url),e=>e.status===400);
+assert.equal(recoverCalls,1,'Denied redirects must not send email');
+window.location.origin='https://app.example.test';
+await requestPasswordRecovery({...recoveryAuth,config:{mode:'production'}},'fixture@example.test','https://app.example.test/');
+await assert.rejects(requestPasswordRecovery(recoveryAuth,'fixture@example.test','https://user:pass@app.example.test/'),e=>e.status===400);
+assert.equal(recoverCalls,2);
+console.log('PASS invite callback/password establishment and exact QA recovery redirect; production/staging/foreign/credential URL denials');

@@ -85,7 +85,13 @@ export async function requestPasswordRecovery(auth, email, redirectTo) {
     throw error;
   }
 
-  if (redirect.protocol !== "https:" || redirect.origin !== window.location.origin) {
+  const isolatedQaLoopback = auth.config?.mode === "qa"
+    && auth.config?.projectRef === "chhwfanicscwmfbdcutt"
+    && auth.config?.supabaseUrl === "https://chhwfanicscwmfbdcutt.supabase.co"
+    && window.location.origin === "http://127.0.0.1:8790"
+    && redirect.href === "http://127.0.0.1:8790/";
+  if ((!isolatedQaLoopback && redirect.protocol !== "https:")
+    || redirect.origin !== window.location.origin || redirect.username || redirect.password) {
     const error = new Error("Nieprawidłowy adres powrotu po odzyskaniu dostępu");
     error.status = 400;
     throw error;

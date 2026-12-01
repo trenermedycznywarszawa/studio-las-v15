@@ -32,7 +32,7 @@ try {
  const current=(await api(`/rest/v1/home_plans?id=eq.${plan.id}&select=content_revision`,trainerToken))[0];
  await api("/rest/v1/rpc/approve_home_plan_guidance",trainerToken,"POST",{p_home_plan_id:plan.id,p_expected_revision:current.content_revision});
  await api("/rest/v1/rpc/publish_home_plan_guidance",trainerToken,"POST",{p_home_plan_id:plan.id});
- const clientToken=await login(clientPage,"attention.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
+ const clientToken=await login(clientPage,"qa.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
  let form=clientPage.locator(".client-response form").first();
  await form.getByLabel("Twoja odpowiedź — opcjonalnie").fill("Wykonano zgodnie z ustaleniem.");
  await form.getByRole("button",{name:"Zapisz odpowiedź",exact:true}).click();

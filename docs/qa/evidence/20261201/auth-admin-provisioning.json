@@ -1,0 +1,18 @@
+{
+  "date":"2026-12-01",
+  "targetProjectRef":"chhwfanicscwmfbdcutt",
+  "repositoryHead":"60b166789274333a882fba24fb62c1e07f7ba85e",
+  "liveCreation":{"status":"PASS","created":3,"reused":0,"confirmedAccounts":3,"mfaChanged":false,"appDataWrittenByAdminCredential":false},
+  "liveSecondRun":{"status":"PASS","created":0,"reused":3,"confirmedAccounts":3,"mfaChanged":false,"passwordReset":false},
+  "independentSqlReadback":{"authUsers":3,"confirmedAllowlistedUsers":3,"profiles":3,"correctProfileBindings":3,"authSessions":0,"verifiedTotp":1,"clients":0,"questionnaireActive":false},
+  "credentialHandling":{"passwordsGeneratedLocally":true,"passwordsEncryptedOutsideRepository":"Windows DPAPI CurrentUser","privilegedKeyStored":false,"privilegedKeyUsedForAppData":false,"secretsPrinted":false,"keyProvider":"official logged-in Supabase CLI; exact QA target only","keyTypeUsed":"supported legacy service_role fallback; malformed modern value ignored without repair"},
+  "negativeGateIntegration":{"result":"PASS_DENIED_AS_EXPECTED","runner":"existing e2e_mfa_bootstrap.mjs","verificationEvidenceSupplied":false,"resultingAuthSessions":0,"resultingMfaFactors":0},
+  "localTests":{"coreSafetyAndResume":"PASS; mocked Auth","dpapiAtomicStorageAndStdin":"PASS; synthetic data only","syntaxAndDiff":"PASS","ci":"NOT RUN; local changes unpublished"},
+  "newQaDeleted":false,
+  "mfaAal2Acceptance":"PASS: existing guarded bootstrap used real enrollment/challenge/verify and asserted GoTrue-issued JWT aal2; independent SQL confirmed one trainer TOTP",
+  "globalLogout":"PASS: public-key Auth, real trainer TOTP challenge and three global logouts; factor retained; zero server sessions independently verified",
+  "r1GateStatus":"READY after actual predecessor recovery chain and current target schema/Auth checks",
+  "r1GateArtifactSha256":"6f2fe2bd38793e927395ab11a089b538dcd7e1cbfb426260e35d6ca238e4a5a1",
+  "fullBrowserE2e":"NOT RUN",
+  "notAnE2eVerificationArtifact":true
+}

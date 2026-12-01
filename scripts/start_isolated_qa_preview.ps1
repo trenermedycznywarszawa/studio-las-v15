@@ -28,8 +28,8 @@ try {
     if ($LASTEXITCODE -ne 0 -or [int]$version -lt 22) {
         throw "BLOCKED: wymagany Node.js 22 lub nowszy (obecny: $version)"
     }
-    $env:STUDIO_LAS_E2E_PROJECT_REF = 'yipsjvbgxdmdicijxcph'
-    $env:STUDIO_LAS_E2E_SUPABASE_URL = 'https://yipsjvbgxdmdicijxcph.supabase.co'
+    $env:STUDIO_LAS_E2E_PROJECT_REF = 'chhwfanicscwmfbdcutt'
+    $env:STUDIO_LAS_E2E_SUPABASE_URL = 'https://chhwfanicscwmfbdcutt.supabase.co'
     if (-not $env:STUDIO_LAS_E2E_PUBLISHABLE_KEY) {
         Write-Host 'Wklej tylko klucz PUBLICZNY (sb_publishable_...) z Supabase QA > Project Settings > API Keys.'
         Write-Host 'NIE uzywaj klucza sb_secret_, service_role ani zadnego hasla!'

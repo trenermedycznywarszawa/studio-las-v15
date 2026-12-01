@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "remoteRequestsMocked": true,
+  "results": [
+    {
+      "scenario": "no-session",
+      "status": "PASS",
+      "rejectedAuthRequests": 0
+    },
+    {
+      "scenario": "invalid-session",
+      "status": "PASS",
+      "rejectedAuthRequests": 2
+    },
+    {
+      "scenario": "expired-session",
+      "status": "PASS",
+      "rejectedAuthRequests": 1
+    },
+    {
+      "scenario": "access-status-failure-and-retry",
+      "status": "PASS"
+    },
+    {
+      "scenario": "invite-password-reload-logout-password-login",
+      "status": "PASS"
+    }
+  ]
+}

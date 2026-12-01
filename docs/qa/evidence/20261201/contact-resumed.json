@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "clientId": "c7200000-0000-4000-8000-000000000001",
+  "resumed": true,
+  "results": [
+    "strict checkpoint reconciled: original plan/answer/two questions retained; concurrent retry idempotent",
+    "own questions survive refresh and relogin; trainer contact completes with history",
+    "new real write lost its HTTP acknowledgement; UI recovery and concurrent retries preserved one event",
+    "new deliberate question after completed contact; daily limit unchanged",
+    "private trainer history retained and excluded from client projection"
+  ]
+}

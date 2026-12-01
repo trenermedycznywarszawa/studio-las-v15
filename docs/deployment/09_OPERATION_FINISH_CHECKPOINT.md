@@ -1,5 +1,56 @@
 # Studio Las OS 1.0 — stan wydania, 27.11.2026
 
+**Aktualny odbiór:** rzeczywisty password login i droga głównej karty PWD → Guidance → odpowiedź → pytanie → kontakt → Review → opublikowany raport PASS w zakresie bez ankiety. RLS/AAL2 i utrata odpowiedzi po zapisie PASS, Node 54/54 PASS, sesje trzech kont technicznych=0. Trwałość odpowiedzi, pytania i raportu po świeżym logowaniu głównego klienta PASS. Lokalny SQL 01B i 5 regresji PASS z istniejących zgodnych źródeł; bez powtórki. Ankieta inactive; pełna droga A z ankietą NOT RUN. Closeout commit/push zatwierdzony; CI sprawdzić dla końcowego head_sha PR #122. [Bieżące dowody, ograniczenia i następny krok](../qa/QA_E2E_ACCEPTANCE_20261201.md).
+
+## Historia wcześniejszych etapów
+
+Poniższe stany i listy czynności dotyczą wcześniejszych punktów odbioru; nie są aktualną instrukcją resetowania kont, MFA lub QA.
+
+**Nowszy etap odbioru:** nowe zgłoszenie właściciela przeszło kwalifikację i konwersję UI; zaproszenie client-access 200 / invitationSent=true. Auth=4, clients=1, active link=1, sessions=0, historia PWD/Guidance/raportów/ankiet=0, v3.3 inactive. Odbiór wiadomości i pierwsze logowanie NOT RUN. [Bieżący przebieg i dokładny zakres karty](../qa/QA_OWNER_INBOX_ACCEPTANCE_20261201.md). Poniższe odczyty opisują wcześniejszą fazę D-1.
+
+## Obowiązujący stan po D-1, 01.12.2026
+
+**Aktualny cel: chhwfanicscwmfbdcutt, zachować QA.** D-1 wykonane wyłącznie dla client-access/public-inquiry-ingress; rzeczywiste HTTP 17/17 PASS. Nowy ref uzyskał własne Browser RLS/AAL2 **4/4 PASS**, automatycznie, signed JWT/TOTP; nie przeniesiono wcześniejszego wyniku. Cleanup PASS: sessions=0, clients/client_users=0, TOTP zachowany, fikcyjny kontakt=1. R-1 środowiska RECOVERY_VERIFIED. Ankieta v3.3 inactive; pełny proces i odbiór zaproszenia jeszcze NOT RUN. Dodatkowy koszt 0 USD. [Aktualny raport, dowody i dalsze kroki](../qa/QA_D1_SERVICES_20261201.md).
+
+## Historia wcześniejszych etapów — stany poniżej nie opisują bieżącego QA
+
+
+**Aktualizacja automatyzacji:** gate R-1 READY z rzeczywistych dowodów nowego ref;
+istniejący MFA bootstrap wykonał enroll/challenge/verify i signed AAL2 — PASS.
+Zachowano techniczny TOTP zaszyfrowany poza Git, wykonano trzy global logout — PASS,
+Auth sessions=0. Bez ręcznego tworzenia kont lub skanowania QR. Pełny proces nadal
+NOT RUN; przed pierwszym zapisem karty potrzebne usługi i kontrolowane zaproszenie.
+
+**Auth Admin automation, 01.12.2026:** chhwfanicscwmfbdcutt ma automatycznie utworzone
+3 potwierdzone syntetyczne konta i 3 poprawne profile. Ponowienie reused=3, bez resetów
+haseł/MFA; hasła DPAPI poza repo. Obecne QA zachowane, bez kolejnego teardown.
+[Bieżąca procedura](../qa/QA_AUTH_AUTOMATION_20261201.md). MFA/AAL2 nowego ref i pełny E2E nadal NOT RUN.
+
+**M-2, 01.12.2026:** schemat chhwfanicscwmfbdcutt odtworzony i sprawdzony: **665/665
+definicji, 34/34 RLS, 103 polityki**, 12 wpisów historii, ankieta inactive. Ustawienia Auth
+przygotowane, cztery rzeczywiste odmowy anonimowego REST HTTP 401. Konta/profile/MFA
+następcy, usługi i pełny odbiór jeszcze NOT RUN; gate nadal zamknięty.
+[Wynik i ograniczenia M-2](../qa/QA_M2_COMPLETED_20261201.md). Poniższy R-1 to wcześniejszy etap.
+
+**R-1, 01.12.2026:** rzeczywisty zapis fikcyjnej PWD/szkicu, przerwanie własnego preview
+i identyczny odczyt przed/po potwierdzone. Po zabezpieczeniu dowodów wykonano zatwierdzony
+teardown wyłącznie uhyfveogzoheetrpusyk. Następca studio-las-acceptance-20261201-r2 /
+**chhwfanicscwmfbdcutt** jest Free/ACTIVE_HEALTHY, z 0 tabel/Auth/Storage/migracji/funkcji.
+DDL następcy jeszcze nie wykonano: [M-2 do zgody](../qa/QA_R2_MIGRATIONS_APPROVAL_20261201.md).
+4/4 poniżej jest historycznym dowodem poprzedniego ref. Pełne recovery i odbiór nadal
+NOT RUN; [dokładny stan i dowody R-1](../qa/QA_R1_PROGRESS_20261201.md).
+
+**Aktualizacja 01.12.2026 — wspólne QA Track A/B:** kandydat `60b166789274333a882fba24fb62c1e07f7ba85e`
+ma potwierdzone rzeczywiste Auth/REST **4/4 PASS**: odmowy AAL1, prawdziwy TOTP/AAL2
+i izolacja obu klientów. Zatwierdzony M-1 odtworzył nowe QA, 34/34 RLS i 103 polityki;
+po teście usunięto tylko dwie syntetyczne karty i mapowania, zachowując konta/MFA/audyt.
+Końcowy cleanup potwierdził 0 sesji Auth każdego z trzech kont; klient B po ponownym
+logowaniu bez mapowania otrzymał odmowę dostępu w UI, następnie został wylogowany.
+Dowody i dokładne ograniczenia są w [odbiorze QA](../qa/QA_FUNCTIONAL_ACCEPTANCE_20261201.md).
+Pełny przebieg funkcjonalny nadal **NOT RUN**; otwarte pozostają recovery nowego celu,
+usługi zaproszenia/ingressu oraz bramka ankiety, opisane w [kolejnych bramkach](../qa/QA_REMAINING_GATES_20261201.md).
+Poniższy historyczny stan produkcji nie został ponownie audytowany ani zmieniony.
+
 **Aktualizacja 30.11.2026 — Track A:** ograniczony kandydat na aktualnym main,
 wyniki 51 regresji, rzeczywisty preflight QA i otwarte bramki są zapisane w
 [raporcie Track A](../qa/TRACK_A_RELEASE_CANDIDATE_20261130.md).

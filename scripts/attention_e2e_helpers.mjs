@@ -112,7 +112,11 @@ export function sessionSignalKey(session) {
  return signalInstanceKey({id:"low-readiness",source:"session",sourceId:session.id,sourceDate:session.date,sourceRevision:session.updated_at});
 }
 export async function screenshot(page,name) {
- assert.equal(await page.getByLabel("Wybierz klienta").locator("option").count(),2,"Screenshot must contain only the isolated synthetic client");
+ const queue=page.locator('.attention-queue');
+ assert.equal(await queue.count(),1,'Screenshot requires the isolated attention queue');
+ const names=await queue.locator('.attention-case h3').allTextContents();
+ assert.ok(names.every(value=>value==='Osoba testowa · dane fikcyjne'),'Screenshot would expose another client');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,"Horizontal overflow");
- await page.screenshot({path:`${dir}/${name}.png`,fullPage:true});
+ // Never capture the client selector or unrelated workspace/inquiry panels.
+ await queue.screenshot({path:`${dir}/${name}.png`});
 }

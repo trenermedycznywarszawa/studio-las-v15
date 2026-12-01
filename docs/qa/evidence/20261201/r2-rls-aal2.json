@@ -1,0 +1,8 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "status": "PASS",
+  "stages": 4,
+  "signedJwt": true,
+  "automaticTotp": true,
+  "existingBrowserTester": true
+}

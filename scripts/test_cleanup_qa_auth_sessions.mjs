@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {cleanupQaAuthSessions} from './cleanup_qa_auth_sessions.mjs';
+const token=aal=>'fixture.'+Buffer.from(JSON.stringify({aal})).toString('base64url')+'.fixture';
+const env={STUDIO_LAS_E2E_PROJECT_REF:'chhwfanicscwmfbdcutt',STUDIO_LAS_E2E_SUPABASE_URL:'https://chhwfanicscwmfbdcutt.supabase.co',STUDIO_LAS_E2E_PUBLISHABLE_KEY:'sb_publishable_fixture',STUDIO_LAS_QA_PASSWORD:'fixture',STUDIO_LAS_ATTENTION_CLIENT_PASSWORD:'fixture',STUDIO_LAS_QA_FOREIGN_PASSWORD:'fixture',STUDIO_LAS_QA_TOTP_SECRET:'fixture',STUDIO_LAS_QA_E2E_FACTOR_ID:'f0000000-0000-4000-8000-000000000001'};
+let paths=[],logouts=0;
+const fetchImpl=async(url,o)=>{const u=new URL(url);assert.equal(u.origin,env.STUDIO_LAS_E2E_SUPABASE_URL);assert(!u.pathname.includes('/admin/')&&!u.pathname.includes('/rest/'));assert.equal(o.method,'POST');paths.push(u.pathname);let data=u.pathname.endsWith('/token')?{access_token:token('aal1')}:u.pathname.endsWith('/challenge')?{id:'challenge'}:{access_token:token('aal2')};if(u.pathname.endsWith('/logout')){assert.equal(u.search,'?scope=global');if(logouts===0)assert.equal(JSON.parse(Buffer.from(o.headers.Authorization.split('.')[1],'base64url').toString()).aal,'aal2');logouts++;return {ok:true,status:204};}return {ok:true,status:200,json:async()=>data};};
+const result=await cleanupQaAuthSessions(env,{fetchImpl,totp:async()=> '123456'});assert.equal(result.globalLogouts,3);assert.equal(logouts,3);assert(!paths.some(p=>p.endsWith('/factors')));
+let wrongCalls=0;await assert.rejects(cleanupQaAuthSessions({...env,STUDIO_LAS_E2E_PROJECT_REF:'ufcumhbnuyernuwepcij'},{fetchImpl:async()=>{wrongCalls++;}}));assert.equal(wrongCalls,0);
+let calls=0;await assert.rejects(cleanupQaAuthSessions(env,{fetchImpl:async(u,o)=>{calls++;if(calls===1)throw Error('secret must not leak');return fetchImpl(u,o);},totp:async()=> '123456'}),/QA_GLOBAL_LOGOUT_INCOMPLETE/);assert(calls>1,'Continue cleanup of other accounts');
+console.log('PASS: global QA logout uses public key, real MFA path, preserves factor, isolates exact target and continues after one failure; mocked Auth only');

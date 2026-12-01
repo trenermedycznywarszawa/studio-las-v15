@@ -53,11 +53,73 @@ try {
   }
   await testAccessStatus();
   results.push({ scenario: "access-status-failure-and-retry", status: "PASS" });
+  await testInvitationPasswordSetup();
+  results.push({scenario:"invite-password-reload-logout-password-login",status:"PASS"});
   await mkdir(output, { recursive: true });
   await writeFile(`${output}/client-access-login.json`, JSON.stringify({ status: "PASS", remoteRequestsMocked: true, results }, null, 2));
   console.log("CLIENT_ACCESS_LOGIN_BROWSER_PASS", JSON.stringify(results));
 } finally {
   await browser.close();
+}
+
+async function testInvitationPasswordSetup() {
+  const context=await browser.newContext({serviceWorkers:'block'});
+  let passwordWrites=0, portalReads=0, passwordLogins=0;
+  const claims=Buffer.from(JSON.stringify({aal:'aal1',sub:'synthetic-invited-client'})).toString('base64url');
+  const session={access_token:`e30.${claims}.fixture`,refresh_token:'synthetic-invite-refresh',expires_in:3600};
+  const password='Synthetic-Invitation-Password-Only';
+  const user={id:'synthetic-invited-client',factors:[]};
+  try{
+    await context.route('**/*',async route=>{
+      const request=route.request(), url=new URL(request.url());
+      if(url.origin===base.origin)return route.continue();
+      if(!url.hostname.endsWith('.supabase.co'))return route.abort();
+      const reply=body=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(body)});
+      if(url.pathname==='/auth/v1/user'){
+        if(request.method()==='PUT'){assert.equal(request.postDataJSON().password,password);passwordWrites++;}
+        return reply(user);
+      }
+      if(url.pathname==='/auth/v1/logout')return route.fulfill({status:204,body:''});
+      if(url.pathname==='/auth/v1/token'){
+        assert.equal(url.searchParams.get('grant_type'),'password');
+        assert.equal(request.postDataJSON().password,password);passwordLogins++;
+        return reply(session);
+      }
+      if(url.pathname==='/rest/v1/profiles')return reply([{id:'synthetic-profile',role:'client',is_active:true}]);
+      if(url.pathname==='/rest/v1/rpc/client_portal_snapshot'){
+        portalReads++;return reply({client:{firstName:'Klient testowy',stageLabel:'Scenariusz fikcyjny'},homePlan:null,latestAgreement:null,reports:[],measurements:[],questionnaires:[]});
+      }
+      return route.fulfill({status:500,contentType:'application/json',body:'{"message":"Unexpected mocked endpoint"}'});
+    });
+    const page=await context.newPage();
+    const errors=[];page.on('pageerror',error=>errors.push(error.name));
+    const callback=new URL('/',base);
+    callback.hash=new URLSearchParams({type:'invite',access_token:session.access_token,refresh_token:session.refresh_token,expires_in:'3600'}).toString();
+    await page.goto(callback.href);
+    await page.getByRole('heading',{name:'Ustaw własne hasło',exact:true}).waitFor();
+    assert.equal(new URL(page.url()).hash,'','Callback credentials must be removed from URL');
+    assert.equal(portalReads,0,'Invitation must not bypass password setup');
+    await page.reload();
+    await page.getByRole('heading',{name:'Ustaw własne hasło',exact:true}).waitFor();
+    assert.equal(portalReads,0,'Reload must retain invitation password gate');
+    await page.getByLabel('Nowe hasło',{exact:true}).fill(password);
+    await page.getByLabel('Powtórz hasło',{exact:true}).fill('Different-synthetic-password');
+    await page.getByRole('button',{name:'Ustaw hasło i przejdź do panelu',exact:true}).click();
+    await page.getByText('Hasła nie są identyczne.',{exact:true}).waitFor();
+    assert.equal(passwordWrites,0);
+    await page.getByLabel('Nowe hasło',{exact:true}).fill(password);
+    await page.getByLabel('Powtórz hasło',{exact:true}).fill(password);
+    await page.getByRole('button',{name:'Ustaw hasło i przejdź do panelu',exact:true}).click();
+    await page.getByRole('heading',{name:'Dzień dobry, Klient testowy',exact:true}).waitFor();
+    assert.equal(passwordWrites,1);
+    await page.getByRole('button',{name:'Wyloguj',exact:true}).click();
+    await page.getByRole('heading',{name:'Bezpieczne logowanie',exact:true}).waitFor();
+    await page.getByLabel('Adres poczty elektronicznej',{exact:true}).fill('invited@example.test');
+    await page.getByLabel('Hasło',{exact:true}).fill(password);
+    await page.getByRole('button',{name:'Zaloguj',exact:true}).click();
+    await page.getByRole('heading',{name:'Dzień dobry, Klient testowy',exact:true}).waitFor();
+    assert.equal(passwordLogins,1);assert.ok(portalReads>=2);assert.deepEqual(errors,[]);
+  }finally{await context.close();}
 }
 
 async function testAccessStatus() {

@@ -1,0 +1,382 @@
+{
+  "sourceBaseHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "runId": "ATTENTION-20261201-R1-01",
+  "binding": "This file is committed with the candidate; resolve its containing commit via PR #122 head_sha. Post-commit attestation records exact SHA/tree without self-reference.",
+  "codeFiles": [
+    {
+      "path": ".github/workflows/client-access-bootstrap-check.yml",
+      "executedSnapshotSha256": "fdf8556a373a406c7085f7845350cbb92cdc5c33df840386bf0b6ef02adee3c1",
+      "candidateSha256": "fdf8556a373a406c7085f7845350cbb92cdc5c33df840386bf0b6ef02adee3c1",
+      "candidateCanonicalLfSha256": "65dd1bcdf9228a87930f8fe8023855fc20648fe36c2498ce692f2d234230b6dc",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "assets/os/password-auth.js",
+      "executedSnapshotSha256": "4793ba79d14694181687930486eeb177f32ec349c9a8423d8ffd4cee4a717ce6",
+      "candidateSha256": "4793ba79d14694181687930486eeb177f32ec349c9a8423d8ffd4cee4a717ce6",
+      "candidateCanonicalLfSha256": "51d84aa7bc1a7bf0d3d7901ef0279cd4761555b146d45c04d856af387e5ee4cd",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/attention_e2e_helpers.mjs",
+      "executedSnapshotSha256": "3242affbd79960bd40129377bdadfa94b048c74b405a70e7b840636d367fa8e3",
+      "candidateSha256": "3242affbd79960bd40129377bdadfa94b048c74b405a70e7b840636d367fa8e3",
+      "candidateCanonicalLfSha256": "30d9fa45f2b2b9188b4eee68820038d3bbe096c03e96aed7047c2f2154dcfc0b",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/build_studio_las_os_deploy.mjs",
+      "executedSnapshotSha256": "801990d4266f92b853620a7e05f6b0708ae131cfc242c4e45709dd4f485ddaec",
+      "candidateSha256": "801990d4266f92b853620a7e05f6b0708ae131cfc242c4e45709dd4f485ddaec",
+      "candidateCanonicalLfSha256": "591f46fc00267ca3d1f1742d7801a5c13bc6bcf080de0ebbd0451f05ba1051bc",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/cleanup_qa_auth_sessions.mjs",
+      "executedSnapshotSha256": "a4ca404dad76b392d8ea1697c600638f4c8319bc879423a282c9c9f1d087ba14",
+      "candidateSha256": "a4ca404dad76b392d8ea1697c600638f4c8319bc879423a282c9c9f1d087ba14",
+      "candidateCanonicalLfSha256": "a4ca404dad76b392d8ea1697c600638f4c8319bc879423a282c9c9f1d087ba14",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_client_access_login.mjs",
+      "executedSnapshotSha256": "d44d16b4d53e991404281e9bbc727720f333f8a2027060bf8fed54ae49e658a3",
+      "candidateSha256": "d44d16b4d53e991404281e9bbc727720f333f8a2027060bf8fed54ae49e658a3",
+      "candidateCanonicalLfSha256": "34a03d098ff6c9cf0af6bc8b00051394ef4f28610c2e65fdcc132872d3e6496a",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_client_contact_requests.mjs",
+      "executedSnapshotSha256": "88558c24d4cbf8252ee6a54079debf75c633e9846c26eee9e21a4abc62fe9bff",
+      "candidateSha256": "8787a51b8164441598e3d8fb54ab39660e77d8d34733523b87deb6021cb99980",
+      "candidateCanonicalLfSha256": "729754e77f3e4398b725a850f5fcd6d35cf385f69ebe1255110acc552fc37870",
+      "scope": "failure-artifact privacy only; affected offline regression PASS"
+    },
+    {
+      "path": "scripts/e2e_process_report.mjs",
+      "executedSnapshotSha256": "41d29f5685c86d7cb04691e4c818d23954dcccff2ce3d676a37364a5b8489776",
+      "candidateSha256": "41d29f5685c86d7cb04691e4c818d23954dcccff2ce3d676a37364a5b8489776",
+      "candidateCanonicalLfSha256": "0681df2ae0c486583124c8b3abaa73f70098871f88e28c20c0408b01435aed25",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_pwd_first_guidance.mjs",
+      "executedSnapshotSha256": "8c482a01a47f2a2f25049c6052c3199fc4280c8d90ce577a4fd4bd57a2a59566",
+      "candidateSha256": "8c482a01a47f2a2f25049c6052c3199fc4280c8d90ce577a4fd4bd57a2a59566",
+      "candidateCanonicalLfSha256": "f647f56d2686ae5f184f3946546b2577aae08bb01da6176d81cf357edc4a15e4",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_qa_http_boundary_browser.mjs",
+      "executedSnapshotSha256": "d499f3ebe01abf006ae37c2fc77bb4ecb4f192ea93173fffc79035d6b38e1d1d",
+      "candidateSha256": "d499f3ebe01abf006ae37c2fc77bb4ecb4f192ea93173fffc79035d6b38e1d1d",
+      "candidateCanonicalLfSha256": "d499f3ebe01abf006ae37c2fc77bb4ecb4f192ea93173fffc79035d6b38e1d1d",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_qa_onboarding_prepare.mjs",
+      "executedSnapshotSha256": "37fabf6a701049a3dd3c9cc5ac8bcfe5e09c34f7105d376b3dfac9bcec1a2898",
+      "candidateSha256": "3ed247dbd051796b9e912ba7afc83c9f5dab9988f294e8e97c8ceed7ed2395ee",
+      "candidateCanonicalLfSha256": "3ed247dbd051796b9e912ba7afc83c9f5dab9988f294e8e97c8ceed7ed2395ee",
+      "scope": "failure-artifact privacy only; affected offline regression PASS"
+    },
+    {
+      "path": "scripts/e2e_qa_owner_process.mjs",
+      "executedSnapshotSha256": "c3725e5554a58dd2bf883f5458c771721b7a31520c39f316ae3fcfaaa54d87df",
+      "candidateSha256": "5b5b5a95328e2bd8278597d1c9340724fcc0410540d42046997aad4516104e13",
+      "candidateCanonicalLfSha256": "5b5b5a95328e2bd8278597d1c9340724fcc0410540d42046997aad4516104e13",
+      "scope": "failure-artifact privacy only; affected offline regression PASS"
+    },
+    {
+      "path": "scripts/e2e_qa_services.mjs",
+      "executedSnapshotSha256": "a85d854612982c819f7e40ffc42f8bc58f4d659766377c0a95a3399b68bfcb68",
+      "candidateSha256": "a85d854612982c819f7e40ffc42f8bc58f4d659766377c0a95a3399b68bfcb68",
+      "candidateCanonicalLfSha256": "a85d854612982c819f7e40ffc42f8bc58f4d659766377c0a95a3399b68bfcb68",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_questionnaire_assignment.mjs",
+      "executedSnapshotSha256": "a56d8aa66e165dac2073538e5f573b262e92a03857bb0ce5279af5379de4da3b",
+      "candidateSha256": "a56d8aa66e165dac2073538e5f573b262e92a03857bb0ce5279af5379de4da3b",
+      "candidateCanonicalLfSha256": "890a62a1000619cda7bae4abb5043b5a5ec430c6226a0de9b9d69c5ce3c985d9",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/e2e_trainer_attention_flow.mjs",
+      "executedSnapshotSha256": "b0d1cdd933cc604638d928f9dcf4a7c9c1bde45c3262bcd858853ff1046c2d1f",
+      "candidateSha256": "b0d1cdd933cc604638d928f9dcf4a7c9c1bde45c3262bcd858853ff1046c2d1f",
+      "candidateCanonicalLfSha256": "dba8d0e0dd98f5a9b1cbf13cc6c067075544bea6c69c64da46885a9420ae3512",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/provision_qa_auth.mjs",
+      "executedSnapshotSha256": "402f721c202b5317bfe815c357033827132a9300172fd00e1537712ee3d46f2b",
+      "candidateSha256": "402f721c202b5317bfe815c357033827132a9300172fd00e1537712ee3d46f2b",
+      "candidateCanonicalLfSha256": "402f721c202b5317bfe815c357033827132a9300172fd00e1537712ee3d46f2b",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/provision_qa_auth.ps1",
+      "executedSnapshotSha256": "46a8a178a15058c603380c3033ff708f4b9643c62102a6ae85609818b93dc1ae",
+      "candidateSha256": "46a8a178a15058c603380c3033ff708f4b9643c62102a6ae85609818b93dc1ae",
+      "candidateCanonicalLfSha256": "46a8a178a15058c603380c3033ff708f4b9643c62102a6ae85609818b93dc1ae",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/qa_http_boundary_runner.mjs",
+      "executedSnapshotSha256": "139d4d59dc85b386035f37a0c9c2dd296953f45099f048850e42982bb1217137",
+      "candidateSha256": "139d4d59dc85b386035f37a0c9c2dd296953f45099f048850e42982bb1217137",
+      "candidateCanonicalLfSha256": "699cc387bc03609784da3182a368ca7da5e52e05ab0df14a6d426c94451a88e0",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/start_isolated_qa_preview.mjs",
+      "executedSnapshotSha256": "0baeb706e14853f97107d60d58aad9a09ef7c0402c81163e181210a3962f2246",
+      "candidateSha256": "0baeb706e14853f97107d60d58aad9a09ef7c0402c81163e181210a3962f2246",
+      "candidateCanonicalLfSha256": "c11d864f215cf88255e507c770f546ef10d729cea8be0ca2b0d2ae099edf5368",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/start_isolated_qa_preview.ps1",
+      "executedSnapshotSha256": "e00fde4371aa8d0f9c0283f9b1b21810a3a436eb4d6bed187581e855858200f4",
+      "candidateSha256": "e00fde4371aa8d0f9c0283f9b1b21810a3a436eb4d6bed187581e855858200f4",
+      "candidateCanonicalLfSha256": "b678b1b2eae7f20b7b2cf2ffc58e5f0ce7317373273683e2df8ef0df4b4f1802",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/test_attention_e2e_helpers.mjs",
+      "executedSnapshotSha256": "5c0d895f53b42681fbb0b37bde3486d6171e7236b59526102f6b717207523cae",
+      "candidateSha256": "0445904a852c016cbf575fb038d6d1cbfdd2c9e182ffb6c31a40d2b5d839711e",
+      "candidateCanonicalLfSha256": "be8ce9f7d33e37d1ce1f48da723791dc56bb72b5ab09a31c40bd204c01bd6f6f",
+      "scope": "failure-artifact privacy only; affected offline regression PASS"
+    },
+    {
+      "path": "scripts/test_cleanup_qa_auth_sessions.mjs",
+      "executedSnapshotSha256": "59978aa0a883e63735f56342f9c604f68e89aed472dbb043231f3fb343cad035",
+      "candidateSha256": "59978aa0a883e63735f56342f9c604f68e89aed472dbb043231f3fb343cad035",
+      "candidateCanonicalLfSha256": "59978aa0a883e63735f56342f9c604f68e89aed472dbb043231f3fb343cad035",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/test_password_recovery_mfa.mjs",
+      "executedSnapshotSha256": "85832729eb6141beec8158ac1de9ef2b43e9f7dbf060c74eb688e99e6440c0ca",
+      "candidateSha256": "85832729eb6141beec8158ac1de9ef2b43e9f7dbf060c74eb688e99e6440c0ca",
+      "candidateCanonicalLfSha256": "467e4ce29261d74e67a54fa529d635e430687a2ec9995aeb80c8df297db8cbb4",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/test_provision_qa_auth.mjs",
+      "executedSnapshotSha256": "9a440d781b534f8058743983d4b76e6767b396bed123714ae8bf3b19e8baacb4",
+      "candidateSha256": "9a440d781b534f8058743983d4b76e6767b396bed123714ae8bf3b19e8baacb4",
+      "candidateCanonicalLfSha256": "9a440d781b534f8058743983d4b76e6767b396bed123714ae8bf3b19e8baacb4",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/test_public_inquiry_ingress.mjs",
+      "executedSnapshotSha256": "8a6d014fa406ab7f70cd2909cc741212a1c41101d3dd3b21647af18fd41db2b9",
+      "candidateSha256": "8a6d014fa406ab7f70cd2909cc741212a1c41101d3dd3b21647af18fd41db2b9",
+      "candidateCanonicalLfSha256": "e94729ec185f30a0119dea63db5f2a4bd560533016c654bfb9bd9a78b3a79e92",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/test_qa_http_boundary_sessions.mjs",
+      "executedSnapshotSha256": "bade4332c1c7a37b72d04a861227ec25b2b212bf06b3b63b9b9fdeec9770fb82",
+      "candidateSha256": "bade4332c1c7a37b72d04a861227ec25b2b212bf06b3b63b9b9fdeec9770fb82",
+      "candidateCanonicalLfSha256": "bade4332c1c7a37b72d04a861227ec25b2b212bf06b3b63b9b9fdeec9770fb82",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "scripts/test_start_isolated_qa_preview.mjs",
+      "executedSnapshotSha256": "d845fe60960b34db7026b02079738e5a20aadd009d49780b242054db9ce58b0a",
+      "candidateSha256": "d845fe60960b34db7026b02079738e5a20aadd009d49780b242054db9ce58b0a",
+      "candidateCanonicalLfSha256": "f75fb044c502524d14bc1eabaa36fe5b61ec49196fe03e8e92467caeaa3335a6",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/functions/public-inquiry-ingress/index.ts",
+      "executedSnapshotSha256": "b4645e390075040fc87de68dfeb953af6899cf326c2ecd2efca1bba5e948d7f7",
+      "candidateSha256": "b4645e390075040fc87de68dfeb953af6899cf326c2ecd2efca1bba5e948d7f7",
+      "candidateCanonicalLfSha256": "4d04aad88a82c44128d12df13c63def507201a5c1be8e4fcc1069be2f38ce229",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/client_contact_requests.sql",
+      "executedSnapshotSha256": "0ba275630b1fbf514c3e415764935172a8fd25a90ea2d9b6a58a7c21a044d3cb",
+      "candidateSha256": "0ba275630b1fbf514c3e415764935172a8fd25a90ea2d9b6a58a7c21a044d3cb",
+      "candidateCanonicalLfSha256": "b8556ecea82ebe410b4d40d9d385ee15e56a48703b4291fbd64527db3d57771b",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/client_observation_history.sql",
+      "executedSnapshotSha256": "9707ef4a711db9791d104a4170c130090f46970b8b198a4a4cbd327852a34e5e",
+      "candidateSha256": "9707ef4a711db9791d104a4170c130090f46970b8b198a4a4cbd327852a34e5e",
+      "candidateCanonicalLfSha256": "3f8ed5566cd2ad8bca59c8fca5783ab91f2bff59bc98bc2a07d3b4aee6c2fd09",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/client_response_contract.sql",
+      "executedSnapshotSha256": "55fe5a881e7eeba1c8d0b5fd5231e79607a14d54d9b36c62d6032d8e49ed192b",
+      "candidateSha256": "55fe5a881e7eeba1c8d0b5fd5231e79607a14d54d9b36c62d6032d8e49ed192b",
+      "candidateCanonicalLfSha256": "87e5692093d654e289c664d034e18aede59638cf5f1dfda355a855268cef2a17",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/process_report_guidance_sources.sql",
+      "executedSnapshotSha256": "ddc68bd43f0d26a099917f3efec980f47137e12923fbeec09c15a6385ca9e8c9",
+      "candidateSha256": "ddc68bd43f0d26a099917f3efec980f47137e12923fbeec09c15a6385ca9e8c9",
+      "candidateCanonicalLfSha256": "ffcf4d8f6a1275689d173f624f14dcfb08c6fe9891325a3993b639ab3967ccff",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/qa_c720_recovery_seed.sql",
+      "executedSnapshotSha256": "f99063d2d5be07574bbd4c7adb6d487330df7545a32a7f630e6fbfdde7f7d1b4",
+      "candidateSha256": "f99063d2d5be07574bbd4c7adb6d487330df7545a32a7f630e6fbfdde7f7d1b4",
+      "candidateCanonicalLfSha256": "f99063d2d5be07574bbd4c7adb6d487330df7545a32a7f630e6fbfdde7f7d1b4",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/qa_http_boundary_cleanup.sql",
+      "executedSnapshotSha256": "0b95641d51631dba21f49a598053b6f0cda3beb2671a1554f476cb599670cda5",
+      "candidateSha256": "0b95641d51631dba21f49a598053b6f0cda3beb2671a1554f476cb599670cda5",
+      "candidateCanonicalLfSha256": "43ce57f4ce29b6efc25d94c890147871fa597f803fdf00f0b8899b83a3b0f510",
+      "scope": "identical to executed snapshot"
+    },
+    {
+      "path": "supabase/tests/qa_http_boundary_seed.sql",
+      "executedSnapshotSha256": "b4d94ec131a15d7c7d3ea02beb0ebea0fd619f4b77f65dab0b423c751b08adb5",
+      "candidateSha256": "b4d94ec131a15d7c7d3ea02beb0ebea0fd619f4b77f65dab0b423c751b08adb5",
+      "candidateCanonicalLfSha256": "a882f2dde9451c627f68e292c85f5cfc0b060081259dd29a323ed06c6248d1e8",
+      "scope": "identical to executed snapshot"
+    }
+  ],
+  "gitLineEndings": "core.autocrlf normalizes CRLF to LF; canonical SHA256 is checked against committed Git blobs. Both hashes retained; no Windows/Git global config changed.",
+  "applicationAndServiceSuccessPathsChangedAfterRealE2e": false,
+  "laterChanges": [
+    "failure-artifact privacy in three runners",
+    "offline failure regression in test_attention_e2e_helpers.mjs",
+    "documentation and evidence binding"
+  ],
+  "affectedValidation": {
+    "test_attention_e2e_helpers.mjs": "PASS including actual catch branches, secret-bearing exceptions and forbidden page doubles",
+    "test_e2e_safety_gate.mjs": "PASS",
+    "changedRunnerSyntax": "PASS",
+    "powershellWrapperSyntax": "PASS",
+    "priorNodeRegressions": "54/54 PASS; unchanged inputs retained, affected helper re-executed"
+  },
+  "servicesStillMatchDeployedSource": true,
+  "r1": "RECOVERY_VERIFIED for this ref/run; no new teardown",
+  "evidence": [
+    {
+      "path": "docs/qa/evidence/20261201/anonymous-guidance-release-denial.json",
+      "sha256": "1da6ae83b38acac1f50f683cec2d00e4473bc21b50b035efb1ca022b99e1f2e7"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/auth-admin-provisioning.json",
+      "sha256": "608ef6810d4d6965b49e380ec038cfbcaacccbb3a8bcd46fdefa9f643e886832"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/c720-pwd.json",
+      "sha256": "6ae816121af730a86df67d5727a0d9942627416dc338b3a17ccad2c5b41c0126"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/contact-lost-ack.json",
+      "sha256": "a844481c1af4af101efb5a97cbea8e4279af60cefa8dbcdade841b7637566bc6"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/contact-resumed.json",
+      "sha256": "532c3f7a45839ee91ae94c71f50c8ce95e78573cb4968a749a71a63735189099"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/e2e-final-readback.json",
+      "sha256": "18abd39c162c1a65022132beb613478fd19c3e58af04cd19d5c8e85168e029b6"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/e2e-source-manifest.json",
+      "sha256": "3325cae28b8c8663d3267bcb21b93bf2d6ad67f797cdbde548a176d820b32646"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/invitation-login-browser.json",
+      "sha256": "e8cf3e3184902d062ede3ece861cb990ea02f360df0a22defe5881dc4caf8a77"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/invitation-login-diagnosis.json",
+      "sha256": "44f4161c000cb70c111763666608167c55dd90c6eed78b5fbf264639d604b746"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/local-sql-reconciled.json",
+      "sha256": "da444420eaad2db55785c4733f95b31dd37bcda6e5ba40fee0d6ffc42f8bac52"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/m2-schema-verification.json",
+      "sha256": "7f1984af6bd150c156ad2634956659a031ac4e6611fac63e12a865b64e41fa15"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/node-regressions.json",
+      "sha256": "af3b248479ea1eb2f2ad17d8fe5627fcb6229f393fc2f9c450eb58b5197e2647"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/owner-client-ui.json",
+      "sha256": "f417e906a67215158695f5d89a7516bd2037864359d383136c0a466f80856b94"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/owner-inbox-onboarding.json",
+      "sha256": "0d0f67a7779e14d32038a70de4d9ef6ceaacac459b647ec3a958e968a883adf9"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/owner-inbox-readback.json",
+      "sha256": "73a73e27044576296bea592d56cc97eab7bcab434407d987970eadedb7c113b6"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/owner-post-login-persistence.json",
+      "sha256": "13a96baf6b57e2cac189978e30119da4d155b5b967721843ed2c174509387d95"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/owner-process.json",
+      "sha256": "08bb84858c3b46b2e77c8f67ce55fc8673a411440caa2c41047e498ad31898b8"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/qa-services-deployment.json",
+      "sha256": "8f88da223f4ac1e05c401db5ee1875557e17fbd43fe5980049888e49afbe2331"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/qa-services.json",
+      "sha256": "be56a087c5e2c3a623f837ce4409ff57312dfbcd1021b21354da488b5cbb9c56"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/r1-environment-recovery.json",
+      "sha256": "a737c234d2e4c8c1756c7a0390d75875ea09f39eb4a04b1d7c08bcb936b46d24"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/r2-migration-application-plan.json",
+      "sha256": "76d4d2d1bb2677f43df25e43617a44703ab71e24d2307f24fa0147186539f3d5"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/r2-rls-aal2-result.txt",
+      "sha256": "329ef0389398dcc8a5d9d3af509c530c875ca37783946bf9c9d834e1393ddb43"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/r2-rls-aal2.json",
+      "sha256": "92ec6f687a9d00c89e7506387249e54ce2c141dfd01ec380a33eb8549a9ac563"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/rls-aal2-evidence.json",
+      "sha256": "38f280b1451b0c33da240b7dcaee16b71829da7d6af21732f3efaa22a794338e"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/rls-aal2-result.txt",
+      "sha256": "a891fc94d5c46db8f915d622f3c3dbef4f90bdf72bc58b0f35f2df5a38652cdd"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/session-cleanup.json",
+      "sha256": "95a6eecf0311cb1e1a5655f42f921a5129c34c57681f41e836d1d046e8fe45f8"
+    },
+    {
+      "path": "docs/qa/evidence/20261201/closeout-qa-readback.json",
+      "sha256": "832b9c56db684a38a51784c1b3cf764e99ba125f091568e0679df625c843a2f7"
+    }
+  ],
+  "fullQuestionnairePath": "NOT RUN, inactive",
+  "smtpPasswordRecoveryMail": "NOT RUN",
+  "notAClaimOfFreshEndToEndRerunAtNewCommit": true
+}

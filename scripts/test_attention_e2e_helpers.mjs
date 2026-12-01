@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {getTrainerAttentionReadContract} from '../assets/os/trainer-attention-snapshot.js';
-import {questionnaireBacklogKeys,questionnaireBacklog as readQuestionnaireBacklog,assertQueueKeys,testSignalCase,eventSignalKey,sessionSignalKey,expectQueue} from './attention_e2e_helpers.mjs';
+import {questionnaireBacklogKeys,questionnaireBacklog as readQuestionnaireBacklog,assertQueueKeys,testSignalCase,eventSignalKey,sessionSignalKey,expectQueue,screenshot} from './attention_e2e_helpers.mjs';
 
 const rows=Array.from({length:12},(_,i)=>({id:`old-${i}`,status:'submitted',submitted_at:'2020-01-02T10:00:00+00:00'}));
 const baseline=questionnaireBacklogKeys(rows,[]);
@@ -200,4 +200,31 @@ for(const file of ['e2e_trainer_attention_flow.mjs','e2e_client_contact_requests
  for(const line of text.split('\n'))if(/\.getByRole\("button",\{name:"(?:Przejrzane · bez zmiany|Potrzebny kontakt|Kontakt zakończony)"/.test(line))assert(line.includes('testSignalCase('),`${file}: write action must have an exact source key`);
  assert(text.includes('questionnaireBacklog('));assert(/assert\.deepEqual\(await questionnaireBacklog\(/.test(text),'End-of-run persistent backlog must be unchanged');
 }
-console.log('ATTENTION_E2E_HELPERS_PASS: 12-questionnaire baseline, 2/1 client filtering, ownership, soft-delete boundary, exhaustive pagination, exact event/revision selectors, diagnostics and historical-write guard.');
+{
+ let names=['Osoba testowa · dane fikcyjne'],captures=0;
+ const queue={count:async()=>1,locator:()=>({allTextContents:async()=>names}),screenshot:async()=>{captures++;}};
+ const page={locator:selector=>{assert.equal(selector,'.attention-queue');return queue;},evaluate:async()=>false,screenshot:async()=>{throw Error('Whole-page capture would expose another client selector');}};
+ await screenshot(page,'synthetic-queue-only');assert.equal(captures,1);
+ names.push('Unrelated private client');await assert.rejects(()=>screenshot(page,'forbidden'),/expose another client/);assert.equal(captures,1,'Unsafe screenshot must never be taken');
+}
+// Execute the actual failure branches with a secret-bearing error and hostile
+// page doubles: no credentials, whole-page capture or raw error may be emitted.
+for(const file of ['e2e_client_contact_requests.mjs','e2e_qa_owner_process.mjs','e2e_qa_onboarding_prepare.mjs']){
+ const text=await readFile(new URL(file,import.meta.url),'utf8');
+ const contact=file==='e2e_client_contact_requests.mjs',opening=contact?'} catch(e) {':'}catch(error){';
+ const start=text.lastIndexOf(opening);assert(start>=0);
+ const body=text.slice(start+opening.length,text.indexOf('\nfinally',start)).replace(/}\s*$/,'');
+ const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
+ for(const name of ['TimeoutError','private-name-must-not-leak']){
+  const secret='private-credential-and-contact-must-not-leak',error={name,message:secret};
+  let written;const report={},persist=async()=>{written=JSON.stringify(report);};
+  const forbidden=new Proxy({}, {get(){throw Error('Failure must not read or capture a page');}});
+  const run=new AsyncFunction('e','error','writeFile','dir','resume','client','trainer','page','report','phase','stage','save','persist',body);
+  await assert.rejects(run(error,error,async(path,value)=>{written=value;},'fixture',false,forbidden,forbidden,forbidden,report,'login','fixture',persist,persist),/SEE_SANITIZED_ARTIFACT/);
+  assert(written&&!written.includes(secret)&&!written.includes('private-name-must-not-leak'));
+  const record=JSON.parse(written),kind=record.failure?.errorType||record.errorType;
+  assert.equal(kind,name==='TimeoutError'?'TimeoutError':'Error');
+  assert(!written.includes('diagnostic')&&!written.includes('uiDiagnostic'));
+ }
+}
+console.log('ATTENTION_E2E_HELPERS_PASS: baseline, ownership, exhaustive pagination, exact selectors, historical-write guard, screenshot privacy and secret-safe runner failures.');

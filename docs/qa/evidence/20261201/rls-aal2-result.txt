@@ -1,0 +1,5 @@
+PASS · Trener AAL1: odczyt 0 klientów, INSERT zabroniony przez API
+PASS · Trener AAL2: prawdziwy TOTP, JWT aal2 i dwaj klienci widoczni przez REST
+PASS · Klient A: tylko własny portal; zapis cudzej relacji odmówiony
+PASS · Klient B: własny portal, obie próby cudzego zapisu odmówione
+PASS · Wynik końcowy: HTTP Auth/REST: 4/4; zamknij stronę; brak trwałych sesji

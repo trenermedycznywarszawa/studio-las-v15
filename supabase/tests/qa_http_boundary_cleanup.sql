@@ -1,4 +1,4 @@
--- Only isolated Supabase QA yipsjvbgxdmdicijxcph.
+-- Only isolated Supabase QA chhwfanicscwmfbdcutt (M-1 verified bundle).
 -- Delete only the two allowlisted synthetic test clients and an optional
 -- blocked-write probe. NEVER DELETE Auth identities or global fixtures.
 -- Transaction is fail-closed if any non-test client or unexpected association exists.
@@ -9,7 +9,7 @@ DECLARE
 BEGIN
   IF current_user <> 'postgres'
     OR (SELECT count(*) FROM supabase_migrations.schema_migrations
-        WHERE name='qa_20261114180429_first_guidance_pwd_gate') <> 1
+        WHERE name='qa_repo_012_through_01b') <> 1
     OR (SELECT count(*) FROM auth.users) <> 3
     OR EXISTS (SELECT 1 FROM auth.users WHERE lower(coalesce(email,'')) NOT IN
       ('attention.trainer@example.test','qa.client@example.test','qa.foreign@example.test'))

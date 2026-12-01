@@ -1,7 +1,7 @@
 // Browser-only QA test using real GoTrue-issued signed access tokens.
 // No token, password, code, QR, or session may be logged, copied or persisted.
 // This is served only from the QA local Node launcher; never bundled for production.
-const QA_REF = "yipsjvbgxdmdicijxcph";
+const QA_REF = "chhwfanicscwmfbdcutt";
 const CLIENT_A = "a7300000-0000-4000-8000-000000000001";
 const CLIENT_B = "b7300000-0000-4000-8000-000000000002";
 const BLOCKED_INSERT = "c7300000-0000-4000-8000-000000000003";
@@ -9,7 +9,9 @@ const BLOCKED_INSERT = "c7300000-0000-4000-8000-000000000003";
 const $ = id => document.getElementById(id);
 const output = $("results");
 let trainerAal1Token = null;
+let trainerAal2Token = null;
 let clientAToken = null;
+let clientBToken = null;
 let halted = false;
 let qa;
 const messages = [];
@@ -78,6 +80,24 @@ async function login(email, password) {
     "Logowanie Supabase Auth nie powiodło się");
   return response.data.access_token;
 }
+async function signOutTestSessions() {
+  const sessions = [
+    { token: trainerAal2Token || trainerAal1Token,
+      clear: () => { trainerAal1Token = null; trainerAal2Token = null; } },
+    { token: clientAToken, clear: () => { clientAToken = null; } },
+    { token: clientBToken, clear: () => { clientBToken = null; } }
+  ];
+  let failed = false;
+  for (const session of sessions) {
+    if (!session.token) continue;
+    try {
+      const result = await request("/auth/v1/logout?scope=global", session.token, { method: "POST" });
+      if (!result.ok) { failed = true; continue; }
+      session.clear();
+    } catch { failed = true; }
+  }
+  if (failed) throw new Error("Nie potwierdzono zakończenia wszystkich sesji Auth. Użyj przycisku czyszczenia, aby ponowić samo wylogowanie.");
+}
 async function getRows(path, token) {
   const r = await request(path, token);
   assert(r.ok && Array.isArray(r.data), "Odczyt PostgREST nie powiódł się");
@@ -95,6 +115,8 @@ function ensureNoPrivatePortal(snapshot, own, foreign) {
 }
 async function checkClient(email, password, ownId, ownName, foreignId, foreignName) {
   const token = await login(email, password);
+  if (email === "qa.client@example.test") clientAToken = token;
+  else clientBToken = token;
   const claims = checkToken(token, "aal1");
   assert(claims.sub !== readClaims(trainerAal1Token).sub, "Test korzysta z konta trenera");
   const profiles = await getRows("/rest/v1/profiles?select=id,role", token);
@@ -176,6 +198,7 @@ $("trainerAal2").addEventListener("click", async () => {
       "Nie udało się zweryfikować kodu TOTP");
     const aal2 = confirmation.data.access_token;
     checkToken(aal2,"aal2",user.data.id);
+    trainerAal2Token = aal2;
     const owned = await getRows("/rest/v1/clients?select=id,name&order=name.asc",aal2);
     assert(idsEqual(owned,[CLIENT_A,CLIENT_B]),"Trener AAL2 nie widzi dokładnie dwóch klientów QA");
     report("Trener AAL2",true,"prawdziwy TOTP, JWT aal2 i dwaj klienci widoczni przez REST");
@@ -198,7 +221,7 @@ $("clientBTest").addEventListener("click", async () => {
   $("clientBTest").disabled = true;
   const password = cleanInput("clientBPass");
   try {
-    const clientBToken = await checkClient("qa.foreign@example.test",password,CLIENT_B,
+    clientBToken = await checkClient("qa.foreign@example.test",password,CLIENT_B,
       "TestB",CLIENT_A,"TestA");
     const aLinks = await getRows("/rest/v1/client_users?select=client_id,status",clientAToken);
     const bLinks = await getRows("/rest/v1/client_users?select=client_id,status",clientBToken);
@@ -207,9 +230,17 @@ $("clientBTest").addEventListener("click", async () => {
     assert(idsEqual(bLinks,[CLIENT_B],"client_id") && bLinks[0].status==="active",
       "Klient A zmodyfikował klienta B");
     report("Klient B",true,"własny portal, obie próby cudzego zapisu odmówione");
-    report("Wynik końcowy",true,"HTTP Auth/REST: 4/4; zamknij stronę; brak trwałych sesji");
-    trainerAal1Token=null;
-    clientAToken=null;
+    try {
+      await signOutTestSessions();
+      report("Wylogowanie sesji",true,"Auth zakończył sesje trzech kont testowych");
+      report("Wynik końcowy",true,"HTTP Auth/REST: 4/4; sesje Auth wylogowane, tokeny usunięte z pamięci testera");
+    } catch (error) { fail("Wylogowanie sesji",error); }
   } catch(e) { fail("Klient B",e); }
 });
-$("reset").addEventListener("click",()=>window.location.replace("/__qa_security/"));
+$("reset").addEventListener("click",async()=>{
+  disableAll();
+  try {
+    await signOutTestSessions();
+    window.location.replace("/__qa_security/");
+  } catch (error) { fail("Wylogowanie sesji",error); }
+});

@@ -1,0 +1,115 @@
+{
+  "targetProjectRef": "chhwfanicscwmfbdcutt",
+  "targetProjectName": "studio-las-acceptance-20261201-r2",
+  "organizationId": "kbdoatopmtvxfvgdjcmt",
+  "repositoryHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_APPLIED",
+  "initialBaseline": {
+    "publicTables": 0,
+    "authUsers": 0,
+    "authSessions": 0,
+    "storageObjects": 0,
+    "migrationEntries": 0,
+    "edgeFunctions": 0
+  },
+  "repositorySchemaFiles": 64,
+  "executableSources": 63,
+  "skippedPlaceholder": "005_paper_first_client_checkins.sql",
+  "expectedLedgerEntries": 12,
+  "transactionScope": "11 initial source migrations are separate steps; final 52-source bundle is a single explicit transaction. Not one atomic transaction across all 63 sources.",
+  "expectedFinalState": {
+    "publicRlsTables": 34,
+    "publicPolicies": 103,
+    "authUsers": 0,
+    "clients": 0,
+    "legacyCredentialTableAbsent": true,
+    "prePwdQuestionnaireActive": false
+  },
+  "steps": [
+    {
+      "name": "qa_repo_001_initial_schema",
+      "source": "supabase/migrations/001_initial_schema.sql",
+      "payload": "001_initial_schema.sql",
+      "sha256": "390bd47865b40e364fd0218dacbbc02cbf33ea5539065669ad68582c13b76c8e",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_002_rls_policies",
+      "source": "supabase/migrations/002_rls_policies.sql",
+      "payload": "002_rls_policies.sql",
+      "sha256": "39fe42ec9095fe784b0404e5b68b3ddd63da8695596ccd98f5bcaef97baa22f0",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_003_client_safe_views",
+      "source": "supabase/migrations/003_client_safe_views.sql",
+      "payload": "003_client_safe_views.sql",
+      "sha256": "88e93c41b09f76e1c1487e3e69f7bd632f8309a93eab530297a091ea4ca94dbe",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_004_body_measurements_kg_constraints",
+      "source": "supabase/migrations/004_body_measurements_kg_constraints.sql",
+      "payload": "004_body_measurements_kg_constraints.sql",
+      "sha256": "a150702a7823830a293483e8bfe544ee20f7562ee3779862a8ace6416cdb5578",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_005_clients_trainer_write_rls",
+      "source": "supabase/migrations/005_clients_trainer_write_rls.sql",
+      "payload": "005_clients_trainer_write_rls.sql",
+      "sha256": "434dcd0ad56a8f4cbdbb32468bedf448594a81a38cd5f0bca2d4e820709895cd",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_006_clients_insert_rls_helper",
+      "source": "supabase/migrations/006_clients_insert_rls_helper.sql",
+      "payload": "006_clients_insert_rls_helper.sql",
+      "sha256": "8e1ac8aae4170dc6811d7ee2fa22ef1cd5e1c46a536a4a34ad32705b8e1586d1",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_007_clients_insert_rls_claim_helper",
+      "source": "supabase/migrations/007_clients_insert_rls_claim_helper.sql",
+      "payload": "007_clients_insert_rls_claim_helper.sql",
+      "sha256": "eb114ce79c0cba288c77f844c74c5ee0384a51c98223c79ed93c239fc6356cf1",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_008_clients_insert_rls_policy_minimal",
+      "source": "supabase/migrations/008_clients_insert_rls_policy_minimal.sql",
+      "payload": "008_clients_insert_rls_policy_minimal.sql",
+      "sha256": "815b45aad829edadcd768a8d42b29989cb0998f64ca8c5c9d2d048a022e8c5d1",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_009_clients_select_rls_owner_helper",
+      "source": "supabase/migrations/009_clients_select_rls_owner_helper.sql",
+      "payload": "009_clients_select_rls_owner_helper.sql",
+      "sha256": "cb5be6835f14a7f38e3128bc174c3ff8516b6700234b0f375908a3be68903493",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_010_clients_update_rls_owner_helper",
+      "source": "supabase/migrations/010_clients_update_rls_owner_helper.sql",
+      "payload": "010_clients_update_rls_owner_helper.sql",
+      "sha256": "c03118caa9a0612f5ee159a26839d52969817ed40f60cfe9a90962917b8b5b40",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_011_paper_first_client_checkins",
+      "source": "supabase/migrations/011_paper_first_client_checkins.sql",
+      "payload": "011_paper_first_client_checkins.sql",
+      "sha256": "c3352e5eb8aa45c935dedced41e1c86e7a6297b5f169823cbb67e2c9ff40b0e6",
+      "sourceCount": 1
+    },
+    {
+      "name": "qa_repo_012_through_01b",
+      "payload": "RESTORE_012_THROUGH_01B.sql",
+      "sha256": "728ed2c214d743a41ef306d70f2450b311e8b898ebadbe90e6f19c9836f6005e",
+      "sourceCount": 52,
+      "onlyChangeFromPreviousBundle": "One target-ref comment changed from uhyfveogzoheetrpusyk to chhwfanicscwmfbdcutt; executable SQL byte-identical",
+      "previousBundleSha256": "c9e7018d3bbdce4811c3a26133741305e1616191cde92e1a784d63019797716e"
+    }
+  ]
+}

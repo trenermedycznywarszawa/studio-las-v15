@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
+import {readFileSync, existsSync} from "node:fs";
 import { spawn, spawnSync } from "node:child_process";
 
 const source = "scripts/start_isolated_qa_preview.mjs";
-const qaRef = "yipsjvbgxdmdicijxcph";
+const qaRef = "chhwfanicscwmfbdcutt";
+const activeConfigPath = '.deploy/studio-las-os/studio-las-config.js';
+const activeConfig = existsSync(activeConfigPath) ? readFileSync(activeConfigPath,'utf8') : null;
 const valid = {
   ...process.env,
+  STUDIO_LAS_QA_PREVIEW_PROBE: "1",
   STUDIO_LAS_E2E_PROJECT_REF: qaRef,
   STUDIO_LAS_E2E_SUPABASE_URL: `https://${qaRef}.supabase.co`,
   STUDIO_LAS_E2E_PUBLISHABLE_KEY: "sb_publishable_" + "a".repeat(35)
@@ -19,7 +23,7 @@ function check(env, expectSuccess) {
   return output;
 }
 assert.match(check(valid, true).stdout, /QA_LOCAL_PREVIEW_BUILD_PASS/);
-for (const ref of ["ufcumhbnuyernuwepcij", "ulauyoqjoetjqktegeuq", "isolatedqa0000000001"]) {
+for (const ref of ["ufcumhbnuyernuwepcij", "ulauyoqjoetjqktegeuq", "yipsjvbgxdmdicijxcph", "uhyfveogzoheetrpusyk", "isolatedqa0000000001"]) {
   check({ ...valid, STUDIO_LAS_E2E_PROJECT_REF: ref,
     STUDIO_LAS_E2E_SUPABASE_URL: `https://${ref}.supabase.co` }, false);
 }
@@ -83,8 +87,17 @@ try {
   assert(!browserCode.includes("ufcumhbnuyernuwepcij") && !browserCode.includes("ulauyoqjoetjqktegeuq"));
   assert.equal((await fetch(url + "_headers")).status, 403);
   assert.equal((await fetch(url + "deploy-manifest.json")).status, 403);
+  const contact = await fetch(url + "__qa_contact/");
+  assert.equal(contact.status, 200);
+  const contactHtml = await contact.text();
+  assert(!contactHtml.includes('https://ufcumhbnuyernuwepcij.supabase.co'));
+  assert.equal(contactHtml.split(`https://${qaRef}.supabase.co/functions/v1/public-inquiry-ingress`).length,3);
+  assert(contact.headers.get('content-security-policy').includes(`connect-src https://${qaRef}.supabase.co`));
+  assert(contact.headers.get('content-security-policy').includes("form-action 'none'"));
+  assert.equal((await fetch(url + 'ankieta-kontakt.html')).status,404);
   assert.equal((await fetch(url, { method: "POST" })).status, 405);
   console.log("PASS: isolated localhost QA preview serves only intended static config, no network writes");
 } finally {
   child.kill();
+  if(activeConfig!==null) assert.equal(readFileSync(activeConfigPath,'utf8'),activeConfig,'Preview regression overwrote active QA config');
 }
