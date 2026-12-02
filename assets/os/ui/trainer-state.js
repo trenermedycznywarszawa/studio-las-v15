@@ -28,13 +28,6 @@ const SIGNAL_SOURCE_LABELS = Object.freeze({
   process: "Proces"
 });
 
-function detailsBlock(summary, content) {
-  return create("details", { className: "details-card" }, [
-    create("summary", { text: summary }),
-    create("div", { className: "details-content" }, content)
-  ]);
-}
-
 function nowItem(label, value, meta = "", className = "now-item") {
   return create("article", { className }, [
     create("span", { text: label }),
@@ -68,7 +61,7 @@ export function nowPanel(workspace, attentionSignals, model = {}) {
     ? `${brief.lastDecision.sourceType} · ${formatDate(brief.lastDecision.sourceDate)}`
     : "Brak zapisanej decyzji trenera.";
   const signalMeta = openSignal
-    ? `${SIGNAL_SOURCE_LABELS[openSignal.source] || "Źródło procesu"} · ${formatDate(openSignal.sourceDate)}`
+    ? signalSourceLine(openSignal)
     : "Przejrzane sygnały pozostają w historii.";
   const nextMeta = brief.nextStep.date ? formatDate(brief.nextStep.date) : "Bez zaplanowanej daty";
 
@@ -78,7 +71,12 @@ export function nowPanel(workspace, attentionSignals, model = {}) {
         ? `${workspace.client.stage} · ${CANONICAL_STAGES[workspace.client.stage]}` : "Proces Studio Las"),
       nowItem("Aktualny cel", brief.currentFocus?.value || "Cel nie został jeszcze zapisany.", focusMeta),
       nowItem("Ostatnia obowiązująca decyzja trenera", brief.lastDecision?.value || "Brak zapisanej decyzji trenera.", decisionMeta),
-      nowItem("Otwarty sygnał wymagający uwagi", openSignal?.label || "Brak otwartego sygnału wymagającego uwagi.", signalMeta),
+      nowItem("Otwarty sygnał wymagający uwagi", openSignal
+        ? [openSignal.label, openSignal.context].filter(Boolean).join("\n\n") : "Brak otwartego sygnału wymagającego uwagi.", signalMeta),
+      ...brief.safety.map(item => nowItem(item.label, item.value,
+        `Źródło: ${item.sourceType} · ${formatDate(item.sourceDate)}`, "now-item wide")),
+      !brief.safety.length ? nowItem("Bezpieczeństwo i ograniczenia",
+        "Nie zapisano ograniczeń. To nie jest potwierdzenie ich braku.", "", "now-item wide") : null,
       nowItem(brief.nextStep.label, brief.nextStep.value, nextMeta, "now-item wide")
     ]),
     typeof model.onUpdateClient === "function"
@@ -114,9 +112,9 @@ export function cycleDecisionSection(workspace, model) {
         ])
       : create("p", { className: "muted", text: "Nie zapisano jeszcze decyzji zamykającej cykl." }),
     previousDecisions.length
-      ? detailsBlock("Pokaż historię decyzji", [
+      ? detailsForm("Pokaż historię decyzji", create("div", { className: "details-content" }, [
           recordList(previousDecisions, cycleDecisionRecord, "Brak wcześniejszych decyzji.")
-        ])
+        ]))
       : null,
     isCycleDecisionStage(workspace)
       ? detailsForm(
@@ -154,7 +152,7 @@ export function signalsSection(workspace, attentionSignals, model) {
   ]), "Brak otwartych sygnałów wymagających przeglądu.");
 
   const history = reviews.length
-    ? detailsBlock("Pokaż historię przejrzanych sygnałów", [
+    ? detailsForm("Pokaż historię przejrzanych sygnałów", create("div", { className: "details-content" }, [
         recordList(reviews, review => {
           const identity = signalIdentity(review.signal_key);
           return create("article", { className: "record" }, [
@@ -164,7 +162,7 @@ export function signalsSection(workspace, attentionSignals, model) {
             create("p", { className: "muted", text: `Źródło: ${SIGNAL_SOURCE_LABELS[identity.source] || "Proces"} · ${formatDate(identity.sourceDate)} · Przegląd: ${formatDate(review.reviewed_at)}` })
           ]);
         }, "Brak historii przeglądu.")
-      ])
+      ]))
     : null;
 
   return panel("Sygnały do przeglądu", create("div", { className: "signal-list" }, [

@@ -252,9 +252,9 @@ export async function runTrainerPresentationSuite(page, origin, artifactDir) {
       await nav.getByRole("link", { name: "Prowadzenie", exact: true }).click();
       check((await overflow()).length === 0, `Guidance overflow at ${width}`);
       const fullDelivery = page.locator(".delivery-current");
-      check((await fullDelivery.innerText()) === "Oczekuje na potwierdzenie dostarczenia", "full delivery label absent");
+      check((await fullDelivery.innerText()) === "Wybrano do zapisania: Oczekuje na potwierdzenie dostarczenia", "full delivery label absent");
       await page.getByRole("combobox", { name: "Status dostarczenia wskazówki", exact: true }).selectOption("paper_retirement_unresolved");
-      check((await fullDelivery.innerText()) === "Poprzednia kopia papierowa wymaga wycofania", "changed selection truncated without full label");
+      check((await fullDelivery.innerText()) === "Wybrano do zapisania: Poprzednia kopia papierowa wymaga wycofania", "changed selection truncated without full label");
       await page.getByRole("combobox", { name: "Status dostarczenia wskazówki", exact: true }).selectOption("pending");
       check(await page.locator(".guidance-columns").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length === 1), "empty draft column still narrows current Guidance");
       await page.screenshot({path:`${artifactDir}/e1-trainer-${width}-guidance.png`});

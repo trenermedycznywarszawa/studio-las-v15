@@ -1,5 +1,23 @@
 import { runtimeEnvironmentLabel } from "../runtime.js";
 
+const formEdits = new WeakMap();
+function editSnapshot(form) {
+  return JSON.stringify([...form.querySelectorAll("input, select, textarea")].map(control => [
+    control.name || control.getAttribute?.("name") || "",
+    ["checkbox", "radio"].includes(control.type) ? control.checked : control.value
+  ]));
+}
+
+export function confirmFormNavigation(scope) {
+  const edits = [...scope.querySelectorAll("form")].map(form => ({form, edit:formEdits.get(form)})).filter(item => item.edit);
+  if (edits.some(({edit}) => edit.status === "saving")) return false;
+  const uncertain = edits.some(({edit}) => edit.status === "uncertain");
+  if (!uncertain && edits.every(({form, edit}) => editSnapshot(form) === edit.baseline)) return true;
+  return window.confirm(uncertain
+    ? "Nie potwierdzono wyniku wysłanego zapisu. Zmiana widoku nie anuluje tej operacji. Lokalna edycja zniknie. Po powrocie sprawdź zapis przed ponowieniem. Opuścić widok?"
+    : "Masz niezapisane zmiany. Opuścić widok i odrzucić lokalną edycję?");
+}
+
 export function clear(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
@@ -144,21 +162,30 @@ export function submitForm(fields, label, onSubmit, className = "form-grid", opt
     form.prepend(statusBox(options.disabledReason, "error"));
   }
 
+  const edit = {baseline:editSnapshot(form), status:"idle"};
+  formEdits.set(form, edit);
   form.addEventListener("submit", async event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
 
     const submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;
+    edit.status = "saving";
     let blocked = false;
     const oldError = form.querySelector(".form-error");
     oldError?.remove();
     try {
       await onSubmit(formValues(form));
       form.reset();
+      queueMicrotask(() => { edit.baseline = editSnapshot(form); });
+      edit.status = "idle";
     } catch (error) {
       blocked = Boolean(error?.writeConfirmed || error?.writeUncertain);
-      if (error?.writeConfirmed) form.reset();
+      edit.status = error?.writeUncertain && !error?.writeConfirmed ? "uncertain" : "idle";
+      if (error?.writeConfirmed) {
+        form.reset();
+        queueMicrotask(() => { edit.baseline = editSnapshot(form); });
+      }
       const message = statusBox(error?.displayMessage || "Nie udało się zapisać. Sprawdź pola i komunikat powyżej.", "error");
       message.classList.add("form-error");
       message.tabIndex = -1;

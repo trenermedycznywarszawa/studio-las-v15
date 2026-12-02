@@ -10,6 +10,7 @@ import {
 } from "../runtime.js";
 import {
   CYCLE_DECISION_OPTIONS,
+  guidanceChannelLabel,
   SIGNAL_REVIEW_OPTIONS
 } from "../decision-state.js";
 
@@ -72,7 +73,7 @@ export function sessionForm(onSubmit) {
     field("Podsumowanie dla klienta", "clientSummary", "textarea", { maxlength: 8000 }),
     field("Następny krok dla klienta", "clientNextStep", "textarea", { maxlength: 4000 }),
     checkbox("Opublikuj klientowi", "clientVisible")
-  ], "Zapisz sesję w Supabase", onSubmit);
+  ], "Zapisz sesję", onSubmit);
 }
 
 
@@ -135,11 +136,7 @@ export function homePlanForm(onSubmit) {
     field("Ustalenia dla klienta", "instructions", "textarea", { maxlength: 8000, placeholder: "Zapisz wspólne ustalenia i krótkie wyjaśnienie potrzebne klientowi." }),
     field("Kanał prowadzenia", "guidanceChannel", "select", {
       required: true,
-      options: [
-        { value: "app", label: "Aplikacja" },
-        { value: "paper", label: "Papier" },
-        { value: "hybrid", label: "Hybrydowo: papier + aplikacja" }
-      ]
+      options: ["app", "paper", "hybrid"].map(value => ({ value, label: guidanceChannelLabel(value) }))
     })
   ], "Zapisz plan", onSubmit);
 }

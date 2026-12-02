@@ -1,4 +1,5 @@
 import { firstGuidanceInput } from "../first-guidance.js";
+import { guidanceChannelLabel } from "../decision-state.js";
 import { create, detailsForm, field, formatDate, submitForm } from "./common.js";
 
 export function firstGuidanceComposer(session, model) {
@@ -10,7 +11,7 @@ export function firstGuidanceComposer(session, model) {
     field("Okres prowadzenia", "duration", "text", {required: true, maxlength: 160, value: "Pierwsze 2–3 tygodnie"}),
     field("Termin przeglądu", "reviewDate", "date", {required: true}),
     field("Ustalenia dla klienta", "instructions", "textarea", {maxlength: 7900, placeholder: "Zapisz wspólne ustalenia i krótkie wyjaśnienie potrzebne klientowi."}),
-    field("Kanał pierwszej wskazówki", "guidanceChannel", "select", {required: true, options: [{value:"app",label:"Aplikacja"},{value:"paper",label:"Papier"},{value:"hybrid",label:"Papier i aplikacja"}]}),
+    field("Kanał pierwszej wskazówki", "guidanceChannel", "select", {required: true, options: ["app", "paper", "hybrid"].map(value => ({value, label:guidanceChannelLabel(value)}))}),
     create("p", {className:"muted wide",text:"Zapisz szkic, następnie dodaj działania, dawkowanie i granice w sekcji prowadzenia. Termin przeglądu jest częścią treści tej wersji wskazówki. Zatwierdzenie i publikacja pozostają osobnymi krokami."})
   ], "Zapisz szkic pierwszej wskazówki", async values => {
     await model.onSaveHomePlan(firstGuidanceInput(values));

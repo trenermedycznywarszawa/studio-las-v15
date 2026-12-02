@@ -2,6 +2,7 @@ import { trainerAttentionView } from "./trainer-attention.js";
 import {
   button,
   clear,
+  confirmFormNavigation,
   create,
   detailsForm,
   formatDate,
@@ -176,7 +177,9 @@ function sectionNavigation(sections) {
       const focus = target.querySelector(target.tagName === "DETAILS" ? ":scope > summary" : ".section-heading h2") || target;
       if (focus.tagName !== "SUMMARY") focus.tabIndex = -1;
       const header = target.ownerDocument.querySelector(".trainer-topbar");
-      const offset = header && getComputedStyle(header).position === "sticky" ? header.getBoundingClientRect().height + 16 : 16;
+      const context = target.ownerDocument.querySelector(".active-client-context");
+      const offset = Math.max(0, ...[header, context].filter(node => node && getComputedStyle(node).position === "sticky")
+        .map(node => node.getBoundingClientRect().height)) + 16;
       focus.style.scrollMarginTop = `${offset}px`;
       focus.focus({ preventScroll: true });
       focus.scrollIntoView({ block: "start" });
@@ -186,6 +189,11 @@ function sectionNavigation(sections) {
 
 export function renderTrainer(root, model) {
   clear(root);
+  const navigate = operation => {
+    if (!confirmFormNavigation(root)) return false;
+    operation();
+    return true;
+  };
   const clientSelect = create("select", { className: "client-select", "aria-label": "Wybierz klienta" }, [
     create("option", { value: "", text: "Wybierz klienta" }),
     ...model.clients.map(client => create("option", { value: client.id, text: client.name }))
@@ -196,7 +204,9 @@ export function renderTrainer(root, model) {
     clientSelect.title = selectedClient.name;
     clientSelect.setAttribute("aria-describedby", "trainer-selected-client");
   }
-  clientSelect.addEventListener("change", () => model.onSelectClient(clientSelect.value));
+  clientSelect.addEventListener("change", () => {
+    if (!navigate(() => model.onSelectClient(clientSelect.value))) clientSelect.value = model.activeClientId || "";
+  });
 
   const header = create("header", { className: "topbar trainer-topbar" }, [
     create("div", {}, [
@@ -207,14 +217,14 @@ export function renderTrainer(root, model) {
       create("span", { className: "role-badge", text: model.profile.display_name || model.profile.email || "Trener" }),
       button("Dostęp klientów", { onclick: () => window.location.assign("./tools/client-access-admin.html") }),
       button("Bezpieczeństwo", { onclick: model.onManageMfa }),
-      button("Odśwież", { onclick: model.onReload }),
+      button("Odśwież", { onclick: () => navigate(model.onReload) }),
       button("Wyloguj", { className: "button danger", onclick: model.onLogout })
     ])
   ]);
 
   const sidebar = create("aside", { className: "sidebar trainer-sidebar" }, [
-    button("Uwaga trenera", {onclick:model.onShowTrainerAttention}),
-    button("Zgłoszenia", {onclick:() => model.onOpenClientContext("inquiries")}),
+    button("Uwaga trenera", {onclick:() => navigate(model.onShowTrainerAttention)}),
+    button("Zgłoszenia", {onclick:() => navigate(() => model.onOpenClientContext("inquiries"))}),
     create("h2", { text: "Klienci" }),
     clientSelect,
     selectedClient ? create("p", { id: "trainer-selected-client", className: "selected-client-name", text: `Wybrany klient: ${selectedClient.name}` }) : null
@@ -224,12 +234,17 @@ export function renderTrainer(root, model) {
   if (model.trainerAttentionView) {
     content.append(model.trainerAttentionLoading ? statusBox("Ładowanie spraw…") : model.trainerAttentionError
       ? create("section", {}, [statusBox("Nie udało się wczytać spraw. Sprawdź dostęp i spróbuj ponownie.", "error"), button("Ponów odczyt", {onclick:model.onRetryTrainerAttention})])
-      : trainerAttentionView(model.trainerAttention, model));
+      : trainerAttentionView(model.trainerAttention, {
+        ...model, onOpenClientContext: clientId => navigate(() => model.onOpenClientContext(clientId))
+      }));
   } else {
   if (model.loading || model.loadError) content.append(statusBox(
     model.loadError || "Ładowanie procesu…", model.loadError ? "error" : "info"));
   if (model.workspace) {
     const workspace = model.workspace;
+    if (!model.loading && !model.loadError && workspace.client.id === model.activeClientId) content.append(
+      create("p", { className: "active-client-context", text: `Klient: ${workspace.client.name}` })
+    );
     const sections = {
       identity: clientIdentityPanel(workspace.client),
       now: nowPanel(workspace, model.attentionSignals, model),

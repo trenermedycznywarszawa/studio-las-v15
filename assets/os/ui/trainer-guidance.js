@@ -68,7 +68,7 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
       create("span", { text: `Wersja ${plan.release_version || 1}` }),
       create("span", { text: guidanceStatusLabel(plan.status) }),
       create("span", { text: guidanceChannelLabel(plan.guidance_channel) }),
-      create("span", { text: deliveryLabel })
+      plan.published_at ? create("span", { text: `Zapisane dostarczenie: ${deliveryLabel}` }) : null
     ]),
     retirementRequired
       ? create("p", { className: "muted", text: "Przed publikacją następcy trener potwierdza wycofanie poprzedniej kopii papierowej." })
@@ -77,7 +77,7 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
       ? create("p", { className: "muted", text: "Wycofanie poprzedniej kopii papierowej: potwierdzone." })
       : null,
     plan.status === "active" && !deliveryFinished ? create("label", { className: "field guidance-delivery" }, [
-      create("span", { text: "Status dostarczenia wskazówki" }),
+      create("span", { text: "Wybierz status do zapisania" }),
       delivery,
       deliveryText
     ]) : null,

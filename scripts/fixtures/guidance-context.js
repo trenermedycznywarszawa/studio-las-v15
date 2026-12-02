@@ -172,6 +172,8 @@ if (view === "trainer") {
         trainerQuestion: "Co uzgodnić w kontakcie?"
       }] } : [],
       onSelectClient() {},
+      onShowTrainerAttention() {},
+      onOpenClientContext() {},
       onReload() {},
       onLogout() {},
       onManageMfa() {},
@@ -311,6 +313,7 @@ if (view === "trainer") {
       onSaveCheckin: (id, text, contactRequested) => controller.submit(id, text, contactRequested),
       onRetryResponse: id => controller.retry(id),
       onStartContact: id => controller.contacts.start(id),
+      onCancelContact: id => controller.contacts.cancel(id),
       onContactDraft: (id, text) => controller.contacts.draft(id, text),
       onSendContact: (id, text) => controller.contacts.submit(id, text),
       onRetryContact: id => controller.contacts.retry(id)

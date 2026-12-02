@@ -101,5 +101,11 @@ export function renderClient(root, model) {
     create("p", { className: "client-disclaimer", text: "Panel nie diagnozuje i nie zmienia planu automatycznie. Znaczenie sygnałów omawiasz z trenerem." })
   ]);
 
+  main.addEventListener("focusin", ({ target }) => requestAnimationFrame(() => {
+    if (!target.isConnected || getComputedStyle(header).position !== "sticky") return;
+    const top = target.getBoundingClientRect().top;
+    const visibleTop = header.getBoundingClientRect().bottom + 12;
+    if (top < visibleTop) window.scrollBy(0, top - visibleTop);
+  }));
   root.append(header, main);
 }

@@ -10,8 +10,9 @@ export function guidanceDeliveryControl(plan) {
   delivery.value = ["pending", "recorded", "paper_retirement_unresolved"].includes(plan.delivery_status)
     ? plan.delivery_status
     : "pending";
-  const deliveryText = create("span", { className: "delivery-current", text: guidanceDeliveryLabel(delivery.value), "aria-live": "polite" });
-  delivery.addEventListener("change", () => { deliveryText.textContent = guidanceDeliveryLabel(delivery.value); });
+  const selectedLabel = () => `Wybrano do zapisania: ${guidanceDeliveryLabel(delivery.value)}`;
+  const deliveryText = create("span", { className: "delivery-current", text: selectedLabel(), "aria-live": "polite" });
+  delivery.addEventListener("change", () => { deliveryText.textContent = selectedLabel(); });
   return { delivery, deliveryText };
 }
 
