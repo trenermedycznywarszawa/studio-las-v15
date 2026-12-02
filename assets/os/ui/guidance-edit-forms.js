@@ -1,5 +1,20 @@
-import { field, submitForm } from "./common.js";
-import { guidanceChannelLabel } from "../decision-state.js";
+import { create, field, submitForm } from "./common.js";
+import { guidanceChannelLabel, guidanceDeliveryLabel } from "../decision-state.js";
+
+export function guidanceDeliveryControl(plan) {
+  const delivery = create("select", { "aria-label": "Status dostarczenia wskazówki" }, [
+    { value: "pending", text: "Oczekuje na potwierdzenie dostarczenia" },
+    { value: "recorded", text: "Dostarczona" },
+    { value: "paper_retirement_unresolved", text: "Wycofanie poprzedniej kopii jeszcze niepotwierdzone" }
+  ].map(option => create("option", option)));
+  delivery.value = ["pending", "recorded", "paper_retirement_unresolved"].includes(plan.delivery_status)
+    ? plan.delivery_status
+    : "pending";
+  const deliveryText = create("span", { className: "delivery-current", text: guidanceDeliveryLabel(delivery.value), "aria-live": "polite" });
+  delivery.addEventListener("change", () => { deliveryText.textContent = guidanceDeliveryLabel(delivery.value); });
+  return { delivery, deliveryText };
+}
+
 export function planEditForm(plan, model) {
   return submitForm([
     field("Tytuł", "title", "text", { value: plan.title, maxlength: 200 }),

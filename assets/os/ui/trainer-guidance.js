@@ -1,6 +1,6 @@
 import { observationHistory } from "./observation-history.js";
 import { guidanceStartState } from "../guidance-start.js";
-import { planEditForm, itemEditForm } from "./guidance-edit-forms.js";
+import { planEditForm, itemEditForm, guidanceDeliveryControl } from "./guidance-edit-forms.js";
 import {
   guidanceChannelLabel,
   guidanceDeliveryLabel,
@@ -14,16 +14,7 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
   const retirementConfirmed = plan.delivery_status === "paper_retirement_confirmed";
   const retirementRequired = plan.status === "active" && paperChannel && hasDraftSuccessor && !retirementConfirmed;
   const deliveryFinished = ["recorded", "paper_retirement_confirmed"].includes(plan.delivery_status);
-  const delivery = create("select", { "aria-label": "Status dostarczenia wskazówki" }, [
-    { value: "pending", text: "Oczekuje na potwierdzenie dostarczenia" },
-    { value: "recorded", text: "Dostarczona" },
-    { value: "paper_retirement_unresolved", text: "Wycofanie poprzedniej kopii jeszcze niepotwierdzone" }
-  ].map(option => create("option", option)));
-  delivery.value = ["pending", "recorded", "paper_retirement_unresolved"].includes(plan.delivery_status)
-    ? plan.delivery_status
-    : "pending";
-  const deliveryText = create("span", { className: "delivery-current", text: guidanceDeliveryLabel(delivery.value), "aria-live": "polite" });
-  delivery.addEventListener("change", () => { deliveryText.textContent = guidanceDeliveryLabel(delivery.value); });
+  const { delivery, deliveryText } = guidanceDeliveryControl(plan);
 
   const deliveryLabel = !hasDraftSuccessor && plan.delivery_status === "paper_retirement_unresolved"
     ? "Oczekuje na potwierdzenie dostarczenia"
