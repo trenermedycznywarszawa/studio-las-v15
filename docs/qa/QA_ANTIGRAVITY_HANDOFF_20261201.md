@@ -1,5 +1,7 @@
 # Niezależny odbiór wspólnego kandydata — Antigravity
 
+**Aktualizacja 02.12.2026:** właściciel przekazał ACCEPT WITH CONDITIONS z obserwacji panelu klienta. Recovery klienta przez rzeczywisty mail domknięte PASS; polskie etykiety decyzji mają skupione regresje i Guidance Browser PASS; dziesięć dodatkowych lokalnych SQL PASS. [Końcowa korekta i nowe dowody](QA_FINAL_ACCEPTANCE_CORRECTION_20261202.md). Stary manifest poniżej dotyczy poprzedniego snapshotu — do aktualizacji użyć również bindingu 20261202.
+
 Zakres: istniejący Draft [PR #122](https://github.com/trenermedycznywarszawa/studio-las-v15/pull/122), wspólna implementacja #121/#122/#123 oraz ograniczone poprawki QA. Właściciel autoryzował commit/push i niemutujące CI w poleceniu FUNCTIONAL ACCEPTANCE CLOSEOUT. Bez merge i deploymentu. Odbiór obejmuje opisany zakres techniczny na fikcyjnych danych; nie stanowi Functional Complete ani zgody na przetwarzanie rzeczywistych danych zdrowotnych.
 
 ## Dokładny kandydat i dowody
@@ -51,8 +53,8 @@ Zakończ własne dodatkowe sesje zwykłym logout; nie wylogowuj otwartej osobist
 | Przerwanie zapisu / ponowienie | **PASS**: nowy event zapisany przez serwer, celowo utracona odpowiedź HTTP, odzyskanie przez UI i równoległe retry bez duplikatu. Kontaktowy runner uzyskał resumed PASS, co pozostaje jawne. |
 | Zaproszenie i droga bez ankiety do raportu | **PASS** w opisanym zakresie, włącznie z ponownym logowaniem po zapisach. |
 | RLS/AAL2, obcy klient, cofnięcie dostępu, publikacja | **PASS** w zapisanym zakresie realnych usług; nie ponawiać mutacji dla samego potwierdzenia raportu. |
-| SMTP recovery hasła | **NOT RUN**; poprawka redirectu ma native i mockowany Browser PASS. Odebrane zaproszenie nie jest dowodem maila recovery. |
-| Cały katalog SQL repo | **NOT RUN** jako pełny komplet; przygotowane 6 regresji lokalnych, w tym 01B, **PASS**. |
+| SMTP recovery klienta | **PASS 02.12.2026**: rzeczywiście odebrany mail, osobista zmiana hasła, późniejsze password login 200 i zachowane dane. Recovery SMTP trenera nie było przedmiotem tego przebiegu. |
+| Lokalny SQL | **16 wskazanych regresji PASS**: wcześniejsze 6 zachowane, dodatkowe 10 wykonane 02.12 z rollback. Cały katalog historyczny nie był uruchamiany jako jeden komplet. |
 | Ankieta v3.3 i pełna droga A z ankietą | **NOT RUN / BLOCKED**, active=false, brak przypisań. |
 | Functional Complete / gotowość produkcji | **NIEPOTWIERDZONE**, mimo zakończonych powyższych etapów. |
 

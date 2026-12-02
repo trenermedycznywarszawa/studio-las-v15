@@ -9,7 +9,7 @@ assertE2eSafetyGate(process.env);
 const ref='chhwfanicscwmfbdcutt',origin=`https://${ref}.supabase.co`,id='233ffac3-fc15-4d6c-b070-afee42b20cc7';
 const inquiryId='eed1573d-1916-4e11-87c9-ba7249821e92';
 const phase=process.env.STUDIO_LAS_QA_OWNER_PHASE;
-assert.ok(['pwd-draft','approve','publish','review-report-draft','report-approve','report-publish','security-api','revoke','restore','technical-fixture'].includes(phase));
+assert.ok(['pwd-draft','approve','publish','review-report-draft','report-approve','report-publish','security-api','revoke','restore','technical-fixture','recovery-mail'].includes(phase));
 assert.equal(process.env.STUDIO_LAS_E2E_PROJECT_REF,ref);assert.equal(process.env.STUDIO_LAS_E2E_SUPABASE_URL,origin);
 assert.equal(process.env.STUDIO_LAS_E2E_URL,'http://127.0.0.1:8790/');
 const dir=process.env.STUDIO_LAS_E2E_ARTIFACT_DIR;assert.ok(dir);await mkdir(dir,{recursive:true});
@@ -18,6 +18,7 @@ let report;try{report=JSON.parse(await readFile(path,'utf8'));}catch{}
 report??={projectRef:ref,clientId:id,inquiryId,marker,checks:{}};
 assert.equal(report.projectRef,ref);assert.equal(report.clientId,id);assert.equal(report.inquiryId,inquiryId);assert.equal(report.marker,marker);
 assert.notEqual(report.checks[phase]?.status,'PASS','Completed phase must not be repeated');
+if(phase==='recovery-mail')assert.ok(!report.recoveryMailAttemptedAt,'Reconcile the previous recovery request before any resend');
 const save=()=>writeFile(path,JSON.stringify(report,null,2));
 const title=`Guidance QA · ${marker}`,privateText=`Prywatna fikcyjna interpretacja PWD · ${marker}`;
 const {chromium}=await import('playwright');const browser=await chromium.launch();let token,stage='login';
@@ -34,7 +35,27 @@ try{
  const client=(await api(`/rest/v1/clients?id=eq.${id}&select=id,name,owner_trainer_id`,token))[0];
  assert.equal(client.name,q.submitted_name);assert.equal(client.owner_trainer_id,q.owner_trainer_id);
  const readGate=async()=>(await api('/rest/v1/rpc/trainer_guidance_snapshot',token,'POST',{p_client_id:id})).startGate;
- if(phase==='restore'){
+ if(phase==='recovery-mail'){
+  stage='ordinary recovery through existing client login UI';
+  const card=(await api(`/rest/v1/clients?id=eq.${id}&select=email`,token))[0];
+  const submitted=(await api(`/rest/v1/inquiries?id=eq.${inquiryId}&select=submitted_email`,token))[0];
+  assert.ok(card.email&&card.email===submitted.submitted_email.trim().toLowerCase());
+  const clientContext=await browser.newContext({serviceWorkers:'block'});
+  await clientContext.route('**/*',r=>[origin,'http://127.0.0.1:8790'].includes(new URL(r.request().url()).origin)?r.continue():r.abort('blockedbyclient'));
+  await clientContext.routeWebSocket('**/*',ws=>ws.close());
+  const recovery=await clientContext.newPage();await recovery.goto(process.env.STUDIO_LAS_E2E_URL);
+  await recovery.getByRole('button',{name:'Nie pamiętam hasła',exact:true}).click();
+  await recovery.getByRole('heading',{name:'Zresetuj hasło',exact:true}).waitFor();
+  await recovery.getByLabel('Adres poczty elektronicznej',{exact:true}).fill(card.email);
+  report.recoveryMailAttemptedAt=new Date().toISOString();await save();
+  const received=recovery.waitForResponse(r=>r.url().startsWith(origin+'/auth/v1/recover')&&r.request().method()==='POST');
+  await recovery.getByRole('button',{name:'Wyślij link odzyskiwania',exact:true}).click();
+  const response=await received;assert.equal(response.status(),200);
+  const target=new URL(response.request().url());assert.equal(target.searchParams.get('redirect_to'),'http://127.0.0.1:8790/');
+  await recovery.getByText('Jeśli konto istnieje, wiadomość z linkiem została wysłana.',{exact:true}).waitFor();
+  report.recoveryMail={httpStatus:200,ordinaryClientUi:true,adminPasswordOrConfirmationChange:false,exactQaLocalRedirect:true,mailboxReceipt:'NOT RUN',passwordChange:'NOT RUN',postRecoveryLogin:'NOT RUN'};
+  await clientContext.close();
+ }else if(phase==='restore'){
   stage='restore through existing authenticated service';report.restorationAttemptStarted=true;await save();
   assert.equal(report.checks.revoke?.status,'PASS');
   const links=await api(`/rest/v1/client_users?client_id=eq.${id}&select=status`,token);assert.ok(links.every(x=>x.status==='revoked'));

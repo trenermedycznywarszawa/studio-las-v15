@@ -1,4 +1,4 @@
-import { PWD_OBSERVATION_TYPES } from "../pwd.js";
+import { PWD_OBSERVATION_TYPES, trainerDecisionText } from "../pwd.js";
 import { guidanceStartState } from "../guidance-start.js";
 import { create, detailsForm, formatDate, panel, recordList } from "./common.js";
 import { firstGuidanceComposer } from "./first-guidance.js";
@@ -25,7 +25,7 @@ export function pwdSection(workspace, model) {
       create("strong", { text: `Pierwsza wizyta diagnostyczna · ${formatDate(session.date)}` }),
       create("p", { text: session.client_summary || "Cel i znaczenie zapisano w karcie klienta." }),
       create("p", { text: session.trainer_observation || "Brak kontekstu i interpretacji." }),
-      create("p", { className: "muted", text: `Decyzja: ${session.trainer_decision || "brak"}` }),
+      create("p", { className: "muted", text: `Decyzja: ${trainerDecisionText(session.trainer_decision) || "brak"}` }),
       create("p", { className: "muted", text: `Kolejny krok: ${session.client_next_step || "brak"}` }),
       create("div", { className: "record-list" }, sessionObservations.length
         ? sessionObservations.map(renderPwdObservation)

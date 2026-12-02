@@ -227,4 +227,15 @@ for(const file of ['e2e_client_contact_requests.mjs','e2e_qa_owner_process.mjs',
   assert(!written.includes('diagnostic')&&!written.includes('uiDiagnostic'));
  }
 }
-console.log('ATTENTION_E2E_HELPERS_PASS: baseline, ownership, exhaustive pagination, exact selectors, historical-write guard, screenshot privacy and secret-safe runner failures.');
+{
+ const source=await readFile(new URL('e2e_qa_owner_process.mjs',import.meta.url),'utf8');
+ const body=source.slice(source.indexOf('let report;try'),source.indexOf('const save='));
+ const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
+ const check=new AsyncFunction('readFile','assert','ref','id','inquiryId','marker','phase','path',body);
+ const receipt={projectRef:'ref',clientId:'client',inquiryId:'inquiry',marker:'marker',checks:{},recoveryMailAttemptedAt:'fixture-time'};
+ const args=[assert,'ref','client','inquiry','marker','recovery-mail','fixture'];
+ await assert.rejects(check(async()=>JSON.stringify(receipt),...args),/Reconcile the previous recovery request/);
+ delete receipt.recoveryMailAttemptedAt;receipt.checks['recovery-mail']={status:'PASS'};
+ await assert.rejects(check(async()=>JSON.stringify(receipt),...args),/Completed phase must not be repeated/);
+}
+console.log('ATTENTION_E2E_HELPERS_PASS: baseline, ownership, exhaustive pagination, exact selectors, historical-write guard, screenshot privacy, secret-safe failures and no automatic recovery resend.');

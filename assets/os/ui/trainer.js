@@ -17,6 +17,7 @@ import {
 } from "./forms.js";
 import { runtimeEnvironmentLabel } from "../runtime.js";
 import { buildTrainerSessionBrief } from "../session-brief.js";
+import { trainerDecisionText } from "../pwd.js";
 import { pwdSection } from "./pwd-section.js";
 import { plansSection } from "./trainer-guidance.js";
 import { trainerQuestionnairePanel } from "./trainer-questionnaire.js";
@@ -98,7 +99,7 @@ function sessionRecord(session) {
   return create("article", { className: "record" }, [
     create("strong", { text: formatDate(session.date) }),
     create("p", { text: session.trainer_observation || "Brak obserwacji" }),
-    create("p", { className: "muted", text: session.trainer_decision || "Brak zapisanej decyzji trenera" })
+    create("p", { className: "muted", text: trainerDecisionText(session.trainer_decision) || "Brak zapisanej decyzji trenera" })
   ]);
 }
 

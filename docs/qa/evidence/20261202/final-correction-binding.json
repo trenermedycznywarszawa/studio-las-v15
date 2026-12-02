@@ -1,0 +1,82 @@
+{
+  "sourceBaseHead": "6beceb95f0b48346fe6bbd3bb1f8318e7ee40d7b",
+  "candidateIdentity": "containing commit and PR #122 head_sha; no self-referential SHA",
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "codeFiles": [
+    {
+      "path": "assets/os/pwd.js",
+      "sha256": "728d201f4c7035f4b2df554b6dc75117f9d700552d449430c7c5220113a2da24",
+      "canonicalLfSha256": "ddb7bb60054a1f58981e41d033e004d22e30529649fb749ceaca3119587e5632"
+    },
+    {
+      "path": "assets/os/session-brief.js",
+      "sha256": "eab429e8062b3da94fc6bf4e9c26d316ea2772ac68f8c1276c84d90f9384c217",
+      "canonicalLfSha256": "c17a685214d7a85eb907070c703d3ae6cb52c28aa7aab121ab93714552c4840a"
+    },
+    {
+      "path": "assets/os/ui/pwd-section.js",
+      "sha256": "b805885464cd76a844576316a9efa48a924a2543e778665c45fead63b0f3f9cf",
+      "canonicalLfSha256": "c52567c498cfd8abdaa22b072363e5ff2094bf8d2cbc601d4be2e6c172e34511"
+    },
+    {
+      "path": "assets/os/ui/trainer.js",
+      "sha256": "d51244d0f019b352c3a15cb4bb4002bb6ad303055e57e7cfd77644f1f653a565",
+      "canonicalLfSha256": "f5fd580ea61a4e31a0b1929209402834136b799d8b84ad9891deda4e25f7c85f"
+    },
+    {
+      "path": "scripts/e2e_qa_owner_process.mjs",
+      "sha256": "8e8e715bcddc70783e052cd2531ce8371cea3c433739aa7a50666332df3503b1",
+      "canonicalLfSha256": "8e8e715bcddc70783e052cd2531ce8371cea3c433739aa7a50666332df3503b1"
+    },
+    {
+      "path": "scripts/fixtures/guidance-context.browser.js",
+      "sha256": "5b843255004276b587421ecff09405379259f41c255f398b9ee09373d58b5b3f",
+      "canonicalLfSha256": "ffbb49ea438eb2d9a95fd66fe18d0d68b9b8f6d799b0f2d7e4633163c7347266"
+    },
+    {
+      "path": "scripts/test_attention_e2e_helpers.mjs",
+      "sha256": "36930a859e61f4883639e8d6faa4eba5a93f6d0c95d013ab9cab0299e5b61dc0",
+      "canonicalLfSha256": "3e1b54788d291c772fe9b27812db5528001eda1fd1a640d3072e91284c666085"
+    },
+    {
+      "path": "scripts/test_session_brief.mjs",
+      "sha256": "1e77b5d02274f66c6e9e51a5a6fcc7acfd3287ac063912f1a4fdb82c88bf998d",
+      "canonicalLfSha256": "cf5dab18fd8e9ae10e9a8d4c159160663a3bef6fba6bb7283d6f2f59768cccf1"
+    },
+    {
+      "path": "supabase/tests/014_private_client_documents.sql",
+      "sha256": "819dbf99bbc72cd2c17a55f144c858879a997e0ca9e81b4ab5c0da1c30454d61",
+      "canonicalLfSha256": "ee3e6a8ce5f63db43ecec5cf022830de90b8dbf034bf2f2ddae3620bdca644f3"
+    },
+    {
+      "path": "supabase/tests/paper_retirement_integrity.sql",
+      "sha256": "01712b3dd94ac3262680d930eb8545db27f6c71f9c872e0c6957a53080193733",
+      "canonicalLfSha256": "09992c951b276dbb55a5a825e31675c396d73e6aad8ca9b6f5fddad125e26584"
+    }
+  ],
+  "execution": "These source/test files are unchanged since completed focused/native/Guidance/SQL tests and real recovery request; verified against the preserved pre-mailbox archive. No finished test repeated.",
+  "subsequentChanges": "evidence and documentation only",
+  "lineEndings": "raw Windows and committed canonical LF hashes retained; semantic equivalence only across CRLF/LF normalization",
+  "evidence": [
+    {
+      "path": "docs/qa/evidence/20261202/focused-regressions.json",
+      "sha256": "0ac78f7791cc6b4d1b6ae743ea7d925d5cd101fe1736c012b7fee159a0b21e07",
+      "canonicalLfSha256": "d912258585b0ffc604b5b62c2d2e918d37165a595ecc4ab056ac40ccff63318e"
+    },
+    {
+      "path": "docs/qa/evidence/20261202/recovery-mail.json",
+      "sha256": "166a83befa4e3f84cc3411c10d4f16872076eb0a337982f5e91191acb34af3bb",
+      "canonicalLfSha256": "96e41e0df1e6329edef8476aa198008a304e4c9e2f0012d0e755887f77fe4392"
+    },
+    {
+      "path": "docs/qa/evidence/20261202/remaining-local-sql.json",
+      "sha256": "7624b748221f2b987f5d3cc97124b451465fcbab5ef761b6bf8957e3acbf3350",
+      "canonicalLfSha256": "c876bc9f9d009da022bd4f186844d0f2bde94aa17ff5e1da8cc655435ff56694"
+    }
+  ],
+  "realRecovery": "PASS client flow",
+  "questionnaire": "INACTIVE, full path blocked by qualified privacy gate",
+  "noHistoricalDataOrSchemaWrites": true,
+  "clientDayRolloverChanged": false,
+  "mandatoryHarderDayVariant": false
+}

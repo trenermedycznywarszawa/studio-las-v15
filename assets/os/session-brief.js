@@ -1,4 +1,5 @@
 import { currentCycleDecision, cycleDecisionLabel, isCycleDecisionStage } from "./decision-state.js";
+import { trainerDecisionText } from "./pwd.js";
 
 function text(value) {
   return String(value ?? "").trim();
@@ -100,12 +101,14 @@ function buildLastDecision(workspace, cycleDecision) {
       sourceDate(cycleDecision, "decided_at", "created_at")
     );
   }
-  return fact(
+  const value = trainerDecisionText(session?.trainer_decision);
+  const decision = fact(
     "Ostatnia decyzja trenera",
-    session?.trainer_decision,
+    value,
     "Sesja",
     sourceDate(session, "date", "updated_at", "created_at")
   );
+  return decision ? Object.freeze({ ...decision, value }) : null;
 }
 
 function buildNextStep(workspace) {

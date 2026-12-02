@@ -10,6 +10,8 @@ export default async function runGuidanceContextSuite(page, origin = "http://127
     await page.setViewportSize({ width, height: 1000 });
     await page.goto(`${base}?view=trainer`, { waitUntil: "networkidle" });
     await page.getByRole("heading", { name: "Panel trenera" }).waitFor();
+    check(!(await page.locator("body").innerText()).includes("continue_guidance"), "Technical PWD decision leaked into trainer UI");
+    check((await page.locator(".session-brief").innerText()).includes("Dalsze prowadzenie"), "Trainer brief must use the existing Polish decision label");
 
     // First Guidance disclosure + keyboard Enter
     const firstSummary = page.locator("summary", { hasText: "Przygotuj pierwszą wskazówkę z tej PWD" });

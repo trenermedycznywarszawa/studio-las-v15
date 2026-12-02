@@ -1,5 +1,7 @@
 # Studio Las OS 1.0 — stan wydania, 27.11.2026
 
+**02.12.2026 — końcowa korekta:** właściciel przekazał ACCEPT WITH CONDITIONS Antigravity. Polskie etykiety znanych decyzji i dosłowny tekst historyczny: skupione testy oraz Guidance Browser PASS. Dziesięć dodatkowych lokalnych regresji SQL PASS, rollback i niezmienność katalogu potwierdzone. Rzeczywisty recovery klienta, odebrana wiadomość, osobista zmiana hasła, późniejszy password login oraz zachowana historia PASS. Jeden zatwierdzony zestaw poprawek jest wiązany z końcowym commit/CI PR #122. [Aktualny przebieg](../qa/QA_FINAL_ACCEPTANCE_CORRECTION_20261202.md).
+
 **Aktualny odbiór:** rzeczywisty password login i droga głównej karty PWD → Guidance → odpowiedź → pytanie → kontakt → Review → opublikowany raport PASS w zakresie bez ankiety. RLS/AAL2 i utrata odpowiedzi po zapisie PASS, Node 54/54 PASS, sesje trzech kont technicznych=0. Trwałość odpowiedzi, pytania i raportu po świeżym logowaniu głównego klienta PASS. Lokalny SQL 01B i 5 regresji PASS z istniejących zgodnych źródeł; bez powtórki. Ankieta inactive; pełna droga A z ankietą NOT RUN. Closeout commit/push zatwierdzony; CI sprawdzić dla końcowego head_sha PR #122. [Bieżące dowody, ograniczenia i następny krok](../qa/QA_E2E_ACCEPTANCE_20261201.md).
 
 ## Historia wcześniejszych etapów

@@ -1,0 +1,33 @@
+{
+  "sourceHead": "6beceb95f0b48346fe6bbd3bb1f8318e7ee40d7b",
+  "sourceDirty": true,
+  "native": {
+    "session_brief": "PASS: four known PWD codes; ordinary literal text including whitespace/newlines; null/undefined/blank; unknown historical value; both actual rendering functions; no input mutation",
+    "pwd_trainer_workflow": "PASS",
+    "decision_state_integrity": "PASS",
+    "password_recovery_mfa": "PASS",
+    "attention_helpers": "PASS including no automatic recovery resend",
+    "e2e_safety_gate": "PASS"
+  },
+  "guidanceBrowser": {
+    "status": "PASS",
+    "widths": [
+      360,
+      390,
+      768,
+      1440
+    ],
+    "channels": [
+      "app",
+      "paper",
+      "hybrid"
+    ],
+    "technicalDecisionAbsentFromTrainerUi": true,
+    "existingPolishLabelPresent": true,
+    "externalRequests": "blocked before send; fixture only"
+  },
+  "clientDayRolloverChanged": false,
+  "harderDayVariantMadeMandatory": false,
+  "schemaOrHistoricalDataChanged": false,
+  "latestCi": "NOT RUN, pending single final changeset after mailbox handoff"
+}

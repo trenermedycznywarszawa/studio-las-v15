@@ -1,5 +1,7 @@
 # Odbiór funkcjonalny QA — 01.12.2026
 
+**Aktualizacja 02.12.2026:** [końcowe poprawki, dodatkowe SQL i rzeczywisty recovery klienta PASS](QA_FINAL_ACCEPTANCE_CORRECTION_20261202.md). Poniższe NOT RUN dla recovery opisuje wcześniejszy etap; pozostaje otwarta ankieta i jej kwalifikowana bramka prywatności.
+
 Status: **odbiór częściowy, bez deklaracji Functional Complete**. Wyłącznie studio-las-acceptance-20261201-r2 / **chhwfanicscwmfbdcutt**, localhost 127.0.0.1:8790, dane procesu fikcyjne. Kontrolowany adres skrzynki podał prywatnie właściciel; nie jest częścią dowodów. Zachować obecne QA, konta, MFA i historię.
 
 ## Kandydat i rzeczywisty zakres

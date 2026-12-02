@@ -21,6 +21,11 @@ insert into public.clients(id,owner_trainer_id,name) values
 set local role authenticated;
 select set_config('request.jwt.claims','{"sub":"a9100000-0000-4000-8000-000000000001","role":"authenticated","aal":"aal2"}',true);
 
+-- The canonical first-Guidance gate requires an explicit permitting PWD.
+select public.save_pwd_workflow('c9100000-0000-4000-8000-000000000001',current_date,
+  'Fictional goal','Fictional meaning','Agreed fictional boundaries',
+  'Fictional trainer interpretation','continue_guidance','Prepare paper Guidance','[]'::jsonb);
+
 insert into public.home_plans(id,client_id,title,focus,guidance_channel,status) values
   ('d9100000-0000-4000-8000-000000000001','c9100000-0000-4000-8000-000000000001','Paper guidance','Fictional purpose','paper','draft');
 insert into public.home_plan_items(id,home_plan_id,client_id,name,dosage,stop_criteria) values
