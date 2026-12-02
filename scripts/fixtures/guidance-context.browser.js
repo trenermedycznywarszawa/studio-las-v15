@@ -192,9 +192,147 @@ export default async function runGuidanceContextSuite(page, origin = "http://127
   check(finalSnapshot.homePlan.items[0].todayResponse?.contactRequested === false, "Response falsely marked contactRequested");
   check(finalSnapshot.contactRequests.length === 1, "Contact question not persisted independently");
 
+  const presentation = await runTrainerPresentationSuite(page, origin, artifactDir);
   return {
     result: "GUIDANCE_CONTEXT_BROWSER_PASS",
-    widthsChecked: [360, 390, 768, 1440],
-    channelsChecked: ["app", "paper", "hybrid"]
+    widthsChecked: [360, 390, 768, 1038, 1440],
+    channelsChecked: ["app", "paper", "hybrid"],
+    presentation
   };
+}
+
+export async function runTrainerPresentationSuite(page, origin, artifactDir) {
+  const check = (value, message) => { if (!value) throw Error(`E1: ${message}`); };
+  const base = `${origin}/scripts/fixtures/guidance-context.html?view=trainer&scenario=e1`;
+  const pageErrors = [];
+  const onError = error => pageErrors.push(error.message);
+  page.on("pageerror", onError);
+  const overflow = async () => page.evaluate(() => {
+    // Check descendants too: html overflow-x:hidden must not conceal a failed layout.
+    return [...document.querySelectorAll("main *, aside *")].filter(el => {
+      const box = el.getBoundingClientRect();
+      return box.width && box.height && (box.right > innerWidth + 1 || box.left < -1);
+    }).map(el => el.tagName + "." + el.className).slice(0, 5);
+  });
+  const focusVisible = async () => page.evaluate(() => {
+    const el = document.activeElement, box = el.getBoundingClientRect();
+    const header = document.querySelector(".trainer-topbar"), hb = header.getBoundingClientRect();
+    const top = getComputedStyle(header).position === "sticky" ? hb.bottom : 0;
+    return box.top >= top - 1 && box.bottom <= innerHeight + 1
+      && getComputedStyle(el).outlineStyle !== "none";
+  });
+  try {
+    for (const width of [360, 390, 768, 1038, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(base, { waitUntil: "networkidle" });
+      const before = await page.evaluate(() => JSON.stringify(window.guidanceFixtureWorkspace));
+      const nav = page.getByRole("navigation", { name: "Sekcje karty klienta" });
+      check(await nav.isVisible(), `navigation absent at ${width}`);
+      check((await page.locator("#trainer-selected-client").innerText()).includes("Aleksandra Przykładowa-Kowalska"), "full client identity absent");
+      check((await page.locator("#trainer-identity").textContent()).includes("Typ współpracy"), "engagement type confused with stage");
+      check((await page.locator("#trainer-identity").innerText()).includes("Pierwsza Wizyta Diagnostyczna"), "engagement value replaced");
+      check((await page.locator("#trainer-now").innerText()).includes("4 · Raport i decyzja co dalej"), "stage value replaced");
+      const preserved = await page.locator("#trainer-now .now-item strong, #trainer-brief .brief-card p").evaluateAll(els =>
+        els.filter(el => el.textContent.includes("\n")).every(el => getComputedStyle(el).whiteSpace === "pre-wrap"));
+      check(preserved, `paragraphs collapsed at ${width}`);
+      check((await overflow()).length === 0, `descendant overflow at ${width}: ${await overflow()}`);
+      await page.screenshot({path:`${artifactDir}/e1-trainer-${width}-top.png`});
+
+      // Real anchors activated by keyboard; target focus must remain visible.
+      for (const link of await nav.getByRole("link").all()) {
+        await link.focus();
+        await page.keyboard.press("Enter");
+        check(await focusVisible(), `keyboard target clipped/covered at ${width}: ${await link.innerText()}`);
+      }
+      check(await page.locator("#trainer-process-history").getAttribute("open") !== null, "anchor did not disclose history");
+      check(await page.locator("#trainer-process-history > summary").evaluate(el => el.tabIndex === 0), "native summary removed from tab order");
+      const historyText = await page.locator("#trainer-process-history").innerText();
+      check(historyText.includes("Zapis lub uzupełnienie") || historyText.includes("Brak nowych zapisów"), "existing process history unavailable");
+
+      await nav.getByRole("link", { name: "Prowadzenie", exact: true }).click();
+      check((await overflow()).length === 0, `Guidance overflow at ${width}`);
+      const fullDelivery = page.locator(".delivery-current");
+      check((await fullDelivery.innerText()) === "Oczekuje na potwierdzenie dostarczenia", "full delivery label absent");
+      await page.getByRole("combobox", { name: "Status dostarczenia wskazówki", exact: true }).selectOption("paper_retirement_unresolved");
+      check((await fullDelivery.innerText()) === "Poprzednia kopia papierowa wymaga wycofania", "changed selection truncated without full label");
+      await page.getByRole("combobox", { name: "Status dostarczenia wskazówki", exact: true }).selectOption("pending");
+      check(await page.locator(".guidance-columns").evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length === 1), "empty draft column still narrows current Guidance");
+      await page.screenshot({path:`${artifactDir}/e1-trainer-${width}-guidance.png`});
+
+      // Focus continues into the existing form; no submissions, callbacks or domain changes.
+      await page.locator("#trainer-guidance summary").filter({hasText:"Utwórz szkic wskazówki"}).click();
+      await page.keyboard.press("Tab");
+      check(await focusVisible(), `form focus hidden at ${width}`);
+      check(await page.evaluate(() => document.activeElement.tagName === "INPUT"), "Tab did not enter existing form");
+      await page.locator("#trainer-guidance summary").filter({hasText:"Utwórz szkic wskazówki"}).click();
+      check(await page.evaluate(() => JSON.stringify(window.guidanceFixtureWorkspace)) === before, "navigation mutated historical/domain data");
+      check(await page.evaluate(() => Object.values(window.guidanceFixtureCallbacks).every(rows => rows.length === 0)), "navigation triggered a write callback");
+
+      if (width === 1038) {
+        for (const [name, label] of [["brief", "Brief"], ["signals", "Sygnały"], ["report", "Review i raporty"]]) {
+          await nav.getByRole("link", { name:label, exact:true }).click();
+          if(name === "signals") await page.getByText("Pokaż historię przejrzanych sygnałów", {exact:true}).click();
+          await page.screenshot({path:`${artifactDir}/e1-trainer-1038-${name}.png`});
+        }
+      }
+    }
+
+    for (const [channel, label] of [["app", "Aplikacja"], ["paper", "Papier"], ["hybrid", "Papier + aplikacja"]]) {
+      await page.goto(`${base}&channel=${channel}`, {waitUntil:"networkidle"});
+      const brief = await page.locator("#trainer-brief").innerText();
+      check(brief.includes("Aktualne prowadzenie") && brief.includes(`Opublikowane prowadzenie · ${label}`), `wrong channel ${channel}`);
+      check(!brief.includes("na papierze"), `hard-coded paper source for ${channel}`);
+    }
+    await page.goto(base, {waitUntil:"networkidle"});
+    await page.getByText("Pokaż historię przejrzanych sygnałów", {exact:true}).click();
+    const contact = await page.locator("#trainer-signals").innerText();
+    check(/Wynik przeglądu z 30\.11\.2026: Wymaga kontaktu/.test(contact), "historical outcome/date lost");
+    check(contact.includes("Kontakt potwierdzony: 1.12.2026"), "resolved contact lost");
+    check(/Wynik przeglądu z 1\.12\.2026: Wymaga kontaktu/.test(contact), "unresolved history lost");
+    check(!/e1000000-[\da-f-]+/.test(await page.locator("main").innerText()), "technical UUID visible by default");
+    await page.getByText("Interpretacja, decyzja i zachowane źródła — tylko trener", {exact:true}).click();
+    check(!/e1000000-[\da-f-]+/.test(await page.locator(".report-record").innerText()), "UUID exposed on normal report read");
+    await page.locator(".report-record").getByText("Szczegóły techniczne źródła", {exact:true}).click();
+    check((await page.locator(".report-record").innerText()).includes("e1000000-0000-4000-8000-000000000004"), "source UUID lost from audit");
+    await page.getByText("Audyt zatwierdzenia i publikacji", {exact:true}).click();
+    check((await page.locator(".report-record").innerText()).includes("e1000000-0000-4000-8000-000000000001"), "author UUID lost from audit");
+    const historical = await page.locator("#trainer-sessions .record p").last().textContent();
+    check(historical === "  Zachować historyczne ustalenie.\n\n  Wrócić do rozmowy.  ", "historical text changed");
+    for (const state of ["empty", "loading", "error", "section-loading", "section-error", "contact-open", "foreign"]) {
+      await page.goto(`${base}&state=${state}`, {waitUntil:"networkidle"});
+      const text = await page.locator("body").innerText();
+      if (state === "loading" || state === "error") {
+        check(await page.locator(".trainer-section-nav").count() === 0, "navigation exposed stale context during failure/loading");
+        check(text.includes(state === "loading" ? "Ładowanie procesu" : "Fikcyjny błąd odczytu"), `missing ${state} state`);
+      }
+      if (state === "empty") check(text.includes("Brak wskazówki.") && text.includes("Brak raportów."), "empty states missing");
+      if (state.startsWith("section-")) {
+        check(text.includes(state === "section-loading" ? "Ładowanie sekcji" : "Nie udało się wczytać tej sekcji"), "section failure hidden");
+        await page.getByRole("link", {name:"Review i raporty", exact:true}).focus();
+        await page.keyboard.press("Enter");
+        check(await focusVisible(), "fallback section has no usable anchor");
+      }
+      if (state === "contact-open") {
+        check(text.includes("Kontakt nadal wymagany"), "open contact state altered");
+        await page.getByText("Potwierdź wykonany kontakt", {exact:true}).click();
+        check(await page.getByRole("button", {name:"Zapisz potwierdzenie kontaktu"}).isVisible(), "open contact action altered");
+      }
+      if (state === "foreign") check(text.includes("Przegląd zapisuje właściciel klienta") && await page.getByRole("button", {name:"Zapisz potwierdzenie kontaktu"}).count() === 0, "foreign owner UI capability changed");
+      check((await overflow()).length === 0, `overflow in ${state}`);
+    }
+    // 200% browser zoom equivalent: half-sized CSS viewport, plus actual 200% text enlargement.
+    await page.setViewportSize({width:720,height:450});
+    await page.goto(base, {waitUntil:"networkidle"});
+    await page.addStyleTag({content:"body { font-size: 200%; }"});
+    const zoomNav = page.getByRole("navigation", {name:"Sekcje karty klienta"});
+    for (const label of ["Brief", "Historia", "Review i raporty"]) {
+      await zoomNav.getByRole("link", {name:label,exact:true}).focus();
+      await page.keyboard.press("Enter");
+      check(await focusVisible(), `zoom target hidden: ${label}`);
+      check((await overflow()).length === 0, `zoom overflow: ${await overflow()}`);
+    }
+    await page.screenshot({path:`${artifactDir}/e1-trainer-zoom-text-200.png`});
+    check(pageErrors.length === 0, `browser errors: ${pageErrors.join("; ")}`);
+    return {result:"E1_PRESENTATION_PASS",widths:[360,390,768,1038,1440],channels:["app","paper","hybrid"],states:7,zoom:"720x450 CSS reflow + 200% text; not a native browser zoom certification"};
+  } finally { page.off("pageerror", onError); }
 }

@@ -22,6 +22,8 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
   delivery.value = ["pending", "recorded", "paper_retirement_unresolved"].includes(plan.delivery_status)
     ? plan.delivery_status
     : "pending";
+  const deliveryText = create("span", { className: "delivery-current", text: guidanceDeliveryLabel(delivery.value), "aria-live": "polite" });
+  delivery.addEventListener("change", () => { deliveryText.textContent = guidanceDeliveryLabel(delivery.value); });
 
   const deliveryLabel = !hasDraftSuccessor && plan.delivery_status === "paper_retirement_unresolved"
     ? "Oczekuje na potwierdzenie dostarczenia"
@@ -83,7 +85,11 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
     paperChannel && hasDraftSuccessor && retirementConfirmed
       ? create("p", { className: "muted", text: "Wycofanie poprzedniej kopii papierowej: potwierdzone." })
       : null,
-    plan.status === "active" && !deliveryFinished ? delivery : null,
+    plan.status === "active" && !deliveryFinished ? create("label", { className: "field guidance-delivery" }, [
+      create("span", { text: "Status dostarczenia wskazówki" }),
+      delivery,
+      deliveryText
+    ]) : null,
     actions.length ? create("div", { className: "form-actions guidance-actions" }, actions) : null
   ]);
 }
@@ -126,7 +132,7 @@ export function plansSection(workspace, model) {
       ? detailsForm("Dodaj działanie do szkicu", homePlanItemForm(drafts.filter(plan => !plan.approved_at), model.onSaveHomePlanItem))
       : null
   ]);
-  const section = panel("Prowadzenie klienta", create("div", { className: "two-column" }, [planColumn, items]));
+  const section = panel("Prowadzenie klienta", create("div", { className: `two-column guidance-columns${drafts.length ? "" : " no-drafts"}` }, [planColumn, items]));
   section.id = "trainer-guidance";
   section.addEventListener("input", event => {
     if (!event.target.closest(".guidance-record, .draft-items")) return;

@@ -62,6 +62,15 @@ assert.equal(empty.lastDecision, null);
 assert.equal(empty.latestClientSignal, null);
 assert.deepEqual(empty.activeGuidance, []);
 
+for (const [channel, label] of [["app", "Aplikacja"], ["paper", "Papier"], ["hybrid", "Papier + aplikacja"], ["historical-channel", "Kanał nieustalony"]]) {
+  const input = structuredClone(workspace);
+  input.homePlans.find(plan => plan.id === "active").guidance_channel = channel;
+  const before = JSON.stringify(input);
+  const source = buildTrainerSessionBrief(input).activeGuidance[0].sourceType;
+  assert.equal(source, `Opublikowane prowadzenie · ${label}`);
+  assert.equal(JSON.stringify(input), before, "Channel presentation must not change source records");
+}
+
 const dataSource = readFileSync(new URL("../assets/os/data.js", import.meta.url), "utf8");
 assert.match(dataSource, /this\.rest\("guidance_events"[\s\S]*kind: "in\.\(client_checkin,client_contact_request\)"[\s\S]*limit: 1/);
 assert.doesNotMatch(dataSource, /insert\("guidance_events"/);

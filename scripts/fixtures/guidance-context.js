@@ -5,6 +5,8 @@ import { renderTrainer } from "../../assets/os/ui/trainer.js";
 const params = new URLSearchParams(location.search);
 const view = params.get("view") || "client";
 const channel = params.get("channel") || "app";
+const presentation = params.get("scenario") === "e1";
+const fixtureState = params.get("state") || "ready";
 const root = document.getElementById("fixture-root");
 
 const recordedCallbacks = {
@@ -99,16 +101,76 @@ if (view === "trainer") {
     signalReviews: []
   };
 
+  if (presentation) {
+    // In-memory fictional presentation cases; no Auth, repository or service calls.
+    const trainerId = "e1000000-0000-4000-8000-000000000001";
+    const stamp = "2026-12-01T10:00:00Z";
+    Object.assign(workspace.client, {
+      name: "Aleksandra Przykładowa-Kowalska · wyłącznie fikcyjne dane odbioru E1",
+      owner_trainer_id: trainerId,
+      engagement_type: "diagnostic_visit", stage: 4,
+      goal: "Swobodnie wejść po schodach.\n\nBez pośpiechu wrócić do spacerów.",
+      contraindications: "Fikcyjna granica uzgodniona z trenerem.\nNie jest zaleceniem medycznym."
+    });
+    workspace.sectionStatus = { reports: "ready", measurements: "ready" };
+    workspace.homePlans = [{
+      id: "e1000000-0000-4000-8000-000000000002", status: "active",
+      title: "Aktualne ustalenia · fikcyjny scenariusz E1",
+      focus: workspace.client.goal, instructions: "Fikcyjna instrukcja.\n\nDrugi akapit ustaleń.",
+      frequency: "Dwa uzgodnione dni", duration: "Do wspólnego przeglądu",
+      guidance_channel: channel, delivery_status: "pending", release_version: 1,
+      approved_at: stamp, published_at: stamp, created_at: stamp, updated_at: stamp
+    }];
+    workspace.homePlanItems = [{
+      id: "e1000000-0000-4000-8000-000000000003", home_plan_id: workspace.homePlans[0].id,
+      name: "Fikcyjne działanie", dosage: "Uzgodniona dawka", frequency: "Dwa dni",
+      client_cue: "Pierwsza linia.\n\nDrugi akapit.", stop_criteria: "Fikcyjna granica przerwania.",
+      status: "active", sort_order: 1, published_at: stamp, updated_at: stamp
+    }];
+    workspace.sessions[0].updated_at = stamp;
+    workspace.sessions.push({
+      id: "e1000000-0000-4000-8000-000000000004", session_type: "review", date: "2026-12-01",
+      trainer_observation: "Fikcyjny Review bez oceny skuteczności.",
+      trainer_decision: "  Zachować historyczne ustalenie.\n\n  Wrócić do rozmowy.  ",
+      created_at: stamp, updated_at: stamp
+    });
+    workspace.signalReviews = [
+      { id: "review-closed", signal_key: "client-observation::client-response::2026-11-30", outcome: "contact_required",
+        reviewed_at: "2026-11-30T10:00:00Z", contact_resolved_at: stamp,
+        contact_resolution_note: "Fikcyjny kontakt wykonano; historycznej decyzji nie zmieniono." },
+      { id: "review-open", signal_key: "client-observation::client-response::2026-12-01", outcome: "contact_required",
+        reviewed_at: stamp, contact_resolved_at: null }
+    ];
+    workspace.reports = [{
+      id: "e1000000-0000-4000-8000-000000000005", workflow_version: 1, type: "twelveWeeks",
+      title: "Raport fikcyjnego odbioru E1", status: "published", content: "Fikcyjne podsumowanie.\n\nKolejny krok: wspólna rozmowa.",
+      trainer_working_notes: { interpretation: "Fikcyjna interpretacja; bez danych rzeczywistych." },
+      created_at: stamp, updated_at: stamp, approved_at: stamp, approved_by: trainerId,
+      published_at: stamp, published_by: trainerId,
+      evidence_snapshot: [{ table: "sessions", id: workspace.sessions[1].id, date: "2026-12-01",
+        excerpt: workspace.sessions[1].trainer_decision, source_updated_at: stamp, captured_at: stamp }]
+    }];
+    if (fixtureState === "empty") {
+      for (const key of ["homePlans", "homePlanItems", "sessions", "assessments", "reports", "signalReviews"]) workspace[key] = [];
+    }
+    if (fixtureState.startsWith("section-")) workspace.sectionStatus.reports = fixtureState === "section-error" ? "failed" : "loading";
+  }
   window.guidanceFixtureWorkspace = workspace;
 
   function renderTrainerView() {
     renderTrainer(root, {
       environment: "staging",
-      profile: { id: "trainer-fixture", display_name: "Trener testowy" },
+      profile: { id: presentation ? (fixtureState === "foreign" ? "e1000000-0000-4000-8000-000000000099" : "e1000000-0000-4000-8000-000000000001") : "trainer-fixture", role: "trainer", display_name: "Trener testowy" },
       clients: [workspace.client],
       activeClientId: workspace.client.id,
       workspace,
-      attentionSignals: [],
+      loading: presentation && fixtureState === "loading",
+      loadError: presentation && fixtureState === "error" ? "Fikcyjny błąd odczytu. Odśwież widok." : "",
+      attentionSignals: presentation && ["contact-open", "foreign"].includes(fixtureState) ? { signals: [{
+        label: "Odpowiedź klienta do przeglądu", source: "client-response", sourceDate: "2026-12-01",
+        signalKey: "client-observation::client-response::2026-12-01", contactReviewId: "review-open",
+        trainerQuestion: "Co uzgodnić w kontakcie?"
+      }] } : [],
       onSelectClient() {},
       onReload() {},
       onLogout() {},

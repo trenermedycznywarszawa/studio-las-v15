@@ -11,7 +11,8 @@ export function manualReportComposer(workspace, onSave) {
    create("legend",{text:"Datowane źródła — wybierz 3–7"}),
    ...candidates.map((item,index)=>create("div",{className:"record","data-source-table":item.table,"data-source-id":item.id},[
     checkbox(`${formatDate(item.date)} · ${item.label} · ${item.excerpt.slice(0,180)}`,`evidence_${index}`),
-    create("p",{className:"muted",text:`Źródło: ${item.table}/${item.id} · wersja zapisu: ${new Date(item.updated_at).toLocaleString("pl-PL")}`}),
+    create("p",{className:"muted",text:`Wersja zapisu: ${new Date(item.updated_at).toLocaleString("pl-PL")}`}),
+    detailsForm("Szczegóły techniczne źródła",create("p",{text:`Źródło: ${item.table}/${item.id}`})),
     create("details",{},[create("summary",{text:"Pełny opis źródła"}),create("p",{className:"preserve-lines",text:item.excerpt})])
    ]))
   ]),
@@ -31,13 +32,18 @@ export function evidenceReportRecord(report, onTransition) {
    ...(report.evidence_snapshot||[]).map(item=>create("article",{className:"record"},[
     create("strong",{text:`${formatDate(item.date)} · ${EVIDENCE_LABELS[item.table]||item.table}`}),
     create("p",{className:"preserve-lines",text:item.excerpt}),
-    create("p",{className:"muted",text:`Źródło ${item.id} · zapis źródłowy ${date(item.source_updated_at)} · zachowano ${date(item.captured_at)}`})
+    create("p",{className:"muted",text:`Zapis źródłowy ${date(item.source_updated_at)} · zachowano ${date(item.captured_at)}`}),
+    detailsForm("Szczegóły techniczne źródła",create("p",{text:`Źródło: ${item.table}/${item.id}`}))
    ]))
   ]),
   create("h4",{text:"Dokładny materiał dla klienta"}),
   create("p",{className:"preserve-lines",text:report.content}),
-  report.approved_at?create("p",{className:"muted",text:`Zatwierdzono ${date(report.approved_at)} · autor ${report.approved_by}`}):null,
-  report.published_at?create("p",{className:"muted",text:`Opublikowano ${date(report.published_at)} · autor ${report.published_by}`}):null,
+  report.approved_at?create("p",{className:"muted",text:`Zatwierdzono ${date(report.approved_at)}`}):null,
+  report.published_at?create("p",{className:"muted",text:`Opublikowano ${date(report.published_at)}`}):null,
+  report.approved_at || report.published_at ? detailsForm("Audyt zatwierdzenia i publikacji",create("div",{},[
+   report.approved_at?create("p",{text:`Zatwierdzono ${date(report.approved_at)} · autor ${report.approved_by || "niezapisany"}`}):null,
+   report.published_at?create("p",{text:`Opublikowano ${date(report.published_at)} · autor ${report.published_by || "niezapisany"}`}):null
+  ])):null,
   report.status==="draft"?button(report.approved_at?"Opublikuj zatwierdzony raport":"Zatwierdź dokładnie ten raport",{onclick:()=>onTransition(report,report.approved_at?"publish":"approve")}):null,
   report.status==="published"?detailsForm("Wycofaj raport z widoku klienta",submitForm([field("Powód wycofania","reason","textarea",{required:true,maxlength:1000})],"Wycofaj raport",values=>onTransition(report,"withdraw",values.reason))):null,
   report.withdrawn_at?create("p",{text:`Wycofano ${date(report.withdrawn_at)} · ${report.withdrawal_reason}`}):null,

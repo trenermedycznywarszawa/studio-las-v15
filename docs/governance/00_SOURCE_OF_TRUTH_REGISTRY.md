@@ -424,6 +424,8 @@ Do not create governance documents speculatively if the decision can remain in t
 
 ## Decision rule
 
+Scoped owner execution record: [Council E1 / Minimal Completion, 2026-12-02](2026-12-02_COUNCIL_E1_MINIMAL_COMPLETION.md). This authorizes only the recorded local presentation corrections and non-mutating validation; E2–E4 remain conditional. It does not redefine Product, Architecture, PRD, security, or release authority.
+
 When a future change is proposed, ask:
 
 1. Which concept does this affect?

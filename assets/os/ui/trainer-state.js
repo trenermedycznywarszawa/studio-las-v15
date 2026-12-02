@@ -38,7 +38,7 @@ function detailsBlock(summary, content) {
 function nowItem(label, value, meta = "", className = "now-item") {
   return create("article", { className }, [
     create("span", { text: label }),
-    create("strong", { text: value }),
+    create("strong", { className: "preserve-lines", text: value }),
     meta ? create("p", { className: "muted", text: meta }) : null
   ]);
 }
@@ -47,7 +47,7 @@ export function clientIdentityPanel(client) {
   const goal = String(client.goal || "").trim();
   return panel(client.name, create("div", { className: "now-grid" }, [
     nowItem(
-      "Współpraca",
+      "Typ współpracy",
       CANONICAL_ENGAGEMENTS[client.engagement_type] || "Współpraca Studio Las"
     ),
     nowItem(
@@ -159,7 +159,7 @@ export function signalsSection(workspace, attentionSignals, model) {
           const identity = signalIdentity(review.signal_key);
           return create("article", { className: "record" }, [
             create("strong", { text: signalTypeLabel(review.signal_key) }),
-            create("p", { text: signalReviewOutcomeLabel(review.outcome) }),
+            create("p", { text: `Wynik przeglądu z ${formatDate(review.reviewed_at)}: ${signalReviewOutcomeLabel(review.outcome)}` }),
             review.contact_resolved_at ? create("p", {text:`Kontakt potwierdzony: ${formatDate(review.contact_resolved_at)} · ${review.contact_resolution_note}`}) : null,
             create("p", { className: "muted", text: `Źródło: ${SIGNAL_SOURCE_LABELS[identity.source] || "Proces"} · ${formatDate(identity.sourceDate)} · Przegląd: ${formatDate(review.reviewed_at)}` })
           ]);

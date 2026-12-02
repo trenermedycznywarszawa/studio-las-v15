@@ -1,4 +1,4 @@
-import { currentCycleDecision, cycleDecisionLabel, isCycleDecisionStage } from "./decision-state.js";
+import { currentCycleDecision, cycleDecisionLabel, guidanceChannelLabel, isCycleDecisionStage } from "./decision-state.js";
 import { trainerDecisionText } from "./pwd.js";
 
 function text(value) {
@@ -171,7 +171,7 @@ function buildActiveGuidance(workspace, activePlan) {
       item.name || "Zadanie",
       [item.dosage, item.frequency, item.client_cue, item.stop_criteria].map(text).filter(Boolean).join(" · ")
         || "Brak dodatkowej instrukcji.",
-      "Opublikowane prowadzenie na papierze",
+      `Opublikowane prowadzenie · ${guidanceChannelLabel(activePlan.guidance_channel)}`,
       sourceDate(item, "published_at", "added_at", "updated_at", "created_at")
     ))
     .filter(Boolean);
