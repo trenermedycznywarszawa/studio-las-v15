@@ -60,11 +60,12 @@ export class TrainingApi {
   exercises(query="") {
     // RLS remains authoritative; this bounded query exposes no coach notes.
     const params=new URLSearchParams({
-      select:"id,catalog_id,name,name_en,client_name,category,pattern,equipment,load_units,cues,client_instruction,stop_criteria,video_url,approved_video_url,text_review_status,video_review_status,rights_status,rights_usage_scope,content_revision,content_sha256,source,quality_status,updated_at",
+      select:"id,catalog_id,name,name_en,client_name,aliases,category,pattern,equipment,load_units,cues,client_instruction,stop_criteria,video_url,approved_video_url,text_review_status,video_review_status,rights_status,rights_usage_scope,content_revision,content_sha256,source,quality_status,updated_at",
       quality_status:"eq.reviewed",deleted_at:"is.null",order:"name.asc",limit:"100"
     });
-    const phrase=String(query).trim().replace(/[%_*(),.]/g," ").slice(0,100).trim();
-    if(phrase)params.set("or",`(name.ilike.*${phrase}*,name_en.ilike.*${phrase}*,client_name.ilike.*${phrase}*,pattern.ilike.*${phrase}*,equipment.ilike.*${phrase}*)`);
+    const literal=String(query).toLocaleLowerCase("pl-PL").replace(/[^\p{L}\p{N}\s-]/gu," ").slice(0,100).trim();
+    const phrase=literal.replace(/\bgum(?:a|y|e|ie|ach|ami|om)\b/gu,"gum").replace(/\bkrzes[łl][oaeyu]\b/gu,"krzes");
+    if(phrase)params.set("or",`(name.ilike.*${phrase}*,name_en.ilike.*${phrase}*,client_name.ilike.*${phrase}*,pattern.ilike.*${phrase}*,equipment.ilike.*${phrase}*,aliases.cs.{"${literal}"})`);
     return this.auth.request(`/rest/v1/exercises?${params}`);
   }
 }

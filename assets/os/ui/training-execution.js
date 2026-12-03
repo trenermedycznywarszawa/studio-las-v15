@@ -2,6 +2,7 @@ import { create, button, field, clear, statusBox, trackFormEdits } from "./commo
 import { parameterLabels, setRow, doseText, valueOf } from "./training-fields.js";
 import { previousComparable } from "../training-domain.js";
 import { trainingQuestion } from "./training-question.js";
+import { trainingDateTime, trainingAuthor, trainingExecutionLabel, trainingItemLabel } from "../training-format.js";
 
 const executionLabels={in_progress:"W trakcie",completed:"Zakończony zapis",stopped:"Przerwany"};
 const itemLabels={done_as_planned:"Zgodnie z planem",changed_or_partial:"Zmienione lub częściowo",stopped:"Przerwane",not_done:"Niewykonane"};
@@ -14,7 +15,7 @@ function resultSummary(result,snapshot) {
   const performed=variant?.exerciseSnapshot;
   const actual=Array.isArray(result.sets)?(result.sets.length?doseText(result.sets):"Brak zapisanych serii"):"Nie zebrano danych serii";
   return create("div",{},[create("strong",{text:item?.name || "Działanie"}),
-    create("p",{className:"preserve-lines",text:`Plan:\n${doseText(planned)}\nWykonanie (${itemLabels[result.status] || "brak odpowiedzi"}, wariant ${variant?.label || result.variant || "standard"}):\n${actual}`}),
+    create("p",{className:"preserve-lines",text:`Plan:\n${doseText(planned)}\nWykonanie (${itemLabels[result.status] || "brak odpowiedzi"}, wariant ${variant?.label || ({standard:"ustalony standard",short:"skrócony",substitute:"zastępczy",minimum:"minimalny"})[result.variant] || "niezapisany"}):\n${actual}`}),
     result.note?create("p",{text:result.note}):null,
     performed?create("p",{text:`Faktycznie wykonane ćwiczenie: ${performed.clientName || performed.name}`}):null]);
 }
@@ -28,7 +29,7 @@ export function executionItem(item,previous,repository,plan,client,portalSnapsho
     const selected=valueOf(variant,"variant"),chosen=variants[selected],isVariant=selected!=="standard";clear(instructions);
     const cue=isVariant?(chosen?.clientCue || (chosen?.inheritBaseCue===true?item.client_cue || item.clientCue:"")):(item.client_cue || item.clientCue);
     instructions.append(create("p",{className:"preserve-lines",text:isVariant?(chosen?.instruction || "Brak instrukcji wariantu. Sprawdź ustalenia z trenerem."):(spec.exerciseSnapshot?.instruction || item.client_cue || item.clientCue || "")}),
-      cue ? create("p",{className:"preserve-lines",text:`Indywidualna wskazówka: ${cue}`}):null,
+      ...[cue ? create("p",{className:"preserve-lines",text:`Indywidualna wskazówka: ${cue}`}):null].filter(Boolean),
       create("p",{className:"preserve-lines",text:doseText(isVariant?chosen?.plannedSets:spec.plannedSets)}),
       create("p",{className:"stop-note",text:`Ustalona granica: ${isVariant?(chosen?.stopCriteria || "Brak granicy wariantu. Sprawdź ustalenia z trenerem."):(item.stop_criteria || item.stopCriteria || "")}`}));
     if(spec.group?.label)instructions.prepend(create("p",{text:`Grupa ${spec.group.label} · kolejność ${spec.group.order ?? ""}`}));
@@ -40,7 +41,7 @@ export function executionItem(item,previous,repository,plan,client,portalSnapsho
     const match=previousComparable(comparison.history,item,{...comparison,variant:valueOf(variant,"variant")});
     prior.append(create("h5",{text:"Poprzednie porównywalne wykonanie"}));
     prior.append(create("p",{className:"muted",text:"Dane historyczne, nie zalecenie aktualnej dawki. Zapis może obejmować część treningu."}));
-    prior.append(match?create("p",{className:"preserve-lines",text:`${new Date(match.occurredAt).toLocaleDateString("pl-PL")} · ${match.exerciseName} · ${match.variantLabel} · rewizja ${match.revision ?? 0}\n${doseText(match.actualSets)}`}):create("p",{text:"Brak porównywalnego wykonania z potwierdzonymi seriami we wczytanej historii."}));
+    prior.append(match?create("p",{className:"preserve-lines",text:`${trainingDateTime(match.occurredAt)} · ${match.exerciseName} · ${match.variantLabel}\n${trainingExecutionLabel(match.executionStatus)} · ${trainingItemLabel(match.status)}\n${trainingAuthor(match.sourceActorType,client)} · wersja programu ${match.releaseVersion ?? "niezapisana"} · rewizja ${match.revision ?? 0}\n${doseText(match.actualSets)}`}):create("p",{text:"Brak porównywalnego wykonania z potwierdzonymi seriami we wczytanej historii."}));
   };
   variant.addEventListener("change",()=>{renderInstruction();renderPrevious();});card.append(variant,instructions,prior);renderInstruction();renderPrevious();
   if(level===0){card.append(create("p",{text:"Ta praktyka nie wymaga zapisu wykonania."}));return {node:card,question:client?trainingQuestion(repository,plan,item,portalSnapshot):null,read:()=>null};}
@@ -85,7 +86,8 @@ export function executionForm(controller,program,{repository,client=true,portalS
   const reason=field("Powód korekty (dla korekty historii)","correctionReason","textarea",{maxlength:500});
   const correcting=historyOnly || ["completed","stopped"].includes(execution.status);
   if(correcting)form.append(reason);
-  const feedback=statusBox(controller.error || ""), actions=create("div",{className:"form-actions"});
+  const feedback=statusBox(controller.error || (controller.lastSavedStatus==="in_progress"?"Zapisano część wykonania. Możesz kontynuować później.":controller.lastSavedStatus?"Zapisano wykonanie. Wcześniejsze zapisy pozostają w historii.":"")), actions=create("div",{className:"form-actions"});
+  form.addEventListener("input",()=>{if(controller.lastSavedStatus && !controller.error){controller.lastSavedStatus=null;feedback.textContent="";}});
   let guard;
   const save=async status=>{
     if(!form.reportValidity() || controller.pending || controller.saving)return;
@@ -94,7 +96,7 @@ export function executionForm(controller,program,{repository,client=true,portalS
       const correction=correcting?valueOf(reason,"correctionReason").trim():null;
       if(correction==="")throw Error("Podaj powód korekty. Poprzedni zapis zostanie zachowany.");
       guard.status("saving");await controller.save(payload,correction);
-      if(!controller.error){guard.saved();onSaved();}
+      if(!controller.error){guard.saved();feedback.textContent=status==="in_progress"?"Zapisano część wykonania. Możesz kontynuować później.":"Zapisano wykonanie. Wcześniejsze zapisy pozostają w historii.";onSaved();}
       else {guard.status(controller.pending?"uncertain":"idle");feedback.textContent=controller.error;}
     }catch(error){guard.status("idle");feedback.textContent=error.message;}
   };
@@ -108,28 +110,29 @@ export function executionForm(controller,program,{repository,client=true,portalS
   if(controller.pending)host.append(button("Ponów ten sam zapis",{onclick:()=>controller.retry()}));
   return host;
 }
-export function trainingHistory(history,{onResume,onDecision,canResume=()=>true}={}) {
+export function trainingHistory(history,{onResume,onDecision,canResume=()=>true,client=false,decisionEditor}={}) {
   const rows=Array.isArray(history)?history:history?.executions || [];
   return create("div",{className:"training-history"},rows.map(execution=>{
     const payload=checkpointOf(execution),snapshot=snapshotOf(execution);
-    const card=create("article",{className:"record"},[create("h4",{text:`${snapshot.plan?.title || "Jednostka"} · ${executionLabels[execution.status] || execution.status || "Rozpoczęte"}`}),create("p",{text:`Autor: ${execution.source_actor_type || execution.sourceActorType || ""} · ${payload.occurredAt || execution.started_at || ""} · wersja ${execution.release_version || ""} · rewizja ${execution.revision || 0}`})]);
+    const card=create("article",{className:"record"},[create("h4",{text:`${snapshot.plan?.title || "Jednostka"} · ${executionLabels[execution.status] || "Rozpoczęty zapis"}`}),create("p",{text:`${trainingAuthor(execution.source_actor_type || execution.sourceActorType,client)} · ${trainingDateTime(payload.occurredAt || execution.started_at)} · wersja ${execution.release_version || "niezapisana"} · rewizja ${execution.revision || 0}`})]);
     for(const result of payload.items || [])card.append(resultSummary(result,snapshot));
     const prior=(execution.checkpoints || []).filter(checkpoint=>checkpoint.revision<execution.revision);
-    if(prior.length)card.append(create("details",{},[create("summary",{text:`Wcześniejsze rewizje (${prior.length})`}),
+    if(prior.length)card.append(create("details",{},[create("summary",{text:`Wcześniejsze zapisy (${prior.length})`}),
       ...prior.map(checkpoint=>create("article",{className:"record"},[
         create("h5",{text:`Rewizja ${checkpoint.revision} · ${checkpoint.kind==="correction"?"korekta":"zapis wykonania"}`}),
-        create("p",{text:checkpoint.recorded_at || ""}),
+        create("p",{text:trainingDateTime(checkpoint.recorded_at)}),
         checkpoint.reason?create("p",{text:`Powód korekty: ${checkpoint.reason}`}):null,
         ...(checkpoint.payload?.items || []).map(result=>resultSummary(result,snapshot))]))]));
     const latest=(execution.checkpoints || []).at(-1);
     if(latest?.reason)card.append(create("p",{text:`Powód ostatniej korekty: ${latest.reason}`}));
-    if(onResume && canResume(execution))card.append(button(execution.status==="in_progress"?"Kontynuuj zapis":"Przygotuj korektę z zachowaniem historii",{onclick:()=>onResume(execution)}));
+    if(onResume && canResume(execution))card.append(button(execution.status==="in_progress"?"Kontynuuj zapis":"Popraw zapis",{onclick:()=>onResume(execution)}));
     if(onDecision && execution.revision>0)card.append(button("Zapisz interpretację i następną decyzję",{onclick:()=>onDecision(execution)}));
+    if(decisionEditor)card.append(...[decisionEditor(execution)].filter(Boolean));
     if(onDecision)for(const decision of execution.decisions || [])card.append(create("section",{className:"training-decision-history"},[
       create("h5",{text:`Znaczenie i decyzja trenera · rewizja wykonania ${decision.checkpoint_revision}`}),
       create("p",{className:"preserve-lines",text:`Interpretacja trenera: ${decision.interpretation}`}),
       create("p",{className:"preserve-lines",text:`Decyzja: ${decision.decision}`}),
-      create("p",{className:"muted",text:decision.created_at || ""})]));
+      create("p",{className:"muted",text:trainingDateTime(decision.created_at)})]));
     return card;
   }));
 }

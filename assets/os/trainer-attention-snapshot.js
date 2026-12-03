@@ -5,10 +5,12 @@ const SOURCE_KEYS = Object.freeze([
   "preSessionChecks",
   "guidanceEvents",
   "signalReviews",
+  "trainingAttentionSources",
   "questionnaireAssignments"
 ]);
 
 const REQUIRED_VALUE_FIELDS = Object.freeze({
+  trainingAttentionSources: Object.freeze(["id","client_id","execution_id","home_plan_id","unit_id","action_name","plan_title","release_version","checkpoint_id","revision","source_revision","occurred_at","recorded_at","execution_status"]),
   questionnaireAssignments: Object.freeze(["id", "client_id", "status", "submitted_at"]),
   clients: Object.freeze(["id", "name", "status", "owner_trainer_id"]),
   sessions: Object.freeze(["id", "client_id", "date", "updated_at"]),
@@ -19,6 +21,11 @@ const REQUIRED_VALUE_FIELDS = Object.freeze({
 });
 
 const READ_CONTRACT = Object.freeze({
+  trainingAttentionSources: Object.freeze({
+    table:"guidance_training_attention_sources",order:"id.asc",predicates:Object.freeze({}),
+    select:"id,client_id,execution_id,home_plan_id,unit_id,item_id,action_name,plan_title,release_version,checkpoint_id,revision,source_revision,occurred_at,recorded_at,execution_status,item_status,review_reason",
+    transfer:Object.freeze(["id","client_id","execution_id","home_plan_id","unit_id","item_id","action_name","plan_title","release_version","checkpoint_id","revision","source_revision","occurred_at","recorded_at","execution_status","item_status","review_reason"])
+  }),
   questionnaireAssignments: Object.freeze({
     table: "questionnaire_assignments",
     order: "id.asc",
@@ -77,6 +84,7 @@ const READ_CONTRACT = Object.freeze({
 // cannot silently become a quiet client or a false urgent alert. These are DB scalar
 // shapes, not domain thresholds; threshold semantics remain in decision-support.js.
 const TRANSFER_TYPES = Object.freeze({
+  trainingAttentionSources: Object.freeze({id:"string",client_id:"string",execution_id:"string",home_plan_id:"string",unit_id:"string",item_id:"nullable-string",action_name:"string",plan_title:"string",release_version:"number",checkpoint_id:"string",revision:"number",source_revision:"string",occurred_at:"string",recorded_at:"string",execution_status:"string",item_status:"nullable-string",review_reason:"nullable-string"}),
   questionnaireAssignments: Object.freeze({
     id: "string", client_id: "string", status: "string", submitted_at: "string"
   }),
@@ -205,6 +213,7 @@ function validateRows(source, rows) {
       requireValue(row, field, source, index);
     }
     validateTransferTypes(source, row, index);
+    if(source==="trainingAttentionSources" && (!Number.isFinite(Date.parse(row.occurred_at)) || !["in_progress","completed","stopped"].includes(row.execution_status) || (row.review_reason!==null && !["stopped","changed","corrected"].includes(row.review_reason))))throw new TypeError("Trainer Attention snapshot: invalid training source metadata");
 
     if (source === "clients" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(row.owner_trainer_id)) {
       throw new TypeError(`Trainer Attention snapshot: invalid owner_trainer_id at clients[${index}]`);
@@ -265,7 +274,7 @@ export function assembleTrainerAttentionSnapshot(readResults) {
       throw new Error(`Trainer Attention snapshot: ${source} read failed: ${message}`);
     }
     snapshot[source] = result.data;
-    if (source === "questionnaireAssignments" && Array.isArray(result.data)) {
+    if (["questionnaireAssignments","trainingAttentionSources"].includes(source) && Array.isArray(result.data)) {
       snapshot[source] = result.data.map(row => Object.fromEntries(
         READ_CONTRACT[source].transfer.map(field => [field, row?.[field]])
       ));

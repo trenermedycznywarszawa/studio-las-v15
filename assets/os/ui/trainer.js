@@ -160,16 +160,18 @@ function assessmentsSection(workspace, model) {
 
 function sectionNavigation(sections) {
   const targets = [
-    ["Teraz", sections.now], ["Brief", sections.sessionBrief],
+    ["Teraz", sections.now], ["Trening", {id:"trainer-training"}], ["Brief", sections.sessionBrief],
     ["Prowadzenie", sections.guidance], ["Sygnały", sections.signals],
     ["Sesje", sections.sessions], ["PWD", sections.pwd],
     ["Historia", sections.now.querySelector("#trainer-process-history")],
     ["Review i raporty", sections.reports]
   ];
-  return create("nav", { className: "trainer-section-nav", "aria-label": "Sekcje karty klienta" }, targets.filter(([, target]) => target).map(([label, target]) => {
-    return create("a", { href: `#${target.id}`, text: label, onclick: event => {
+  return create("nav", { className: "trainer-section-nav", "aria-label": "Sekcje karty klienta" }, targets.filter(([, target]) => target).map(([label, reference]) => {
+    return create("a", { href: `#${reference.id}`, text: label, onclick: event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      const target=document.getElementById(reference.id);
+      if(!target)return;
       // Disclose the exact existing target, including any enclosing details.
       for (let node = target; node; node = node.parentElement) {
         if (node.tagName === "DETAILS") node.open = true;

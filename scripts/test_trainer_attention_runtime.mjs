@@ -49,7 +49,7 @@ const aal2Repository = {
 const empty = await loadTrainerAttention(aal2Repository, { today: "2026-09-27" });
 assert.equal(empty.snapshot.clients.length, 0);
 assert.equal(empty.model.counts.situations, 0);
-assert.equal(stableAal2Reads, 7, "Each empty source should terminate after one page");
+assert.equal(stableAal2Reads, 8, "Each empty source should terminate after one page");
 
 const inquiry = Object.create(InquiryController.prototype);
 inquiry.activeInquiryId = "previous-person";

@@ -4,6 +4,7 @@ import { StudioLasRepository } from "../assets/os/data.js";
 const calls = [];
 const auth = { request: async (path, options) => {
   calls.push({path, options});
+  if (path.startsWith("/rest/v1/guidance_training_attention_sources?")) return [];
   if (path.includes("guidance_events?") && Number(new URL("https://test"+path).searchParams.get("offset")) > 0) return [];
   if (path.includes("trainer_guidance_snapshot")) return {plans: [], items: []};
   return [{id: "fictional", approved_at: "2026-09-09T00:00:00Z"}];

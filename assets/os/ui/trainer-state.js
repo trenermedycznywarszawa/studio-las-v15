@@ -1,3 +1,4 @@
+import {SIGNAL_SOURCE_LABELS,signalSourceLine} from "./signal-source.js";
 import { trainerCanReviewClient, OWNER_REVIEW_MESSAGE } from "../trainer-review-access.js";
 import { processHistoryPanel } from "./process-history.js";
 import { manualReportComposer, evidenceReportRecord } from "./report-evidence.js";
@@ -18,15 +19,7 @@ import { buildTrainerSessionBrief } from "../session-brief.js";
 import { clientProcessForm, cycleDecisionForm, signalReviewForm } from "./forms.js";
 import { create, detailsForm, field, formatDate, panel, recordList, submitForm } from "./common.js";
 
-const SIGNAL_SOURCE_LABELS = Object.freeze({
-  session: "Sesja",
-  "training-load": "Tolerancja obciążenia",
-  "trainer-check": "Sprawdzenie trenera",
-  "client-record": "Karta klienta",
-  "client-response": "Odpowiedź klienta",
-  questionnaire: "Ankieta przed PWD",
-  process: "Proces"
-});
+
 
 function nowItem(label, value, meta = "", className = "now-item") {
   return create("article", { className }, [
@@ -126,11 +119,7 @@ export function cycleDecisionSection(workspace, model) {
   return panel("Decyzja co dalej", create("div", {}, content));
 }
 
-function signalSourceLine(signal) {
-  const revision = signal.sourceRevision ? new Date(signal.sourceRevision) : null;
-  const time = revision && !Number.isNaN(revision.getTime()) ? ` · zapis ${revision.toLocaleString("pl-PL")}` : "";
-  return `${SIGNAL_SOURCE_LABELS[signal.source] || "Źródło procesu"} · ${formatDate(signal.sourceDate)}${time}`;
-}
+
 
 export function signalsSection(workspace, attentionSignals, model) {
   let canReview;
@@ -155,8 +144,10 @@ export function signalsSection(workspace, attentionSignals, model) {
     ? detailsForm("Pokaż historię przejrzanych sygnałów", create("div", { className: "details-content" }, [
         recordList(reviews, review => {
           const identity = signalIdentity(review.signal_key);
+          const originalQuestion=identity.source==="client-response"?(workspace.guidanceEvents || []).find(event=>event.id===identity.sourceId && event.created_at===identity.sourceRevision):null;
           return create("article", { className: "record" }, [
             create("strong", { text: signalTypeLabel(review.signal_key) }),
+            originalQuestion?create("p",{className:"preserve-lines",text:originalQuestion.payload?.note || originalQuestion.note || "Zapisane pytanie bez treści."}):null,
             create("p", { text: `Wynik przeglądu z ${formatDate(review.reviewed_at)}: ${signalReviewOutcomeLabel(review.outcome)}` }),
             review.contact_resolved_at ? create("p", {text:`Kontakt potwierdzony: ${formatDate(review.contact_resolved_at)} · ${review.contact_resolution_note}`}) : null,
             create("p", { className: "muted", text: `Źródło: ${SIGNAL_SOURCE_LABELS[identity.source] || "Proces"} · ${formatDate(identity.sourceDate)} · Przegląd: ${formatDate(review.reviewed_at)}` })

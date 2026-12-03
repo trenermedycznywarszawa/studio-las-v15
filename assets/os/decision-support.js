@@ -2,6 +2,7 @@ const DISCLAIMER =
   "To są sygnały do przeglądu przez trenera, nie diagnoza ani automatyczna decyzja o progresji, regresji lub leczeniu.";
 
 const SIGNAL_LABELS = Object.freeze({
+  "training-execution-review": "Wykonanie treningowe do przeglądu",
   "questionnaire-submitted": "Ankieta przekazana do przeglądu",
   "scheduled-review": "Zapisany termin przeglądu",
   "client-observation": "Odpowiedź klienta do przeglądu",

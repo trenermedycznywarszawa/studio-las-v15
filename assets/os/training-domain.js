@@ -28,7 +28,7 @@ export function validateTrainingPayload(snapshot,unitId,payload,sourceActorType=
         if(!["warmup","working"].includes(row.kind) || row.confirmed!==true)fail("Wybierz rodzaj i potwierdź rzeczywiste wartości każdej serii.");
         const values=Object.keys(row).filter(key=>numbers.has(key));
         if(sourceActorType==="trainer" && (Object.hasOwn(row,"rpe") || Object.hasOwn(row,"rir")) && result.clientEffortTranscribed!==true)fail("Potwierdź, że przepisujesz deklarację wysiłku klienta. Własną ocenę zapisz osobno.");
-        if(!values.length && !Object.hasOwn(row,"bandLabel"))fail("Pusta seria nie jest wykonaniem.");
+        if(!values.length && !Object.hasOwn(row,"bandLabel") && row.loadUnit!=="bodyweight")fail("Pusta seria nie jest wykonaniem.");
         for(const key of values){
           const value=row[key];
           if(!Object.hasOwn(fields,key) || typeof value!=="number" || !Number.isFinite(value) || value<0 || value>1000000
@@ -36,7 +36,9 @@ export function validateTrainingPayload(snapshot,unitId,payload,sourceActorType=
         }
         if(row.loadUnit==="band_label"){
           if(Object.hasOwn(row,"load") || !Object.hasOwn(fields,"load") || typeof row.bandLabel!=="string" || row.bandLabel.trim().length<1 || row.bandLabel.length>80)fail("Opisz opór gumy bez wartości w kilogramach.");
-        }else if(Object.hasOwn(row,"bandLabel") || Object.hasOwn(row,"load")!==Object.hasOwn(row,"loadUnit") || (Object.hasOwn(row,"loadUnit") && !["kg","lb","bodyweight"].includes(row.loadUnit)))fail("Podaj jednostkę obciążenia.");
+        }else if(row.loadUnit==="bodyweight"){
+          if(!Object.hasOwn(fields,"load") || Object.hasOwn(row,"bandLabel"))fail("Masa ciała wymaga uzgodnionego zapisu obciążenia.");
+        }else if(Object.hasOwn(row,"bandLabel") || Object.hasOwn(row,"load")!==Object.hasOwn(row,"loadUnit") || (Object.hasOwn(row,"loadUnit") && !["kg","lb"].includes(row.loadUnit)))fail("Podaj jednostkę obciążenia.");
       }
     }
   }
@@ -84,15 +86,15 @@ export function previousComparable(history,item,{variant="standard",clientId,exe
     const candidates=(payload.items || []).filter(result=>{
       const previous=snapshot.items?.find(row=>row.id===result.itemId);
       return previous && result.variant===variant && result.status!=="not_done" && comparableIdentity(previous,result.variant)===identity
-        && Array.isArray(result.sets) && result.sets.length && result.sets.every(row=>row.confirmed===true && (Object.keys(row).some(key=>numbers.has(key) && typeof row[key]==="number" && Number.isFinite(row[key])) || (row.loadUnit==="band_label" && typeof row.bandLabel==="string" && row.bandLabel.trim())));
+        && Array.isArray(result.sets) && result.sets.length && result.sets.every(row=>row.confirmed===true && (Object.keys(row).some(key=>numbers.has(key) && typeof row[key]==="number" && Number.isFinite(row[key])) || row.loadUnit==="bodyweight" || (row.loadUnit==="band_label" && typeof row.bandLabel==="string" && row.bandLabel.trim())));
     });
     if(candidates.length!==1)continue;
     const chosenResult=candidates[0],previous=snapshot.items.find(row=>row.id===chosenResult.itemId);
     const spec=previous.training_spec || previous.trainingSpec,chosen=variant==="standard"?null:spec.variants[variant];
     const exercise=chosen?(chosen.exerciseId?chosen.exerciseSnapshot:spec.exerciseSnapshot):spec.exerciseSnapshot;
-    matches.push({executionId:execution.id,revision:execution.revision,occurredAt:payload.occurredAt,status:chosenResult.status,
-      exerciseId:exercise.id,exerciseName:exercise.clientName || exercise.name || previous.name,
-      variant,variantLabel:chosen?.label || "Ustalony standard",sets:structuredClone(chosenResult.sets),actualSets:structuredClone(chosenResult.sets),at});
+    matches.push({executionId:execution.id,revision:execution.revision,occurredAt:payload.occurredAt,status:chosenResult.status,executionStatus:execution.status,sourceActorType:execution.source_actor_type,releaseVersion:execution.release_version,
+      exerciseId:exercise.id,exerciseName:previous.name || exercise.clientName || exercise.name,
+      variant,variantLabel:chosen?.label || ({standard:"Ustalony standard",short:"Skrócony",substitute:"Zastępczy",minimum:"Minimalny"})[variant] || "Wariant niezapisany",sets:structuredClone(chosenResult.sets),actualSets:structuredClone(chosenResult.sets),at});
   }
   matches.sort((a,b)=>b.at-a.at || String(b.executionId).localeCompare(String(a.executionId)));
   if(!matches.length || (matches.length>1 && matches[0].at===matches[1].at))return null;

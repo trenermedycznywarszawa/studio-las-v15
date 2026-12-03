@@ -237,7 +237,7 @@ export function renderInquirySection(workspace, model) {
   if (!inquiry) {
     body.append(create("p", { className: "muted", text: model.inquiries?.length ? "Wybierz zgłoszenie." : "Brak zapisanych zgłoszeń." }));
   } else {
-    body.append(
+    body.append(...[
       sourceSummary(inquiry),
       create("h3", { text: "Przed rozmową" }),
       callBrief(inquiry),
@@ -247,7 +247,7 @@ export function renderInquirySection(workspace, model) {
       conversionAction(inquiry, model.inquiryDecisions, model),
       create("h3", { text: "Historia decyzji" }),
       decisionHistory(model.inquiryDecisions)
-    );
+    ].filter(Boolean));
   }
 
   const inquiryPanel = panel(

@@ -17,7 +17,7 @@ export class TrainingExecutionController {
       const saved=await this.api.start(attempt.planId,attempt.unitId,attempt.id,attempt.sessionId);
       if(!saved?.id) throw Error("Brak potwierdzenia rozpoczęcia.");
       if(this.disposed)return;
-      this.execution=saved;this.startAttempt=null;this.draftPayload=null;
+      this.execution=saved;this.startAttempt=null;this.draftPayload=null;this.lastSavedStatus=null;
     } catch(error) { if(!this.disposed){this.accessDenied=[401,403].includes(Number(error.status));this.error=this.accessDenied?"Nie można potwierdzić dostępu.":"Nie potwierdzono rozpoczęcia. Ponów tę samą próbę.";if(Number(error.status)>=400 && Number(error.status)<500 && ![408,429].includes(Number(error.status)))this.startAttempt=null;} }
     finally { this.saving=false;this.emit(); }
   }
@@ -47,7 +47,7 @@ export class TrainingExecutionController {
       if(this.disposed)return;
       this.execution={...this.execution,revision:Number(receipt.revision),status:attempt.payload.status,
         latest_payload:structuredClone(attempt.payload),latest_checkpoint:receipt};
-      this.pending=null;this.draftPayload=null;
+      this.pending=null;this.draftPayload=null;this.lastSavedStatus=attempt.payload.status;
     } catch(error) {
       if(this.disposed)return;
       const status=Number(error.status || 0);

@@ -1,6 +1,8 @@
 import { collectAttentionSignals, signalIdentity, signalInstanceKey, signalTypeLabel, withoutReviewedSignals } from "./decision-support.js";
+import { collectTrainingSignals } from "./training-signals.js";
 export function collectWorkspaceSignals(workspace = {}) {
  const signals = [
+  ...collectTrainingSignals(workspace.trainingAttentionSources || []),
   ...(workspace.questionnaireAssignments || workspace.questionnaireOverview?.assignments || [])
    .filter(assignment=>assignment.status === "submitted" && assignment.submitted_at)
    .map(assignment=>{
