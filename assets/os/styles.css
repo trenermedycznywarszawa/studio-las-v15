@@ -520,6 +520,31 @@ summary { padding-block: 10px; }
 /* E1: existing trainer sections, readable source text and keyboard destinations. */
 .selected-client-name { margin: 0 0 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .active-client-context { display: none; }
+
+/* Guidance training candidate: quiet forms, explicit actuals, readable on phones. */
+.training-editor, .training-execution-form { display: grid; gap: 18px; min-width: 0; }
+.training-unit-editor, .training-item-editor, .training-set, .training-variants fieldset {
+  border: 1px solid var(--border, #d6ddd4); border-radius: 12px; padding: 16px;
+  display: grid; gap: 12px; min-width: 0; margin: 0;
+}
+.training-units-editor, .training-planned-sets, .training-sets, .training-history, .training-variants {
+  display: grid; gap: 16px; min-width: 0;
+}
+.training-field-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 8px; }
+.training-editor [hidden], .client-workspace [hidden] { display: none !important; }
+.training-set { grid-template-columns: repeat(auto-fit,minmax(135px,1fr)); align-items: end; }
+.training-set legend { font-weight: 600; }
+.training-item .field, .training-editor .field, .training-set .field { min-width: 0; }
+.training-item input, .training-editor input, .training-set input { max-width: 100%; }
+.training-set input[type="checkbox"], .training-field-choices input[type="checkbox"] { width: 22px; height: 22px; }
+.training-search-results { display: grid; gap: 8px; max-height: 340px; overflow-y: auto; }
+.training-question { border-top: 1px solid var(--border, #d6ddd4); padding-top: 12px; }
+.training-history .record { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .training-unit-editor, .training-item-editor, .training-set { padding: 10px; }
+  .training-set { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .training-editor button, .training-execution button { min-height: 44px; white-space: normal; }
+}
 .trainer-section-nav { display: flex; flex-wrap: wrap; gap: 8px; }
 .trainer-section-nav a {
   display: inline-flex; align-items: center; min-height: 44px;

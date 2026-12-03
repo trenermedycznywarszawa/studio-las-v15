@@ -17,6 +17,7 @@ import { TrainerMfaController } from "./trainer-mfa.js";
 import { savePwdWorkflow } from "./pwd.js";
 import { renderTrainerMfa } from "./ui/trainer-mfa.js";
 import { createRuntimeFeedback } from "./ui/runtime-feedback.js";
+import { mountTrainerTraining } from "./training-workspace.js";
 
 const root = document.getElementById("app");
 const state = {
@@ -344,6 +345,7 @@ function renderTrainerState() {
     loadTrainer,
     onError: handleRuntimeError
   });
+  mountTrainerTraining(root, state, withWrite, reloadWorkspace);
 }
 
 function handleRuntimeError(error) {

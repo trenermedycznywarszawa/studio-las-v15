@@ -1,0 +1,214 @@
+{
+  "scope": "Fictional local tests only; no signed Auth or remote T1 E2E",
+  "sql": {
+    "scope": "existing standalone LOCAL SQL lab; migration and fictional fixtures rolled back together; no cloud Auth or remote project",
+    "createdEnvironment": false,
+    "createdDatabase": false,
+    "reusedExistingCluster": true,
+    "tests": [
+      {
+        "path": "supabase/tests/guidance_training_t1.sql",
+        "sha256": "1eb86f9661f3cb0d19019801b52b27819d95fdc90b2205d8f6dc3318620e4da5",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/first_guidance_pwd_gate.sql",
+        "sha256": "c7d2febdea470ab3e2a455616fa9f6c8436ab3febcaf5aed91936c4c646f35af",
+        "schema": "E3 historical contract",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/20260831091634_atomic_pwd_workflow.sql",
+        "sha256": "f1c77015614e73079bea18b4d2b07fd69b1c095152d3fd609813322be8688ec4",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/20260904150825_decision_state_integrity_v1.sql",
+        "sha256": "95b0a0149f098316317d5e0bd5f9efe3c3114c1177451fc8d4e11d0970f78f00",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/paper_retirement_integrity.sql",
+        "sha256": "01712b3dd94ac3262680d930eb8545db27f6c71f9c872e0c6957a53080193733",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/post_audit_guidance_integrity.sql",
+        "sha256": "dfeed324d05697f37f22a081e10febd95adb40a9db0c35b0ab837ea2812b23bc",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/client_response_contract.sql",
+        "sha256": "55fe5a881e7eeba1c8d0b5fd5231e79607a14d54d9b36c62d6032d8e49ed192b",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/client_contact_requests.sql",
+        "sha256": "0ba275630b1fbf514c3e415764935172a8fd25a90ea2d9b6a58a7c21a044d3cb",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/trainer_signal_contact.sql",
+        "sha256": "472628b5c9f66f0d0f9cbb064f7007a879d5178cde9a43e1f901cc62396300f5",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      },
+      {
+        "path": "supabase/tests/021_trainer_totp_mfa_aal2.sql",
+        "sha256": "a223e52bc93182a482297c4bf485b9ac5d831364974584ed3531ae8b813fef56",
+        "schema": "T1",
+        "status": "PASS",
+        "exitCode": 0
+      }
+    ],
+    "migration": {
+      "path": "supabase/migrations/20261202194112_guidance_training_t1_candidate.sql",
+      "sha256": "4ccd50b69070b7a32461750e5b73b2f7946cb4c15c6030451fc8f69cfcbf291f"
+    },
+    "countertests": {
+      "TRAINING_FREEZE_TEST_A_PASS": "PASS",
+      "TRAINING_FREEZE_TEST_B_PASS": "PASS"
+    },
+    "legacyFixtures": [
+      {
+        "path": "supabase\\tests\\guidance_training_legacy_before.sql",
+        "sha256": "cac8ded1f18735e1914de04cb07d270104bdcd3234154d44570a683677def3b9"
+      },
+      {
+        "path": "supabase\\tests\\guidance_training_legacy_after.sql",
+        "sha256": "5ee77f8797b7f1724714d654387617211185215e45183e95357b9d098f5eb974"
+      }
+    ],
+    "catalogUnchanged": true,
+    "postRollbackFixturesZero": true,
+    "noCandidateTablesPersisted": true,
+    "ownServerStopped": true
+  },
+  "staticAndNode": [
+    {
+      "check": "verify_studio_las_os",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "verify_access_lifecycle",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "verify_trainer_mfa",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "verify_browser_e2e_infra",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_training_api",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_training_controller",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_training_previous",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_pwd_trainer_workflow",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_guidance_release_workflow",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_first_guidance_gate",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_trainer_unsaved_navigation",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_decision_state_integrity",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    },
+    {
+      "check": "test_session_brief",
+      "exitCode": 0,
+      "status": "PASS",
+      "tail": ""
+    }
+  ],
+  "libraryImport": {
+    "status": "PASS",
+    "draftCount": 200,
+    "queueCount": 30,
+    "postRollbackCatalogRows": 0
+  },
+  "browser": {
+    "status": "PASS",
+    "widths": [
+      390,
+      1440
+    ],
+    "playwright": "1.62.1",
+    "network": "fictional in-memory; external requests blocked",
+    "humanAcceptance": "NOT RUN"
+  },
+  "build": {
+    "status": "PASS",
+    "isolatedSourceCopy": true,
+    "activeQaPreviewUntouched": true
+  },
+  "packageIntegrity": {
+    "zipSha256": "4e218c5ca851fc403e439d0e819a16a314374aa140b4e023e6ec7b019fd21530",
+    "patchSha256": "910bca2dd523602132e0b29efa34dd47d08064a0e6c313c71f7682e82fec58df",
+    "matchedFilesBeforeEdits": 35,
+    "matchedFilesAfterEdits": 32,
+    "changedAfterReview": [
+      "scripts/test_training_sql_local.py",
+      "supabase/migrations/20261202194112_guidance_training_t1_candidate.sql",
+      "supabase/tests/guidance_training_t1.sql"
+    ]
+  }
+}

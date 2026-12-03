@@ -61,6 +61,21 @@ PRODUCTION_RUNTIME_FILES = [
     ROOT / "assets/os/ui/client.js",
 ]
 
+TRAINING_RUNTIME_FILES = [
+    ROOT / "assets/os/client-app-runtime.js",
+    ROOT / "assets/os/training-api.js",
+    ROOT / "assets/os/training-domain.js",
+    ROOT / "assets/os/training-controller.js",
+    ROOT / "assets/os/training-workspace.js",
+    ROOT / "assets/os/ui/training-fields.js",
+    ROOT / "assets/os/ui/training-editor.js",
+    ROOT / "assets/os/ui/training-execution.js",
+    ROOT / "assets/os/ui/training-library-review.js",
+    ROOT / "assets/os/ui/training-question.js",
+]
+JS_FILES += TRAINING_RUNTIME_FILES
+PRODUCTION_RUNTIME_FILES += TRAINING_RUNTIME_FILES
+
 FORBIDDEN_RUNTIME_TERMS = [
     "Write Preview",
     "VIP Clinical",
@@ -267,6 +282,15 @@ def check_modularity() -> None:
         "assets/os/ui/trainer-state.js": 220,
         "assets/os/ui/trainer.js": 300,
         "assets/os/ui/client.js": 180,
+        "assets/os/training-api.js": 140,
+        "assets/os/training-controller.js": 180,
+        "assets/os/training-domain.js": 220,
+        "assets/os/training-workspace.js": 240,
+        "assets/os/ui/training-fields.js": 220,
+        "assets/os/ui/training-editor.js": 300,
+        "assets/os/ui/training-execution.js": 240,
+        "assets/os/ui/training-library-review.js": 240,
+        "assets/os/ui/training-question.js": 100,
     }
     for relative, limit in limits.items():
         line_count = len(read(ROOT / relative).splitlines())
