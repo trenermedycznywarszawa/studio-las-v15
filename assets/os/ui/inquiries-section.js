@@ -1,3 +1,4 @@
+import { manualInquiryEditor, manualSourceVersions } from "./manual-inquiry.js";
 import {
   button,
   create,
@@ -40,11 +41,11 @@ function inquiryOption(inquiry) {
 
 function sourceSummary(inquiry) {
   const rows = [
-    ["Telefon", inquiry.submitted_phone],
+    ["Telefon", inquiry.submitted_phone || "Nie podano"],
     ["Adres poczty elektronicznej", inquiry.submitted_email || "Nie podano"],
-    ["Kontakt", inquiry.preferred_contact_window],
-    ["Kierunek", inquiry.broad_goal],
-    ["Własne zdanie", inquiry.person_words || "Nie podano"],
+    ["Kontakt", inquiry.preferred_contact_window || "Nie ustalono"],
+    [inquiry.source_channel === "trainer_manual" ? "Słowa osoby zapisane przez trenera" : "Kierunek", inquiry.broad_goal],
+    ...(inquiry.source_channel === "trainer_manual" ? [] : [["Własne zdanie", inquiry.person_words || "Nie podano"]]),
     ["Status kontaktu", CONTACT_STATUS_LABELS[inquiry.contact_status] || inquiry.contact_status],
     ["Status zgłoszenia", INQUIRY_STATUS_LABELS[inquiry.inquiry_status] || inquiry.inquiry_status],
     ["Następny krok", formatNextAction(inquiry)]
@@ -201,9 +202,13 @@ function decisionHistory(decisions) {
 
 function conversionAction(inquiry, decisions, model) {
   const active = (decisions || []).find(item => item.decision_status === "active");
+  if (active?.decision === "PWD" && inquiry.inquiry_status === "open" &&
+      (active.evidence_source_version !== inquiry.source_version || active.evidence_form_version !== inquiry.form_version))
+    return create("p", {text:"Źródło zmieniło się od decyzji. Potwierdź aktualną decyzję po rozmowie."});
   if (!active || active.decision !== "PWD" || inquiry.inquiry_status !== "open" || inquiry.contact_status !== "completed") {
     return null;
   }
+  if (active.next_action_type !== "arrange_pwd") return null;
   return create("div", { className: "form-actions" }, [
     button("Utwórz klienta do pierwszej wizyty diagnostycznej", {
       className: "button primary",
@@ -234,11 +239,14 @@ export function renderInquirySection(workspace, model) {
   ]);
 
   const inquiry = (model.inquiries || []).find(item => item.id === model.activeInquiryId);
+  body.prepend(manualInquiryEditor(model, inquiry));
+  select.disabled = Boolean(model.manual?.draft);
   if (!inquiry) {
     body.append(create("p", { className: "muted", text: model.inquiries?.length ? "Wybierz zgłoszenie." : "Brak zapisanych zgłoszeń." }));
   } else {
     body.append(...[
       sourceSummary(inquiry),
+      manualSourceVersions(model.history),
       create("h3", { text: "Przed rozmową" }),
       callBrief(inquiry),
       contactActions(inquiry, model),
