@@ -22,6 +22,16 @@ export function clear(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
+export function trackFormEdits(form) {
+  const edit = {baseline:editSnapshot(form), status:"idle"};
+  formEdits.set(form, edit);
+  return {
+    status: value => { edit.status = value; },
+    dirty: () => { edit.baseline = null; },
+    saved: () => { edit.baseline = editSnapshot(form); edit.status = "idle"; }
+  };
+}
+
 export function create(tag, options = {}, children = []) {
   const node = document.createElement(tag);
   Object.entries(options).forEach(([key, value]) => {

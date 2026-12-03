@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-03T08:04:43.818Z",
+  "phase": "before",
+  "sites": [
+    {
+      "id": "f2f37953-e1f4-41a9-b36e-8fb8047ea0a0",
+      "name": "studio-las-v18-preview",
+      "repo": null,
+      "repoUrl": null,
+      "productionBranch": null,
+      "allowedBranches": null,
+      "buildSettingsKeys": [],
+      "publishedDeploy": "6b0214cdfe18eeb99089e367"
+    },
+    {
+      "id": "27a237ac-c19a-445f-b6c1-a037c89cb104",
+      "name": "studio-las-pr105-staging",
+      "repo": null,
+      "repoUrl": null,
+      "productionBranch": null,
+      "allowedBranches": null,
+      "buildSettingsKeys": [],
+      "publishedDeploy": null
+    },
+    {
+      "id": "be1d8997-0857-48ab-b3a1-d9f681e2678a",
+      "name": "studio-las-os",
+      "repo": null,
+      "repoUrl": null,
+      "productionBranch": null,
+      "allowedBranches": null,
+      "buildSettingsKeys": [],
+      "publishedDeploy": "6b0c85fe0475aaff547decf5"
+    },
+    {
+      "id": "1ad859f1-69f9-4f77-922b-259a99999751",
+      "name": "studiolas",
+      "repo": "trenermedycznywarszawa/StudioLas",
+      "repoUrl": "https://github.com/trenermedycznywarszawa/StudioLas",
+      "productionBranch": "main",
+      "allowedBranches": [
+        "main"
+      ],
+      "buildSettingsKeys": [
+        "cmd",
+        "dir",
+        "build_filter",
+        "created_at",
+        "updated_at",
+        "private_logs",
+        "allowed_branches",
+        "functions_dir",
+        "installation_id",
+        "installation_coding_id",
+        "skip_prs",
+        "untrusted_flow",
+        "base_rel_dir",
+        "stop_builds",
+        "public_repo",
+        "skip_automatic_builds",
+        "configuration_file_path",
+        "package_path",
+        "webhook_secret_set",
+        "provider",
+        "env",
+        "repo_type",
+        "repo_url",
+        "repo_branch",
+        "repo_path",
+        "repo_owner_type",
+        "repo_visual_editor_template",
+        "repo_template_required_extensions",
+        "repo_template_usage_url",
+        "repo_template_created_from_git_host",
+        "repo_template_created_from_slug",
+        "base",
+        "deploy_key_id"
+      ],
+      "publishedDeploy": "69e08d8d34a02f0008629667"
+    }
+  ],
+  "pages": {
+    "buildType": "legacy",
+    "source": {
+      "branch": "main",
+      "path": "/"
+    }
+  },
+  "webhookCount": 0,
+  "remoteHead": "4f440294c1418dd068725f9cee37ee2a3c793f1f",
+  "mainHead": "5c2dd6e8f13c155f414e751fd7e66ccc793f57a7"
+}

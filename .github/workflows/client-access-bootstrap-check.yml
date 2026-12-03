@@ -10,6 +10,7 @@ on:
       - "scripts/test_client_access_bootstrap.mjs"
       - "scripts/e2e_client_access_login.mjs"
       - "scripts/e2e_guidance_context_local.mjs"
+      - "scripts/e2e_training_context_local.mjs"
       - "scripts/test_guidance_context_runner.mjs"
       - "scripts/qa_http_boundary_runner.mjs"
       - "scripts/test_qa_http_boundary_sessions.mjs"
@@ -23,6 +24,7 @@ on:
       - "scripts/e2e_qa_onboarding_prepare.mjs"
       - "scripts/e2e_qa_owner_process.mjs"
       - "scripts/fixtures/guidance-context*"
+      - "scripts/fixtures/training-context*"
       - "assets/os/**"
       - ".github/workflows/client-access-bootstrap-check.yml"
 
@@ -74,10 +76,16 @@ jobs:
         env:
           STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/guidance-controls
         run: node scripts/test_guidance_context_runner.mjs
+      - name: Training T1 fictional browser regression
+        env:
+          STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/training-t1
+        run: node scripts/e2e_training_context_local.mjs
       - name: Keep fictional Guidance screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: guidance-context-${{ github.sha }}
-          path: output/playwright/guidance-*/
+          path: |
+            output/playwright/guidance-*/
+            output/playwright/training-t1/
           if-no-files-found: warn

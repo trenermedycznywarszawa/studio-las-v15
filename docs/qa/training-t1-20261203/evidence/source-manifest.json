@@ -1,0 +1,312 @@
+{
+  "scope": "T1 frozen source candidate; containing commit identifies candidate; manifest excludes its own hash",
+  "baseSha": "4f440294c1418dd068725f9cee37ee2a3c793f1f",
+  "branch": "codex/training-t1-20261202",
+  "originalPackageSha256": "4e218c5ca851fc403e439d0e819a16a314374aa140b4e023e6ec7b019fd21530",
+  "files": [
+    {
+      "path": ".github/workflows/client-access-bootstrap-check.yml",
+      "sha256Raw": "18df3af9285e485e964022fc45196a0658e14099abd84021476ba721c318fcc7",
+      "sha256Lf": "7a1e40657a67ce672135621e274e93e8e145fa490d8f2a5f41fdeb7475a24257",
+      "gitBlob": "54e43b4f9c1df97494b77357dcfc93c79c404be3",
+      "bytes": 3730
+    },
+    {
+      "path": ".github/workflows/studio-las-os-security-checks.yml",
+      "sha256Raw": "04084a6d07743bc297226bcad611d20716ea983211b8686458db859d1efaa042",
+      "sha256Lf": "05773c6dab56a30826e0efef0558f6890372dfc94f2d580df382e43a5147d247",
+      "gitBlob": "70644b989a57070671e64b94783389ca581b39c6",
+      "bytes": 10604
+    },
+    {
+      "path": "assets/os/app.js",
+      "sha256Raw": "5f9a9dd41d35b633026c8bbc77b2a5026b7bc3d05c74dc9dbdaf1f4ae1e7c782",
+      "sha256Lf": "ce1dbbcf781499b0b1fa7f2f20ea5f61f1f6e787120cba1b20118fb8c6acdace",
+      "gitBlob": "87f1011c96e9e8e1022d2de0f489e172eeb12bf7",
+      "bytes": 16974
+    },
+    {
+      "path": "assets/os/client-app-runtime.js",
+      "sha256Raw": "3bf8f273f7c5e1ac3b7c30a9664c0abdc0bfe3b3ad8b6560798fdd648844e708",
+      "sha256Lf": "d5502ee36783389752a3048d51d37be66ec1f742b09b3799f52b8587d4e2cb88",
+      "gitBlob": "2a7ecb46382224073da284ef5022d95810a3e31c",
+      "bytes": 1529
+    },
+    {
+      "path": "assets/os/styles.css",
+      "sha256Raw": "32c155ba8764ab31beb4e129db6fa1a1febb036124ffc84bc0f6bd8a2859068b",
+      "sha256Lf": "640603d653f25a6bb0789ffdb9ab946a74edf5ca8b8b57a907edc624bcc6a44f",
+      "gitBlob": "77d94829ae786c262349009532c57f455d01fca3",
+      "bytes": 18469
+    },
+    {
+      "path": "assets/os/training-api.js",
+      "sha256Raw": "63482cc190c4fd7055b17cfdf0da884e46d8d74e67b57b9ba0000b97470f4fbe",
+      "sha256Lf": "d145f04400056617ae6a4169a8ee68dad06cab58ad9627221488704a86fa2cc7",
+      "gitBlob": "cdf1fe3928845989f28e7b89c409b4b17228f52c",
+      "bytes": 5149
+    },
+    {
+      "path": "assets/os/training-controller.js",
+      "sha256Raw": "901c32fb4a650da1c9d80f61c7555cf9029d473615e0914c6ab8da9203507783",
+      "sha256Lf": "901c32fb4a650da1c9d80f61c7555cf9029d473615e0914c6ab8da9203507783",
+      "gitBlob": "104fafd8ff987d2919cfc3db7f48fce1ba048142",
+      "bytes": 4006
+    },
+    {
+      "path": "assets/os/training-domain.js",
+      "sha256Raw": "b2e83a0c86d531162ac6e4e92c4068f3b133aae5880ae6a293699df89af59302",
+      "sha256Lf": "2e06b6a1ad2ecc20dc1743aaa58018e48cb95e39f339fd568be0eeeb70a538e3",
+      "gitBlob": "976fc171956db1a37117b96c7bffbe41f67aa696",
+      "bytes": 8804
+    },
+    {
+      "path": "assets/os/training-workspace.js",
+      "sha256Raw": "d5dac3b26717aea825145261bbde2057465da258bf441cce6bd2a7197355dc88",
+      "sha256Lf": "d5dac3b26717aea825145261bbde2057465da258bf441cce6bd2a7197355dc88",
+      "gitBlob": "3c26fb5613526eea9dac20698fd9f13edfd8afc4",
+      "bytes": 12844
+    },
+    {
+      "path": "assets/os/ui/common.js",
+      "sha256Raw": "dacc319ea20d4623a53fbadc7323b9d8ccfa27976bc2750f352af9a40bf84f42",
+      "sha256Lf": "6d2bd28fb5b2503d04cc4fc75edba8625ddb731c07d8759f3e57c2e0caab7881",
+      "gitBlob": "b0a00b94e4de4d89766d51943051a0d341b82499",
+      "bytes": 9176
+    },
+    {
+      "path": "assets/os/ui/training-editor.js",
+      "sha256Raw": "8b8a5351a0dc86599783e0f58dad5d9db33aae1bddf9c46259529af5219e6f64",
+      "sha256Lf": "8b8a5351a0dc86599783e0f58dad5d9db33aae1bddf9c46259529af5219e6f64",
+      "gitBlob": "2432a0167e01cbc68c7e6f3331b1e6925bf4ed2a",
+      "bytes": 16945
+    },
+    {
+      "path": "assets/os/ui/training-execution.js",
+      "sha256Raw": "d945447c6293035c49de2e100d7c8cac2e1a88c968d9698ea063b0107d57c3bc",
+      "sha256Lf": "df10044d5dec9ac2caa188b290ebfd5620352bad237cf0b60c3d437a7f2bb275",
+      "gitBlob": "3d1a93ba6cb1f0e22b9854da010308a596ae104a",
+      "bytes": 13929
+    },
+    {
+      "path": "assets/os/ui/training-fields.js",
+      "sha256Raw": "6fda4bd046faf58f89f92d858c3b6bcfc689ffb4939aa3a13acdb0a071371509",
+      "sha256Lf": "8b0a7cc61d16cca13a33adf99ddb0ffc0d284396ec636b57b4c6b9b8d1994cfb",
+      "gitBlob": "1dbbf7a46c06d92a68b1c600953b290e186fd792",
+      "bytes": 3557
+    },
+    {
+      "path": "assets/os/ui/training-library-review.js",
+      "sha256Raw": "72a8a913c381d95041f49d8f71ce5f11c3d3867cabdb155758a982565b7df746",
+      "sha256Lf": "72a8a913c381d95041f49d8f71ce5f11c3d3867cabdb155758a982565b7df746",
+      "gitBlob": "07a0c68daf325c4af24672703177759b6051ea59",
+      "bytes": 9679
+    },
+    {
+      "path": "assets/os/ui/training-question.js",
+      "sha256Raw": "9876507b1cb23420434cf8c93f961812340162e93f78101be91abc596942ed16",
+      "sha256Lf": "9876507b1cb23420434cf8c93f961812340162e93f78101be91abc596942ed16",
+      "gitBlob": "12720d3cf0190cbce5f842af027906f87be1087c",
+      "bytes": 1269
+    },
+    {
+      "path": "docs/proposals/training-t1-20261202/IMPLEMENTATION-AND-VERIFICATION.md",
+      "sha256Raw": "34074ca6ebd47c8e04c115d5568c7d28f27d7fddcfc3f53d7bbcd18c0cd21434",
+      "sha256Lf": "34074ca6ebd47c8e04c115d5568c7d28f27d7fddcfc3f53d7bbcd18c0cd21434",
+      "gitBlob": "7428b02835e80d42a1127e713274e5a2b81fd79e",
+      "bytes": 5450
+    },
+    {
+      "path": "docs/proposals/training-t1-20261202/README.md",
+      "sha256Raw": "9ceb2832a910af1a3e36ab8bc5255f2f9d36656a1ee529bb721fdb9c5869c132",
+      "sha256Lf": "845b8d7005e1039b6ec5844c8eea23e58af332c2596bd766d7f77d306b527f52",
+      "gitBlob": "75c773417d219d62a3e3d019bd11c3dc7238242b",
+      "bytes": 3776
+    },
+    {
+      "path": "docs/proposals/training-t1-20261202/T1-PRIVACY-LIFECYCLE-ADDENDUM.md",
+      "sha256Raw": "7da74d2231fea468f74756f70ff2a3445f9f07df868837ca32547e1b112c4139",
+      "sha256Lf": "7da74d2231fea468f74756f70ff2a3445f9f07df868837ca32547e1b112c4139",
+      "gitBlob": "97011c8d6e8888485d15be7bf40c004ecf3aacfd",
+      "bytes": 4317
+    },
+    {
+      "path": "docs/proposals/training-t1-20261202/T1-contracts-DRAFT.patch",
+      "sha256Raw": "d168905c9c089d6764978783f0e84fefe3cfbb9feeeedb48b569e327ff1ffdd0",
+      "sha256Lf": "701db1c97c2baa4063dcdb3959d3023f787a995596c6b3af9420e89007268ea0",
+      "gitBlob": "3ea2cc27b1b741485089501d6842dc2107a23f77",
+      "bytes": 17839
+    },
+    {
+      "path": "docs/proposals/training-t1-20261202/source-manifest.json",
+      "sha256Raw": "66ef10b9068cd4eadb80929d4c7dedd1165a85913c229130f94087d25a13551c",
+      "sha256Lf": "d3ed89e9f14f8e78154a9cc2b4acbc4d04b58d4352b005fa24f6de05aa85df67",
+      "gitBlob": "9c2c87688244906b2ee8f9e5acff5c3a890b6722",
+      "bytes": 1674
+    },
+    {
+      "path": "docs/qa/training-t1-20261203/FREEZE-READINESS.md",
+      "sha256Raw": "5b067f9420fc6e760e2e1756d2b5d3f61d992dccaa14ce8595a665ebc1f2f5da",
+      "sha256Lf": "adaada1886a07a5de3b903b7a177b24844a82c1362a99faca79d50ca2018ac01",
+      "gitBlob": "668d19b1094f9a6d373a13d6abc181e7a0c9713c",
+      "bytes": 5572
+    },
+    {
+      "path": "docs/qa/training-t1-20261203/QA-INTEGRATION-PLAN.md",
+      "sha256Raw": "05f981c548a05ac1d64efec81d15276ebda3e0508ff222b8995296cc9991f2c6",
+      "sha256Lf": "37162a1ab37b6d17c770e972a076b470cd97491f0d2154bba61cfc87ac7359f9",
+      "gitBlob": "d7e66e08df3116b42ba32b68afe01f56266aef3c",
+      "bytes": 8702
+    },
+    {
+      "path": "docs/qa/training-t1-20261203/evidence/deployment-preflight.json",
+      "sha256Raw": "12363d1f06a88c19352c633a4172d12a82198c48150da8a70c1773086c6c6f23",
+      "sha256Lf": "12363d1f06a88c19352c633a4172d12a82198c48150da8a70c1773086c6c6f23",
+      "gitBlob": "6d7dc4c6f69a7b3c27b73e1c0a609ba59ebee5cf",
+      "bytes": 2444
+    },
+    {
+      "path": "docs/qa/training-t1-20261203/evidence/local-verification.json",
+      "sha256Raw": "c6edb09dfe819323851623ef7956388170a6392c5d8aec711436e5efed381b09",
+      "sha256Lf": "e9f20ce643d4742cd988e205646ca43a9c9024e0d266ddec31c52fdd4238defd",
+      "gitBlob": "df345417b8e89b54d31729ab4cac0edd4a17957c",
+      "bytes": 6271
+    },
+    {
+      "path": "docs/qa/training-t1-20261203/evidence/qa-readonly.json",
+      "sha256Raw": "ec48e9e5310b1f5fad59691d8036dbe6a848045fd755c66fdab997437afcc95f",
+      "sha256Lf": "2fe36e4bc4da9de80aed699617830a9db3f08532fd66abaee69f4ff67fbf6c77",
+      "gitBlob": "b861f6a7baf2cdd492617e2cab41654e1766759f",
+      "bytes": 2548
+    },
+    {
+      "path": "docs/qa/training-t1-20261203/evidence/schema-comparison.json",
+      "sha256Raw": "12ecb7e7232776c4ef68854d845fb8654d71ba6bbfa88f812734a31e8aeb0717",
+      "sha256Lf": "86c5b7e8161b20ce9d1f2e5aac2385b3c5700ce1c634ce65fa97e8fbe2196010",
+      "gitBlob": "a9d6ac94dc380f8909a893394f639b02b86bfea6",
+      "bytes": 183
+    },
+    {
+      "path": "scripts/e2e_training_context_local.mjs",
+      "sha256Raw": "b20ba9adcefd928385bdc4952f7546e2133733cbd96a0ef079a96963729d6717",
+      "sha256Lf": "b20ba9adcefd928385bdc4952f7546e2133733cbd96a0ef079a96963729d6717",
+      "gitBlob": "33d4f1a403608a6534eb82c40d9c5cee83af7bc5",
+      "bytes": 6246
+    },
+    {
+      "path": "scripts/fixtures/training-context.browser.js",
+      "sha256Raw": "ea773c062b2282f559aa00ffe3c681dffa53328667f775e5a28ceb2a73642595",
+      "sha256Lf": "ea773c062b2282f559aa00ffe3c681dffa53328667f775e5a28ceb2a73642595",
+      "gitBlob": "a4b147bd7a4531a4becf87d3d47c5c6763d37f57",
+      "bytes": 27329
+    },
+    {
+      "path": "scripts/fixtures/training-context.html",
+      "sha256Raw": "34a8ec98d735aa39da4f93839323bab84c2a225164678611fb1c8ff82d421817",
+      "sha256Lf": "34a8ec98d735aa39da4f93839323bab84c2a225164678611fb1c8ff82d421817",
+      "gitBlob": "3911bc6bb8a6365630226548ab36b18e2d6f38a3",
+      "bytes": 356
+    },
+    {
+      "path": "scripts/fixtures/training-context.js",
+      "sha256Raw": "01b4692c5e6df09bb25d3b30cedbfbb6ff89a776f6eeefa2cc25b077442088f7",
+      "sha256Lf": "01b4692c5e6df09bb25d3b30cedbfbb6ff89a776f6eeefa2cc25b077442088f7",
+      "gitBlob": "3a0984cfe80b2625828c43dad8d566ee6ef48494",
+      "bytes": 25117
+    },
+    {
+      "path": "scripts/map_exercise_library_draft.mjs",
+      "sha256Raw": "8498ae061ab2340c4c1a18d1d6e01ea4d73c0573256d6edf6b67bf03ff9b6361",
+      "sha256Lf": "8498ae061ab2340c4c1a18d1d6e01ea4d73c0573256d6edf6b67bf03ff9b6361",
+      "gitBlob": "970a9594ce677c8ed009017fd4c865fad64b13e0",
+      "bytes": 7062
+    },
+    {
+      "path": "scripts/prepare_training_contract_proposal.py",
+      "sha256Raw": "a7cc314f17e8620ced018ac709231446149109bf535f383574d03766971003f5",
+      "sha256Lf": "a7cc314f17e8620ced018ac709231446149109bf535f383574d03766971003f5",
+      "gitBlob": "a5127f5503ebf238bee0cf399b9c07d24c3f9d00",
+      "bytes": 16060
+    },
+    {
+      "path": "scripts/test_exercise_library_import_local.py",
+      "sha256Raw": "10524618ae710f1bf37dd56cd2f3b4fa9f3fcb33b4fe767c8fc1cd58f3e74315",
+      "sha256Lf": "10524618ae710f1bf37dd56cd2f3b4fa9f3fcb33b4fe767c8fc1cd58f3e74315",
+      "gitBlob": "0d025ddc459fae6a9b89b02ffd874ee6571ccb1b",
+      "bytes": 24754
+    },
+    {
+      "path": "scripts/test_trainer_unsaved_navigation.mjs",
+      "sha256Raw": "8918862f3dbcd7c35dfc0a3a21b0d8abc17b6439dbf7ceeb01d89ee698e01f75",
+      "sha256Lf": "25785c7e1832c3aff1d9603cb403faaa58635e018aca14db85d61b56fdc88a31",
+      "gitBlob": "986c9f328337407c46bcd123bcff115b584735c3",
+      "bytes": 11900
+    },
+    {
+      "path": "scripts/test_training_api.mjs",
+      "sha256Raw": "5deb728d7c4e2b8b61c963371519a13e4793c314f8d02c90db800a5221779fec",
+      "sha256Lf": "5deb728d7c4e2b8b61c963371519a13e4793c314f8d02c90db800a5221779fec",
+      "gitBlob": "a68a2eb8bda12ea650b8cb5594e6e24b62de3821",
+      "bytes": 5535
+    },
+    {
+      "path": "scripts/test_training_controller.mjs",
+      "sha256Raw": "c8cbaeca6dfee8c641cd4bfeb64a195a6a5c6c2fef1f7e922a7fb19d8da235dd",
+      "sha256Lf": "c8cbaeca6dfee8c641cd4bfeb64a195a6a5c6c2fef1f7e922a7fb19d8da235dd",
+      "gitBlob": "abdc0d3d24cdacf0b53e4a1d63d0464ba9fbdfa9",
+      "bytes": 4474
+    },
+    {
+      "path": "scripts/test_training_previous.mjs",
+      "sha256Raw": "c5c75f6ff891725adc42404d6b229854fb432bc90577ff2a243fad5b406032bd",
+      "sha256Lf": "c5c75f6ff891725adc42404d6b229854fb432bc90577ff2a243fad5b406032bd",
+      "gitBlob": "2a379466284b472e75690562947e97db4df086a5",
+      "bytes": 4350
+    },
+    {
+      "path": "scripts/test_training_sql_local.py",
+      "sha256Raw": "bd96faea582d690c5df250c45e8470bece2f4e475921acae23240038f012e773",
+      "sha256Lf": "c81a35f8bde7e87bdfe8070f821243e296c1b67f48ffde3057225e14b6f4a7fd",
+      "gitBlob": "d2e4285bed6e9a194a1b1208791f53bbdbdcdcef",
+      "bytes": 7864
+    },
+    {
+      "path": "scripts/verify_studio_las_os.py",
+      "sha256Raw": "6ea4b091736903b30cf74ca4bc142d2b440f8fa7fd1023b32f431556a755ad1e",
+      "sha256Lf": "ee9b826ad733ee1479637a0d42111f291e6720872a3e914c7c2686f926a3982b",
+      "gitBlob": "e3a3d0066fcac344522fcb74db5c1014f47cf888",
+      "bytes": 17277
+    },
+    {
+      "path": "supabase/migrations/20261202194112_guidance_training_t1_candidate.sql",
+      "sha256Raw": "4ccd50b69070b7a32461750e5b73b2f7946cb4c15c6030451fc8f69cfcbf291f",
+      "sha256Lf": "1139f9387f8caf911257e93d90a35a46be8710e4d39abeb4e00af5f7380a5d3d",
+      "gitBlob": "f2fd230ecbb0a3b0d0ebd365c4b24f39c5ac4b13",
+      "bytes": 109493
+    },
+    {
+      "path": "supabase/tests/guidance_training_legacy_after.sql",
+      "sha256Raw": "5ee77f8797b7f1724714d654387617211185215e45183e95357b9d098f5eb974",
+      "sha256Lf": "249c4eaeeb3ef8e86ceadc9bbf80e4f5dbaf296884b6e66766470522b3546efa",
+      "gitBlob": "78f4c82242842f41d1e6766f9b2829f85a567c4b",
+      "bytes": 5108
+    },
+    {
+      "path": "supabase/tests/guidance_training_legacy_before.sql",
+      "sha256Raw": "cac8ded1f18735e1914de04cb07d270104bdcd3234154d44570a683677def3b9",
+      "sha256Lf": "bbb4ff04b100f5dd75607c6d7f401f0c850a28f31a26638b28c0574ae755cdd2",
+      "gitBlob": "eb9426f21294c40ed9f6e264e34255d555960e1a",
+      "bytes": 3615
+    },
+    {
+      "path": "supabase/tests/guidance_training_t1.sql",
+      "sha256Raw": "1eb86f9661f3cb0d19019801b52b27819d95fdc90b2205d8f6dc3318620e4da5",
+      "sha256Lf": "5f27fe5dfe330003a64c9c61bca17305c32f08381cbc78b97973eabfca10d356",
+      "gitBlob": "aa16f5acf189e2e13d04e7bfa84e0aa2130763cc",
+      "bytes": 45114
+    }
+  ],
+  "fileCountExcludingManifest": 43,
+  "secretPatternScan": "PASS (candidate allowlist only; no secrets or real client records found during content review)",
+  "sourceReview": "35/35 matched accepted package before edits; minimal SQL correction plus adversarial/compatibility tests and readiness evidence"
+}

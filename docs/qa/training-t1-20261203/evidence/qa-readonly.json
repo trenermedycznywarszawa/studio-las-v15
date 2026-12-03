@@ -1,0 +1,86 @@
+{
+  "checkedAt": "2026-12-03T08:13:00Z",
+  "access": "READ ONLY; no migrations, imports, auth changes or data mutations",
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "name": "studio-las-acceptance-20261201-r2",
+  "status": "ACTIVE_HEALTHY",
+  "postgres": "17.12.0.002",
+  "migrationHistory": [
+    {
+      "version": "20261201102752",
+      "name": "qa_repo_001_initial_schema"
+    },
+    {
+      "version": "20261201102814",
+      "name": "qa_repo_002_rls_policies"
+    },
+    {
+      "version": "20261201102908",
+      "name": "qa_repo_003_client_safe_views"
+    },
+    {
+      "version": "20261201102914",
+      "name": "qa_repo_004_body_measurements_kg_constraints"
+    },
+    {
+      "version": "20261201102935",
+      "name": "qa_repo_005_clients_trainer_write_rls"
+    },
+    {
+      "version": "20261201103009",
+      "name": "qa_repo_006_clients_insert_rls_helper"
+    },
+    {
+      "version": "20261201103023",
+      "name": "qa_repo_007_clients_insert_rls_claim_helper"
+    },
+    {
+      "version": "20261201103031",
+      "name": "qa_repo_008_clients_insert_rls_policy_minimal"
+    },
+    {
+      "version": "20261201103105",
+      "name": "qa_repo_009_clients_select_rls_owner_helper"
+    },
+    {
+      "version": "20261201103112",
+      "name": "qa_repo_010_clients_update_rls_owner_helper"
+    },
+    {
+      "version": "20261201103120",
+      "name": "qa_repo_011_paper_first_client_checkins"
+    },
+    {
+      "version": "20261201103249",
+      "name": "qa_repo_012_through_01b"
+    }
+  ],
+  "schemaComparison": {
+    "columnsMd5": "be995a8290d31583096b5cf453fd015a",
+    "policiesMd5": "4bf2ee50b893db27c1527572f1e9266d",
+    "policyCount": 109,
+    "publicRlsTables": 34,
+    "appFunctions": 79,
+    "normalizedFunctionDifferences": [],
+    "scope": "public/private columns and app function definitions; public/storage policies; extension functions excluded; CR removed before hashing; no assertion of Auth engine parity"
+  },
+  "t1Tables": 0,
+  "t1QualificationColumns": 0,
+  "fictionalAccounts": {
+    "attention.trainer@example.test": {
+      "confirmed": true,
+      "verifiedMfaFactors": 1
+    },
+    "qa.client@example.test": {
+      "confirmed": true,
+      "verifiedMfaFactors": 0
+    },
+    "qa.foreign@example.test": {
+      "confirmed": true,
+      "verifiedMfaFactors": 0
+    }
+  },
+  "v33Active": false,
+  "credentials": "Existing CurrentUser DPAPI outside Git; no secret values read into artifacts",
+  "realT1E2E": "NOT RUN"
+}

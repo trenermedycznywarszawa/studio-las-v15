@@ -1,0 +1,38 @@
+[
+  {
+    "source": "docs/product/06_HOME_GUIDANCE_SYSTEM.md",
+    "owner": "existing scoped owner; Damian acceptance required",
+    "sha256": "278533a1dbbd8d62ea89566107df079b4cff5a7e5c301c7c9bffa36a3835e39f",
+    "status": "DRAFT NOT APPLIED"
+  },
+  {
+    "source": "docs/product/10_TWELVE_WEEK_GUIDANCE_AND_ADAPTATION_LOOP.md",
+    "owner": "existing scoped owner; Damian acceptance required",
+    "sha256": "2c67a96d5709a83ee8248e0e329825e066f8425a34c3b2d8767699096df0d671",
+    "status": "DRAFT NOT APPLIED"
+  },
+  {
+    "source": "docs/architecture/18_STAGE_5_TWELVE_WEEK_GUIDANCE_AND_ADAPTATION_LOOP_CONTRACT.md",
+    "owner": "existing scoped owner; Damian acceptance required",
+    "sha256": "c1b481425c92fcf04aec1b522116f167b258e02937818f995dad4dc54a92e60c",
+    "status": "DRAFT NOT APPLIED"
+  },
+  {
+    "source": "docs/architecture/10_INFORMATION_PROVENANCE_AND_APPROVAL_CONTRACT.md",
+    "owner": "existing scoped owner; Damian acceptance required",
+    "sha256": "b3a2de6df591cb47c5d828e679ca6c46238b97e4eaef5032f707072fb9fd2882",
+    "status": "DRAFT NOT APPLIED"
+  },
+  {
+    "source": "docs/architecture/13_DATA_LIFECYCLE_ACCESS_AUDIT_AND_DELETION_CONTRACT.md",
+    "owner": "existing scoped owner; Damian acceptance required",
+    "sha256": "3f83449cf13a09bf0847db95000e5034e4186a965a4e540288f50119cf8c1894",
+    "status": "DRAFT NOT APPLIED"
+  },
+  {
+    "source": "docs/prd/005_TWELVE_WEEK_GUIDANCE_AND_ADAPTATION_LOOP_V1.md",
+    "owner": "existing scoped owner; Damian acceptance required",
+    "sha256": "dee7db9bb2c836c7e08c87fa8e68c920f0ff5bad2c3599ae95d3d4903dc5566d",
+    "status": "DRAFT NOT APPLIED"
+  }
+]

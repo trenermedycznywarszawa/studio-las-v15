@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { clear, confirmFormNavigation, field, renderLogin, submitForm } from "../assets/os/ui/common.js";
+import { clear, confirmFormNavigation, field, renderLogin, submitForm, trackFormEdits } from "../assets/os/ui/common.js";
 import { renderTrainer } from "../assets/os/ui/trainer.js";
 
 // Exercise the real form lifecycle and renderer callbacks with an ephemeral DOM.
@@ -67,6 +67,16 @@ function setup() {
   return {root, calls, model, ...note};
 }
 const button = (root, text) => root.querySelectorAll("button").find(node => node.textContent === text);
+
+// Rehydrating a rejected training checkpoint creates a new DOM baseline, but the
+// retained values are still unsaved. A definite conflict is not an uncertain send.
+const restoredRoot = new Element("div"), restored = noteForm(restoredRoot);
+const restoredGuard = trackFormEdits(restored.form);restoredGuard.dirty();
+answer = false;assert.equal(confirmFormNavigation(restoredRoot), false);
+assert.match(confirmations.at(-1), /niezapisane/);assert.doesNotMatch(confirmations.at(-1), /Nie potwierdzono/);
+answer = true;assert.equal(confirmFormNavigation(restoredRoot), true);
+restoredGuard.saved();answer = false;assert.equal(confirmFormNavigation(restoredRoot), true);
+confirmations.length = 0;
 
 // Initial values and a genuine undo do not create a false warning.
 const initial = setup();

@@ -1,0 +1,6 @@
+{
+  "normalization": "CR removed from pg_get_functiondef before MD5; extension functions excluded",
+  "localFunctionCount": 79,
+  "remoteFunctionCount": 79,
+  "differences": []
+}
