@@ -5,7 +5,7 @@ import {loadTrainerAttention} from '../assets/os/trainer-attention-runtime.js';
 const owner={id:'11111111-1111-4111-8111-111111111111',role:'trainer'},shared={id:'22222222-2222-4222-8222-222222222222',role:'trainer'},clientProfile={id:'33333333-3333-4333-8333-333333333333',role:'client'};
 const client={id:'synthetic-client',name:'Synthetic',status:'active',owner_trainer_id:owner.id,stage:1,next_session_date:null,next_review_date:null};
 const assignment={id:'assignment',client_id:client.id,status:'submitted',submitted_at:'2026-10-25T10:00:00Z'};
-const snapshot={clients:[client],sessions:[],trainingLoad:[],preSessionChecks:[],guidanceEvents:[],signalReviews:[],questionnaireAssignments:[assignment]};
+const snapshot={clients:[client],sessions:[],trainingLoad:[],preSessionChecks:[],guidanceEvents:[],signalReviews:[],trainingAttentionSources:[],questionnaireAssignments:[assignment]};
 const model=(profile,data=snapshot)=>buildTrainerAttentionModel(data,{today:'2026-10-26',trainerProfile:profile});
 assert.equal(trainerCanReviewClient(client,owner),true);
 assert.equal(trainerCanReviewClient(client,shared),false);

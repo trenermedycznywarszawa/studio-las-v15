@@ -27,7 +27,7 @@ async function openTrainerProgram(page, { planId = "d1000000-0000-4000-8000-0000
     await page.locator("summary", { hasText: "Jednostki treningowe i wspólna historia" }).click();
   }
   await select.selectOption(planId);
-  await page.locator(editable ? ".training-editor" : ".training-history").waitFor();
+  await page.locator(editable ? ".training-editor" : ".training-history").waitFor({state:"attached"});
   return page.locator(".training-editor");
 }
 
@@ -36,10 +36,11 @@ async function plannedSet(parent, { min = 6, max = 8, load = 4, loadUnit = "kg",
   await row.getByLabel("Rodzaj serii", { exact: true }).selectOption(kind);
   await row.getByLabel("Powtórzenia od", { exact: true }).fill(String(min));
   await row.getByLabel("Powtórzenia do", { exact: true }).fill(String(max));
+  await row.getByLabel("Jednostka obciążenia", { exact: true }).selectOption(loadUnit);
   if (loadUnit === "band_label") {
     await row.getByLabel("Jednostka obciążenia", { exact: true }).selectOption("band_label");
     await row.getByLabel("Opis oporu gumy", { exact: true }).fill(bandLabel);
-  } else {
+  } else if (["kg","lb"].includes(loadUnit)) {
     await row.getByLabel("Obciążenie", { exact: true }).fill(String(load));
   }
 }
@@ -61,7 +62,7 @@ async function makeProgramTestA(page) {
     await unit.getByLabel("Dzień, częstotliwość lub naturalna kotwica", { exact: true }).fill(entry.when);
     await unit.getByLabel("Miejsce", { exact: true }).selectOption(entry.setting);
     await unit.getByLabel("Sposób wykonania", { exact: true }).selectOption(entry.context || "independent");
-    await unit.getByLabel("Szukaj ćwiczenia PL lub EN", { exact: true }).fill(entry.name === "Dom B" ? "Band" : "Chair");
+    await unit.getByLabel("Szukaj ćwiczenia PL lub EN", { exact: true }).fill(entry.name === "Dom B" ? "guma" : "krzesło");
     await unit.getByRole("button", { name: "Wyszukaj w bibliotece", exact: true }).click();
     // Unreviewed exercise cannot enter library search results
     check(await unit.getByRole("button", { name: "Niezatwierdzony szkic — FIKCJA", exact: true }).count() === 0, "Unreviewed draft leaked into search");
@@ -87,7 +88,7 @@ async function makeProgramTestA(page) {
     if (entry.name === "Dom B") {
       await plannedSet(item.locator(".training-planned-sets"), { min: 8, max: 10, loadUnit: "band_label", bandLabel: "Guma lekka" });
     } else {
-      await plannedSet(item.locator(".training-planned-sets"), entry.name === "Studio" ? { min: 4, max: 4, load: 0, kind: "warmup" } : { min: entry.level ? 6 : 2, max: entry.level ? 8 : 3, load: entry.level ? 4 : 0 });
+      await plannedSet(item.locator(".training-planned-sets"), entry.name === "Studio" ? { min: 4, max: 4, loadUnit:"bodyweight", kind: "warmup" } : { min: entry.level ? 6 : 2, max: entry.level ? 8 : 3, load: entry.level ? 4 : 0 });
     }
     if (entry.level === 2) {
       await item.getByRole("button", { name: "Dodaj planowaną serię", exact: true }).click();
@@ -98,12 +99,12 @@ async function makeProgramTestA(page) {
       await minimum.getByLabel("Instrukcja", { exact: true }).fill("FIKCJA: wersja minimalna do weryfikacji.");
       await minimum.getByLabel("Granica wariantu", { exact: true }).fill("FIKCJA: przerwij przy pierwszym dyskomforcie.");
       await minimum.getByRole("button", { name: "Dodaj serię: Minimalny", exact: true }).click();
-      await plannedSet(minimum, { min: 1, max: 2, load: 0 });
+      await plannedSet(minimum, { min: 1, max: 2, load: 0, loadUnit:"lb" });
       const short = item.getByRole("group", { name: "Wariant skrócony — opcjonalny", exact: true });
       await short.getByLabel("Instrukcja", { exact: true }).fill("FIKCJA: wariant skrócony.");
       await short.getByLabel("Granica wariantu", { exact: true }).fill("FIKCJA: przerwij zgodnie z granicą.");
       await short.getByRole("button", { name: "Dodaj serię: Skrócony", exact: true }).click();
-      await plannedSet(short, { min: 2, max: 3, load: 2 });
+      await plannedSet(short, { min: 2, max: 3, loadUnit:"bodyweight" });
       const subst = item.getByRole("group", { name: "Wariant zastępczy — opcjonalny", exact: true });
       await subst.getByLabel("Szukaj ćwiczenia zastępczego", { exact: true }).fill("Band");
       await subst.getByRole("button", { name: "Znajdź ćwiczenie zastępcze", exact: true }).click();
@@ -150,6 +151,8 @@ async function makeProgramTestA(page) {
   const draft = await proof(page);
   check(draft.plan.status === "draft" && !draft.plan.approved_at && !draft.plan.published_at, "Draft save approved or published guidance");
   const domAItem = draft.items.find(item => item.name.startsWith("Dom A:"));
+  check(domAItem.training_spec.variants.short.plannedSets[0].loadUnit === "bodyweight" && !("load" in domAItem.training_spec.variants.short.plannedSets[0]), "Bodyweight short variant was changed or acquired a number");
+  check(draft.items.find(i=>i.name.startsWith("Studio:")).training_spec.plannedSets[0].loadUnit === "bodyweight", "Bodyweight main set did not survive saved draft reopen");
   check(domAItem.video_url === "https://example.invalid/chair-demo", "Approved video was not attached to base Dom A item");
   check(!domAItem.training_spec.variants.substitute.videoUrl, "Substitute without own video leaked base video");
   check(domAItem.training_spec.variants.substitute.inheritBaseCue === false, "Substitute defaulted inheritBaseCue to true");
@@ -169,11 +172,13 @@ async function executionFlowTestB(page, width, artifactDir) {
   const practice = unitCard(page, "Krótka praktyka");
   await practice.getByText("Zobacz ćwiczenia i ustaloną dawkę", { exact: true }).click();
   check((await proof(page)).proof.starts === 0, "Level0 preview created an execution");
-  check(await practice.getByRole("button", { name: "Rozpocznij dziennik tej jednostki", exact: true }).count() === 0, "Level0 has a log-start button");
+  check(await practice.getByRole("button", { name: "Zapisz wykonanie", exact: true }).count() === 0, "Level0 has a log-start button");
+  check(!(await page.locator(".client-workspace").innerText()).match(/(^|\s)null(\s|$)/),"Literal null in client instruction");
+  check((await unitCard(page,"Studio").innerText()).includes("Nie wykonuj jej samodzielnie w domu"),"Coached unit suggests independent home exercise");
   await noOverflow(page, `client units ${width}`);
   await page.screenshot({ path: resolve(artifactDir, `training-client-units-${width}.png`), fullPage: true });
 
-  await unitCard(page, "Dom A").getByRole("button", { name: "Rozpocznij dziennik tej jednostki", exact: true }).click();
+  await unitCard(page, "Dom A").getByRole("button", { name: "Zapisz wykonanie", exact: true }).click();
   await page.locator(".training-execution-form").waitFor();
   let form = page.locator(".training-execution-form"), item = form.locator(".training-item");
   check(await item.locator(".training-set").count() === 0, "Planned sets were copied into actual execution");
@@ -194,6 +199,7 @@ async function executionFlowTestB(page, width, artifactDir) {
     check(await row.getByLabel("Obciążenie", { exact: true }).inputValue() === "", "Actual load was prefilled");
     await row.getByLabel("Rodzaj serii", { exact: true }).selectOption("working");
     await row.getByLabel("Powtórzenia", { exact: true }).fill(String(values.reps));
+    await row.getByLabel("Jednostka obciążenia", { exact: true }).selectOption("kg");
     await row.getByLabel("Obciążenie", { exact: true }).fill(String(values.load));
   }
   await item.getByLabel("Własna krótka odpowiedź (opcjonalna)", { exact: true }).fill("FIKCJA: zachowaj tę niezapisaną notatkę podczas pytania.");
@@ -216,9 +222,14 @@ async function executionFlowTestB(page, width, artifactDir) {
   await page.keyboard.press("Tab");
   check(await page.evaluate(() => document.activeElement?.getAttribute("name")) === "load", "Keyboard focus did not move from repetitions to load");
   await page.screenshot({ path: resolve(artifactDir, `training-client-execution-${width}.png`), fullPage: true });
+  await page.evaluate(()=>{document.documentElement.style.zoom="2";});
+  await noOverflow(page,`client execution 200 percent ${width}`);
+  await page.screenshot({path:resolve(artifactDir,`training-client-execution-200-percent-${width}.png`),fullPage:true});
+  await page.evaluate(()=>{document.documentElement.style.zoom="";});
 
   await form.getByRole("button", { name: "Zapisz część treningu", exact: true }).click();
   await waitProof(page, () => window.trainingFixture.read().proof.checkpoints === 1);
+  await page.getByText("Zapisano część wykonania. Możesz kontynuować później.",{exact:true}).waitFor();
   await page.getByRole("button", { name: "Utrać następną odpowiedź zapisu", exact: true }).click();
   await page.locator(".training-execution-form").getByRole("button", { name: "Zapisz przerwanie", exact: true }).click();
   await page.getByRole("button", { name: "Ponów ten sam zapis", exact: true }).waitFor();
@@ -235,16 +246,18 @@ async function executionFlowTestB(page, width, artifactDir) {
   await waitProof(page, () => window.trainingFixture.read().proof.corrections === 1);
 
   await page.getByRole("button", { name: "Widok klienta", exact: true }).click();
+  await page.locator("summary").filter({hasText:/^Historia wykonania$/}).click();
   await page.locator(".training-history > article").first().waitFor();
 
   // Start second occurrence on Dom A -> verify previous comparable execution renders for "short" variant with corrected reps (4) and load (2)!
-  await unitCard(page, "Dom A").getByRole("button", { name: "Rozpocznij dziennik tej jednostki", exact: true }).click();
+  await unitCard(page, "Dom A").getByRole("button", { name: "Zapisz wykonanie", exact: true }).click();
   await page.locator(".training-execution-form").waitFor();
   const secondItem = page.locator(".training-execution-form .training-item");
   await secondItem.getByLabel("Wykonany wariant", { exact: true }).selectOption("short");
   await secondItem.locator(".training-previous-comparable").getByText(/Poprzednie porównywalne wykonanie/).waitFor();
   const prevText = await secondItem.locator(".training-previous-comparable").innerText();
-  check(prevText.includes("Powtórzenia: 4") && prevText.includes("Dane historyczne, nie zalecenie"), "Previous comparable performance omitted historical confirmed dose");
+  check(prevText.includes("Powtórzenia: 4") && prevText.includes("Dane historyczne, nie zalecenie") && prevText.includes("Przerwane wykonanie") && prevText.includes("Dom A: fikcyjne ćwiczenie") && prevText.includes("Twój zapis"), "Previous comparable performance omitted historical confirmed dose");
+  await secondItem.screenshot({path:resolve(artifactDir,`training-previous-comparable-${width}.png`)});
   // Also record a band_label set cleanly on substitute to prove band_label UI works end-to-end
   await secondItem.getByLabel("Wykonany wariant", { exact: true }).selectOption("substitute");
   await secondItem.getByLabel("Jak wykonano to działanie?", { exact: true }).selectOption("done_as_planned");
@@ -254,10 +267,16 @@ async function executionFlowTestB(page, width, artifactDir) {
   await bandRow.getByLabel("Jednostka obciążenia", { exact: true }).selectOption("band_label");
   await bandRow.getByLabel("Opis oporu gumy", { exact: true }).fill("Guma zielona");
   await bandRow.getByLabel("Potwierdzam rzeczywiste wartości tej serii", { exact: true }).check();
+  await secondItem.getByRole("button",{name:"Dodaj wykonaną serię",exact:true}).click();
+  const bodyRow=secondItem.locator(".training-set").last();
+  await bodyRow.getByLabel("Rodzaj serii",{exact:true}).selectOption("working");
+  await bodyRow.getByLabel("Jednostka obciążenia",{exact:true}).selectOption("bodyweight");
+  await bodyRow.getByLabel("Potwierdzam rzeczywiste wartości tej serii",{exact:true}).check();
   await page.locator(".training-execution-form").getByRole("button", { name: "Zakończ zapis", exact: true }).click();
   await waitProof(page, () => window.trainingFixture.read().executions.length === 2 && window.trainingFixture.read().executions[1].status === "completed");
 
   await page.getByRole("button", { name: "Widok klienta", exact: true }).click();
+  await page.locator("summary").filter({hasText:/^Historia wykonania$/}).click();
   await page.locator(".training-history > article").first().waitFor();
   await noOverflow(page, `client recovered history ${width}`);
   await page.screenshot({ path: resolve(artifactDir, `training-client-history-${width}.png`), fullPage: true });
@@ -276,9 +295,48 @@ export default async function runTrainingContextSuite(page, origin, artifactDir)
 
     const clientResult = await executionFlowTestB(page, width, artifactDir);
 
+    const programBefore=await page.evaluate(()=>JSON.stringify({plans:window.trainingFixture.read().plans,items:window.trainingFixture.read().items}));
+    const queue=await page.evaluate(()=>window.trainingFixture.showT2Trainer(true));
+    await page.screenshot({path:resolve(artifactDir,`training-attention-open-${width}.png`),fullPage:true});
+    const trainingCase=page.locator(".attention-case",{hasText:"Wykonanie treningowe do przeglądu"});
+    check(queue.attention.filter(x=>x.sourceType==="training-execution").length===1,"Stopped retry/correction duplicated attention");
+    check(queue.attention.some(x=>x.sourceType==="client-response"),"Independent client question missing");
+    await trainingCase.getByRole("button",{name:"Otwórz kontekst",exact:true}).click();
+    check((await page.evaluate(()=>window.trainingFixture.signalReviews())).length===0,"Opening context reviewed a signal");
+    await page.getByRole("navigation",{name:"Sekcje karty klienta"}).getByRole("link",{name:"Trening",exact:true}).click();
+    check(await page.locator("#trainer-training").evaluate(el=>el.open),"Direct training navigation did not disclose module");
+    check(await page.locator("summary").filter({hasText:/^Historia wykonania$/}).evaluate(el=>!el.parentElement.open),"History expanded by default");
+    await noOverflow(page,`full trainer navigation ${width}`);
+    await page.screenshot({path:resolve(artifactDir,`training-direct-nav-${width}.png`),fullPage:true});
+    await page.evaluate(()=>{document.documentElement.style.zoom="2";});
+    await page.getByRole("navigation",{name:"Sekcje karty klienta"}).getByRole("link",{name:"Trening",exact:true}).click();
+    await noOverflow(page,`trainer 200 percent ${width}`);
+    check(await page.getByText("Ładowanie procesu…",{exact:true}).count()===0,"Finished fixture workspace showed persistent loading");
+    await page.screenshot({path:resolve(artifactDir,`training-trainer-200-percent-${width}.png`),fullPage:true});
+    await page.evaluate(()=>{document.documentElement.style.zoom="";});
+    await page.getByRole("button",{name:"Uwaga trenera",exact:true}).click();
+    await trainingCase.getByRole("button",{name:"Przejrzane · bez zmiany",exact:true}).click();
+    check(await trainingCase.count()===0,"Explicit review did not close exact execution source");
+    check(await page.locator(".attention-case").count()===1,"Training review closed independent question");
+    check(await page.evaluate(()=>JSON.stringify({plans:window.trainingFixture.read().plans,items:window.trainingFixture.read().items}))===programBefore,"Attention review changed published dose");
+    await page.screenshot({path:resolve(artifactDir,`training-attention-reviewed-${width}.png`),fullPage:true});
+
+    await page.getByRole("button",{name:"Widok klienta",exact:true}).click();
+    await page.locator("summary").filter({hasText:/^Historia wykonania$/}).click();
+    await page.locator(".training-history > article",{hasText:"Przerwany"}).getByRole("button",{name:"Popraw zapis",exact:true}).click();
+    await page.getByLabel("Powód korekty (dla korekty historii)",{exact:true}).fill("FIKCJA: nowe doprecyzowanie po przeglądzie trenera.");
+    await page.getByRole("button",{name:"Zapisz korektę (zapis przerwania)",exact:true}).click();
+    await waitProof(page,()=>window.trainingFixture.read().proof.corrections===2);
+    const correctedQueue=await page.evaluate(()=>window.trainingFixture.showT2Trainer(true));
+    const newSignal=correctedQueue.attention.filter(x=>x.sourceType==="training-execution");
+    check(newSignal.length===1 && newSignal[0].signalKey!==queue.attention.find(x=>x.sourceType==="training-execution").signalKey,"Correction silently inherited earlier review");
+    check(correctedQueue.attention.some(x=>x.sourceType==="client-response"),"Correction lost independent question");
+    await page.screenshot({path:resolve(artifactDir,`training-attention-correction-${width}.png`),fullPage:true});
+
     // Trainer records decision & coached execution, then tests Variant A & >50 pagination
     await page.getByRole("button", { name: "Widok trenera", exact: true }).click();
     await openTrainerProgram(page);
+    await page.locator("summary").filter({hasText:/^Historia wykonania$/}).click();
     await page.getByRole("button", { name: "Zapisz interpretację i następną decyzję", exact: true }).first().click();
     await page.getByLabel("Interpretacja trenera", { exact: true }).fill("FIKCJA: prywatna interpretacja trenera.");
     await page.getByLabel("Następna świadoma decyzja", { exact: true }).fill("FIKCJA: zachowuję program do rozmowy.");
@@ -300,7 +358,8 @@ export default async function runTrainingContextSuite(page, origin, artifactDir)
     check((await proof(page)).qualificationDecision === "START", "Review revoked START qualification");
     await page.evaluate(() => window.trainingFixture.seedOldExecutions(52));
     await page.getByRole("button", { name: "Widok klienta", exact: true }).click();
-    await page.locator(".training-history > article").first().waitFor();
+    await page.locator("summary").filter({hasText:/^Historia wykonania$/}).click();
+  await page.locator(".training-history > article").first().waitFor();
     const page1Count = await page.locator(".training-history > article").count();
     check(page1Count === 50, `Expected page 1 to show 50 items, got ${page1Count}`);
     await page.getByRole("button", { name: "Wczytaj starszą historię", exact: true }).click();
@@ -311,21 +370,30 @@ export default async function runTrainingContextSuite(page, origin, artifactDir)
     // Lose qualification -> client sees neutral pause message, zero homePlan, keeps history & historical correction
     await page.evaluate(() => window.trainingFixture.setQualification("DEFER_CONSULT"));
     await page.getByText("Bieżące prowadzenie jest wstrzymane do czasu aktualizacji kwalifikacji u trenera.").waitFor();
-    check(await page.getByRole("button", { name: "Rozpocznij dziennik tej jednostki", exact: true }).count() === 0, "Disqualified portal exposed active start button");
+    check(await page.getByRole("button", { name: "Zapisz wykonanie", exact: true }).count() === 0, "Disqualified portal exposed active start button");
     check(await page.locator(".training-history > article").count() > 0, "Disqualified portal hid permitted history");
 
     // Blocker 1 UI E2E: START #2 alone MUST NOT re-activate previous program; trainer confirmation activates it
     await page.evaluate(() => window.trainingFixture.setQualification("START"));
     await page.getByText("Po nowej decyzji START aktywny program wymaga świadomego potwierdzenia aktualności przez trenera.").waitFor();
-    check(await page.getByRole("button", { name: "Rozpocznij dziennik tej jednostki", exact: true }).count() === 0, "START #2 alone auto-reactivated previous program in UI");
+    check(await page.getByRole("button", { name: "Zapisz wykonanie", exact: true }).count() === 0, "START #2 alone auto-reactivated previous program in UI");
     await page.getByRole("button", { name: "Widok trenera", exact: true }).click();
     await openTrainerProgram(page, { planId: "d1000000-0000-4000-8000-000000000001" });
     await page.getByRole("button", { name: "Potwierdź dalszą aktualność programu", exact: true }).click();
     await waitProof(page, () => window.trainingFixture.read().proof.confirmations === 1);
     await page.getByRole("button", { name: "Widok klienta", exact: true }).click();
-    await page.getByRole("button", { name: "Rozpocznij dziennik tej jednostki", exact: true }).first().waitFor();
+    await page.getByRole("button", { name: "Zapisz wykonanie", exact: true }).first().waitFor();
 
-    results.push({ width, proof: (await proof(page)).proof, page1Count, qualificationCheck: "PASS" });
+    // Edge page zoom through Chromium's native page-zoom keyboard shortcut.
+    await page.keyboard.press("Control+0");
+    for(let i=0;i<4;i++)await page.keyboard.press("Control++");
+    const zoom=await page.evaluate(()=>({inner:innerWidth,outer:outerWidth,dpr:devicePixelRatio}));
+    // Headless Edge may ignore UI zoom shortcuts; CSS zoom provides reflow evidence only.
+    if(zoom.inner===width)await page.addStyleTag({content:"html { zoom: 2; }"});
+    await noOverflow(page,`200 percent reflow ${width}`);
+    await page.screenshot({path:resolve(artifactDir,`training-client-200-percent-${width}.png`),fullPage:true});
+    await page.keyboard.press("Control+0");
+    results.push({ zoom200:zoom.inner===width?"CSS zoom 2 reflow (headless shortcut ignored)":"Edge page zoom", width, proof: (await proof(page)).proof, page1Count, qualificationCheck: "PASS" });
   }
   check(errors.length === 0, `Page errors: ${errors.join("; ")}`);
   await writeFile(resolve(artifactDir, "synthetic-proof.json"), JSON.stringify(results, null, 2) + "\n");
@@ -333,8 +401,8 @@ export default async function runTrainingContextSuite(page, origin, artifactDir)
     widths: [390, 1440],
     scenarios: results,
     additionalChecks: [
-      "Test A (Damian): queue qualification (text vs video+rights), unapproved exclusion, band_label, item move/delete + empty unit delete + cloned draft edit, substitute video/cue isolation",
-      "Test B (Tomasz/Anna): previous comparable preview, band_label logging without kg, partial/stop/retry/correction/question, >50 history keyset pagination, Variant A Review vs DEFER_CONSULT qualification loss"
+      "Test A LOCAL: bodyweight/kg/lb/band draft readback, Polish search, direct real trainer navigation, exact-source attention, open vs explicit review, independent question, correction reopens review",
+      "Test B LOCAL: readable previous stopped/partial result, assigned name, actual bodyweight without number and band label, partial/stop/retry/correction/question, 50+ history pagination, private decision exclusion, qualification pause"
     ],
     pageErrors: errors,
     limits: ["Fixture transport is not SQL/RLS evidence", "No external services or real messages", "No human usability validation"]

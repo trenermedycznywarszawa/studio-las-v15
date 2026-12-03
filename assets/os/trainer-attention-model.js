@@ -1,3 +1,4 @@
+import { trainingDateTime } from "./training-format.js";
 import { trainerCanReviewClient } from "./trainer-review-access.js";
 import { signalInstanceKey, withoutReviewedSignals } from "./decision-support.js";
 import { collectWorkspaceSignals } from "./trainer-signals.js";
@@ -10,6 +11,7 @@ const SOURCE_LABELS = Object.freeze({
   "trainer-check": "Sprawdzenie trenera",
   "client-record": "Karta klienta",
   "client-response": "Odpowiedź klienta",
+  "training-execution": "Wykonanie treningowe",
   questionnaire: "Ankieta przed PWD",
   process: "Proces"
 });
@@ -73,13 +75,14 @@ function signalToItem(client, signal) {
     reason: contactOpen ? "Kontakt nadal wymaga domknięcia" : signal.label,
     context: signal.context || "Zapisany fakt wymaga przeglądu przez trenera.",
     question: contactOpen ? "Co ustalono po kontakcie i czy zmienia to najbliższe prowadzenie?" : signal.trainerQuestion,
-    source: `${sourceLabel(signal)} · ${signal.sourceDate}`,
+    source: `${sourceLabel(signal)} · ${signal.source==="training-execution"?trainingDateTime(signal.sourceDate):signal.sourceDate}`,
     sourceDate: signal.sourceDate,
     signalKey: signal.signalKey,
     signalId: signal.id || null,
     sourceType: signal.source || null,
     sourceId: signal.sourceId || null,
     sourceRevision: signal.sourceRevision || null,
+    trainingContext: signal.trainingContext || null,
     contactReviewId: signal.contactReviewId || null,
     sourceChangedSinceContact: false,
     currentSourceRevision: null,
@@ -135,6 +138,7 @@ function buildSourceRevisionIndex(snapshot) {
   for (const row of snapshot.preSessionChecks) remember(row, "trainer-check", "updated_at");
   for (const row of snapshot.guidanceEvents) remember(row, "client-response", "created_at");
   for (const row of snapshot.questionnaireAssignments) remember(row, "questionnaire", "submitted_at");
+  for (const row of snapshot.trainingAttentionSources) remember(row,"training-execution","source_revision");
 
   return revisions;
 }
@@ -234,6 +238,7 @@ export function buildTrainerAttentionModel(snapshot, {
   const preSessionChecks = groupByClient(snapshot.preSessionChecks);
   const guidanceEvents = groupByClient(snapshot.guidanceEvents);
   const signalReviews = groupByClient(snapshot.signalReviews);
+  const trainingAttentionSources = groupByClient(snapshot.trainingAttentionSources);
   const sourceRevisions = buildSourceRevisionIndex(snapshot);
   const rawAttention = [];
   const generatedSourceItems = [];
@@ -250,6 +255,7 @@ export function buildTrainerAttentionModel(snapshot, {
       trainingLoad: archived ? [] : trainingLoad.get(clientId) || [],
       preSessionChecks: archived ? [] : preSessionChecks.get(clientId) || [],
       guidanceEvents: archived ? [] : guidanceEvents.get(clientId) || [],
+      trainingAttentionSources: archived ? [] : trainingAttentionSources.get(clientId) || [],
       signalReviews: reviews.filter(review => (!archived || review.signal_key.startsWith("questionnaire-submitted::")) && (canReview || !review.signal_key.startsWith("questionnaire-submitted::")))
     };
 

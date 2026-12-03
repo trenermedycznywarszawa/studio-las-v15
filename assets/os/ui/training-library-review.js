@@ -198,6 +198,7 @@ export function libraryReviewPanel(api, onCatalogChanged) {
 
   loadBtn.addEventListener("click", refresh);
   queueOnlyInput.addEventListener("change", () => { if (loaded) refresh(); });
+  searchInput.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();refresh();}});
   box.addEventListener("toggle", () => { if (box.open && !loaded) refresh(); });
   controls.append(searchInput, queueToggle, loadBtn);
   content.append(controls, summaryEl, statusEl, listEl);

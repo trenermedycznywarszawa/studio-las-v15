@@ -10,7 +10,7 @@ import {StudioLasRepository} from '../assets/os/data.js';
 
 const client={id:'owned',name:'Fikcyjny klient',status:'active',owner_trainer_id:'11111111-1111-4111-8111-111111111111',stage:1,next_session_date:null,next_review_date:null};
 const assignment={id:'assignment-a',client_id:'owned',status:'submitted',submitted_at:'2020-01-02T10:00:00Z'};
-const snapshot=(overrides={})=>({clients:[client],sessions:[],trainingLoad:[],preSessionChecks:[],guidanceEvents:[],signalReviews:[],questionnaireAssignments:[assignment],...overrides});
+const snapshot=(overrides={})=>({clients:[client],sessions:[],trainingLoad:[],preSessionChecks:[],guidanceEvents:[],signalReviews:[],trainingAttentionSources:[],questionnaireAssignments:[assignment],...overrides});
 const options={trainerProfile:{id:'11111111-1111-4111-8111-111111111111',role:'trainer'},today:'2026-10-26'};
 const model=s=>buildTrainerAttentionModel(s,options);
 const first=model(snapshot()).attention[0];

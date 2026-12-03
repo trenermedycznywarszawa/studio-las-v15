@@ -29,6 +29,7 @@ function emptySnapshot(overrides = {}) {
     preSessionChecks: [],
     guidanceEvents: [],
     signalReviews: [],
+    trainingAttentionSources: [],
     questionnaireAssignments: [],
     ...overrides
   };

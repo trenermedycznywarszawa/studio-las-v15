@@ -522,7 +522,16 @@ summary { padding-block: 10px; }
 .active-client-context { display: none; }
 
 /* Guidance training candidate: quiet forms, explicit actuals, readable on phones. */
-.training-editor, .training-execution-form { display: grid; gap: 18px; min-width: 0; }
+.status:empty { display: none; }
+.client-workspace a.button { display:inline-flex; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.training-set [hidden] { display: none !important; }
+.training-library-review .inline-check { display:flex; align-items:center; gap:8px; width:auto; }
+.training-library-review .inline-check input[type="checkbox"] { width:22px; height:22px; flex:0 0 22px; }
+.training-unit-context { font-weight:600; }
+.training-unit[data-setting="studio"] { border-inline-start:4px solid var(--accent, #6f8f68); }
+.training-editor, .training-execution-form { display: grid; grid-template-columns:minmax(0,1fr); gap: 18px; min-width: 0; }
+.training-execution-form > *, .training-set { min-width:0; }
+.training-execution-form .form-actions { flex-wrap:wrap; gap:8px; }
 .training-unit-editor, .training-item-editor, .training-set, .training-variants fieldset {
   border: 1px solid var(--border, #d6ddd4); border-radius: 12px; padding: 16px;
   display: grid; gap: 12px; min-width: 0; margin: 0;
@@ -542,7 +551,9 @@ summary { padding-block: 10px; }
 .training-history .record { overflow-wrap: anywhere; }
 @media (max-width: 480px) {
   .training-unit-editor, .training-item-editor, .training-set { padding: 10px; }
-  .training-set { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .training-set { grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); }
+  .training-set .field:has(select[name="loadUnit"]), .training-set .field:has(input[name="bandLabel"]), .training-set .field:has(input[type="checkbox"]) { grid-column:1 / -1; }
+  .training-set .field > span { font-size:14px; line-height:1.4; overflow-wrap:anywhere; }
   .training-editor button, .training-execution button { min-height: 44px; white-space: normal; }
 }
 .trainer-section-nav { display: flex; flex-wrap: wrap; gap: 8px; }

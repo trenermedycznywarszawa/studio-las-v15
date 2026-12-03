@@ -72,7 +72,9 @@ for (const [channel, label] of [["app", "Aplikacja"], ["paper", "Papier"], ["hyb
 }
 
 const dataSource = readFileSync(new URL("../assets/os/data.js", import.meta.url), "utf8");
-assert.match(dataSource, /this\.rest\("guidance_events"[\s\S]*kind: "in\.\(client_checkin,client_contact_request\)"[\s\S]*limit: 1/);
+const workspaceSource = readFileSync(new URL("../assets/os/client-workspace-data.js", import.meta.url), "utf8");
+assert.match(workspaceSource, /repository\.rest\("guidance_events"[^\n]*kind: "in\.\(client_checkin,client_contact_request\)"[^\n]*limit: 100\b/);
+assert.doesNotMatch(workspaceSource, /insert\("guidance_events"/);
 assert.doesNotMatch(dataSource, /insert\("guidance_events"/);
 
 const trainerSource = readFileSync(new URL("../assets/os/ui/trainer.js", import.meta.url), "utf8");

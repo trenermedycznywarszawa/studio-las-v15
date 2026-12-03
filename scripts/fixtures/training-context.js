@@ -1,6 +1,9 @@
 // Fictional transport fixture for the real app renderers, API adapter and controls.
 // It is not a replacement for the separate PostgreSQL/RLS acceptance suite.
 import { plansSection } from "../../assets/os/ui/trainer-guidance.js";
+import { renderTrainer } from "../../assets/os/ui/trainer.js";
+import { buildTrainerAttentionModel } from "../../assets/os/trainer-attention-model.js";
+import { collectWorkspaceSignals } from "../../assets/os/trainer-signals.js";
 import { renderClient } from "../../assets/os/ui/client.js";
 import { mountTrainerTraining, mountClientTraining } from "../../assets/os/training-workspace.js";
 import { create, button, clear } from "../../assets/os/ui/common.js";
@@ -477,6 +480,37 @@ function render() {
   }
 }
 
+// Local T2 renderer checks. Source projection is independently exercised in SQL.
+const trainerProfile={id:"a1000000-0000-4000-8000-000000000001",role:"trainer",display_name:"Trener fikcyjny"};
+const signalReviews=[];
+function t2Workspace(){
+ const sources=executions.flatMap(e=>{
+  const c=e.checkpoints.at(-1);if(!c)return [];
+  return (c.payload.items.length?c.payload.items:[null]).map(result=>{
+   const instruction=e.instruction_snapshot.items.find(i=>i.id===result?.itemId);
+   const reason=c.status==="in_progress"?null:c.status==="stopped"&&result?.status!=="not_done"?"stopped":result?.status==="changed_or_partial"?"changed":null;
+   return {id:e.id+"/"+(result?.itemId || e.unit_id),client_id:CLIENT,execution_id:e.id,home_plan_id:e.home_plan_id,unit_id:e.unit_id,item_id:result?.itemId || null,
+    action_name:instruction?.name || "Jednostka",plan_title:e.instruction_snapshot.plan.title,release_version:e.release_version,checkpoint_id:c.id,revision:c.revision,
+    source_revision:String(c.revision).padStart(10,"0")+"/"+c.id,occurred_at:c.payload.occurredAt,recorded_at:c.recorded_at,execution_status:c.status,item_status:result?.status || null,review_reason:reason};
+  });
+ });
+ return {client:{id:CLIENT,name:"Osoba Fikcyjna",status:"active",stage:3,next_session_date:null,next_review_date:null,owner_trainer_id:trainerProfile.id},sessions:[],intakes:[],assessments:[],preSessionChecks:[],trainingLoad:[],reports:[],measurements:[],cycleDecisions:[],guidanceObservationNotes:[],
+  guidanceEvents:questions.map(q=>({id:q.id,client_id:CLIENT,event_date:q.savedAt.slice(0,10),created_at:q.savedAt,kind:"client_contact_request",contact_requested:"true",note:q.text,payload:{note:q.text,contact_requested:true}})),
+  signalReviews:copy(signalReviews),trainingAttentionSources:sources,homePlans:copy(plans),homePlanItems:copy(items),guidanceStartGate:startGateState(),questionnaireOverview:{hasActiveAccess:true,assignments:[]}};
+}
+function showT2Trainer(attention=false){
+ role="trainer";const workspace=t2Workspace();
+ const snapshot={clients:[workspace.client],sessions:[],trainingLoad:[],preSessionChecks:[],guidanceEvents:workspace.guidanceEvents,signalReviews:workspace.signalReviews,trainingAttentionSources:workspace.trainingAttentionSources,questionnaireAssignments:[]};
+ const model=buildTrainerAttentionModel(snapshot,{today:"2026-12-03",trainerProfile});
+ state.profile=trainerProfile;state.workspace=workspace;
+ renderTrainer(root,{profile:trainerProfile,environment:"qa",clients:[workspace.client],activeClientId:CLIENT,workspace,attentionSignals:collectWorkspaceSignals(workspace),trainerAttentionView:attention,trainerAttention:model,
+  onShowTrainerAttention:()=>showT2Trainer(true),onOpenClientContext:()=>showT2Trainer(false),onSelectClient:()=>showT2Trainer(false),onReload:()=>showT2Trainer(attention),
+  onAttentionReview:(item,outcome)=>{signalReviews.push({id:crypto.randomUUID(),client_id:CLIENT,signal_key:item.signalKey,outcome,contact_resolved_at:null,reviewed_at:new Date().toISOString()});showT2Trainer(true);},
+  onLogout:()=>{},onManageMfa:()=>{}});
+ if(!attention)mountTrainerTraining(root,state,async(_,operation)=>operation(),async()=>showT2Trainer(false));
+ return copy({attention:model.attention,reviews:signalReviews,plans,items});
+}
+
 document.querySelector("#fixture-controls").append(
   button("Widok trenera", { onclick: () => { role = "trainer"; render(); } }),
   button("Widok klienta", { onclick: () => { role = "client"; render(); } }),
@@ -485,6 +519,8 @@ document.querySelector("#fixture-controls").append(
 
 window.trainingFixture = {
   proof,
+  showT2Trainer,
+  signalReviews:()=>copy(signalReviews),
   read: () => copy({ plan: activePlan(), plans, items, executions, questions, decisions, exercisesCatalog, qualificationDecision, proof }),
   role: value => { role = value; render(); },
   selectPlan: id => { currentPlanId = id; render(); },

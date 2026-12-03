@@ -64,6 +64,10 @@ PRODUCTION_RUNTIME_FILES = [
 TRAINING_RUNTIME_FILES = [
     ROOT / "assets/os/client-app-runtime.js",
     ROOT / "assets/os/training-api.js",
+    ROOT / "assets/os/training-format.js",
+    ROOT / "assets/os/training-signals.js",
+    ROOT / "assets/os/client-workspace-data.js",
+    ROOT / "assets/os/ui/signal-source.js",
     ROOT / "assets/os/training-domain.js",
     ROOT / "assets/os/training-controller.js",
     ROOT / "assets/os/training-workspace.js",
@@ -283,6 +287,10 @@ def check_modularity() -> None:
         "assets/os/ui/trainer.js": 300,
         "assets/os/ui/client.js": 180,
         "assets/os/training-api.js": 140,
+        "assets/os/training-format.js": 140,
+        "assets/os/training-signals.js": 140,
+        "assets/os/client-workspace-data.js": 140,
+        "assets/os/ui/signal-source.js": 100,
         "assets/os/training-controller.js": 180,
         "assets/os/training-domain.js": 220,
         "assets/os/training-workspace.js": 240,
@@ -332,12 +340,12 @@ def check_security_migration_contract() -> None:
 
 
 def check_session_brief_contract() -> None:
-    data = read(ROOT / "assets/os/data.js")
+    data = read(ROOT / "assets/os/client-workspace-data.js")
     brief = read(ROOT / "assets/os/session-brief.js")
     trainer = read(ROOT / "assets/os/ui/trainer.js")
     styles = read(ROOT / "assets/os/styles.css")
 
-    require('this.rest("guidance_events"' in data, "session brief does not read client check-ins")
+    require('repository.rest("guidance_events"' in data, "session brief does not read client check-ins")
     require('kind: "in.(client_checkin,client_contact_request)"' in data, "session brief read is not limited to client check-ins and contact requests")
     require('limit: 1' in data, "session brief client check-in read is not bounded")
     require("guidanceEvents" in data, "session brief data is absent from workspace")
