@@ -6,13 +6,13 @@ export class InquiryController {
   constructor(config, auth, withWrite) {
     this.repository = new InquiryRepository(config, auth);
     this.withWrite = withWrite;
-    this.inquiries = [];
-    this.activeInquiryId = "";
-    this.decisions = [];
-    this.error = null;
+    this.reset();
   }
 
   reset() {
+    if (this.manual) this.manual.draft = null;
+    this.manual = {};
+    this.history = [];
     this.inquiries = [];
     this.activeInquiryId = "";
     this.decisions = [];
@@ -21,21 +21,24 @@ export class InquiryController {
 
   async refresh(preferredInquiryId = this.activeInquiryId) {
     this.error = null;
-    this.inquiries = await this.repository.listInquiries();
+    const cap = await this.repository.manualCapability();
+    Object.assign(this.manual, {installed: Boolean(cap), enabled: cap?.enabled === true});
+    this.inquiries = await this.repository.listInquiries(50, Boolean(cap));
     this.activeInquiryId = preferredInquiryId && this.inquiries.some(item => item.id === preferredInquiryId)
       ? preferredInquiryId
       : "";
-    this.decisions = this.activeInquiryId
-      ? await this.repository.listDecisions(this.activeInquiryId)
-      : [];
+    await this.select(this.activeInquiryId);
   }
 
   async select(inquiryId) {
+    this.history = [];
     this.decisions = [];
     this.activeInquiryId = inquiryId || "";
     this.decisions = this.activeInquiryId
       ? await this.repository.listDecisions(this.activeInquiryId)
       : [];
+    if (this.inquiries.find(row => row.id === inquiryId)?.source_channel === "trainer_manual")
+      this.history = await this.repository.manualHistory(inquiryId);
   }
 
   render(workspace, { activeClientId = "", rerender, loadTrainer, onError }) {
@@ -51,6 +54,12 @@ export class InquiryController {
     }
     const refresh = async id => { try { await this.refresh(id); } catch (error) { this.error = error; throw error; } finally { rerender(); } };
     renderInquirySection(workspace, {
+      manual: this.manual, history: this.history, redraw: rerender,
+      saveManual: (draft, payload, reason) => this.repository.rpc(draft.id ? "correct_trainer_inquiry" : "create_trainer_inquiry", {
+        p_request_id: draft.key, p_payload: payload,
+        ...(draft.id ? {p_inquiry_id:draft.id, p_expected_revision:draft.revision, p_reason:reason} : {})
+      }),
+      afterManual: id => refresh(id).catch(onError),
       activeClientId,
       inquiries: this.inquiries,
       activeInquiryId: this.activeInquiryId,
