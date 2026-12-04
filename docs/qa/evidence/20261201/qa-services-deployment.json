@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-01",
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "projectName": "studio-las-acceptance-20261201-r2",
+  "organizationId": "kbdoatopmtvxfvgdjcmt",
+  "plan": "free",
+  "additionalOnceUsd": 0,
+  "additionalMonthlyUsd": 0,
+  "authorization": "D-1",
+  "sourceHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "sourceDirty": true,
+  "services": [
+    {
+      "slug": "client-access",
+      "status": "ACTIVE",
+      "version": 1,
+      "verifyJwt": true,
+      "sourceSha256": "a807cd8c6d44a9bc1c0f4abf52a27ac6098be388e19ae0f23c50d32f85043d4b",
+      "sourceMatches": true
+    },
+    {
+      "slug": "public-inquiry-ingress",
+      "status": "ACTIVE",
+      "version": 1,
+      "verifyJwt": false,
+      "sourceSha256": "b4645e390075040fc87de68dfeb953af6899cf326c2ecd2efca1bba5e948d7f7",
+      "sourceMatches": true
+    }
+  ],
+  "config": {
+    "STUDIO_LAS_ALLOWED_ORIGINS": "http://127.0.0.1:8790",
+    "STUDIO_LAS_CLIENT_REDIRECT_URL": "http://127.0.0.1:8790/"
+  },
+  "questionnaire33Active": false,
+  "afterBoundaryCleanup": {
+    "authSessions": 0,
+    "verifiedTotp": 1,
+    "clients": 0,
+    "clientUsers": 0,
+    "inquiries": 1,
+    "rlsTables": 34,
+    "publicPolicies": 103
+  },
+  "protectedProjectsWritten": false,
+  "mailInvitation": "NOT RUN",
+  "fullFunctionalAcceptance": "NOT RUN"
+}

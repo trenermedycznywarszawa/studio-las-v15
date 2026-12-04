@@ -4,18 +4,88 @@ on:
   pull_request:
     paths:
       - "tools/client-access-admin.html"
+      - "tools/client-access-admin.js"
       - "tools/client-access-bootstrap.js"
       - "scripts/build_studio_las_os_deploy.mjs"
       - "scripts/test_client_access_bootstrap.mjs"
+      - "scripts/e2e_client_access_login.mjs"
+      - "scripts/e2e_guidance_context_local.mjs"
+      - "scripts/e2e_training_context_local.mjs"
+      - "scripts/test_guidance_context_runner.mjs"
+      - "scripts/qa_http_boundary_runner.mjs"
+      - "scripts/test_qa_http_boundary_sessions.mjs"
+      - "scripts/provision_qa_auth.mjs"
+      - "scripts/provision_qa_auth.ps1"
+      - "scripts/test_provision_qa_auth.mjs"
+      - "scripts/cleanup_qa_auth_sessions.mjs"
+      - "scripts/test_cleanup_qa_auth_sessions.mjs"
+      - "scripts/e2e_qa_services.mjs"
+      - "scripts/e2e_qa_http_boundary_browser.mjs"
+      - "scripts/e2e_qa_onboarding_prepare.mjs"
+      - "scripts/e2e_qa_owner_process.mjs"
+      - "scripts/fixtures/guidance-context*"
+      - "scripts/fixtures/training-context*"
+      - "assets/os/**"
       - ".github/workflows/client-access-bootstrap-check.yml"
+
+permissions:
+  contents: read
 
 jobs:
   bootstrap-contract:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: node scripts/test_client_access_bootstrap.mjs
+      - name: QA boundary session cleanup regression
+        run: node scripts/test_qa_http_boundary_sessions.mjs
+      - name: Synthetic Auth provisioning safety regression
+        run: |
+          node scripts/test_provision_qa_auth.mjs
+          node scripts/test_cleanup_qa_auth_sessions.mjs
+          node --check scripts/e2e_qa_services.mjs
+          node --check scripts/e2e_qa_http_boundary_browser.mjs
+          node --check scripts/e2e_qa_onboarding_prepare.mjs
+          node --check scripts/e2e_qa_owner_process.mjs
       - run: node scripts/build_studio_las_os_deploy.mjs
+      - name: Install pinned Playwright runtime
+        run: |
+          npm install --no-save --package-lock=false playwright@1.55.0
+          npx playwright install --only-shell --with-deps chromium
+      - name: Verify client access in a browser with mocked services
+        run: |
+          python3 -m http.server 8790 --bind 127.0.0.1 --directory .deploy/studio-las-os &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          for attempt in {1..20}; do
+            if curl -fsS http://127.0.0.1:8790/tools/client-access-admin.html > /dev/null; then
+              node scripts/e2e_client_access_login.mjs
+              exit
+            fi
+            sleep 0.5
+          done
+          exit 1
+      - name: Guidance fixture browser regression
+        env:
+          STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/guidance-context
+        run: node scripts/e2e_guidance_context_local.mjs
+      - name: Guidance runner negative security controls
+        env:
+          STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/guidance-controls
+        run: node scripts/test_guidance_context_runner.mjs
+      - name: Training T1 fictional browser regression
+        env:
+          STUDIO_LAS_E2E_ARTIFACT_DIR: output/playwright/training-t1
+        run: node scripts/e2e_training_context_local.mjs
+      - name: Keep fictional Guidance screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guidance-context-${{ github.sha }}
+          path: |
+            output/playwright/guidance-*/
+            output/playwright/training-t1/
+          if-no-files-found: warn

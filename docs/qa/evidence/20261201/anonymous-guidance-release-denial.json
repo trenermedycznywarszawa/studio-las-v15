@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "targetProjectRef": "uhyfveogzoheetrpusyk",
+  "repositoryHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "actor": "anon; publishable API key only; no Authorization header",
+  "precondition": "Read-only catalog verified anon EXECUTE=false for both exact RPC signatures; target nonexistent; no plans exist",
+  "scope": "HTTP denial of anonymous Guidance approval and publication; not authenticated actor or full browser E2E",
+  "postCheck": {"clients":0,"clientUsers":0,"homePlans":0,"processSessions":0,"reports":0,"syntheticAuthSessions":0,"securityAuditEventsRetained":11},
+  "postCheckMethod": "Independent Supabase readback after both rejected requests; security_audit_events count unchanged from data cleanup",
+  "results": [
+    {
+      "rpc": "approve_home_plan_guidance",
+      "status": 401,
+      "code": "42501",
+      "result": "PASS"
+    },
+    {
+      "rpc": "publish_home_plan_guidance",
+      "status": 401,
+      "code": "42501",
+      "result": "PASS"
+    }
+  ]
+}

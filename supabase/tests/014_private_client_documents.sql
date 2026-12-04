@@ -1,5 +1,5 @@
 -- Studio Las OS - private document storage policy tests
--- Run after migrations 001-014 in a disposable Supabase project.
+-- Run after canonical migrations, including the private-helper boundary 019.
 
 begin;
 
@@ -60,11 +60,18 @@ begin
     raise exception 'FAIL: client has document storage write policy';
   end if;
 
-  if has_function_privilege('anon', 'public.client_can_read_document_object(text,text)', 'EXECUTE') then
-    raise exception 'FAIL: anon can execute client document authorization helper';
+  if has_function_privilege('anon', 'public.client_can_read_document_object(text,text)', 'EXECUTE')
+     or has_function_privilege('authenticated', 'public.client_can_read_document_object(text,text)', 'EXECUTE') then
+    raise exception 'FAIL: browser role can execute the public compatibility wrapper';
   end if;
 
-  select pg_get_functiondef(to_regprocedure('public.client_can_read_document_object(text,text)'))
+  if exists (select 1 from pg_proc where oid = to_regprocedure('public.client_can_read_document_object(text,text)') and prosecdef)
+     or has_function_privilege('anon', 'private.client_can_read_document_object(text,text)', 'EXECUTE')
+     or not has_function_privilege('authenticated', 'private.client_can_read_document_object(text,text)', 'EXECUTE') then
+    raise exception 'FAIL: canonical private document helper boundary changed';
+  end if;
+
+  select pg_get_functiondef(to_regprocedure('private.client_can_read_document_object(text,text)'))
   into function_definition;
 
   if function_definition not ilike '%audience = ''client''%'

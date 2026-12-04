@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-01",
+  "targetProjectRef": "uhyfveogzoheetrpusyk",
+  "targetProjectName": "studio-las-acceptance-20261130",
+  "repositoryHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "result": "PASS",
+  "scope": "Supported product Auth logout and guarded synthetic card cleanup; not interrupted environment recovery",
+  "clientA": {"uiLoginAndLogout": "reported by owner", "serverSessionCount": 0},
+  "clientB": {"uiLogin": "performed privately by owner", "accessDeniedWithoutMapping": "observed by agent", "denialText": "Nie można potwierdzić dostępu. Zaloguj się ponownie lub skontaktuj się z Damianem.", "logoutClickedByAgent": true, "loginScreenObservedAfterLogout": true, "serverSessionCount": 0},
+  "trainerServerSessionCount": 0,
+  "allSyntheticAuthSessionCount": 0,
+  "retained": {"authUsers": 3, "profiles": 3, "verifiedTotp": 1},
+  "remaining": {"clients": 0, "clientUsers": 0, "homePlans": 0, "processSessions": 0, "reports": 0, "questionnaireAssignments": 0, "questionnaireResponses": 0, "activeQuestionnaireTemplates": 0},
+  "verification": "Independent read-only Supabase counts after last UI logout; no direct auth table mutation, password reset, ban or account removal",
+  "browserTabClosed": true,
+  "ownedLocalPreviewStopped": true,
+  "localPreviewStopVerified": "Terminal session exited; HEAD http://127.0.0.1:8790/ not reachable after stopping own process",
+  "limitations": ["Stateless access JWT expiry is separate from refresh-session revocation", "Additional denial proof is UI observation, without captured HTTP status", "Completed four-stage boundary test was not repeated", "No interrupted recovery evidence or E2E VERIFIED flag generated"]
+}

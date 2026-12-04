@@ -14,7 +14,7 @@ const tc=await browser.newContext({viewport:{width:1440,height:1000}}),cc=await 
 const t=await tc.newPage(),c=await cc.newPage();
 try{
  const token=await login(t,process.env.STUDIO_LAS_QA_EMAIL,process.env.STUDIO_LAS_QA_PASSWORD,true);
- const clientToken=await login(c,"attention.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
+ const clientToken=await login(c,"qa.client@example.test",process.env.STUDIO_LAS_ATTENTION_CLIENT_PASSWORD);
  const snapshot=()=>api("/rest/v1/rpc/client_portal_snapshot",clientToken,"POST",{});
  const initial=await snapshot();
  const pwd=(await api(`/rest/v1/sessions?client_id=eq.${id}&session_type=eq.pwd&order=created_at.desc&limit=1&select=*`,token))[0];assert.ok(pwd);

@@ -15,6 +15,12 @@ export class ClientContactController {
     this.states[itemId]={status:"editing",question:""}; this.portal.emit();
   }
   draft(itemId,text) { const entry=this.states[itemId]; if(entry && ["editing","failed"].includes(entry.status)) entry.question=text; }
+  cancel(itemId) {
+    const entry=this.states[itemId];
+    if(this.portal.disposed || !entry || entry.receipt || !["editing","failed"].includes(entry.status)) return false;
+    // The question renderer updates its own section, preserving other unsent input.
+    delete this.states[itemId]; return true;
+  }
   async submit(itemId,text) {
     const portal=this.portal, previous=this.states[itemId];
     if(portal.disposed || previous?.status==="saving" || previous?.status==="saved") return;

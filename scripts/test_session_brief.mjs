@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildTrainerSessionBrief } from "../assets/os/session-brief.js";
+import { trainerDecisionText } from "../assets/os/pwd.js";
 
 const workspace = {
   client: {
@@ -61,8 +62,44 @@ assert.equal(empty.lastDecision, null);
 assert.equal(empty.latestClientSignal, null);
 assert.deepEqual(empty.activeGuidance, []);
 
+for (const [channel, label] of [["app", "Aplikacja"], ["paper", "Papier"], ["hybrid", "Papier + aplikacja"], ["historical-channel", "Kanał nieustalony"]]) {
+  const input = structuredClone(workspace);
+  input.homePlans.find(plan => plan.id === "active").guidance_channel = channel;
+  const before = JSON.stringify(input);
+  const source = buildTrainerSessionBrief(input).activeGuidance[0].sourceType;
+  assert.equal(source, `Opublikowane prowadzenie · ${label}`);
+  assert.equal(JSON.stringify(input), before, "Channel presentation must not change source records");
+}
+
 const dataSource = readFileSync(new URL("../assets/os/data.js", import.meta.url), "utf8");
-assert.match(dataSource, /this\.rest\("guidance_events"[\s\S]*kind: "in\.\(client_checkin,client_contact_request\)"[\s\S]*limit: 1/);
+const workspaceSource = readFileSync(new URL("../assets/os/client-workspace-data.js", import.meta.url), "utf8");
+assert.match(workspaceSource, /repository\.rest\("guidance_events"[^\n]*kind: "in\.\(client_checkin,client_contact_request\)"[^\n]*limit: 100\b/);
+assert.doesNotMatch(workspaceSource, /insert\("guidance_events"/);
 assert.doesNotMatch(dataSource, /insert\("guidance_events"/);
 
-console.log("Trainer Session Brief tests completed");
+const trainerSource = readFileSync(new URL("../assets/os/ui/trainer.js", import.meta.url), "utf8");
+const recordSource = trainerSource.slice(trainerSource.indexOf("function sessionRecord("), trainerSource.indexOf("function sessionsSection("));
+const sessionRecord = new Function("create", "formatDate", "trainerDecisionText", `${recordSource}; return sessionRecord;`)(
+  (tag, options, children) => ({ tag, ...options, children }), value => value, trainerDecisionText
+);
+const decisionCases = [
+  ["continue_guidance", "Dalsze prowadzenie"],
+  ["clarify_or_observe", "Dodatkowe wyjaśnienie lub obserwacja"],
+  ["prepare_guidance_later", "Przygotowanie wskazówki później"],
+  ["defer_or_refer", "Odroczenie decyzji lub skierowanie dalej"],
+  ["Utrzymać spokojne tempo.", "Utrzymać spokojne tempo."],
+  ["  Utrzymać tempo.\n\n  Wrócić do rozmowy.  ", "  Utrzymać tempo.\n\n  Wrócić do rozmowy.  "],
+  ["historyczna_decyzja_v0", "historyczna_decyzja_v0"],
+  ["toString", "toString"],
+  ["Uzgodniono continue_guidance po rozmowie.", "Uzgodniono continue_guidance po rozmowie."],
+  [null, ""], [undefined, ""], ["", ""], [" \n ", ""]
+];
+for (const [value, expected] of decisionCases) {
+  const session = { date: "2026-07-18", trainer_decision: value };
+  const before = JSON.stringify(session);
+  assert.equal(trainerDecisionText(value), expected);
+  assert.equal(buildTrainerSessionBrief({ sessions: [session] }).lastDecision?.value ?? "", expected);
+  assert.equal(sessionRecord(session).children[2].text, expected || "Brak zapisanej decyzji trenera");
+  assert.equal(JSON.stringify(session), before, "Display must not mutate historical decisions");
+}
+console.log("Trainer Session Brief PASS: exact PWD labels, verbatim historical text, missing and unknown decisions; both rendered surfaces, no data mutation");

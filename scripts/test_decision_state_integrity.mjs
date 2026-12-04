@@ -143,8 +143,42 @@ assert.equal(requests[0][1].body.actor_profile_id, "trainer-1");
 assert.equal(requests[1][0], "/rest/v1/trainer_signal_reviews?select=*");
 assert.equal(requests[1][1].body.signal_key, dayOneKey);
 
-for (const fragment of ["cycleDecisions", "signalReviews", "saveCycleDecision", "saveSignalReview"]) {
+const reads = await read("assets/os/client-workspace-data.js");
+for (const fragment of ["cycleDecisions", "signalReviews"]) assert.ok(reads.includes(fragment));
+assert.match(data, /return loadClientWorkspace\(this,\s*clientId,\s*onCore,\s*SupabaseHttpError\)/);
+for (const fragment of ["saveCycleDecision", "saveSignalReview"]) {
   assert.ok(data.includes(fragment), `repository workspace missing ${fragment}`);
+}
+for (const clientId of ["client-1", "client-2"]) {
+  const decisions = [{id: "decision-" + clientId, client_id: clientId}];
+  const reviews = [{id: "review-" + clientId, client_id: clientId}];
+  const reader = new StudioLasRepository({supabaseUrl: "https://synthetic.invalid"}, {
+    async request(path) {
+      const url = new URL(path, "https://synthetic.invalid");
+      const table = url.pathname.split("/").pop();
+      if (table === "trainer_guidance_snapshot") return {plans: [], items: []};
+      if (table === "clients") {
+        assert.equal(url.searchParams.get("id"), "eq." + clientId);
+        return [{id: clientId}];
+      }
+      if (["client_cycle_decisions", "trainer_signal_reviews"].includes(table)) {
+        assert.equal(url.searchParams.get("client_id"), "eq." + clientId);
+        return table === "client_cycle_decisions" ? decisions : reviews;
+      }
+      return [];
+    }
+  });
+  let coreCalls = 0;
+  const checkWorkspace = workspace => {
+    assert.equal(workspace.client.id, clientId);
+    assert.deepEqual(workspace.cycleDecisions, decisions);
+    assert.deepEqual(workspace.signalReviews, reviews);
+  };
+  checkWorkspace(await reader.getClientWorkspace(clientId, workspace => {
+    coreCalls++;
+    checkWorkspace(workspace);
+  }));
+  assert.equal(coreCalls, 1);
 }
 assert.match(app, /withoutReviewedSignals/);
 assert.match(app, /onSaveCycleDecision/);

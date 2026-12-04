@@ -49,15 +49,34 @@ const aal2Repository = {
 const empty = await loadTrainerAttention(aal2Repository, { today: "2026-09-27" });
 assert.equal(empty.snapshot.clients.length, 0);
 assert.equal(empty.model.counts.situations, 0);
-assert.equal(stableAal2Reads, 7, "Each empty source should terminate after one page");
+assert.equal(stableAal2Reads, 8, "Each empty source should terminate after one page");
 
-const inquiry = Object.create(InquiryController.prototype);
+let capability;
+const inquiry = new InquiryController({supabaseUrl:"https://synthetic.invalid"}, {
+  async request(path) {
+    if (path.endsWith("/rpc/manual_inquiry_capability")) {
+      if (capability instanceof Error) throw capability;
+      return capability;
+    }
+    if (path.startsWith("/rest/v1/inquiries?")) {
+      const fields = new URL(path, "https://synthetic.invalid").searchParams.get("select").split(",");
+      assert.equal(fields.includes("manual_revision"), Boolean(capability) && !(capability instanceof Error));
+      return [{id:"previous-person"}];
+    }
+    throw new Error("Unexpected inquiry request");
+  }
+});
+for (const state of [null, {enabled:false}, {enabled:true}]) {
+  capability = state ?? Object.assign(new Error("Missing RPC"), {status:404});
+  await inquiry.refresh();
+  assert.equal(inquiry.manual.installed, Boolean(state));
+  assert.equal(inquiry.manual.enabled, state?.enabled === true);
+}
+capability = Object.assign(new Error("Forbidden"), {status:403});
+await assert.rejects(() => inquiry.refresh(), error => error === capability);
+capability = {enabled:false};
 inquiry.activeInquiryId = "previous-person";
 inquiry.decisions = [{ id: "previous-decision" }];
-inquiry.repository = {
-  listInquiries: async () => [{ id: "previous-person" }],
-  listDecisions: async () => [{ id: "previous-decision" }]
-};
 const navigationState = {
   trainerAttentionEnabled: true,
   trainerAttentionView: false,

@@ -1,0 +1,22 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "clientId": "233ffac3-fc15-4d6c-b070-afee42b20cc7",
+  "method": "actual owner client IAB UI via CUA, trainer existing Playwright helpers with real Auth/AAL2",
+  "passwordLogin": "PASS, real Auth password login 12:29:45.092667 UTC",
+  "guidanceDraftInvisible": "PASS",
+  "guidanceApprovedUnpublishedInvisible": "PASS",
+  "publishedGuidanceVisible": "PASS",
+  "clientAnswerSaved": "PASS",
+  "independentQuestionSaved": "PASS",
+  "reportDraftInvisible": "PASS",
+  "reportApprovedUnpublishedInvisible": "PASS",
+  "publishedReportVisible": "PASS",
+  "privatePwdReportContactTextExcluded": "PASS",
+  "revokedAccessDeniedAfterRefresh": "PASS",
+  "restoredAccessOriginalDataVisible": "PASS",
+  "finalObservedPanel": "published Guidance, original response, one sent question and published report visible",
+  "freshLoginAfterProcessWrites": "PASS: 2026-12-01T13:24:25.514830Z; real Auth password login and same response/question/report in actual client UI",
+  "questionnaire": "INACTIVE, assignment denied; complete path NOT RUN",
+  "ownerPasswordOrSessionExported": false,
+  "postLoginEvidence": "owner-post-login-persistence.json"
+}

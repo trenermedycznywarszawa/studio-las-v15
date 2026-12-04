@@ -1,4 +1,5 @@
 import { loadReportGuidanceEvents } from "./process-history-data.js";
+import { loadClientWorkspace } from "./client-workspace-data.js";
 import * as guidance from "./guidance-data.js";
 import {
   clearAuthSession,
@@ -316,8 +317,8 @@ export class StudioLasRepository {
   }
 
   async rest(table, { method = "GET", query = {}, body, prefer } = {}) {
-    const questionnaireRead = table === "questionnaire_assignments" && method === "GET";
-    if (!WRITE_TABLES.has(table) && table !== "profiles" && !questionnaireRead) {
+    const supportedRead = method === "GET" && ["questionnaire_assignments","guidance_training_attention_sources"].includes(table);
+    if (!WRITE_TABLES.has(table) && table !== "profiles" && !supportedRead) {
       throw new Error(`Table is not available through the Studio Las repository: ${table}`);
     }
 
@@ -399,37 +400,8 @@ export class StudioLasRepository {
     return Array.isArray(rows) ? rows[0] || null : null;
   }
 
-  async getClientWorkspace(clientId, onCore = () => {}) {
-    const byClient = {client_id: `eq.${clientId}`, deleted_at: "is.null"};
-    const read = (table, order) => this.rest(table, {query: {...byClient, select: "*", order}});
-    // Decision context is required. Deep report/measurement reads cannot erase it.
-    const [client, intakes, sessions, preSessionChecks, trainingLoad, assessments,
-      guidanceSnapshot, guidanceEvents, cycleDecisions, signalReviews] = await Promise.all([
-      this.getClient(clientId),
-      read("client_intakes", "created_at.desc"),
-      read("sessions", "date.desc,created_at.desc,id.desc"),
-      read("pre_session_checks", "check_date.desc"),
-      read("training_load_observations", "observed_at.desc"),
-      read("assessment_results", "performed_at.desc"),
-      this.rpc("trainer_guidance_snapshot", {p_client_id: clientId}),
-      this.rest("guidance_events", {query: {...byClient, kind: "in.(client_checkin,client_contact_request)", select: "id,client_id,home_plan_item_id,event_date,kind,completed,payload,created_by,created_at,updated_at,guidance_observation_notes(*,profiles(display_name))", order: "event_date.desc,created_at.desc", limit: 100}}),
-      this.rest("client_cycle_decisions", {query: {client_id: `eq.${clientId}`, select: "*", order: "decided_at.desc,created_at.desc"}}),
-      this.rest("trainer_signal_reviews", {query: {client_id: `eq.${clientId}`, select: "*", order: "reviewed_at.desc,created_at.desc"}})
-    ]);
-    if (!client) throw new SupabaseHttpError("Client not found or access denied", 404);
-    const workspace = {client, intakes, sessions, preSessionChecks, trainingLoad, assessments, guidanceStartGate: guidanceSnapshot.startGate,
-      homePlans: guidanceSnapshot.plans, homePlanItems: guidanceSnapshot.items,
-      guidanceEvents, cycleDecisions, signalReviews, reports: [], measurements: [],
-      sectionStatus: {reports: "loading", measurements: "loading"}};
-    onCore(workspace);
-    await Promise.all(["reports", "measurements"].map(async section => {
-      try { Object.assign(workspace, await this.getWorkspaceSection(clientId, section)); workspace.sectionStatus[section] = "ready"; }
-      catch (error) {
-        if ([401, 403].includes(Number(error?.status))) throw error;
-        workspace.sectionStatus[section] = "failed";
-      }
-    }));
-    return workspace;
+  async getClientWorkspace(clientId,onCore=()=>{}) {
+    return loadClientWorkspace(this,clientId,onCore,SupabaseHttpError);
   }
 
   async getWorkspaceSection(clientId, section) {

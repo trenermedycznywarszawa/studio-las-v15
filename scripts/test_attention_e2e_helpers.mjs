@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {getTrainerAttentionReadContract} from '../assets/os/trainer-attention-snapshot.js';
-import {questionnaireBacklogKeys,questionnaireBacklog,assertQueueKeys,testSignalCase,eventSignalKey,sessionSignalKey,expectQueue} from './attention_e2e_helpers.mjs';
+import {questionnaireBacklogKeys,questionnaireBacklog as readQuestionnaireBacklog,assertQueueKeys,testSignalCase,eventSignalKey,sessionSignalKey,expectQueue,screenshot} from './attention_e2e_helpers.mjs';
 
 const rows=Array.from({length:12},(_,i)=>({id:`old-${i}`,status:'submitted',submitted_at:'2020-01-02T10:00:00+00:00'}));
 const baseline=questionnaireBacklogKeys(rows,[]);
@@ -87,7 +87,6 @@ await assert.rejects(
 // REST adapter: emulate server filtering, stable ordering and server-side caps.
 // All requests stay synthetic, including the current trainer profile read.
 const fetchCalls=[];
-const originalFetch=globalThis.fetch;
 const authUserId='aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
 const ownerId='11111111-1111-4111-8111-111111111111';
 const otherOwnerId='22222222-2222-4222-8222-222222222222';
@@ -103,16 +102,14 @@ const contracts=getTrainerAttentionReadContract();
 let assignments=[...multiClientRows],reviews=[],profile={id:ownerId,role:'trainer'};
 let serverPageSize=Infinity,failedTable=null;
 const projection=(row,select)=>Object.fromEntries(select.split(',').filter(k=>!k.includes('!')).map(k=>[k,row[k]]));
-globalThis.fetch=async(address,options)=>{
- const url=new URL(address),query=url.searchParams,table=url.pathname.split('/').at(-1);
- assert.equal(url.origin,'https://ulauyoqjoetjqktegeuq.supabase.co');
- assert.equal(options.method,'GET','Baseline must never mutate staging');
- assert.equal(options.headers.Authorization,`Bearer ${token}`);
+const readFixture=async(path)=>{
+ const url=new URL(path,'https://fixture.invalid'),query=url.searchParams,table=url.pathname.split('/').at(-1);
+ assert.equal(url.origin,'https://fixture.invalid');
  fetchCalls.push(url);
- if(table===failedTable)return new Response('synthetic read failure',{status:503});
+ if(table===failedTable)throw Error('503 synthetic read failure');
  if(table==='profiles'){
   assert.equal(query.get('auth_user_id'),`eq.${authUserId}`);
-  return Response.json(profile?[profile]:[]);
+  return profile?[profile]:[];
  }
  const source=Object.keys(contracts).find(name=>contracts[name].table===table);
  assert(['clients','questionnaireAssignments','signalReviews'].includes(source),`Unexpected baseline source ${table}`);
@@ -127,9 +124,10 @@ globalThis.fetch=async(address,options)=>{
  data=[...data].sort((a,b)=>a.id.localeCompare(b.id));
  const offset=Number(query.get('offset')),limit=Number(query.get('limit'));
  assert(Number.isInteger(offset)&&offset>=0&&Number.isInteger(limit)&&limit>0);
- return Response.json(data.slice(offset,offset+Math.min(limit,serverPageSize)).map(row=>projection(row,contract.select)));
+ return data.slice(offset,offset+Math.min(limit,serverPageSize)).map(row=>projection(row,contract.select));
 };
-try {
+const questionnaireBacklog=(token,clientId)=>readQuestionnaireBacklog(token,clientId,readFixture);
+{
  const allBacklog=await questionnaireBacklog(token);
  assert.deepEqual(allBacklog,multiClientBaseline,'Without a filter both client questionnaires remain');
  for(const table of ['questionnaire_assignments','trainer_signal_reviews']){
@@ -194,8 +192,6 @@ try {
  failedTable='questionnaire_assignments';
  await assert.rejects(()=>questionnaireBacklog(token),/503/,'A failed read must not become an empty baseline');
  failedTable=null;
-} finally {
- globalThis.fetch=originalFetch;
 }
 
 for(const file of ['e2e_trainer_attention_flow.mjs','e2e_client_contact_requests.mjs']){
@@ -204,4 +200,42 @@ for(const file of ['e2e_trainer_attention_flow.mjs','e2e_client_contact_requests
  for(const line of text.split('\n'))if(/\.getByRole\("button",\{name:"(?:Przejrzane · bez zmiany|Potrzebny kontakt|Kontakt zakończony)"/.test(line))assert(line.includes('testSignalCase('),`${file}: write action must have an exact source key`);
  assert(text.includes('questionnaireBacklog('));assert(/assert\.deepEqual\(await questionnaireBacklog\(/.test(text),'End-of-run persistent backlog must be unchanged');
 }
-console.log('ATTENTION_E2E_HELPERS_PASS: 12-questionnaire baseline, 2/1 client filtering, ownership, soft-delete boundary, exhaustive pagination, exact event/revision selectors, diagnostics and historical-write guard.');
+{
+ let names=['Osoba testowa · dane fikcyjne'],captures=0;
+ const queue={count:async()=>1,locator:()=>({allTextContents:async()=>names}),screenshot:async()=>{captures++;}};
+ const page={locator:selector=>{assert.equal(selector,'.attention-queue');return queue;},evaluate:async()=>false,screenshot:async()=>{throw Error('Whole-page capture would expose another client selector');}};
+ await screenshot(page,'synthetic-queue-only');assert.equal(captures,1);
+ names.push('Unrelated private client');await assert.rejects(()=>screenshot(page,'forbidden'),/expose another client/);assert.equal(captures,1,'Unsafe screenshot must never be taken');
+}
+// Execute the actual failure branches with a secret-bearing error and hostile
+// page doubles: no credentials, whole-page capture or raw error may be emitted.
+for(const file of ['e2e_client_contact_requests.mjs','e2e_qa_owner_process.mjs','e2e_qa_onboarding_prepare.mjs']){
+ const text=await readFile(new URL(file,import.meta.url),'utf8');
+ const contact=file==='e2e_client_contact_requests.mjs',opening=contact?'} catch(e) {':'}catch(error){';
+ const start=text.lastIndexOf(opening);assert(start>=0);
+ const body=text.slice(start+opening.length,text.indexOf('\nfinally',start)).replace(/}\s*$/,'');
+ const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
+ for(const name of ['TimeoutError','private-name-must-not-leak']){
+  const secret='private-credential-and-contact-must-not-leak',error={name,message:secret};
+  let written;const report={},persist=async()=>{written=JSON.stringify(report);};
+  const forbidden=new Proxy({}, {get(){throw Error('Failure must not read or capture a page');}});
+  const run=new AsyncFunction('e','error','writeFile','dir','resume','client','trainer','page','report','phase','stage','save','persist',body);
+  await assert.rejects(run(error,error,async(path,value)=>{written=value;},'fixture',false,forbidden,forbidden,forbidden,report,'login','fixture',persist,persist),/SEE_SANITIZED_ARTIFACT/);
+  assert(written&&!written.includes(secret)&&!written.includes('private-name-must-not-leak'));
+  const record=JSON.parse(written),kind=record.failure?.errorType||record.errorType;
+  assert.equal(kind,name==='TimeoutError'?'TimeoutError':'Error');
+  assert(!written.includes('diagnostic')&&!written.includes('uiDiagnostic'));
+ }
+}
+{
+ const source=await readFile(new URL('e2e_qa_owner_process.mjs',import.meta.url),'utf8');
+ const body=source.slice(source.indexOf('let report;try'),source.indexOf('const save='));
+ const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
+ const check=new AsyncFunction('readFile','assert','ref','id','inquiryId','marker','phase','path',body);
+ const receipt={projectRef:'ref',clientId:'client',inquiryId:'inquiry',marker:'marker',checks:{},recoveryMailAttemptedAt:'fixture-time'};
+ const args=[assert,'ref','client','inquiry','marker','recovery-mail','fixture'];
+ await assert.rejects(check(async()=>JSON.stringify(receipt),...args),/Reconcile the previous recovery request/);
+ delete receipt.recoveryMailAttemptedAt;receipt.checks['recovery-mail']={status:'PASS'};
+ await assert.rejects(check(async()=>JSON.stringify(receipt),...args),/Completed phase must not be repeated/);
+}
+console.log('ATTENTION_E2E_HELPERS_PASS: baseline, ownership, exhaustive pagination, exact selectors, historical-write guard, screenshot privacy, secret-safe failures and no automatic recovery resend.');

@@ -1,0 +1,56 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "clientId": "233ffac3-fc15-4d6c-b070-afee42b20cc7",
+  "authUserId": "97869c82-cfff-4753-8ac9-184767ec9559",
+  "ordinaryClientUi": true,
+  "httpStatus": 200,
+  "requestedAt": "2026-12-02T09:23:16.551Z",
+  "authRecoverySentAt": "2026-12-02T09:23:16.974016Z",
+  "exactQaLocalRedirect": true,
+  "adminPasswordOrConfirmationChange": false,
+  "managedSessionsAfterRequest": 0,
+  "mailboxReceipt": "PASS: owner personally received and used the recovery message",
+  "passwordChange": {
+    "status": "PASS",
+    "auditAction": "user_updated_password",
+    "occurredAt": "2026-12-02T09:39:06.703235049Z",
+    "userModifiedAt": "2026-12-02T09:39:06.703302854Z"
+  },
+  "postRecoveryPasswordLogin": {
+    "status": "PASS",
+    "grantType": "password",
+    "httpStatus": 200,
+    "confirmedEventsAfterPasswordChange": 2,
+    "logWindowStart": "2026-12-02T09:39:07Z",
+    "logWindowEnd": "2026-12-02T09:41:30Z"
+  },
+  "privateAddressTokenPasswordLogged": false,
+  "automaticResend": "FORBIDDEN pending reconciliation",
+  "status": "PASS_CLIENT_RECOVERY",
+  "readbackAt": "2026-12-02T09:41:24.850838Z",
+  "authRecoverySentAtAfterConsumption": null,
+  "authLastSignInAt": "2026-12-02T09:40:25.000809Z",
+  "actualClientUi": {
+    "qaPanelVisible": true,
+    "sameQuestionVisible": true,
+    "samePublishedReportVisible": true,
+    "newDayOptionalResponseFormVisible": true,
+    "noNewAnswerSubmitted": true
+  },
+  "retainedHistory": {
+    "responseId": "eb5b09f6-0aa3-41e6-a6d7-62f1b3acc9e0",
+    "responseCreatedAt": "2026-12-01T12:39:47.803654Z",
+    "questionId": "0604f3cb-de0b-4679-931f-75ca029f2c9f",
+    "questionCreatedAt": "2026-12-01T12:40:00.016303Z",
+    "reportId": "4bbb382d-ae31-4d42-9028-81bae1d1b595",
+    "reportPublishedAt": "2026-12-01T12:45:15.891946Z",
+    "sameIdsAndDates": true
+  },
+  "authUsers": 4,
+  "verifiedTotp": 1,
+  "activeClientLinkCount": 1,
+  "managedSessions": 0,
+  "questionnaireAssignments": 0,
+  "activeQuestionnaireTemplates": 0,
+  "scope": "real client mailbox recovery and password login; no claim of real trainer SMTP recovery"
+}

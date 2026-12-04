@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-01",
+  "runId": "ATTENTION-20261201-R1-01",
+  "repositoryHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "sourceProjectRef": "uhyfveogzoheetrpusyk",
+  "sourceProjectDeleted": true,
+  "successorProjectRef": "chhwfanicscwmfbdcutt",
+  "successorProjectName": "studio-las-acceptance-20261201-r2",
+  "organizationId": "kbdoatopmtvxfvgdjcmt",
+  "plan": "free",
+  "region": "eu-west-1",
+  "platformStatus": "ACTIVE_HEALTHY",
+  "additionalOnceUsd": 0,
+  "additionalMonthlyUsd": 0,
+  "trial": {
+    "result": "PASS",
+    "bootstrap": "One guarded administrative synthetic card seed; no claims impersonation; not onboarding acceptance",
+    "clientId": "c7200000-0000-4000-8000-000000000001",
+    "pwdId": "f2a8d325-d8a2-44d7-b2ac-34d7cbf0206b",
+    "draftId": "d1a1df19-92f8-4da4-b31c-346d571e1390",
+    "pwdAndDraftSavedThroughRealTrainerUiAfterTotp": true,
+    "revision": 1,
+    "approvedAt": null,
+    "publishedAt": null,
+    "postInterruptionReadbackIdentical": true,
+    "interruptionScope": "Own preview stopped after confirmed commit before completion; not ambiguous in-flight write",
+    "trainerLoggedOutBeforeDeletion": true,
+    "preDeletionAuthSessions": 0
+  },
+  "preservation": {
+    "initialZipSha256": "a60a68cb86dfb7dfcfb149a099b4efc38d4f3e993126f9b73bdd02ff39963bbd",
+    "initialVerifiedFiles": 287,
+    "interruptionZipSha256": "09fdea3851bb426682fc8bfcc2249e5a4f12d77142d3328fdb7a816375be1ea8",
+    "interruptionVerifiedFiles": 11
+  },
+  "emptySuccessorReadback": {
+    "publicTables": 0,
+    "authUsers": 0,
+    "authSessions": 0,
+    "storageObjects": 0,
+    "storageBuckets": 0,
+    "migrationEntries": 0,
+    "edgeFunctions": 0
+  },
+  "protectedProjectFinalStatus": {
+    "historicalQa": "INACTIVE",
+    "production": "ACTIVE_HEALTHY",
+    "staging": "INACTIVE",
+    "mutationsPerformed": false
+  },
+  "phase": "RECOVERY_VERIFIED",
+  "verified": true,
+  "interruptedRecoveryTested": true,
+  "notAnE2eVerificationArtifact": true,
+  "successorSchema": "PASS: 665/665 definitions, 34/34 public RLS, 103 policies",
+  "successorAuthAndServices": "PASS: 3 managed Auth users/profiles, real TOTP signed AAL2, 2 services deployed under D-1; new-ref HTTP browser boundary 4/4 PASS",
+  "fullFunctionalAcceptance": "NOT RUN: inbox invitation, downstream browser acceptance and questionnaire privacy gate remain",
+  "previousFourStageBoundaryPassTransferred": false,
+  "migrationPlanSha256": "76d4d2d1bb2677f43df25e43617a44703ab71e24d2307f24fa0147186539f3d5",
+  "successorBundleSha256": "728ed2c214d743a41ef306d70f2450b311e8b898ebadbe90e6f19c9836f6005e",
+  "historicalPhase": "EMPTY_SUCCESSOR",
+  "currentGateEvidence": {
+    "path": "tmp/acceptance/r1-verified-chhwfanicscwmfbdcutt.json",
+    "sha256": "6f2fe2bd38793e927395ab11a089b538dcd7e1cbfb426260e35d6ca238e4a5a1",
+    "newBoundary": "r2-rls-aal2.json",
+    "services": "qa-services.json"
+  },
+  "currentQaMustBeRetained": true
+}

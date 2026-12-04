@@ -1,4 +1,5 @@
-import { currentCycleDecision, cycleDecisionLabel, isCycleDecisionStage } from "./decision-state.js";
+import { currentCycleDecision, cycleDecisionLabel, guidanceChannelLabel, isCycleDecisionStage } from "./decision-state.js";
+import { trainerDecisionText } from "./pwd.js";
 
 function text(value) {
   return String(value ?? "").trim();
@@ -100,12 +101,14 @@ function buildLastDecision(workspace, cycleDecision) {
       sourceDate(cycleDecision, "decided_at", "created_at")
     );
   }
-  return fact(
+  const value = trainerDecisionText(session?.trainer_decision);
+  const decision = fact(
     "Ostatnia decyzja trenera",
-    session?.trainer_decision,
+    value,
     "Sesja",
     sourceDate(session, "date", "updated_at", "created_at")
   );
+  return decision ? Object.freeze({ ...decision, value }) : null;
 }
 
 function buildNextStep(workspace) {
@@ -168,7 +171,7 @@ function buildActiveGuidance(workspace, activePlan) {
       item.name || "Zadanie",
       [item.dosage, item.frequency, item.client_cue, item.stop_criteria].map(text).filter(Boolean).join(" · ")
         || "Brak dodatkowej instrukcji.",
-      "Opublikowane prowadzenie na papierze",
+      `Opublikowane prowadzenie · ${guidanceChannelLabel(activePlan.guidance_channel)}`,
       sourceDate(item, "published_at", "added_at", "updated_at", "created_at")
     ))
     .filter(Boolean);

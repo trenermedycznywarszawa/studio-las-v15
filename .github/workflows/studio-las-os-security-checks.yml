@@ -27,6 +27,10 @@ on:
       - "scripts/test_pwd_trainer_workflow.mjs"
       - "scripts/test_guidance_release_workflow.mjs"
       - "scripts/test_first_guidance_gate.mjs"
+      - "scripts/test_training_api.mjs"
+      - "scripts/test_training_controller.mjs"
+      - "scripts/test_training_previous.mjs"
+      - "scripts/test_trainer_unsaved_navigation.mjs"
       - "scripts/test_decision_state_integrity.mjs"
       - "scripts/test_stage2_production_runtime.mjs"
       - "scripts/test_public_inquiry_ingress.mjs"
@@ -54,6 +58,7 @@ on:
       - "scripts/e2e_questionnaire_staging.mjs"
       - "scripts/e2e_stage2_staging.mjs"
       - "scripts/e2e_public_inquiry_ingress_staging.mjs"
+      - "scripts/test_training_sql_local.py"
       - "scripts/verify_browser_e2e_infra.py"
       - ".github/workflows/studio-las-browser-e2e.yml"
       - ".github/workflows/studio-las-os-security-checks.yml"
@@ -148,6 +153,18 @@ jobs:
       - name: Verify first guidance PWD gate
         run: node scripts/test_first_guidance_gate.mjs
 
+      - name: Verify training API and explicit-value domain contract
+        run: node scripts/test_training_api.mjs
+
+      - name: Verify training checkpoint and correction transport state
+        run: node --test scripts/test_training_controller.mjs
+
+      - name: Verify previous comparable execution selection
+        run: node scripts/test_training_previous.mjs
+
+      - name: Verify retained draft navigation guards
+        run: node scripts/test_trainer_unsaved_navigation.mjs
+
       - name: Verify decision and state integrity
         run: node scripts/test_decision_state_integrity.mjs
 
@@ -213,6 +230,18 @@ jobs:
 
       - name: Verify browser E2E infrastructure boundaries
         run: python3 scripts/verify_browser_e2e_infra.py
+
+      - name: Verify isolated QA target and fail-closed E2E gate
+        run: |
+          node scripts/test_e2e_qa_target.mjs
+          node scripts/test_e2e_safety_gate.mjs
+
+      - name: Verify isolated QA local preview build
+        run: |
+          node scripts/test_qa_preview.mjs
+          node --check scripts/start_isolated_qa_preview.mjs
+          node --check scripts/qa_http_boundary_runner.mjs
+          node scripts/test_start_isolated_qa_preview.mjs
 
       - name: Verify target preflight remains read-only
         run: python3 scripts/verify_target_preflight_read_only.py

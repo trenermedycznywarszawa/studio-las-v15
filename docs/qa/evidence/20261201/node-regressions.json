@@ -1,0 +1,225 @@
+{
+  "status": "PASS",
+  "files": 54,
+  "failures": 0,
+  "tests": [
+    {
+      "file": "test_attention_e2e_helpers.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_cleanup_qa_auth_sessions.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_access_bootstrap.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_contact_requests.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_guidance_loop_v1.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_process_update.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_questionnaire_portal.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_response_day_rollover.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_client_response_state.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_create_client_minimal.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_decision_state_integrity.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_e2e_qa_target.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_e2e_safety_gate.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_first_guidance.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_first_guidance_gate.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_guidance_integrity_transport.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_guidance_release_workflow.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_p1_phase_aware_ia.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_password_recovery_mfa.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pre_pwd_v31_definition.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pre_pwd_v31_registration.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pre_pwd_v31_renderer.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pre_pwd_v31_trainer_brief.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pre_pwd_v3_definition.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pre_pwd_v3_registration.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_process_history.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_provision_qa_auth.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_public_inquiry_ingress.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_pwd_trainer_workflow.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_qa_http_boundary_sessions.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_qa_preview.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_assignment_authority.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_attention.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_e2e_fixture.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_response_draft_authority.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_review_access.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_submission_authority.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_v31_health_consent.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_questionnaire_v3_data_foundation.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_report_evidence.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_session_brief.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_signal_followthrough.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_stage2_inquiry_phone_decision.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_stage2_production_runtime.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_stage3_full_intake_pwd_preparation.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_stage4_pwd_decision_conversation.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_staging_artifact.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_start_isolated_qa_preview.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_trainer_attention_model.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_trainer_attention_runtime.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_trainer_mfa.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_trainer_questionnaire.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_trainer_recovery.mjs",
+      "exit": 0
+    },
+    {
+      "file": "test_unanswered_observations.mjs",
+      "exit": 0
+    }
+  ],
+  "guidanceRunnerSecurity": "separately executed previously; unchanged runner",
+  "scope": "local Node, not live SQL or CI"
+}

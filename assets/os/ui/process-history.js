@@ -4,7 +4,8 @@ function sourceRecord(row) {
   return create("article", {className:"record process-source"}, [
     create("strong", {text:`${row.label} · ${formatDate(row.date)}`}),
     create("p", {className:"preserve-lines",text:row.excerpt}),
-    create("p", {className:"muted",text:`Źródło: ${row.table}/${row.id} · zapis lub uzupełnienie: ${new Date(row.recordedAt).toLocaleString("pl-PL")}`})
+    create("p", {className:"muted",text:`Zapis lub uzupełnienie: ${new Date(row.recordedAt).toLocaleString("pl-PL")}`}),
+    detailsForm("Szczegóły techniczne źródła", create("p", {text:`Źródło: ${row.table}/${row.id}`}))
   ]);
 }
 export function processHistoryPanel(workspace) {
@@ -24,8 +25,10 @@ export function processHistoryPanel(workspace) {
   select.addEventListener("change",render);render();
   const link=create("a",{className:"button",href:"#trainer-reports",text:"Przejdź do materiału na raport"});
   link.addEventListener("click",()=>{const composer=document.querySelector(".report-composer");if(composer)composer.open=true;});
-  return detailsForm("Co zapisano od spotkania lub przeglądu",create("div",{className:"process-history"},[
+  const history = detailsForm("Co zapisano od spotkania lub przeglądu",create("div",{className:"process-history"},[
     create("p",{className:"muted",text:"Porównujemy czas zapisu lub uzupełnienia z wybranym punktem. Data przy źródle wskazuje, kiedy wydarzenie miało miejsce. To materiał do oceny, nie ocena postępu."}),
     select,list,link
   ]));
+  history.id = "trainer-process-history";
+  return history;
 }

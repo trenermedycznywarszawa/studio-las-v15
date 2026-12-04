@@ -1,4 +1,6 @@
 import { readFile } from "node:fs/promises";
+import { stripTypeScriptTypes } from "node:module";
+import { runInNewContext } from "node:vm";
 
 const root = new URL("../", import.meta.url);
 const read = path => readFile(new URL(path, root), "utf8");
@@ -33,6 +35,41 @@ for (const fragment of [
 
 assert(!edge.includes('"*"'), "Wildcard origin found in public ingress Edge Function");
 assert(!edge.includes('studiolas.pl'), "Unapproved future custom domain present in current origin allowlist");
+
+// Execute the real handler before any network/database access. QA may only
+// narrow the existing origin boundary; empty configuration must fail closed.
+for (const [configured, origin, expected] of [
+  [undefined, "https://trenermedycznywarszawa.github.io", 204],
+  ["http://127.0.0.1:8790", "http://127.0.0.1:8790", 204],
+  ["http://127.0.0.1:8790", "https://trenermedycznywarszawa.github.io", 403],
+  ["http://127.0.0.1:8790", "http://localhost:8790", 403],
+  ["https://unapproved.example", "https://unapproved.example", 403],
+  ["", "http://127.0.0.1:8790", 403],
+  ["http://127.0.0.1:8790", "", 403]
+]) {
+  let handler;
+  runInNewContext(stripTypeScriptTypes(edge.replace(/^import .*;\r?\n/, "")), {
+    Deno: { env: { get: key => key === "STUDIO_LAS_ALLOWED_ORIGINS" ? configured : undefined }, serve: value => { handler = value; } },
+    Response, Request, TextEncoder,
+    createClient: () => { throw new Error("Origin regression attempted database access"); },
+    fetch: () => { throw new Error("Origin regression attempted external request"); }
+  });
+  const result = await handler(new Request("http://fixture.invalid", { method: "OPTIONS", headers: origin ? { origin } : {} }));
+  assert(result.status === expected, `Origin restriction failed: ${configured}/${origin}`);
+}
+{
+  let handler, notifications=0, rpcCalls=0;
+  const qaOrigin='https://chhwfanicscwmfbdcutt.supabase.co';
+  const env={STUDIO_LAS_ALLOWED_ORIGINS:'http://127.0.0.1:8790',SUPABASE_URL:qaOrigin,SUPABASE_SERVICE_ROLE_KEY:'synthetic-local-test-key'};
+  runInNewContext(stripTypeScriptTypes(edge.replace(/^import .*;\r?\n/, "")), {
+    Deno:{env:{get:key=>env[key]},serve:fn=>{handler=fn;}},Response,Request,TextEncoder,FormData,crypto:globalThis.crypto,console,
+    createClient:url=>{assert(url===qaOrigin,'QA handler selected another project');return {rpc:async name=>{assert(name==='ingest_public_inquiry','Unexpected RPC');rpcCalls++;return {data:{status:'created'},error:null};}};},
+    fetch:()=>{notifications++;throw Error('QA attempted production notification');}
+  });
+  const result=await handler(new Request(qaOrigin+'/functions/v1/public-inquiry-ingress',{method:'POST',headers:{origin:'http://127.0.0.1:8790','content-type':'application/json','x-forwarded-for':'192.0.2.1'},body:JSON.stringify({requestId:'synthetic-notification-regression',name:'Osoba fikcyjna',phone:'+48 600 000 001',email:null,preferredContactWindow:'18:00–20:00',broadGoal:'Chcę najpierw porozmawiać',contactConsent:true,privacyNoticeVersion:'first-contact-consent-v1',formVersion:'first-contact-v1',honeypot:''})}));
+  assert(result.status===202 && rpcCalls===1,'QA contact was not accepted through the real handler');
+  assert(notifications===0,'QA invoked production notification');
+}
 assert(!/console\.(log|error)\([^\n]*(phone|email|clientAddress|rateKey|payload)/i.test(edge), "Sensitive ingress values may be logged");
 
 for (const fragment of [

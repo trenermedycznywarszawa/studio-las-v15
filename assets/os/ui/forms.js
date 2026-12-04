@@ -10,6 +10,7 @@ import {
 } from "../runtime.js";
 import {
   CYCLE_DECISION_OPTIONS,
+  guidanceChannelLabel,
   SIGNAL_REVIEW_OPTIONS
 } from "../decision-state.js";
 
@@ -72,7 +73,7 @@ export function sessionForm(onSubmit) {
     field("Podsumowanie dla klienta", "clientSummary", "textarea", { maxlength: 8000 }),
     field("Następny krok dla klienta", "clientNextStep", "textarea", { maxlength: 4000 }),
     checkbox("Opublikuj klientowi", "clientVisible")
-  ], "Zapisz sesję w Supabase", onSubmit);
+  ], "Zapisz sesję", onSubmit);
 }
 
 
@@ -129,17 +130,13 @@ export function assessmentForm(onSubmit) {
 export function homePlanForm(onSubmit) {
   return submitForm([
     field("Tytuł", "title", "text", { required: true, maxlength: 240 }),
-    field("Cel wskazówki — po co", "focus", "textarea", { required: true, maxlength: 4000 }),
-    field("Częstotliwość", "frequency", "text", { maxlength: 160 }),
+    field("Cel wskazówki — po co", "focus", "textarea", { required: true, maxlength: 4000, placeholder: "Cel w języku klienta i krótko: po co ta wskazówka." }),
+    field("Kiedy — sytuacja i częstotliwość", "frequency", "text", { maxlength: 160, placeholder: "Uzgodnione dni i moment dnia lub codzienna sytuacja." }),
     field("Czas", "duration", "text", { maxlength: 160 }),
-    field("Instrukcja ogólna", "instructions", "textarea", { maxlength: 8000 }),
+    field("Ustalenia dla klienta", "instructions", "textarea", { maxlength: 8000, placeholder: "Zapisz wspólne ustalenia i krótkie wyjaśnienie potrzebne klientowi." }),
     field("Kanał prowadzenia", "guidanceChannel", "select", {
       required: true,
-      options: [
-        { value: "app", label: "Aplikacja" },
-        { value: "paper", label: "Papier" },
-        { value: "hybrid", label: "Hybrydowo: papier + aplikacja" }
-      ]
+      options: ["app", "paper", "hybrid"].map(value => ({ value, label: guidanceChannelLabel(value) }))
     })
   ], "Zapisz plan", onSubmit);
 }
@@ -161,8 +158,8 @@ export function homePlanItemForm(homePlans, onSubmit) {
     field("Kategoria", "category", "text", { maxlength: 160, disabled: !hasPlan }),
     field("Region", "region", "text", { maxlength: 160, disabled: !hasPlan }),
     field("Dawkowanie", "dosage", "text", { maxlength: 240, disabled: !hasPlan }),
-    field("Częstotliwość", "frequency", "text", { maxlength: 240, disabled: !hasPlan }),
-    field("Wskazówka dla klienta", "clientCue", "textarea", { maxlength: 4000, disabled: !hasPlan }),
+    field("Kiedy — sytuacja i częstotliwość", "frequency", "text", { maxlength: 240, disabled: !hasPlan, placeholder: "Uzgodnione dni i moment dnia lub codzienna sytuacja." }),
+    field("Jak wykonać — wskazówka dla klienta", "clientCue", "textarea", { maxlength: 4000, disabled: !hasPlan, placeholder: "Opisz sposób wykonania. Jeśli uzgodniliście wariant na trudniejszy dzień, zapisz go tutaj." }),
     field("Kiedy przerwać / co zgłosić", "stopCriteria", "textarea", { maxlength: 4000, disabled: !hasPlan }),
     field("Adres filmu", "videoUrl", "url", { maxlength: 2000, disabled: !hasPlan }),
 

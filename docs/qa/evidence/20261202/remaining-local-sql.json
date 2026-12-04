@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-02",
+  "sourceHead": "6beceb95f0b48346fe6bbd3bb1f8318e7ee40d7b",
+  "sourceDirty": true,
+  "scope": "existing LOCAL PostgreSQL 17.10 harness; no real Auth/Storage service and no cloud writes",
+  "newClusterCreated": false,
+  "tests": [
+    {
+      "file": "20260831091634_atomic_pwd_workflow.sql",
+      "sha256": "f1c77015614e73079bea18b4d2b07fd69b1c095152d3fd609813322be8688ec4",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": true
+    },
+    {
+      "file": "20260904150825_decision_state_integrity_v1.sql",
+      "sha256": "95b0a0149f098316317d5e0bd5f9efe3c3114c1177451fc8d4e11d0970f78f00",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": true
+    },
+    {
+      "file": "20260901_stage2_production_runtime_security.sql",
+      "sha256": "ca83f4c5c964880a22ddde51b4b8619cceb813eff1ab41f2cead6a9641190c50",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": true
+    },
+    {
+      "file": "20260904_public_inquiry_ingress_security.sql",
+      "sha256": "93507f017855268d53cf7992ca9054f67b958d9876ce4837520ad01375af2f68",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": true
+    },
+    {
+      "file": "manual_report_evidence.sql",
+      "sha256": "c15c3161a50ddaa68b8a6c06bd06ea2894698f0f04c7c4420c8197930e221117",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": false
+    },
+    {
+      "file": "paper_retirement_integrity.sql",
+      "sha256": "01712b3dd94ac3262680d930eb8545db27f6c71f9c872e0c6957a53080193733",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": false
+    },
+    {
+      "file": "trainer_signal_contact.sql",
+      "sha256": "472628b5c9f66f0d0f9cbb064f7007a879d5178cde9a43e1f901cc62396300f5",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": false
+    },
+    {
+      "file": "unanswered_assessment.sql",
+      "sha256": "126010810a29e68af581424a04e31e0b74f0031cd8f4b178d39305accc01a831",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": false
+    },
+    {
+      "file": "imported_intake_source.sql",
+      "sha256": "bf08c73b53053d5f5f173dd861461b8e2543961e929aaa3264e146739e2c355d",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": false
+    },
+    {
+      "file": "014_private_client_documents.sql",
+      "sha256": "819dbf99bbc72cd2c17a55f144c858879a997e0ca9e81b4ab5c0da1c30454d61",
+      "status": "PASS",
+      "exit": 0,
+      "fixture": false
+    }
+  ],
+  "initialFailures": [
+    {
+      "file": "20260904150825_decision_state_integrity_v1.sql",
+      "status": "FAIL",
+      "reason": "psql:C:/Users/Damian/Documents/Panel/studio-las-v15-gh/.worktrees/combined-acceptance-20261130/supabase/tests/20260904150825_decision_state_integrity_v1.sql:5: WARNING:  there is already a transaction in progress\npsql:C:/Users/Damian/Documents/Panel/studio-las-v15-gh/.worktrees/combined-acceptance-20261130/supabase/tests/20260904150825_decision_state_integrity_v1.sql:61: ERROR:  ASSERTION FAILED: stable test profiles must have auth_user_id values\nCONTEXT:  PL/pgSQL function inline_code_block line 22 at RAISE\n"
+    },
+    {
+      "file": "paper_retirement_integrity.sql",
+      "status": "FAIL",
+      "reason": "psql:C:/Users/Damian/Documents/Panel/studio-las-v15-gh/.worktrees/combined-acceptance-20261130/supabase/tests/paper_retirement_integrity.sql:25: ERROR:  first guidance requires a current permitting PWD decision\nCONTEXT:  PL/pgSQL function require_first_guidance_start(uuid) line 8 at RAISE\nSQL statement \"SELECT private.require_first_guidance_start(new.client_id)\"\nPL/pgSQL function guard_first_guidance_start() line 4 at PERFORM\n"
+    },
+    {
+      "file": "014_private_client_documents.sql",
+      "status": "FAIL",
+      "reason": "psql:C:/Users/Damian/Documents/Panel/studio-las-v15-gh/.worktrees/combined-acceptance-20261130/supabase/tests/014_private_client_documents.sql:77: ERROR:  FAIL: client document authorization helper lacks publication or ownership boundary\nCONTEXT:  PL/pgSQL function inline_code_block line 69 at RAISE\n"
+    }
+  ],
+  "correction": "client profile fixture completed; permitting PWD fixture added; document metadata test follows canonical private helper and denied public wrapper",
+  "catalogUnchanged": true,
+  "postRollback": {
+    "authUsers": 0,
+    "clients": 0
+  },
+  "serverStopped": true,
+  "priorSixSqlTests": "PASS retained from matching sources; not rerun",
+  "harnessSha256": "4b1e99250de707fb717c58d5d96de65d7c9af4101ba1a66cb66a9943ffb67dc9"
+}

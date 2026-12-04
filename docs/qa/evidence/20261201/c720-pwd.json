@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "missingPwdBlocked": true,
+  "deferredPwdBlocked": true,
+  "firstPublication": true,
+  "savedPwdToDraft": true,
+  "contextReused": true,
+  "privateInterpretationExcluded": true,
+  "reviewDateInVersion": true,
+  "separateApprovalPublication": true
+}

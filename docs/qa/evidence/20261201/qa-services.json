@@ -1,0 +1,109 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "status": "PASS",
+  "results": [
+    {
+      "case": "client missing JWT",
+      "status": 401,
+      "expected": 401,
+      "pass": true
+    },
+    {
+      "case": "client invalid JWT",
+      "status": 401,
+      "expected": 401,
+      "pass": true
+    },
+    {
+      "case": "ingress missing origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "ingress foreign origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "ingress production origin",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "ingress localhost preflight",
+      "status": 204,
+      "expected": 204,
+      "pass": true
+    },
+    {
+      "case": "ingress invalid consent",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "case": "ingress honeypot",
+      "status": 202,
+      "expected": 202,
+      "pass": true
+    },
+    {
+      "case": "ingress valid synthetic contact",
+      "status": 202,
+      "expected": 202,
+      "pass": true
+    },
+    {
+      "case": "ingress idempotent retry",
+      "status": 202,
+      "expected": 202,
+      "pass": true
+    },
+    {
+      "case": "trainer AAL1 refused",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "trainer AAL2 reaches owned-client lookup",
+      "status": 404,
+      "expected": 404,
+      "pass": true
+    },
+    {
+      "case": "trainer foreign origin refused",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "trainer invalid client identifier refused",
+      "status": 400,
+      "expected": 400,
+      "pass": true
+    },
+    {
+      "case": "client AAL1 refused",
+      "status": 403,
+      "expected": 403,
+      "pass": true
+    },
+    {
+      "case": "global session cleanup",
+      "status": 204,
+      "expected": 204,
+      "pass": true
+    },
+    {
+      "case": "global session cleanup",
+      "status": 204,
+      "expected": 204,
+      "pass": true
+    }
+  ],
+  "productionNotification": "excluded by exact runtime origin guard; no packet-level egress capture"
+}

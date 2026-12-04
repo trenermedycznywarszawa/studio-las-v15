@@ -119,3 +119,13 @@ export function pwdTrainerObservation(values) {
     `Interpretacja trenera: ${text(values.trainerInterpretation)}`
   ].join("\n\n");
 }
+
+// Display only: recognize exact PWD codes; preserve every historical text value.
+export function trainerDecisionText(value) {
+  if (value === null || value === undefined) return "";
+  const original = String(value);
+  if (!original.trim()) return "";
+  return ["continue_guidance", "clarify_or_observe", "prepare_guidance_later", "defer_or_refer"].includes(original)
+    ? pwdDecisionLabel(original)
+    : original;
+}

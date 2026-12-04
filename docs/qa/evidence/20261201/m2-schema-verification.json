@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-01",
+  "runId": "ATTENTION-20261201-R1-01",
+  "targetProjectRef": "chhwfanicscwmfbdcutt",
+  "repositoryHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "manifestSha256": "76d4d2d1bb2677f43df25e43617a44703ab71e24d2307f24fa0147186539f3d5",
+  "bundleSha256": "728ed2c214d743a41ef306d70f2450b311e8b898ebadbe90e6f19c9836f6005e",
+  "status": "PASS",
+  "comparedObjects": 665,
+  "actualObjects": 665,
+  "differences": [],
+  "counts": {
+    "constraint": 246,
+    "function": 79,
+    "index": 129,
+    "policy": 109,
+    "table": 36,
+    "trigger": 66
+  },
+  "summary": {
+    "clients": 0,
+    "auth_users": 0,
+    "public_tables": 34,
+    "public_policies": 103,
+    "public_rls_tables": 34,
+    "questionnaire_v33": {
+      "hash": "e66bb5bf4882cd5400b691ed8a22272e4b8c1389792e33c69a19afc038888660",
+      "retired": false,
+      "released": true
+    },
+    "questionnaire_active": false,
+    "legacy_credentials_absent": true
+  },
+  "migrationEntries": 12,
+  "firstAttempt": "001 confirmation expired without changes; empty schema/ledger independently checked before supported retry",
+  "atomicity": "Eleven initial source steps; final 52-source explicit transaction. No whole-chain rollback claim.",
+  "authConfiguration": {
+    "publicSignup": false,
+    "anonymousSignIn": false,
+    "confirmEmail": true,
+    "totpEnabled": true,
+    "aal1Limit15Minutes": true,
+    "siteUrl": "http://127.0.0.1:8790/",
+    "redirectUrls": [
+      "http://127.0.0.1:8790/"
+    ],
+    "evidence": "Dashboard saved/readback; public Auth settings independently checked by real HTTP"
+  },
+  "httpAnonymousReads": {
+    "clients": 401,
+    "home_plans": 401,
+    "reports": 401,
+    "questionnaire_responses": 401
+  },
+  "advisors": {
+    "checks": [
+      "security complete",
+      "performance complete",
+      "health complete"
+    ],
+    "warning": "authenticated_security_definer_function_executable",
+    "affectedCount": 27,
+    "docsUrl": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+  },
+  "phase": "SCHEMA_VERIFIED",
+  "verified": false,
+  "interruptedRecoveryTested": false,
+  "authAccounts": "NOT RUN",
+  "realSignedJwtBoundaryOnThisRef": "NOT RUN",
+  "servicesDeployment": "NOT RUN; deployment ban preserved",
+  "fullFunctionalAcceptance": "NOT RUN"
+}

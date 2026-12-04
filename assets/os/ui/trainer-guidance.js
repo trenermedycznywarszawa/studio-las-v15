@@ -1,6 +1,6 @@
 import { observationHistory } from "./observation-history.js";
 import { guidanceStartState } from "../guidance-start.js";
-import { planEditForm, itemEditForm } from "./guidance-edit-forms.js";
+import { planEditForm, itemEditForm, guidanceDeliveryControl } from "./guidance-edit-forms.js";
 import {
   guidanceChannelLabel,
   guidanceDeliveryLabel,
@@ -14,14 +14,7 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
   const retirementConfirmed = plan.delivery_status === "paper_retirement_confirmed";
   const retirementRequired = plan.status === "active" && paperChannel && hasDraftSuccessor && !retirementConfirmed;
   const deliveryFinished = ["recorded", "paper_retirement_confirmed"].includes(plan.delivery_status);
-  const delivery = create("select", { "aria-label": "Status dostarczenia wskazówki" }, [
-    { value: "pending", text: "Oczekuje na potwierdzenie dostarczenia" },
-    { value: "recorded", text: "Dostarczona" },
-    { value: "paper_retirement_unresolved", text: "Wycofanie poprzedniej kopii jeszcze niepotwierdzone" }
-  ].map(option => create("option", option)));
-  delivery.value = ["pending", "recorded", "paper_retirement_unresolved"].includes(plan.delivery_status)
-    ? plan.delivery_status
-    : "pending";
+  const { delivery, deliveryText } = guidanceDeliveryControl(plan);
 
   const deliveryLabel = !hasDraftSuccessor && plan.delivery_status === "paper_retirement_unresolved"
     ? "Oczekuje na potwierdzenie dostarczenia"
@@ -63,9 +56,9 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
 
   return create("article", { className: "record guidance-record" }, [
     create("strong", { text: plan.title || "Wskazówka" }),
-    create("p", { text: plan.focus || "Brak celu wskazówki" }),
+    create("p", { className: "preserve-lines", text: plan.focus || "Brak celu wskazówki" }),
     create("p", { text: [plan.frequency, plan.duration].filter(Boolean).join(" · ") }),
-    create("p", { text: plan.instructions || "" }),
+    create("p", { className: "preserve-lines", text: plan.instructions || "" }),
     plan.status === "draft" ? create("p", { text: plan.approved_at
       ? "Treść zatwierdzona i zamrożona. Publikacja jest osobną decyzją."
       : "Przejrzyj wszystkie działania poniżej. Zatwierdzenie zamrozi tę wersję." }) : null,
@@ -75,7 +68,7 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
       create("span", { text: `Wersja ${plan.release_version || 1}` }),
       create("span", { text: guidanceStatusLabel(plan.status) }),
       create("span", { text: guidanceChannelLabel(plan.guidance_channel) }),
-      create("span", { text: deliveryLabel })
+      plan.published_at ? create("span", { text: `Zapisane dostarczenie: ${deliveryLabel}` }) : null
     ]),
     retirementRequired
       ? create("p", { className: "muted", text: "Przed publikacją następcy trener potwierdza wycofanie poprzedniej kopii papierowej." })
@@ -83,7 +76,11 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
     paperChannel && hasDraftSuccessor && retirementConfirmed
       ? create("p", { className: "muted", text: "Wycofanie poprzedniej kopii papierowej: potwierdzone." })
       : null,
-    plan.status === "active" && !deliveryFinished ? delivery : null,
+    plan.status === "active" && !deliveryFinished ? create("label", { className: "field guidance-delivery" }, [
+      create("span", { text: "Wybierz status do zapisania" }),
+      delivery,
+      deliveryText
+    ]) : null,
     actions.length ? create("div", { className: "form-actions guidance-actions" }, actions) : null
   ]);
 }
@@ -95,7 +92,7 @@ function draftItemsGroup(plan, items, model, gate) {
       create("strong", { text: item.name }),
       create("p", { text: item.status === "active" ? "Uwzględnione w publikacji" : "Wyłączone z publikacji" }),
       create("p", { text: [item.dosage, item.frequency].filter(Boolean).join(" · ") || "Brak dawkowania" }),
-      create("p", { className: "muted", text: [item.client_cue, item.stop_criteria].filter(Boolean).join(" · ") || "Brak celu lub granicy" }),
+      create("p", { className: "muted preserve-lines", text: [item.client_cue, item.stop_criteria].filter(Boolean).join(" · ") || "Brak celu lub granicy" }),
       create("p", { text: item.video_url || "" }),
       gate.allowed && !plan.approved_at ? detailsForm("Edytuj działanie", itemEditForm(item, model)) : null
     ]), "Brak działań w tym szkicu.")
@@ -126,7 +123,7 @@ export function plansSection(workspace, model) {
       ? detailsForm("Dodaj działanie do szkicu", homePlanItemForm(drafts.filter(plan => !plan.approved_at), model.onSaveHomePlanItem))
       : null
   ]);
-  const section = panel("Prowadzenie klienta", create("div", { className: "two-column" }, [planColumn, items]));
+  const section = panel("Prowadzenie klienta", create("div", { className: `two-column guidance-columns${drafts.length ? "" : " no-drafts"}` }, [planColumn, items]));
   section.id = "trainer-guidance";
   section.addEventListener("input", event => {
     if (!event.target.closest(".guidance-record, .draft-items")) return;

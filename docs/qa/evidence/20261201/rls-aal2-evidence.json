@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-01",
+  "targetProjectRef": "uhyfveogzoheetrpusyk",
+  "targetProjectName": "studio-las-acceptance-20261130",
+  "repositoryHead": "60b166789274333a882fba24fb62c1e07f7ba85e",
+  "execution": "User entered credentials privately in existing local browser tester; agent observed all displayed results and independently read database counters. Real GoTrue-issued sessions and PostgREST, no mocked JWTs for this run.",
+  "executedRunnerSha256": "8c80723576c83bdeedcd598cf7da638ae9c1ff8e64ff12f919c30d81af7f3482",
+  "resultTextSha256": "a891fc94d5c46db8f915d622f3c3dbef4f90bdf72bc58b0f35f2df5a38652cdd",
+  "observedResult": "4/4 PASS",
+  "credentialFieldsEmptyAfterRun": true,
+  "postTest": {"clients":2,"clientUsers":2,"correctActiveMappings":2,"blockedInsertProbeAbsent":true,"plans":0,"sessions":0,"questionnaireAssignments":0,"questionnaireResponses":0},
+  "dataCleanup": {"clients":0,"clientUsers":0,"authUsersRetained":3,"profilesRetained":3,"verifiedTotpRetained":1,"auditRowsBefore":7,"auditRowsAfter":11,"questionnaireActive":false},
+  "sessionCleanup": {"localTesterResetAndClosed":true,"trainerUiLogoutPerformed":true,"trainerServerSessions":0,"clientAServerSessions":0,"clientBServerSessions":0,"clientServerLogoutStatus":"PASS_SUPPORTED_GLOBAL_LOGOUT; owner signed client A in/out and signed client B in; agent observed access denial for B and signed B out using product UI; independent Supabase counts zero for all three accounts","finalEvidence":"session-cleanup.json"},
+  "limitations": ["Exact four original boundary stages only; not full functional acceptance", "Original final message referred to local token storage, not confirmed server logout for both clients", "Later local runner cleanup fix was validated separately with mocked services and was not part of this real 4/4 execution", "New environment interrupted recovery remains NOT RUN"]
+}

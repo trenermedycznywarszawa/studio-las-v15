@@ -1,0 +1,36 @@
+{
+  "projectRef": "chhwfanicscwmfbdcutt",
+  "projectName": "studio-las-acceptance-20261201-r2",
+  "organizationId": "kbdoatopmtvxfvgdjcmt",
+  "status": "ACTIVE_HEALTHY",
+  "observedAt": "2026-12-01T14:18:35.438001Z",
+  "publicTables": 34,
+  "rlsTables": 34,
+  "publicPolicies": 103,
+  "migrations": 12,
+  "authUsers": 4,
+  "profiles": 4,
+  "clients": 2,
+  "verifiedTotp": 1,
+  "managedSessions": 0,
+  "questionnaireAssignments": 0,
+  "activeQuestionnaireTemplates": 0,
+  "ownerEvents": 2,
+  "ownerPublishedReports": 1,
+  "services": [
+    {
+      "slug": "client-access",
+      "status": "ACTIVE",
+      "version": 1,
+      "verifyJwt": true
+    },
+    {
+      "slug": "public-inquiry-ingress",
+      "status": "ACTIVE",
+      "version": 1,
+      "verifyJwt": false
+    }
+  ],
+  "operations": "read-only project/function metadata and SQL aggregate",
+  "newCloudMutation": false
+}

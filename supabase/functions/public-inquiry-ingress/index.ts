@@ -81,6 +81,13 @@ function getOrigin(req: Request) {
   return String(req.headers.get("origin") || "").trim();
 }
 
+function isAllowedOrigin(origin: string) {
+  // Deployment configuration can narrow, never extend the reviewed allowlist.
+  const configured = Deno.env.get("STUDIO_LAS_ALLOWED_ORIGINS");
+  return ALLOWED_ORIGINS.has(origin) && (configured === undefined ||
+    configured.split(",").map(value => value.trim()).includes(origin));
+}
+
 function getClientAddress(req: Request) {
   const direct = String(req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || "").trim();
   if (direct) return direct;
@@ -175,7 +182,7 @@ function validatePayload(raw: unknown): PublicPayload | null {
 
 Deno.serve(async (req: Request) => {
   const origin = getOrigin(req);
-  if (!origin || !ALLOWED_ORIGINS.has(origin)) {
+  if (!origin || !isAllowedOrigin(origin)) {
     return new Response(null, { status: 403, headers: { "Cache-Control": "no-store" } });
   }
 
