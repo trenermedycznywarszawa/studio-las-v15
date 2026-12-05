@@ -1,0 +1,87 @@
+name: Studio Las WWW-only Pages (manual)
+run-name: WWW-only Pages â€” ${{ inputs.release_sha }}
+on:
+  workflow_dispatch:
+    inputs:
+      release_sha:
+        description: Exact main SHA separately authorized for this WWW release
+        required: true
+        type: string
+      artifact_sha256:
+        description: Reviewed WWW artifact digest from config/www-pages-allowlist.json
+        required: true
+        type: string
+      confirmation:
+        description: Type WWW-ONLY-NO-OS after separate owner publication authorization
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: studio-las-www-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'trenermedycznywarszawa/studio-las-v15' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify explicit source/artifact approval and Pages configuration (GET only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_RELEASE_SHA: ${{ inputs.release_sha }}
+          APPROVED_ARTIFACT_SHA256: ${{ inputs.artifact_sha256 }}
+          OWNER_CONFIRMATION: ${{ inputs.confirmation }}
+        run: python3 scripts/verify_www_pages_release.py
+      - name: Build and verify the allowlisted WWW artifact offline
+        run: |
+          python3 scripts/build_www_pages.py --repository . --output _site
+          python3 scripts/test_www_pages.py --bundle _site
+          WWW_BUNDLE=_site python3 scripts/test_www_pages_safety.py
+      - name: Upload this run's WWW-only artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        with:
+          name: www-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: _site
+          retention-days: 7
+  deploy:
+    needs: build
+    if: github.repository == 'trenermedycznywarszawa/studio-las-v15' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Stop if main or Pages changed after build (GET only; no checkout)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED_RELEASE_SHA: ${{ inputs.release_sha }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          root='https://api.github.com/repos/trenermedycznywarszawa/studio-las-v15/'
+          def get(path):
+              req=urllib.request.Request(root+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=20) as r:return json.load(r)
+          b=get('branches/main');p=get('pages')
+          assert b['commit']['sha']==os.environ['APPROVED_RELEASE_SHA'] and b.get('protected'), 'main drift'
+          assert p['build_type']=='workflow' and p['html_url']=='https://trenermedycznywarszawa.github.io/studio-las-v15/' and p.get('cname') is None and p.get('https_enforced'), 'Pages drift'
+          PY
+      - name: Publish only this run's verified artifact
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        with:
+          artifact_name: www-pages-${{ github.run_id }}-${{ github.run_attempt }}

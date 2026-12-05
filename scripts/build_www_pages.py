@@ -1,0 +1,64 @@
+"""Build only reviewed WWW files from the pinned published source. No network."""
+import argparse, hashlib, json, subprocess
+from pathlib import Path, PurePosixPath
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "config/www-pages-allowlist.json"
+FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
+FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
+
+def sha(data): return hashlib.sha256(data).hexdigest()
+def safe_path(value):
+    p = PurePosixPath(value)
+    if not value or p.is_absolute() or ".." in p.parts or "\\" in value or any(s.startswith(".") for s in p.parts):
+        raise ValueError(f"Unsafe WWW path: {value}")
+    if p.parts[0] in FORBIDDEN_ROOTS or p.name in FORBIDDEN_FILES or "studio-las-os" in value.lower():
+        raise ValueError(f"Forbidden WWW surface: {value}")
+    if p.suffix.lower() not in {".html", ".css", ".js", ".webp", ".jpg", ".jpeg", ".png", ".svg", ".ico", ".woff", ".woff2", ".txt", ".xml"}:
+        raise ValueError(f"Unexpected WWW file type: {value}")
+    return p
+
+def load_manifest():
+    m = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    if m["wwwSourceCommit"] != "5c2dd6e8f13c155f414e751fd7e66ccc793f57a7":
+        raise ValueError("WWW baseline changed; new owner review required")
+    if m["generated"] != {".nojekyll": ""}:
+        raise ValueError("Unreviewed generated files")
+    paths = [r["path"] for r in m["files"]]
+    if paths != sorted(set(paths)): raise ValueError("Duplicate/unsorted WWW allowlist")
+    for p in paths: safe_path(p)
+    return m
+
+def digest_map(files):
+    return sha(json.dumps(files, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode())
+
+def build(repository, output):
+    m = load_manifest(); output = Path(output).resolve()
+    if output.exists() and any(output.iterdir()): raise ValueError("Output must be new or empty; never delete existing files")
+    payload = {}
+    for row in m["files"]:
+        path = row["path"]
+        mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", m["wwwSourceCommit"], "--", path]).decode().split()[0]
+        if mode not in {"100644", "100755"}: raise ValueError("Links/non-files forbidden")
+        data = subprocess.check_output(["git", "-C", str(repository), "show", m["wwwSourceCommit"] + ":" + path])
+        if sha(data) != row["sha256"]: raise ValueError("Baseline hash mismatch: " + path)
+        for change in row["transforms"]:
+            if not (path.startswith("blog/") and change["remove"] in {
+                "background-image:url('./images/blog/post-hero.jpg');",
+                "background-image:url('./images/blog/post-04-hero.jpg');"
+            } and change["count"] == 1): raise ValueError("Unreviewed transformation")
+            target = change["remove"].encode()
+            if data.count(target) != 1: raise ValueError("Transformation precondition mismatch")
+            data = data.replace(target, b"")
+        if sha(data) != row["outputSha256"]: raise ValueError("Output hash mismatch: " + path)
+        payload[path] = data
+    payload.update({p: v.encode() for p, v in m["generated"].items()})
+    digest = digest_map({p: sha(d) for p, d in payload.items()})
+    if digest != m["approvedArtifactSha256"]: raise ValueError("Unapproved artifact digest")
+    output.mkdir(parents=True, exist_ok=True)
+    for path, data in payload.items():
+        dest = output / path; dest.parent.mkdir(parents=True, exist_ok=True); dest.write_bytes(data)
+    return {"status": "PASS", "files": len(payload), "artifactSha256": digest, "wwwSourceCommit": m["wwwSourceCommit"]}
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--repository", default="."); ap.add_argument("--output", required=True)
+    args = ap.parse_args(); print(json.dumps(build(args.repository, args.output), ensure_ascii=False))

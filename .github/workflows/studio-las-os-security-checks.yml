@@ -1,67 +1,7 @@
 name: Studio Las OS security checks
 
 on:
-  pull_request:
-    paths:
-      - "studio-las-os.html"
-      - "studio-management-os-3.0.html"
-      - "studio-las-config.js"
-      - "assets/os/**"
-      - "demo/**"
-      - "tools/export-legacy-browser-data.*"
-      - "tools/client-access-admin.*"
-      - "supabase/config.toml"
-      - "supabase/functions/**"
-      - "supabase/migrations/**"
-      - "supabase/tests/**"
-      - "supabase/dev/staging_browser_e2e_cleanup.sql"
-      - "supabase/dev/staging_stage2_inquiry_e2e.sql"
-      - "supabase/dev/staging_public_inquiry_ingress_e2e.sql"
-      - "supabase/dev/staging_questionnaire_e2e.sql"
-      - "supabase/dev/questionnaire-e2e-fixture/**"
-      - "scripts/verify_studio_las_os.py"
-      - "scripts/verify_access_lifecycle.py"
-      - "scripts/verify_trainer_mfa.py"
-      - "scripts/test_trainer_mfa.mjs"
-      - "scripts/test_password_recovery_mfa.mjs"
-      - "scripts/test_pwd_trainer_workflow.mjs"
-      - "scripts/test_guidance_release_workflow.mjs"
-      - "scripts/test_first_guidance_gate.mjs"
-      - "scripts/test_training_api.mjs"
-      - "scripts/test_training_controller.mjs"
-      - "scripts/test_training_previous.mjs"
-      - "scripts/test_trainer_unsaved_navigation.mjs"
-      - "scripts/test_decision_state_integrity.mjs"
-      - "scripts/test_stage2_production_runtime.mjs"
-      - "scripts/test_public_inquiry_ingress.mjs"
-      - "scripts/test_session_brief.mjs"
-      - "scripts/test_pre_pwd_v3_definition.mjs"
-      - "scripts/test_pre_pwd_v31_definition.mjs"
-      - "scripts/test_pre_pwd_v31_renderer.mjs"
-      - "scripts/test_pre_pwd_v31_trainer_brief.mjs"
-      - "scripts/test_questionnaire_v3_data_foundation.mjs"
-      - "scripts/test_questionnaire_v31_health_consent.mjs"
-      - "scripts/test_questionnaire_response_draft_authority.mjs"
-      - "scripts/test_questionnaire_submission_authority.mjs"
-      - "scripts/test_client_questionnaire_portal.mjs"
-      - "scripts/test_questionnaire_assignment_authority.mjs"
-      - "scripts/test_questionnaire_e2e_fixture.mjs"
-      - "scripts/test_pre_pwd_v3_registration.mjs"
-      - "scripts/test_pre_pwd_v31_registration.mjs"
-      - "scripts/questionnaire_definition_hash.mjs"
-      - "scripts/print_pre_pwd_v3_definition_hash.mjs"
-      - "scripts/print_pre_pwd_v31_definition_hash.mjs"
-      - "scripts/test_p1_phase_aware_ia.mjs"
-      - "scripts/verify_target_preflight_read_only.py"
-      - "scripts/e2e_mfa_bootstrap.mjs"
-      - "scripts/e2e_pwd_staging.mjs"
-      - "scripts/e2e_questionnaire_staging.mjs"
-      - "scripts/e2e_stage2_staging.mjs"
-      - "scripts/e2e_public_inquiry_ingress_staging.mjs"
-      - "scripts/test_training_sql_local.py"
-      - "scripts/verify_browser_e2e_infra.py"
-      - ".github/workflows/studio-las-browser-e2e.yml"
-      - ".github/workflows/studio-las-os-security-checks.yml"
+  pull_request: {}
   workflow_dispatch:
 
 permissions:
@@ -82,6 +22,13 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
+
+      - name: Verify selective WWW Pages bundle (offline)
+        run: |
+          python3 scripts/build_www_pages.py --repository . --output .www-pages-ci
+          python3 scripts/test_www_pages.py --bundle .www-pages-ci
+          python3 scripts/test_www_pages_safety.py
 
       - name: Set up Deno
         uses: denoland/setup-deno@v2

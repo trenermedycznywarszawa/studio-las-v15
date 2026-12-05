@@ -1,16 +1,6 @@
 name: Trainer attention production verification
 on:
-  pull_request:
-    paths:
-      - 'assets/os/**'
-      - 'scripts/*trainer_attention*'
-      - 'scripts/*client_contact*'
-      - 'scripts/*e2e_safety_gate*'
-      - 'scripts/e2e_*.mjs'
-      - 'scripts/*isolated_qa_preview*'
-      - 'scripts/attention_e2e_helpers.mjs'
-      - '.github/workflows/trainer-attention-production.yml'
-      - 'supabase/migrations/**'
+  pull_request: {}
   workflow_dispatch:
 permissions:
   contents: read

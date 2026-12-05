@@ -1,32 +1,7 @@
 name: Client access bootstrap check
 
 on:
-  pull_request:
-    paths:
-      - "tools/client-access-admin.html"
-      - "tools/client-access-admin.js"
-      - "tools/client-access-bootstrap.js"
-      - "scripts/build_studio_las_os_deploy.mjs"
-      - "scripts/test_client_access_bootstrap.mjs"
-      - "scripts/e2e_client_access_login.mjs"
-      - "scripts/e2e_guidance_context_local.mjs"
-      - "scripts/e2e_training_context_local.mjs"
-      - "scripts/test_guidance_context_runner.mjs"
-      - "scripts/qa_http_boundary_runner.mjs"
-      - "scripts/test_qa_http_boundary_sessions.mjs"
-      - "scripts/provision_qa_auth.mjs"
-      - "scripts/provision_qa_auth.ps1"
-      - "scripts/test_provision_qa_auth.mjs"
-      - "scripts/cleanup_qa_auth_sessions.mjs"
-      - "scripts/test_cleanup_qa_auth_sessions.mjs"
-      - "scripts/e2e_qa_services.mjs"
-      - "scripts/e2e_qa_http_boundary_browser.mjs"
-      - "scripts/e2e_qa_onboarding_prepare.mjs"
-      - "scripts/e2e_qa_owner_process.mjs"
-      - "scripts/fixtures/guidance-context*"
-      - "scripts/fixtures/training-context*"
-      - "assets/os/**"
-      - ".github/workflows/client-access-bootstrap-check.yml"
+  pull_request: {}
 
 permissions:
   contents: read

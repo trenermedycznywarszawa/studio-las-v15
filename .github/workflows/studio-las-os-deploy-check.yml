@@ -1,17 +1,7 @@
 name: Studio Las OS deploy bundle check
 
 on:
-  pull_request:
-    paths:
-      - "studio-las-os.html"
-      - "studio-las-config.js"
-      - "favicon.ico"
-      - "assets/os/**"
-      - "tools/client-access-admin.html"
-      - "tools/client-access-admin.js"
-      - "scripts/build_studio_las_os_deploy.mjs"
-      - "netlify.toml"
-      - ".github/workflows/studio-las-os-deploy-check.yml"
+  pull_request: {}
   push:
     branches:
       - product-recovery
