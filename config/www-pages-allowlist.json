@@ -1,0 +1,700 @@
+{
+  "schema": 1,
+  "repository": "trenermedycznywarszawa/studio-las-v15",
+  "applicationBaseMain": "72fcf5374fddbee405e407773745fe96efc581e6",
+  "applicationBaseTree": "fa277545e7b8e119189f4dd49f1359a0441cc119",
+  "wwwSourceCommit": "5c2dd6e8f13c155f414e751fd7e66ccc793f57a7",
+  "publicBase": "https://trenermedycznywarszawa.github.io/studio-las-v15/",
+  "ingress": "https://ufcumhbnuyernuwepcij.supabase.co/functions/v1/public-inquiry-ingress",
+  "files": [
+    {
+      "path": "404.html",
+      "sha256": "a4a9a0d55f7d2b9bd563523e37b3e941f1d0defc2646f951d1690c361880f837",
+      "transforms": [],
+      "outputSha256": "a4a9a0d55f7d2b9bd563523e37b3e941f1d0defc2646f951d1690c361880f837"
+    },
+    {
+      "path": "ankieta-kontakt.html",
+      "sha256": "657dfc15c9fe5ff6d024e7223147526babdf33da12800a71148d066fd279f264",
+      "transforms": [],
+      "outputSha256": "657dfc15c9fe5ff6d024e7223147526babdf33da12800a71148d066fd279f264"
+    },
+    {
+      "path": "blog.html",
+      "sha256": "8ba6859928bd7646fa80d342c0acd1649fc725e433c595515e2b82404bcfc6e8",
+      "transforms": [],
+      "outputSha256": "8ba6859928bd7646fa80d342c0acd1649fc725e433c595515e2b82404bcfc6e8"
+    },
+    {
+      "path": "blog/post-diagnostyka-funkcjonalna.html",
+      "sha256": "cc243c3dae0ca2e82f39ca88b4ed401224df6f64d4c86144addba856b4b903a0",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "d0123d0e51cd3b0ccc9f16dbb08f819f29ba6e157d22c88f8a061ada5020fd13"
+    },
+    {
+      "path": "blog/post-dlaczego-nie-ma-20-maszyn.html",
+      "sha256": "a74e48e03d77fe0d6ce7fbc478fa460b82686d7abb471db43334597c51537176",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "d5b67375c5df80f0ca4016fc8676df0d887663f4149a52e50f876faade5acc07"
+    },
+    {
+      "path": "blog/post-dlaczego-trening-300.html",
+      "sha256": "4bb16c8b34f18a67b3d168f5a7c96f6f7f9686ffba12ae0fe427e8e928bb2266",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-04-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "f49a9b9fba1c7900945d7c407ce0056b8dad6d06fe2a1623f6fb97696cd336bc"
+    },
+    {
+      "path": "blog/post-dno-miednicy.html",
+      "sha256": "5f359f97a140415b98ce39e45d6ea87cce533beab4536bb53d0c4c1c9c2c8cb7",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "01782821a65dccbca47e0a76761091d65781eae2d6b5b3b2aba8a88bfef05629"
+    },
+    {
+      "path": "blog/post-fizjoterapia-w-firmie.html",
+      "sha256": "340dd0f01f959798fa2727a367fdc73878028d91259f2083fd6bc4c1c204f0e9",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "e7842a5dbaf638ba2dcb46d400cb14a0e9f1084df08869460fc888a1b782e8a4"
+    },
+    {
+      "path": "blog/post-jelita-sibo-imo-sifo.html",
+      "sha256": "6896685f52aca890b4a0ec2294a821d93031b89b5e989acae657617456904ba1",
+      "transforms": [],
+      "outputSha256": "6896685f52aca890b4a0ec2294a821d93031b89b5e989acae657617456904ba1"
+    },
+    {
+      "path": "blog/post-kciuk-narciarza.html",
+      "sha256": "c6afe238a71c07ae642f6b9d824e9e67b540f80863fd8d9b90b451f8f83781f3",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "53773c9df8d422ecf042d84a6df57e3d49d5ef9d3fda1e62f067f6fe557de387"
+    },
+    {
+      "path": "blog/post-kim-jestem.html",
+      "sha256": "8b3b64887b9c9650a274fa61117070eaecdd2d455c34bb096fd7eedebb59fbe7",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "410d372a3e591bba7b84624a4d2be5907b32089364ec9a711515d4007a54efdf"
+    },
+    {
+      "path": "blog/post-model-bolu.html",
+      "sha256": "9a89fd0d20d797a9b123f41153f0d160caad721cf89d63d191dad72f77c229c0",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "7b6a10ae37fd16e2195ffb40a314558752af51456e6fbee86a39fa3e243ec4b9"
+    },
+    {
+      "path": "blog/post-neurotyp-trening.html",
+      "sha256": "21a4ed48d423783c35608401882293dbc9f38feae90374144b3feecf74a3e3a8",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "ca56e0214254f8d04e4c2d39e8c97fbdd4097990d4ba30fecabc216dcf97d1ef"
+    },
+    {
+      "path": "blog/post-od-bolu-do-ruchu-tomasz.html",
+      "sha256": "12f80503fe762c2688da906349f408a25eabd757bd31cc86eec0ff2ab8772550",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "7aa97d2750b379348092a83a6a59d619b49bb2032e007cf49c70b55d1ec659e7"
+    },
+    {
+      "path": "blog/post-reedukacja-oddechowa.html",
+      "sha256": "1e8e0d225a2dd155c6bcc3799264a6f121b870cfad7ebdc44f50f8c5c5310dc8",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "fa87e0fe67ea47ee49ac19d678e5e757a94f906335d5b89e18f461837b0dab53"
+    },
+    {
+      "path": "blog/post-skad-wiem.html",
+      "sha256": "d05ee758877912b17b623ee5488eca8535c690ca2db505df4d0f18abea753160",
+      "transforms": [],
+      "outputSha256": "d05ee758877912b17b623ee5488eca8535c690ca2db505df4d0f18abea753160"
+    },
+    {
+      "path": "blog/post-skoki-w-treningu.html",
+      "sha256": "efbcff7a795b224005cc102d1790545cd6dd5de99785a5b7ab13275a65610bd9",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "f176d98c40ac114836ce80adac114a9e08d93f5e8ba0a4512d8b932a5c61f666"
+    },
+    {
+      "path": "blog/post-stres-w-pracy.html",
+      "sha256": "d8d7caaa74d01dae78136ed45060fc0710360101762e056ea1b02755ac999a4d",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "28a8966dc36564746d1d01135da5516c2076e5ec40f404c496575d7f689a68f1"
+    },
+    {
+      "path": "blog/post-trening-funkcjonalny.html",
+      "sha256": "865ed6b19b91c05a61295564b9596a2ae6926d5f72609477a91b36520b1bb379",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "3d681844b303aa28d68a25d2f7e95823aa19eeee6eb5efa666cfe5654c2e6c0d"
+    },
+    {
+      "path": "blog/post-trening-onkologia.html",
+      "sha256": "5e09fc1e3e41510f18b25ae954d401c371f847bf697f72aeb582445e29ee5db1",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "ec9d1a7e0b05d13831302b6c3babf558b219a54b5fa55052f4b28690b1660bcd"
+    },
+    {
+      "path": "blog/post-urazy-na-nartach.html",
+      "sha256": "0ea51dc7b18e49eb9a5308bc00bdde728bff2372d83829b53b3f7a589c92f4cb",
+      "transforms": [
+        {
+          "remove": "background-image:url('./images/blog/post-hero.jpg');",
+          "count": 1,
+          "reason": "Remove an unavailable legacy decorative background; retain the existing fallback color, text and layout."
+        }
+      ],
+      "outputSha256": "78a808cd70d0ae774dfa8d5329982370cf7b1b655845cfcbd46adee9b584f23f"
+    },
+    {
+      "path": "dla-kogo.html",
+      "sha256": "96570bdc63170a17ac3c2e7dff28bbdd2803ce7e733b96ea6e3e237c8b105206",
+      "transforms": [],
+      "outputSha256": "96570bdc63170a17ac3c2e7dff28bbdd2803ce7e733b96ea6e3e237c8b105206"
+    },
+    {
+      "path": "favicon.ico",
+      "sha256": "7a052490e21beb8bb164b8132ff1734b23b8f6d172177d11ad9e8a52f933adc5",
+      "transforms": [],
+      "outputSha256": "7a052490e21beb8bb164b8132ff1734b23b8f6d172177d11ad9e8a52f933adc5"
+    },
+    {
+      "path": "fonts/inter-medium.woff2",
+      "sha256": "7a2a4832506447653f01c6b5421babc0540dac1c35857a121bfa1336cedd6264",
+      "transforms": [],
+      "outputSha256": "7a2a4832506447653f01c6b5421babc0540dac1c35857a121bfa1336cedd6264"
+    },
+    {
+      "path": "fonts/inter-regular.woff2",
+      "sha256": "c5ef976fc27b16b9145b977611f41ca32b4838596c35f92615e46521140ccb11",
+      "transforms": [],
+      "outputSha256": "c5ef976fc27b16b9145b977611f41ca32b4838596c35f92615e46521140ccb11"
+    },
+    {
+      "path": "fonts/newsreader-italic.woff2",
+      "sha256": "b0da16ec656d8d2215e769ab3dec2ed4c68acb46320b145d21aa9ee4b8fe1bf5",
+      "transforms": [],
+      "outputSha256": "b0da16ec656d8d2215e769ab3dec2ed4c68acb46320b145d21aa9ee4b8fe1bf5"
+    },
+    {
+      "path": "fonts/newsreader-medium.woff2",
+      "sha256": "14f5c8c180231e7c431e9aef60959e902eae34b9f3e1fa9bd0d01e25cb6e5e99",
+      "transforms": [],
+      "outputSha256": "14f5c8c180231e7c431e9aef60959e902eae34b9f3e1fa9bd0d01e25cb6e5e99"
+    },
+    {
+      "path": "fonts/newsreader-regular.woff2",
+      "sha256": "8896261ca589225395b015bf95e06431d77d3aa9a60ae170a25a317f9fa11cf3",
+      "transforms": [],
+      "outputSha256": "8896261ca589225395b015bf95e06431d77d3aa9a60ae170a25a317f9fa11cf3"
+    },
+    {
+      "path": "images/1.webp",
+      "sha256": "b97771890d4da51266a15806efb2c32e0b1d88d08dddfd0eeea361e2f1dc64c9",
+      "transforms": [],
+      "outputSha256": "b97771890d4da51266a15806efb2c32e0b1d88d08dddfd0eeea361e2f1dc64c9"
+    },
+    {
+      "path": "images/572843d1d26d70ef11f5c724c512a90d.webp",
+      "sha256": "7d4adb7fca46a1dff3b93906cff3940e520b8f1d232b71eccc025281386f3048",
+      "transforms": [],
+      "outputSha256": "7d4adb7fca46a1dff3b93906cff3940e520b8f1d232b71eccc025281386f3048"
+    },
+    {
+      "path": "images/IMG_0617.webp",
+      "sha256": "71d0242fcac88459efc6cefa135f144663488b30d9b8b3073af3397d61e28554",
+      "transforms": [],
+      "outputSha256": "71d0242fcac88459efc6cefa135f144663488b30d9b8b3073af3397d61e28554"
+    },
+    {
+      "path": "images/IMG_0941.webp",
+      "sha256": "2ec6d17ace7ea03b065b8d0c6feb478cf14a5c9e82c327e7b4a585b514b47bfe",
+      "transforms": [],
+      "outputSha256": "2ec6d17ace7ea03b065b8d0c6feb478cf14a5c9e82c327e7b4a585b514b47bfe"
+    },
+    {
+      "path": "images/IMG_2382.webp",
+      "sha256": "a45cec195dd2d0648fce4c432645fe1294f08d04ef9b4d5ff21485903a6d9dd5",
+      "transforms": [],
+      "outputSha256": "a45cec195dd2d0648fce4c432645fe1294f08d04ef9b4d5ff21485903a6d9dd5"
+    },
+    {
+      "path": "images/IMG_2421.webp",
+      "sha256": "112446c942c7d46b0716c6a89a60c7f56758b6f8061f9849e9fad0a54946d165",
+      "transforms": [],
+      "outputSha256": "112446c942c7d46b0716c6a89a60c7f56758b6f8061f9849e9fad0a54946d165"
+    },
+    {
+      "path": "images/IMG_3853.webp",
+      "sha256": "9a38405fac38ea88c271ea3fc2f1badce86c876ca1aca664abe2ee2d407c0cf5",
+      "transforms": [],
+      "outputSha256": "9a38405fac38ea88c271ea3fc2f1badce86c876ca1aca664abe2ee2d407c0cf5"
+    },
+    {
+      "path": "images/IMG_4469.webp",
+      "sha256": "a436a8d00d7a0e3de5077ad65b40926581614a4dcc99d23efc22831fa39f2d98",
+      "transforms": [],
+      "outputSha256": "a436a8d00d7a0e3de5077ad65b40926581614a4dcc99d23efc22831fa39f2d98"
+    },
+    {
+      "path": "images/MK4_0694_preview.webp",
+      "sha256": "2c6131545cac2dbb94ff575b2b5df3f1ae3d94de7d550370f553a0c4560a0573",
+      "transforms": [],
+      "outputSha256": "2c6131545cac2dbb94ff575b2b5df3f1ae3d94de7d550370f553a0c4560a0573"
+    },
+    {
+      "path": "images/blog-3.webp",
+      "sha256": "ed1176729a9201d6339657b005e5d5262897f8f49ccc9289b186362466856059",
+      "transforms": [],
+      "outputSha256": "ed1176729a9201d6339657b005e5d5262897f8f49ccc9289b186362466856059"
+    },
+    {
+      "path": "images/cc1b1c61-5f7d-44ce-abbc-595be3017fb0.webp",
+      "sha256": "20e11bc38d16a530d7934c662e28e24a9d2924a29d8df9bf54754beaa97ea065",
+      "transforms": [],
+      "outputSha256": "20e11bc38d16a530d7934c662e28e24a9d2924a29d8df9bf54754beaa97ea065"
+    },
+    {
+      "path": "images/damian-about.webp",
+      "sha256": "581d44f43727eec7f0bd1e7ed65ccc77241204391027388979b31292c549aa43",
+      "transforms": [],
+      "outputSha256": "581d44f43727eec7f0bd1e7ed65ccc77241204391027388979b31292c549aa43"
+    },
+    {
+      "path": "images/damian-profilowe.webp",
+      "sha256": "97e0890726452167dcb537f66738f98337db9ff98872b4ee2bd206ac749bacdf",
+      "transforms": [],
+      "outputSha256": "97e0890726452167dcb537f66738f98337db9ff98872b4ee2bd206ac749bacdf"
+    },
+    {
+      "path": "images/damian-studio-las.jpg",
+      "sha256": "ced9765b4e2c2da30b8b318010466486fbd2f826c13199be7d9a6493f2d5eb58",
+      "transforms": [],
+      "outputSha256": "ced9765b4e2c2da30b8b318010466486fbd2f826c13199be7d9a6493f2d5eb58"
+    },
+    {
+      "path": "images/hyrox1.webp",
+      "sha256": "ef5979bcc9083005bbbac3dfd6edf5112d81430a94b5e058c4867e9954c31976",
+      "transforms": [],
+      "outputSha256": "ef5979bcc9083005bbbac3dfd6edf5112d81430a94b5e058c4867e9954c31976"
+    },
+    {
+      "path": "images/lake.webp",
+      "sha256": "2ec6d17ace7ea03b065b8d0c6feb478cf14a5c9e82c327e7b4a585b514b47bfe",
+      "transforms": [],
+      "outputSha256": "2ec6d17ace7ea03b065b8d0c6feb478cf14a5c9e82c327e7b4a585b514b47bfe"
+    },
+    {
+      "path": "images/las-detal-600.webp",
+      "sha256": "437a674288bc6b418b3a5170cbf22f0ec82b19929aecb2c9e1287208d76b4470",
+      "transforms": [],
+      "outputSha256": "437a674288bc6b418b3a5170cbf22f0ec82b19929aecb2c9e1287208d76b4470"
+    },
+    {
+      "path": "images/las-detal.webp",
+      "sha256": "4d6dc79edefcc96f2c31ff97769ae7ae93049bd5d78ce75f10261522e082d7e6",
+      "transforms": [],
+      "outputSha256": "4d6dc79edefcc96f2c31ff97769ae7ae93049bd5d78ce75f10261522e082d7e6"
+    },
+    {
+      "path": "images/las-hero-desktop-1600.webp",
+      "sha256": "6e3daeea8e48d2d01fb649383a0ddc3400f56d859ac703726e4cc903d2595afe",
+      "transforms": [],
+      "outputSha256": "6e3daeea8e48d2d01fb649383a0ddc3400f56d859ac703726e4cc903d2595afe"
+    },
+    {
+      "path": "images/las-hero-desktop-960.webp",
+      "sha256": "aedac1ccf2755f8e37053f1e48e00fb0974d327c47ba0c70157e8e46e1b9dbbb",
+      "transforms": [],
+      "outputSha256": "aedac1ccf2755f8e37053f1e48e00fb0974d327c47ba0c70157e8e46e1b9dbbb"
+    },
+    {
+      "path": "images/las-hero-mobile-480.webp",
+      "sha256": "4cd66011c4adf35e16803425fc6dd03fba532445e89b187d524bd76dedf29c5a",
+      "transforms": [],
+      "outputSha256": "4cd66011c4adf35e16803425fc6dd03fba532445e89b187d524bd76dedf29c5a"
+    },
+    {
+      "path": "images/las-hero-mobile-780.webp",
+      "sha256": "63e3c98cc5e65d1151b1187f4c79cca3c49b9680c073b1248fa0abf10f1d4182",
+      "transforms": [],
+      "outputSha256": "63e3c98cc5e65d1151b1187f4c79cca3c49b9680c073b1248fa0abf10f1d4182"
+    },
+    {
+      "path": "images/las-sciezka-640.webp",
+      "sha256": "9c814108fcf918002429465cfb383bbb4f06e9ec0198bd054fdad177c642ef3c",
+      "transforms": [],
+      "outputSha256": "9c814108fcf918002429465cfb383bbb4f06e9ec0198bd054fdad177c642ef3c"
+    },
+    {
+      "path": "images/las-sciezka.webp",
+      "sha256": "7b5e5b7bc62042de03a7fd630013a19970f65fd8444f367c796ba6b91b27b91b",
+      "transforms": [],
+      "outputSha256": "7b5e5b7bc62042de03a7fd630013a19970f65fd8444f367c796ba6b91b27b91b"
+    },
+    {
+      "path": "images/las.webp",
+      "sha256": "e2de2e19288c3e2e88f3db977f5f32f0619998bdf13db52c3d01701421de1364",
+      "transforms": [],
+      "outputSha256": "e2de2e19288c3e2e88f3db977f5f32f0619998bdf13db52c3d01701421de1364"
+    },
+    {
+      "path": "images/narciarstwo.webp",
+      "sha256": "9e14182614f105c619db3281e16144412f6b1e1984b86d082bde10a599a31201",
+      "transforms": [],
+      "outputSha256": "9e14182614f105c619db3281e16144412f6b1e1984b86d082bde10a599a31201"
+    },
+    {
+      "path": "images/outdoor.webp",
+      "sha256": "5d8bd9903292a05b88727931d72290ebb0470c4ebcbd7ea6753c04930aefe7ea",
+      "transforms": [],
+      "outputSha256": "5d8bd9903292a05b88727931d72290ebb0470c4ebcbd7ea6753c04930aefe7ea"
+    },
+    {
+      "path": "images/spadochroniarstwo2.webp",
+      "sha256": "4f2535801c54204712bafe3a2fcf164e0c30f4fc95d2d6679d3a91fa5b4cd797",
+      "transforms": [],
+      "outputSha256": "4f2535801c54204712bafe3a2fcf164e0c30f4fc95d2d6679d3a91fa5b4cd797"
+    },
+    {
+      "path": "images/studio-drewno-640.webp",
+      "sha256": "a5b31400148ed2f2900a8afd53d3c4aa5c56df13a120557b3dbfcdc828683fbf",
+      "transforms": [],
+      "outputSha256": "a5b31400148ed2f2900a8afd53d3c4aa5c56df13a120557b3dbfcdc828683fbf"
+    },
+    {
+      "path": "images/studio-drewno.webp",
+      "sha256": "71f21e4cb718b9eec5b3b9c67a41b10f71aa7df843a09b62d52cd86e1beca499",
+      "transforms": [],
+      "outputSha256": "71f21e4cb718b9eec5b3b9c67a41b10f71aa7df843a09b62d52cd86e1beca499"
+    },
+    {
+      "path": "images/studio-interior.webp",
+      "sha256": "b3f51e8b087a4685b21a0feae647a19af66b6a1f9ea79e773535e66b95d5e75b",
+      "transforms": [],
+      "outputSha256": "b3f51e8b087a4685b21a0feae647a19af66b6a1f9ea79e773535e66b95d5e75b"
+    },
+    {
+      "path": "images/studio-latem.webp",
+      "sha256": "425b29bafb103dbaf8dffdf32fc44bcb7d0bd740e277e8ddc8a6a9fe4613aff3",
+      "transforms": [],
+      "outputSha256": "425b29bafb103dbaf8dffdf32fc44bcb7d0bd740e277e8ddc8a6a9fe4613aff3"
+    },
+    {
+      "path": "images/training.webp",
+      "sha256": "9fcc328ad4cc85c718232f108602a67a798f0ec5f1fcd0f6ff00ed328f78a45c",
+      "transforms": [],
+      "outputSha256": "9fcc328ad4cc85c718232f108602a67a798f0ec5f1fcd0f6ff00ed328f78a45c"
+    },
+    {
+      "path": "index.html",
+      "sha256": "5d3aef67917baf63985670f50352b6e2bb7786b1c120066e39f1b9e18ab51753",
+      "transforms": [],
+      "outputSha256": "5d3aef67917baf63985670f50352b6e2bb7786b1c120066e39f1b9e18ab51753"
+    },
+    {
+      "path": "metoda-i-pakiety.html",
+      "sha256": "2633552bfeb8173a520407b06ab6571e2af975a3a8e5e11d49c8818225e422ed",
+      "transforms": [],
+      "outputSha256": "2633552bfeb8173a520407b06ab6571e2af975a3a8e5e11d49c8818225e422ed"
+    },
+    {
+      "path": "nowa.html",
+      "sha256": "e1877a30d5bc900401d2e4d0776546c7672b76ad2597cda9855b904a22a14b60",
+      "transforms": [],
+      "outputSha256": "e1877a30d5bc900401d2e4d0776546c7672b76ad2597cda9855b904a22a14b60"
+    },
+    {
+      "path": "o-mnie.html",
+      "sha256": "5622c61d3f373f61de6efc1577934dd08ec0c6d9c0685e7249115012169df713",
+      "transforms": [],
+      "outputSha256": "5622c61d3f373f61de6efc1577934dd08ec0c6d9c0685e7249115012169df713"
+    },
+    {
+      "path": "oferta.html",
+      "sha256": "cd806328c2ab023f8f1cee038f59e887e669665254c13f06db50f5f465fcf2ba",
+      "transforms": [],
+      "outputSha256": "cd806328c2ab023f8f1cee038f59e887e669665254c13f06db50f5f465fcf2ba"
+    },
+    {
+      "path": "post-3-minutowy-reset.html",
+      "sha256": "ea4f4970d478f85b0ff85006b202ceb481d12d70f11e823f7ac6c496bcfcf03d",
+      "transforms": [],
+      "outputSha256": "ea4f4970d478f85b0ff85006b202ceb481d12d70f11e823f7ac6c496bcfcf03d"
+    },
+    {
+      "path": "post-diagnostyka-funkcjonalna-bez-spiny.html",
+      "sha256": "da4e49795651734373147983ad6a11453e0b1bc09b518eb2632ac786aeb9f96f",
+      "transforms": [],
+      "outputSha256": "da4e49795651734373147983ad6a11453e0b1bc09b518eb2632ac786aeb9f96f"
+    },
+    {
+      "path": "post-diagnostyka-funkcjonalna.html",
+      "sha256": "da4e49795651734373147983ad6a11453e0b1bc09b518eb2632ac786aeb9f96f",
+      "transforms": [],
+      "outputSha256": "da4e49795651734373147983ad6a11453e0b1bc09b518eb2632ac786aeb9f96f"
+    },
+    {
+      "path": "post-dlaczego-nie-ma-20-maszyn.html",
+      "sha256": "fba8b4e8177e03562133445813a904dd379b7e0b6e6bb0a4cd247e71b9f3bbf7",
+      "transforms": [],
+      "outputSha256": "fba8b4e8177e03562133445813a904dd379b7e0b6e6bb0a4cd247e71b9f3bbf7"
+    },
+    {
+      "path": "post-dlaczego-trening-300.html",
+      "sha256": "d69d5e307a04affba12de2abab4cf22a8252e8238745d699db114c67d3482d4b",
+      "transforms": [],
+      "outputSha256": "d69d5e307a04affba12de2abab4cf22a8252e8238745d699db114c67d3482d4b"
+    },
+    {
+      "path": "post-dlaczego-trening-kosztuje-300-zl.html",
+      "sha256": "d69d5e307a04affba12de2abab4cf22a8252e8238745d699db114c67d3482d4b",
+      "transforms": [],
+      "outputSha256": "d69d5e307a04affba12de2abab4cf22a8252e8238745d699db114c67d3482d4b"
+    },
+    {
+      "path": "post-dno-miednicy.html",
+      "sha256": "f36a74da37b63df8f36e251e4e2b0392ce51bf4033e1172a1c6795a8982e33a4",
+      "transforms": [],
+      "outputSha256": "f36a74da37b63df8f36e251e4e2b0392ce51bf4033e1172a1c6795a8982e33a4"
+    },
+    {
+      "path": "post-fizjoterapia-w-firmie.html",
+      "sha256": "8e6cf752b329cf70ee7bea7075148c69fcc8e7a0c1e63f949218b38fc998cb5e",
+      "transforms": [],
+      "outputSha256": "8e6cf752b329cf70ee7bea7075148c69fcc8e7a0c1e63f949218b38fc998cb5e"
+    },
+    {
+      "path": "post-janek-bol-plecow-apatia.html",
+      "sha256": "f31bd51d550fc0252f193063d7b2b6255d7f13076cfe9ed0c72139d812985124",
+      "transforms": [],
+      "outputSha256": "f31bd51d550fc0252f193063d7b2b6255d7f13076cfe9ed0c72139d812985124"
+    },
+    {
+      "path": "post-jelita-sibo-imo-sifo.html",
+      "sha256": "4e2843a1982ad469c3f451bba7c5b65672a1c31ac8b3be7ae9e0beb109f8db67",
+      "transforms": [],
+      "outputSha256": "4e2843a1982ad469c3f451bba7c5b65672a1c31ac8b3be7ae9e0beb109f8db67"
+    },
+    {
+      "path": "post-kciuk-narciarza.html",
+      "sha256": "762ae63cc87c5cb4ddb0c71358ebddf904b0ac3bdf72d9bef88b39f721b58b4b",
+      "transforms": [],
+      "outputSha256": "762ae63cc87c5cb4ddb0c71358ebddf904b0ac3bdf72d9bef88b39f721b58b4b"
+    },
+    {
+      "path": "post-kim-jestem-i-dlaczego-las.html",
+      "sha256": "431e8aa8f4acc939f94a5187435c897a3df7711e99e8b942076950bd29144e89",
+      "transforms": [],
+      "outputSha256": "431e8aa8f4acc939f94a5187435c897a3df7711e99e8b942076950bd29144e89"
+    },
+    {
+      "path": "post-kim-jestem.html",
+      "sha256": "431e8aa8f4acc939f94a5187435c897a3df7711e99e8b942076950bd29144e89",
+      "transforms": [],
+      "outputSha256": "431e8aa8f4acc939f94a5187435c897a3df7711e99e8b942076950bd29144e89"
+    },
+    {
+      "path": "post-miesnie-dna-miednicy.html",
+      "sha256": "f36a74da37b63df8f36e251e4e2b0392ce51bf4033e1172a1c6795a8982e33a4",
+      "transforms": [],
+      "outputSha256": "f36a74da37b63df8f36e251e4e2b0392ce51bf4033e1172a1c6795a8982e33a4"
+    },
+    {
+      "path": "post-model-bolu.html",
+      "sha256": "16ccde4e4c79328a726b4faebd2a7362cd46658545d55d32f6bbf12996ac6577",
+      "transforms": [],
+      "outputSha256": "16ccde4e4c79328a726b4faebd2a7362cd46658545d55d32f6bbf12996ac6577"
+    },
+    {
+      "path": "post-narty-urazy-przygotowanie.html",
+      "sha256": "739b0bdfff27cccbb37e432a3322c2a71a25dee89fb48c61cf0dc46013a28631",
+      "transforms": [],
+      "outputSha256": "739b0bdfff27cccbb37e432a3322c2a71a25dee89fb48c61cf0dc46013a28631"
+    },
+    {
+      "path": "post-neurotyp-trening.html",
+      "sha256": "13670053b038a103f6bab9a3582f924ee5baee06b0df197affaee1c4c4edd00c",
+      "transforms": [],
+      "outputSha256": "13670053b038a103f6bab9a3582f924ee5baee06b0df197affaee1c4c4edd00c"
+    },
+    {
+      "path": "post-od-bolu-do-ruchu-tomasz.html",
+      "sha256": "446c3479fdd37db2f3317fe5085055ed7a9e7aec5e2ca6b873f920a73a6238f8",
+      "transforms": [],
+      "outputSha256": "446c3479fdd37db2f3317fe5085055ed7a9e7aec5e2ca6b873f920a73a6238f8"
+    },
+    {
+      "path": "post-reedukacja-oddechowa.html",
+      "sha256": "122b34208bfb1649aa678b51b0e08014349c9e2381a52a2c19d6eb6e0df1d921",
+      "transforms": [],
+      "outputSha256": "122b34208bfb1649aa678b51b0e08014349c9e2381a52a2c19d6eb6e0df1d921"
+    },
+    {
+      "path": "post-sibo-jelita-energia.html",
+      "sha256": "93c5b832b901b46b4814bc90d02f97d5cca8636f86ee6771bf541fd5bcc0b844",
+      "transforms": [],
+      "outputSha256": "93c5b832b901b46b4814bc90d02f97d5cca8636f86ee6771bf541fd5bcc0b844"
+    },
+    {
+      "path": "post-skad-wiem.html",
+      "sha256": "738430c1b1b472a7de32c3c778223472b61de9a9c7034c503c14e0da32f3e8a7",
+      "transforms": [],
+      "outputSha256": "738430c1b1b472a7de32c3c778223472b61de9a9c7034c503c14e0da32f3e8a7"
+    },
+    {
+      "path": "post-skoki-w-treningu.html",
+      "sha256": "50a54dc8e10a01e73f7a2b36404d87fabe966c6e3e82833bb66e848802c0c34a",
+      "transforms": [],
+      "outputSha256": "50a54dc8e10a01e73f7a2b36404d87fabe966c6e3e82833bb66e848802c0c34a"
+    },
+    {
+      "path": "post-stres-w-pracy-kiedy-cialo-mowi-dosc.html",
+      "sha256": "fd58d63afe59851a012b8a7cbf16c8f29a840c48564afd268d384a0660fbf65c",
+      "transforms": [],
+      "outputSha256": "fd58d63afe59851a012b8a7cbf16c8f29a840c48564afd268d384a0660fbf65c"
+    },
+    {
+      "path": "post-stres-w-pracy.html",
+      "sha256": "fd58d63afe59851a012b8a7cbf16c8f29a840c48564afd268d384a0660fbf65c",
+      "transforms": [],
+      "outputSha256": "fd58d63afe59851a012b8a7cbf16c8f29a840c48564afd268d384a0660fbf65c"
+    },
+    {
+      "path": "post-trening-funkcjonalny.html",
+      "sha256": "0ea1cc45b506460c06b747360de28020ead7b778387f21b6fc5351c41ccc8411",
+      "transforms": [],
+      "outputSha256": "0ea1cc45b506460c06b747360de28020ead7b778387f21b6fc5351c41ccc8411"
+    },
+    {
+      "path": "post-trening-onkologia.html",
+      "sha256": "8b7e2908040a919c6259680d7c0c3c7dd9a3a38b2117f5cb29317fdc4737132b",
+      "transforms": [],
+      "outputSha256": "8b7e2908040a919c6259680d7c0c3c7dd9a3a38b2117f5cb29317fdc4737132b"
+    },
+    {
+      "path": "post-trening-pod-neurotyp.html",
+      "sha256": "13670053b038a103f6bab9a3582f924ee5baee06b0df197affaee1c4c4edd00c",
+      "transforms": [],
+      "outputSha256": "13670053b038a103f6bab9a3582f924ee5baee06b0df197affaee1c4c4edd00c"
+    },
+    {
+      "path": "post-urazy-na-nartach.html",
+      "sha256": "739b0bdfff27cccbb37e432a3322c2a71a25dee89fb48c61cf0dc46013a28631",
+      "transforms": [],
+      "outputSha256": "739b0bdfff27cccbb37e432a3322c2a71a25dee89fb48c61cf0dc46013a28631"
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "9636ad5ee396fa47072666402fca0f4b09daf29efe0bbea11c3c90c9fa7cc821",
+      "transforms": [],
+      "outputSha256": "9636ad5ee396fa47072666402fca0f4b09daf29efe0bbea11c3c90c9fa7cc821"
+    },
+    {
+      "path": "sitemap.xml",
+      "sha256": "7ab82e2e88d9246f06e77e1cab878621136dfc2a524885139800ff93200536ca",
+      "transforms": [],
+      "outputSha256": "7ab82e2e88d9246f06e77e1cab878621136dfc2a524885139800ff93200536ca"
+    },
+    {
+      "path": "trening-po-leczeniu-onkologicznym.html",
+      "sha256": "1e5080f3d76beabc8bd46ebf621a59f4c86a6320fde63d316a0269d21572ba6b",
+      "transforms": [],
+      "outputSha256": "1e5080f3d76beabc8bd46ebf621a59f4c86a6320fde63d316a0269d21572ba6b"
+    },
+    {
+      "path": "v2.html",
+      "sha256": "e64b2824bedc3f7ca44f0c75e01168bbf6e56c1defc22f6a74340bb8a489cb46",
+      "transforms": [],
+      "outputSha256": "e64b2824bedc3f7ca44f0c75e01168bbf6e56c1defc22f6a74340bb8a489cb46"
+    }
+  ],
+  "generated": {
+    ".nojekyll": ""
+  },
+  "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
+  "approvedArtifactSha256": "b2c149aad6085c1e12a9fdc2de08a7ceafc1e0c61d4567254494864e9141ae63"
+}

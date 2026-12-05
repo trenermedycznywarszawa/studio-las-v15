@@ -1,14 +1,7 @@
 name: Studio Las backup workflow offline test
 
 on:
-  pull_request:
-    paths:
-      - "scripts/backup_and_verify_target.ps1"
-      - "scripts/test_backup_workflow_mock.ps1"
-      - "scripts/verify_backup_workflow.py"
-      - "docs/deployment/06_TARGET_BACKUP_AND_RESTORE.md"
-      - ".gitignore"
-      - ".github/workflows/studio-las-backup-offline-test.yml"
+  pull_request: {}
   workflow_dispatch:
 
 permissions:
