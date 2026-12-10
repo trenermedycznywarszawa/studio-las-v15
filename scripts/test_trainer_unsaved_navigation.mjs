@@ -45,9 +45,13 @@ globalThis.FormData = class {
   entries() { return this.form.querySelectorAll("input, select, textarea").filter(node => node.name).map(node => [node.name, node.value])[Symbol.iterator](); }
 };
 function noteForm(root, operation = async () => {}) {
-  const form = submitForm([field("Notatka", "note", "textarea", {value:"Zapisany kontekst"})], "Zapisz", operation);
+  const submissions = [];
+  const form = submitForm([field("Notatka", "note", "textarea", {value:"Zapisany kontekst"})], "Zapisz", values => {
+    submissions.push(values);
+    return operation(values);
+  });
   root.append(form);
-  return {form, input:form.querySelector("textarea")};
+  return {form, input:form.querySelector("textarea"), submissions};
 }
 function setup() {
   const root = new Element("div"), calls = [];
@@ -115,13 +119,21 @@ assert.equal(confirmFormNavigation(saved.root), true);
 const failed = setup(); failed.form.remove();
 const failedNote = noteForm(failed.root, async () => { throw Object.assign(Error("denied"), {status:400}); });
 failedNote.input.value = "Do ponownego sprawdzenia";
-await assert.rejects(() => failedNote.form.dispatch("submit"));
+await assert.doesNotReject(() => failedNote.form.dispatch("submit"));
+assert.match(failedNote.form.querySelector(".form-error")?.textContent || "", /Nie udało się zapisać/);
+assert.equal(failedNote.form.querySelector('button[type="submit"]').disabled, false);
 answer = false; assert.equal(confirmFormNavigation(failed.root), false);
+assert.match(confirmations.at(-1), /niezapisane/);
+assert.doesNotMatch(confirmations.at(-1), /Nie potwierdzono/);
 assert.equal(failedNote.input.value, "Do ponownego sprawdzenia");
+assert.deepEqual(failedNote.submissions, [{note:"Do ponownego sprawdzenia"}], "No automatic write retry");
 const confirmed = setup(); confirmed.form.remove();
 const confirmedNote = noteForm(confirmed.root, async () => { throw Object.assign(Error("refresh failed"), {writeConfirmed:true}); });
 confirmedNote.input.value = "Zapisany, ale bez odświeżenia";
-await assert.rejects(() => confirmedNote.form.dispatch("submit"));
+await assert.doesNotReject(() => confirmedNote.form.dispatch("submit"));
+assert.match(confirmedNote.form.querySelector(".form-error")?.textContent || "", /Nie udało się zapisać/);
+assert.equal(confirmedNote.input.value, "", "Confirmed write clears the local edit even if refresh failed");
+assert.deepEqual(confirmedNote.submissions, [{note:"Zapisany, ale bez odświeżenia"}]);
 const beforeConfirmed = confirmations.length;
 assert.equal(confirmFormNavigation(confirmed.root), true);
 assert.equal(confirmations.length, beforeConfirmed);
@@ -137,12 +149,15 @@ const beforePending = confirmations.length;
 assert.equal(confirmFormNavigation(pending.root), false);
 assert.equal(confirmations.length, beforePending);
 rejectWrite(Object.assign(Error("network"), {writeUncertain:true}));
-await assert.rejects(() => submission);
+await assert.doesNotReject(() => submission);
+assert.match(pendingNote.form.querySelector(".form-error")?.textContent || "", /Nie udało się zapisać/);
+assert.equal(pendingNote.form.querySelector('button[type="submit"]').disabled, true, "Uncertain send cannot be submitted again");
 answer = false; assert.equal(confirmFormNavigation(pending.root), false);
 assert.match(confirmations.at(-1), /nie anuluje tej operacji/);
 assert.match(confirmations.at(-1), /sprawdź zapis przed ponowieniem/);
 assert.equal(pendingNote.input.value, "Niepewny wynik");
 answer = true; assert.equal(confirmFormNavigation(pending.root), true);
+assert.deepEqual(pendingNote.submissions, [{note:"Niepewny wynik"}], "Navigation must not retry a write");
 
 // Logout, permission/error replacement and MFA do not pass through the guard.
 for (const action of ["Wyloguj", "Bezpieczeństwo"]) {
