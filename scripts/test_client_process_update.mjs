@@ -104,11 +104,23 @@ function renderForm(x) {
   assert.equal(x.state.workspace.client.next_review_date, null);
 }
 for (const denied of [401, 403]) {
+  // Controller rejection is distinct from the UI event's handled failure.
+  const controller = setup(); controller.controls.denied = denied;
+  await assert.rejects(controller.bind()(input), error => error.status === denied && !error.writeConfirmed && !error.writeUncertain);
+  assert.equal(controller.writes().length, 1); assert.equal(controller.state.workspace.client.stage, 1);
   const x = setup(); x.controls.denied = denied;
   const { form } = renderForm(x);
-  await assert.rejects(form.dispatch("submit"), error => error.status === denied && !error.writeUncertain);
-  assert.ok(form.querySelector(".form-error"));
-  assert.doesNotMatch(document.getElementById("runtime-message").textContent, /: zapisano/);
+  form.querySelector("select").value = input.stage;
+  form.querySelectorAll("input").forEach((node, i) => { node.value = [input.nextSessionDate, input.nextReviewDate][i]; });
+  await assert.doesNotReject(() => form.dispatch("submit"), "UI must consume the rejected write");
+  assert.match(form.querySelector(".form-error")?.textContent || "", /\S/);
+  assert.equal(form.didReset, undefined, "Denied write must retain the draft");
+  assert.equal(form.querySelector("select").value, input.stage);
+  assert.deepEqual(form.querySelectorAll("input").map(node => node.value), [input.nextSessionDate, input.nextReviewDate]);
+  assert.equal(form.querySelector('button[type="submit"]').disabled, false, "Definite denial is not an uncertain send");
+  const message = document.getElementById("runtime-message");
+  assert.equal(message.attributes.role, "alert");
+  assert.doesNotMatch(message.textContent, /: zapisano|zapis potwierdzony/);
   assert.equal(x.writes().length, 1); assert.equal(x.state.workspace.client.stage, 1);
 }
 for (const mode of ["readError", "otherOwner", "aal", "loadError", "loading", "wrongClient", "reload", "tab", "profile", "workspace"]) {

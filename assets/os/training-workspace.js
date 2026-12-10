@@ -4,7 +4,7 @@ import { create, button, field, clear, panel, detailsForm, statusBox, trackFormE
 import { trainingEditor } from "./ui/training-editor.js";
 import { executionForm, trainingHistory } from "./ui/training-execution.js";
 import { libraryReviewPanel } from "./ui/training-library-review.js";
-import { valueOf, doseText } from "./ui/training-fields.js";
+import { valueOf, variantLabelOf, renderAuthorizedVariantContent } from "./ui/training-fields.js";
 import { trainingQuestion } from "./ui/training-question.js";
 import { trainingUnitContext } from "./training-format.js";
 
@@ -15,13 +15,19 @@ function unitPreview(program,unit,context,client) {
   const body=create("div");
   const items=(program.items || []).filter(item=>item.training_spec?.unitId===unit.id);
   for(const item of items){
-    const spec=item.training_spec || {},card=create("article",{className:"record"},[create("h4",{text:item.name}),
-      create("p",{className:"preserve-lines",text:spec.exerciseSnapshot?.instruction || ""}),
-      create("p",{className:"preserve-lines",text:item.client_cue || ""}),
-      create("p",{className:"preserve-lines",text:doseText(spec.plannedSets)}),
-      create("p",{className:"stop-note",text:`Ustalona granica: ${item.stop_criteria || ""}`})]);
-    for(const [key,variant] of Object.entries(spec.variants || {}))card.append(detailsForm(variant.label || ({short:"Skrócony",substitute:"Zastępczy",minimum:"Minimalny"})[key] || "Wariant uzgodniony",create("div",{},[
-      create("p",{text:variant.instruction}),create("p",{className:"preserve-lines",text:doseText(variant.plannedSets)}),create("p",{text:variant.stopCriteria})])));
+    const spec=item.training_spec || {}, card=create("article",{className:"record"},[create("h4",{text:item.name})]);
+    const variantEntries=Object.entries(spec.variants || {});
+    const variantOrder=["short","minimum","substitute"];
+    variantEntries.sort(([a],[b])=>(variantOrder.indexOf(a)===-1?99:variantOrder.indexOf(a))-(variantOrder.indexOf(b)===-1?99:variantOrder.indexOf(b)));
+    if(variantEntries.length){
+      card.append(create("p",{className:"muted",text:"Wariant pełny (standardowy)"}));
+    }
+    renderAuthorizedVariantContent(card,item,{variantKey:"standard",group:spec.group});
+    for(const [key,variant] of variantEntries){
+      const variantBody=create("div");
+      renderAuthorizedVariantContent(variantBody,item,{variantKey:key,variant});
+      card.append(detailsForm(variantLabelOf(key,variant),variantBody));
+    }
     if(Number(spec.recordingLevel)===0)card.append(create("p",{text:"Bez rejestrowania wykonania."}));
     if(client)card.append(trainingQuestion(context.repository,program.plan,item,context.portalSnapshot));body.append(card);
   }return detailsForm("Zobacz ćwiczenia i ustaloną dawkę",body);
@@ -84,10 +90,13 @@ function executionWorkspace(context,host,program,history,{client,clientId,sessio
         if(sessionField)content.append(sessionField);
         for(const unit of units){
           const records=(program.items || []).some(item=>item.training_spec?.unitId===unit.id && Number(item.training_spec.recordingLevel)>0);
+          const resumable=client && !controller.startAttempt && current.client_id && stored.find(execution=>
+            execution.status==="in_progress" && execution.client_id===current.client_id && execution.home_plan_id===current.id &&
+            execution.unit_id===unit.id && execution.release_version===current.release_version && execution.source_actor_type==="client");
           content.append(create("article",{className:"record training-unit",'data-setting':unit.setting},[create("h3",{text:unit.label}),create("p",{className:"training-unit-context",text:trainingUnitContext(unit)}),create("p",{text:unit.when || ""}),
             client && unit.executionContext==="coached"?create("p",{className:"muted",text:"Ta jednostka jest przeznaczona do pracy z trenerem. Nie wykonuj jej samodzielnie w domu."}):null,
             unitPreview(program,unit,context,client),
-            records?button(controller.startAttempt?.unitId===unit.id?"Potwierdź tę samą próbę rozpoczęcia":client && unit.executionContext==="coached"?"Zapisz wykonanie ze spotkania z trenerem":"Zapisz wykonanie",{disabled:controller.saving || (controller.startAttempt && controller.startAttempt.unitId!==unit.id),onclick:()=>{if(confirmFormNavigation(content))return controller.start(current.id,unit.id,sessionField?valueOf(sessionField,"sessionId") || null:null);}}):null]));
+            records?button(resumable?"Kontynuuj trening":controller.startAttempt?.unitId===unit.id?"Potwierdź tę samą próbę rozpoczęcia":client && unit.executionContext==="coached"?"Zapisz wykonanie ze spotkania z trenerem":"Zapisz wykonanie",{className:resumable?"button primary":"button",disabled:controller.saving || (controller.startAttempt && controller.startAttempt.unitId!==unit.id),onclick:()=>{if(confirmFormNavigation(content))return resumable?controller.resume(resumable):controller.start(current.id,unit.id,sessionField?valueOf(sessionField,"sessionId") || null:null);}}):null]));
         }
       }
     }
@@ -122,9 +131,10 @@ export function mountTrainerTraining(root,state,withWrite,reloadWorkspace) {
   if(active){choose.querySelector("select").value=active.id;choose.dispatchEvent(new Event("change"));}
 }
 export async function mountClientTraining(root,state) {
-  if(!state.repository?.auth || !state.clientPortal?.snapshot)return;
+  if(!state.repository?.auth || !state.clientPortal?.snapshot || state.clientPortal.accessClosed)return;
   const main=root.querySelector(".client-workspace");if(!main)return;
   const ctx=context(root,state.repository),host=panel("Twój trening",create("div"));
+  host.dataset.clientTraining = "";
   ctx.portalSnapshot=state.clientPortal.snapshot;
   try{
     const [program,history]=await Promise.all([ctx.api.current(),ctx.api.history()]);
@@ -141,6 +151,13 @@ export async function mountClientTraining(root,state) {
       host.append(statusBox("Nie udało się wczytać treningu. Wczytaj dane ponownie przed rozpoczęciem.","error"));main.append(host);
     }
   }
+}
+
+export function unmountClientTraining(root) {
+  const previous = contexts.get(root);
+  previous?.controller?.dispose();
+  contexts.delete(root);
+  root.querySelectorAll("[data-client-training]").forEach(host => host.remove());
 }
 
 export function refreshWithTrainingDraft(root,operation) {

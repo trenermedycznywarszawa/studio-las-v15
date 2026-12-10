@@ -87,12 +87,12 @@ export function renderClient(root, model) {
   const main = create("main", { className: "client-workspace" }, [
     model.error ? statusBox(model.error,"error") : null,
     model.loading ? statusBox("Odświeżanie ustaleń…") : null,
+    panel("Następne spotkanie i kierunek", stage),
     panel("Teraz · Twoje ustalenia", plan),
     ...Object.entries(model.responseStates || {}).filter(([id]) => !snapshot.homePlan?.items?.some(item=>item.id===id)).map(([id]) =>
       panel("Odpowiedź do poprzedniej wskazówki",clientResponseForm({id},model))),
     ...Object.keys(model.contactStates || {}).filter(id=>!snapshot.homePlan?.items?.some(item=>item.id===id)).map(id=>
       panel("Pytanie do poprzedniej wskazówki",clientContactForm({id},model))),
-    panel("Następne spotkanie i kierunek", stage),
     snapshot.questionnaires?.length ? panel("ANKIETY", questionnaireList(snapshot.questionnaires, questionnaire)) : null,
     activeQuestionnaire(questionnaire),
     panel("Ostatnie ustalenie", agreement),

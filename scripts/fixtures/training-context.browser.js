@@ -298,10 +298,15 @@ export default async function runTrainingContextSuite(page, origin, artifactDir)
     const programBefore=await page.evaluate(()=>JSON.stringify({plans:window.trainingFixture.read().plans,items:window.trainingFixture.read().items}));
     const queue=await page.evaluate(()=>window.trainingFixture.showT2Trainer(true));
     await page.screenshot({path:resolve(artifactDir,`training-attention-open-${width}.png`),fullPage:true});
-    const trainingCase=page.locator(".attention-case",{hasText:"Wykonanie treningowe do przeglądu"});
     check(queue.attention.filter(x=>x.sourceType==="training-execution").length===1,"Stopped retry/correction duplicated attention");
+    const signal=queue.attention.find(x=>x.sourceType==="training-execution");
+    check(signal.clientId==="c1000000-0000-4000-8000-000000000001" && signal.client==="Osoba Fikcyjna" && signal.reason==="Wykonanie treningowe do przeglądu","Wrong attention client or case");
+    const trainingCase=page.locator(`.attention-case[data-signal-key=${JSON.stringify(signal.signalKey)}]`);
+    const actionName=label=>`${label}: ${signal.client} — ${signal.reason}`;
+    check(await trainingCase.count()===1,"Training signal must identify exactly one case");
     check(queue.attention.some(x=>x.sourceType==="client-response"),"Independent client question missing");
-    await trainingCase.getByRole("button",{name:"Otwórz kontekst",exact:true}).click();
+    check(await trainingCase.getByRole("button",{name:actionName("Potrzebny kontakt"),exact:true}).count()===1,"Contact action lost its exact client/case name");
+    await trainingCase.getByRole("button",{name:actionName("Otwórz kontekst"),exact:true}).click();
     check((await page.evaluate(()=>window.trainingFixture.signalReviews())).length===0,"Opening context reviewed a signal");
     await page.getByRole("navigation",{name:"Sekcje karty klienta"}).getByRole("link",{name:"Trening",exact:true}).click();
     check(await page.locator("#trainer-training").evaluate(el=>el.open),"Direct training navigation did not disclose module");
@@ -315,7 +320,9 @@ export default async function runTrainingContextSuite(page, origin, artifactDir)
     await page.screenshot({path:resolve(artifactDir,`training-trainer-200-percent-${width}.png`),fullPage:true});
     await page.evaluate(()=>{document.documentElement.style.zoom="";});
     await page.getByRole("button",{name:"Uwaga trenera",exact:true}).click();
-    await trainingCase.getByRole("button",{name:"Przejrzane · bez zmiany",exact:true}).click();
+    await trainingCase.getByRole("button",{name:actionName("Przejrzane · bez zmiany"),exact:true}).click();
+    const reviews=await page.evaluate(()=>window.trainingFixture.signalReviews());
+    check(reviews.length===1 && reviews[0].client_id===signal.clientId && reviews[0].signal_key===signal.signalKey && reviews[0].outcome==="noted_no_change","Review must write only the selected client and signal");
     check(await trainingCase.count()===0,"Explicit review did not close exact execution source");
     check(await page.locator(".attention-case").count()===1,"Training review closed independent question");
     check(await page.evaluate(()=>JSON.stringify({plans:window.trainingFixture.read().plans,items:window.trainingFixture.read().items}))===programBefore,"Attention review changed published dose");

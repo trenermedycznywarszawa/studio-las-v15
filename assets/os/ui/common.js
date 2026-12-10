@@ -119,7 +119,16 @@ export function button(label, options = {}) {
     className: options.className || "button",
     type: options.type || "button",
     text: label,
-    onclick: options.onclick,
+    onclick: options.onclick ? async event => {
+      const target = event.currentTarget;
+      try { await options.onclick(event); }
+      catch (error) {
+        // withWrite keeps rejection semantics for its callers. The DOM boundary
+        // owns the last catch, including a failure before withWrite was entered.
+        const message = statusBox(error?.displayMessage || "Nie udało się wykonać zapisu. Sprawdź aktualny stan przed ponowieniem.", "error");
+        target?.parentElement?.append(message);
+      }
+    } : undefined,
     disabled: options.disabled
   });
 }
@@ -201,7 +210,6 @@ export function submitForm(fields, label, onSubmit, className = "form-grid", opt
       message.tabIndex = -1;
       form.append(message);
       message.focus();
-      throw error;
     } finally {
       submit.disabled = blocked || Boolean(options.disabled);
     }

@@ -1,5 +1,5 @@
 import { create, button, field, clear, statusBox, trackFormEdits } from "./common.js";
-import { parameterLabels, setRow, doseText, valueOf } from "./training-fields.js";
+import { parameterLabels, setRow, doseText, valueOf, variantLabelOf, renderAuthorizedVariantContent } from "./training-fields.js";
 import { previousComparable } from "../training-domain.js";
 import { trainingQuestion } from "./training-question.js";
 import { trainingDateTime, trainingAuthor, trainingExecutionLabel, trainingItemLabel } from "../training-format.js";
@@ -23,18 +23,11 @@ export function executionItem(item,previous,repository,plan,client,portalSnapsho
   const spec=item.training_spec || item.trainingSpec || {};
   const level=Number(spec.recordingLevel ?? 0), variants=spec.variants || {};
   const card=create("article",{className:"record training-item"},[create("h4",{text:item.name})]);
-  const variant=field("Wykonany wariant","variant","select",{value:previous?.variant || "standard",options:[{value:"standard",label:"Ustalony standard"},...Object.keys(variants).map(key=>({value:key,label:variants[key].label || ({short:"Skrócony",substitute:"Zastępczy",minimum:"Minimalny"})[key] || key}))]});
+  const variant=field("Wykonany wariant","variant","select",{value:previous?.variant || "standard",options:[{value:"standard",label:"Ustalony standard"},...Object.keys(variants).map(key=>({value:key,label:variantLabelOf(key,variants[key])}))]});
   const instructions=create("div"),prior=create("aside",{className:"training-previous-comparable"});
   const renderInstruction=()=>{
-    const selected=valueOf(variant,"variant"),chosen=variants[selected],isVariant=selected!=="standard";clear(instructions);
-    const cue=isVariant?(chosen?.clientCue || (chosen?.inheritBaseCue===true?item.client_cue || item.clientCue:"")):(item.client_cue || item.clientCue);
-    instructions.append(create("p",{className:"preserve-lines",text:isVariant?(chosen?.instruction || "Brak instrukcji wariantu. Sprawdź ustalenia z trenerem."):(spec.exerciseSnapshot?.instruction || item.client_cue || item.clientCue || "")}),
-      ...[cue ? create("p",{className:"preserve-lines",text:`Indywidualna wskazówka: ${cue}`}):null].filter(Boolean),
-      create("p",{className:"preserve-lines",text:doseText(isVariant?chosen?.plannedSets:spec.plannedSets)}),
-      create("p",{className:"stop-note",text:`Ustalona granica: ${isVariant?(chosen?.stopCriteria || "Brak granicy wariantu. Sprawdź ustalenia z trenerem."):(item.stop_criteria || item.stopCriteria || "")}`}));
-    if(spec.group?.label)instructions.prepend(create("p",{text:`Grupa ${spec.group.label} · kolejność ${spec.group.order ?? ""}`}));
-    const video=isVariant?(chosen?.videoUrl || (chosen?.exerciseSnapshot?.videoReview==="reviewed" && chosen.exerciseSnapshot?.approvedVideoUrl) || null):(item.video_url || item.videoUrl || (spec.exerciseSnapshot?.videoReview==="reviewed" && spec.exerciseSnapshot?.approvedVideoUrl) || null);
-    if(video){try{const url=new URL(video);if(url.protocol==="https:")instructions.append(create("a",{href:url.href,text:"Materiał instruktażowy",target:"_blank",rel:"noopener noreferrer"}));}catch{}}
+    const selected=valueOf(variant,"variant"),chosen=variants[selected];clear(instructions);
+    renderAuthorizedVariantContent(instructions,item,{variantKey:selected,variant:chosen,group:spec.group});
   };
   const renderPrevious=()=>{
     clear(prior);if(level===0)return;
