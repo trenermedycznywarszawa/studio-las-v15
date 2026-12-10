@@ -349,6 +349,7 @@ export class StudioLasRepository {
       "record_home_plan_guidance_delivery",
       "confirm_home_plan_paper_retirement",
       "save_pwd_workflow"
+      ,"guidance_loop_snapshot","open_guidance_loop","set_guidance_focus","bind_guidance_focus","record_guidance_review","close_guidance_loop"
     ]);
     if (!allowed.has(name)) throw new Error(`RPC is not allowed: ${name}`);
     return this.auth.request(`/rest/v1/rpc/${name}`, {
@@ -748,7 +749,11 @@ export class StudioLasRepository {
   }
 
   async saveCycleDecision(profileId, clientId, input) {
-    return this.insert("client_cycle_decisions", { client_id: clientId, decision: input.decision, rationale: String(input.rationale || "").trim(), actor_profile_id: profileId });
+    return this.insert("client_cycle_decisions", { client_id: clientId, decision: input.decision, rationale: String(input.rationale || "").trim(), actor_profile_id: profileId, ...(input.loopReviewId ? {loop_review_id:input.loopReviewId} : {}) });
+  }
+  async reviewLoopSnapshot(clientId) {
+    try { return await this.rpc("guidance_loop_snapshot",{p_client_id:clientId}); }
+    catch(error) { if(error.status===404) return null;throw error; }
   }
 
   async saveClientContactRequest(input) {

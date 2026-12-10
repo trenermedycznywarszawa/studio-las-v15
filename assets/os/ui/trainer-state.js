@@ -1,3 +1,4 @@
+import { latestLoopTwelveWeekReview } from "../guidance-review-loop.js";
 import {SIGNAL_SOURCE_LABELS,signalSourceLine} from "./signal-source.js";
 import { trainerCanReviewClient, OWNER_REVIEW_MESSAGE } from "../trainer-review-access.js";
 import { processHistoryPanel } from "./process-history.js";
@@ -112,7 +113,7 @@ export function cycleDecisionSection(workspace, model) {
     isCycleDecisionStage(workspace)
       ? detailsForm(
           current ? "Dodaj nową decyzję co dalej" : "Zapisz decyzję co dalej",
-          cycleDecisionForm(model.onSaveCycleDecision)
+          cycleDecisionForm(values=>model.onSaveCycleDecision({...values,loopReviewId:latestLoopTwelveWeekReview(workspace.guidanceLoop)?.id}))
         )
       : null
   ];

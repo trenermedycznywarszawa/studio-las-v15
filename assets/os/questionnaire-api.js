@@ -1,4 +1,7 @@
 const QUESTIONNAIRE_RPCS = new Set([
+  "pwd_v34_client_snapshot",
+  "pwd_v34_command",
+  "assign_pwd_v34_candidate",
   "client_questionnaire_response_snapshot",
   "record_questionnaire_health_consent",
   "withdraw_questionnaire_health_consent",
@@ -27,6 +30,19 @@ export class QuestionnaireApi {
 
   getClientResponseSnapshot(assignmentId) {
     return this.rpc("client_questionnaire_response_snapshot", { p_assignment_id: assignmentId });
+  }
+
+  candidateSnapshot(assignmentId) {
+    return this.rpc("pwd_v34_client_snapshot", { p_assignment_id: assignmentId });
+  }
+
+  candidateCommand({ assignmentId, action, payload, revision, requestId }) {
+    return this.rpc("pwd_v34_command", { p_assignment_id: assignmentId, p_action: action,
+      p_payload: payload, p_expected_revision: revision, p_request_id: requestId });
+  }
+
+  assignCandidate(clientId) {
+    return this.rpc("assign_pwd_v34_candidate", { p_client_id: clientId });
   }
 
   recordHealthConsent(assignmentId, consentTextVersion, privacyNoticeVersion) {

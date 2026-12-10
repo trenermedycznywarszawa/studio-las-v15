@@ -1,15 +1,12 @@
+import { guidanceReviewLoop, focusBindingForm } from "./guidance-review-loop.js";
 import { observationHistory } from "./observation-history.js";
 import { guidanceStartState } from "../guidance-start.js";
 import { planEditForm, itemEditForm, guidanceDeliveryControl } from "./guidance-edit-forms.js";
-import {
-  guidanceChannelLabel,
-  guidanceDeliveryLabel,
-  guidanceStatusLabel
-} from "../decision-state.js";
+import { guidanceChannelLabel, guidanceDeliveryLabel, guidanceStatusLabel } from "../decision-state.js";
 import { homePlanForm, homePlanItemForm } from "./forms.js";
 import { button, create, detailsForm, panel, recordList } from "./common.js";
 
-function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
+function guidancePlanCard(plan, model, hasDraftSuccessor, gate, workspace) {
   const paperChannel = ["paper", "hybrid"].includes(plan.guidance_channel);
   const retirementConfirmed = plan.delivery_status === "paper_retirement_confirmed";
   const retirementRequired = plan.status === "active" && paperChannel && hasDraftSuccessor && !retirementConfirmed;
@@ -64,6 +61,7 @@ function guidancePlanCard(plan, model, hasDraftSuccessor, gate) {
       : "Przejrzyj wszystkie działania poniżej. Zatwierdzenie zamrozi tę wersję." }) : null,
     gate.allowed && plan.status === "draft" && !plan.approved_at
       ? detailsForm("Edytuj szkic", planEditForm(plan, model)) : null,
+    focusBindingForm(plan, workspace, model),
     create("div", { className: "guidance-state" }, [
       create("span", { text: `Wersja ${plan.release_version || 1}` }),
       create("span", { text: guidanceStatusLabel(plan.status) }),
@@ -111,7 +109,7 @@ export function plansSection(workspace, model) {
     create("h3", { text: "Aktualne prowadzenie i historia" }),
     create("p", { className: "muted", text: "Trener podejmuje decyzję o publikacji, zastąpieniu, wycofaniu i kanale. System nie rekomenduje decyzji medycznej." }),
     !gate.allowed ? create("p", { className: "status", text: gate.message }) : null,
-    recordList(plans, plan => guidancePlanCard(plan, model, drafts.length > 0, gate), "Brak wskazówki."),
+    recordList(plans, plan => guidancePlanCard(plan, model, drafts.length > 0, gate, workspace), "Brak wskazówki."),
     gate.allowed ? detailsForm("Utwórz szkic wskazówki", homePlanForm(model.onSaveHomePlan)) : null
   ]);
   const items = create("div", {}, [
@@ -132,6 +130,8 @@ export function plansSection(workspace, model) {
     action.textContent = "Najpierw zapisz zmiany w szkicu";
     });
   });
+  const loop = guidanceReviewLoop(workspace, model);
+  if (loop) section.prepend(loop);
   section.append(observationHistory(workspace, model));
   return section;
 }

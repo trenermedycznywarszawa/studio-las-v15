@@ -250,7 +250,7 @@ export function renderTrainer(root, model) {
     const sections = {
       identity: clientIdentityPanel(workspace.client),
       now: nowPanel(workspace, model.attentionSignals, model),
-      cycleDecision: Number(workspace.client.stage) === 4 || workspace.cycleDecisions?.length
+      cycleDecision: Number(workspace.client.stage) === 4 || workspace.cycleDecisions?.length || workspace.guidanceLoop?.reviews?.some(r=>r.anchor_week===12)
         ? cycleDecisionSection(workspace, model)
         : null,
       questionnaireBrief: trainerQuestionnairePanel(workspace, model),
