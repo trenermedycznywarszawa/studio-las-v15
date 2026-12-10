@@ -38,3 +38,71 @@ export function setRow(initial={}, planned=false, allowed=Object.keys(parameterL
 export function doseText(sets=[]) {
   return formatTrainingDose(sets);
 }
+
+const DEFAULT_VARIANT_LABELS=Object.freeze({
+  short:"Wersja skrócona",
+  minimum:"Wariant minimalny",
+  substitute:"Wariant zastępczy"
+});
+
+export function variantLabelOf(key,variant) {
+  return variant?.label || DEFAULT_VARIANT_LABELS[key] || "Wariant uzgodniony";
+}
+
+function isAuthorizedSnapshot(snapshot) {
+  return snapshot?.videoReview==="reviewed" && snapshot?.rightsStatus==="confirmed";
+}
+
+export function authorizedVideoUrlOf(item,variant=null,isVariant=false) {
+  const spec=item?.training_spec || item?.trainingSpec || {};
+  let raw=null;
+  if(isVariant){
+    if(variant?.useVideo===false)return null;
+    if(variant?.videoUrl){
+      raw=(!variant.exerciseSnapshot || isAuthorizedSnapshot(variant.exerciseSnapshot))?variant.videoUrl:null;
+    }else if(variant?.useVideo===true && isAuthorizedSnapshot(variant.exerciseSnapshot)){
+      raw=variant.exerciseSnapshot.approvedVideoUrl || null;
+    }
+  }else{
+    if(item?.useVideo===false)return null;
+    const candidate=item?.video_url || item?.videoUrl || (isAuthorizedSnapshot(spec.exerciseSnapshot)?spec.exerciseSnapshot.approvedVideoUrl:null) || null;
+    raw=(!spec.exerciseSnapshot || isAuthorizedSnapshot(spec.exerciseSnapshot))?candidate:null;
+  }
+  if(!raw || typeof raw!=="string")return null;
+  try{
+    const url=new URL(raw);
+    return url.protocol==="https:"?url.href:null;
+  }catch{return null;}
+}
+
+export function renderAuthorizedVariantContent(target,item,{variantKey="standard",variant=null,group=null}={}) {
+  const spec=item?.training_spec || item?.trainingSpec || {};
+  const isVariant=variantKey!=="standard";
+  const baseCue=item?.client_cue || item?.clientCue || "";
+  const cue=isVariant?(variant?.clientCue || (variant?.inheritBaseCue===true?baseCue:"")):baseCue;
+  const instruction=isVariant
+    ?(variant?.instruction || "Brak instrukcji wariantu. Sprawdź ustalenia z trenerem.")
+    :(spec.exerciseSnapshot?.instruction || baseCue || "");
+  const sets=isVariant?variant?.plannedSets:spec.plannedSets;
+  const boundary=isVariant
+    ?(variant?.stopCriteria || "Brak granicy wariantu. Sprawdź ustalenia z trenerem.")
+    :(item?.stop_criteria || item?.stopCriteria || "");
+  const variantExercise=isVariant?(variant?.exerciseSnapshot?.clientName || variant?.exerciseSnapshot?.name || ""):"";
+
+  if(group?.label)target.append(create("p",{text:`Grupa ${group.label} · kolejność ${group.order ?? ""}`}));
+  if(variantExercise && variantExercise!==item?.name){
+    target.append(create("p",{text:`Ćwiczenie: ${variantExercise}`}));
+  }
+  if(instruction)target.append(create("p",{className:"preserve-lines",text:instruction}));
+  if(cue && (isVariant || cue!==instruction)){
+    target.append(create("p",{className:"preserve-lines",text:`Indywidualna wskazówka: ${cue}`}));
+  }
+  target.append(
+    create("p",{className:"preserve-lines",text:doseText(sets)}),
+    create("p",{className:"stop-note preserve-lines",text:`Ustalona granica: ${boundary}`})
+  );
+  const videoHref=authorizedVideoUrlOf(item,variant,isVariant);
+  if(videoHref){
+    target.append(create("p",{},[create("a",{href:videoHref,text:"Materiał instruktażowy",target:"_blank",rel:"noopener noreferrer"})]));
+  }
+}

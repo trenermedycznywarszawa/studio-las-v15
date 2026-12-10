@@ -1,5 +1,6 @@
 import { create, field, button, statusBox, trackFormEdits } from "./common.js";
 import { setRow, valueOf, doseText, parameterLabels } from "./training-fields.js";
+import { exercisePicker } from "./training-exercise-picker.js";
 
 const id=()=>crypto.randomUUID();
 const input=(scope,name)=>valueOf(scope,name).trim();
@@ -66,16 +67,15 @@ export function trainingEditor(program,api,onSave) {
       const syncVarVideo=()=>{const ok=key==="substitute"?replacementVideoOk:(replacementVideoOk || canUseBaseVideo);const cb=varVideoField.querySelector("input");cb.disabled=!ok;if(!ok)cb.checked=false;varVideoField.hidden=!ok;};
       varVideoField.querySelector("input").checked=Boolean(prior?.useVideo || prior?.videoUrl);
       if(key==="substitute"){
-        const search=field("Szukaj ćwiczenia zastępczego","substituteSearch","search"),results=create("div",{className:"training-search-results"}),chosen=create("p",{text:prior?.exerciseSnapshot?.clientName || "Zamiennik nie dziedziczy automatycznie filmu ani wskazówki bazowej."});
-        node.append(search,button("Znajdź ćwiczenie zastępcze",{onclick:async()=>{
-          try{const response=await api.exercises(input(search,"substituteSearch"));results.replaceChildren();for(const candidate of response.exercises || response || [])results.append(button(candidate.client_name || candidate.name,{onclick:()=>{
+        const chosen=create("p",{text:prior?.exerciseSnapshot?.clientName || "Zamiennik nie dziedziczy automatycznie filmu ani wskazówki bazowej."});
+        const picker=exercisePicker(api,{label:"Szukaj ćwiczenia zastępczego",name:"substituteSearch",searchLabel:"Znajdź ćwiczenie zastępcze",enabled:editable,onPick:candidate=>{
             replacementId=candidate.id;
             replacementVideoOk=Boolean(candidate.video_review_status==="reviewed" && candidate.rights_status==="confirmed" && candidate.approved_video_url);
             chosen.textContent=`Wybrany zamiennik: ${candidate.client_name || candidate.name}${replacementVideoOk?" (ma zatwierdzone wideo)":" (bez wideo zamiennika)"}`;
             if(!input(node,`${key}_instruction`))node.querySelector(`[name="${key}_instruction"]`).value=candidate.client_instruction || "";
-            syncVarVideo();results.replaceChildren();
-          }}));}catch{results.replaceChildren(statusBox("Nie udało się odczytać biblioteki zamienników.","error"));}
-        }}),chosen,results);
+            syncVarVideo();picker.querySelector(".training-search-results").replaceChildren();
+        }});
+        node.append(picker,chosen);
       }
       node.append(varVideoField);syncVarVideo();
       node.read=()=>{
@@ -123,12 +123,7 @@ export function trainingEditor(program,api,onSave) {
       field("Miejsce","unitSetting","select",{value:unit.setting || "home",options:[{value:"home",label:"Dom"},{value:"studio",label:"Studio"},{value:"gym",label:"Siłownia"},{value:"outdoors",label:"Na zewnątrz"}]}),
       field("Sposób wykonania","executionContext","select",{value:unit.executionContext || "independent",options:[{value:"independent",label:"Samodzielnie"},{value:"coached",label:"Z trenerem"}]})]);
     unit.itemHost=create("div");node.append(unit.itemHost);unit.node=node;
-    const search=field("Szukaj ćwiczenia PL lub EN","exerciseSearch","search"),results=create("div",{className:"training-search-results"});
-    node.append(search,button("Wyszukaj w bibliotece",{onclick:async()=>{
-      try{const response=await api.exercises(input(search,"exerciseSearch"));clearResults();for(const exercise of response.exercises || response || [])results.append(button(exercise.client_name || exercise.name,{onclick:()=>addItem(unit,exercise)}));if(!results.children.length)results.append(create("p",{text:"Brak przejrzanych ćwiczeń pasujących do wyszukiwania."}));}
-      catch{clearResults();results.append(statusBox("Nie udało się odczytać biblioteki. Sprawdź dostęp.","error"));}
-    }}),results);
-    function clearResults(){results.replaceChildren();}
+    node.append(exercisePicker(api,{label:"Szukaj ćwiczenia PL lub EN",name:"exerciseSearch",searchLabel:"Wyszukaj w bibliotece",enabled:editable,onPick:exercise=>addItem(unit,exercise)}));
     node.append(button("Przesuń jednostkę wcześniej",{onclick:()=>{const previous=node.previousElementSibling;if(previous){units.insertBefore(node,previous);guard?.dirty();}}}),
       button("Przesuń jednostkę później",{onclick:()=>{const next=node.nextElementSibling;if(next){units.insertBefore(next,node);guard?.dirty();}}}),
       button("Usuń pustą jednostkę",{onclick:()=>{if(unit.itemHost.children.length){feedback.textContent="Najpierw przenieś lub usuń ćwiczenia tej jednostki.";return;}node.remove();guard?.dirty();refreshMoves();}}));
