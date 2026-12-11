@@ -1,4 +1,5 @@
 import { processReviewPoints, processChanges } from "../process-history.js";
+import { guidanceLoopHistory } from "./guidance-loop-history.js";
 import { create, clear, detailsForm, formatDate, statusBox } from "./common.js";
 function sourceRecord(row) {
   return create("article", {className:"record process-source"}, [
@@ -27,7 +28,7 @@ export function processHistoryPanel(workspace) {
   link.addEventListener("click",()=>{const composer=document.querySelector(".report-composer");if(composer)composer.open=true;});
   const history = detailsForm("Co zapisano od spotkania lub przeglądu",create("div",{className:"process-history"},[
     create("p",{className:"muted",text:"Porównujemy czas zapisu lub uzupełnienia z wybranym punktem. Data przy źródle wskazuje, kiedy wydarzenie miało miejsce. To materiał do oceny, nie ocena postępu."}),
-    select,list,link
+    guidanceLoopHistory(workspace.guidanceLoop),select,list,link
   ]));
   history.id = "trainer-process-history";
   return history;

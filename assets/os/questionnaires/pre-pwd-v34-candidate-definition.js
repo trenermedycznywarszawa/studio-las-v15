@@ -1,0 +1,19 @@
+// Unreleased local candidate. Historical v3.1/v3.3 contracts are unchanged.
+export const PRE_PWD_V34_CANDIDATE = {"answerStates":["none","needs_discussion","unknown","declined"],"decisionContract":{"automaticDecision":false,"trainerAccountable":true},"draftContract":{"trainerVisible":false,"validatorVersion":"pre_pwd_v34_candidate_v1"},"legalStatus":"DRAFT_NOT_APPROVED","noticeSha256":"639dce656d89091ae0487befb9c55bf6117506a4f0404f5366d21e802d854c3b","noticeText":"DRAFT — robocza informacja, nie zatwierdzona klauzula prawna. Ankieta wspiera rozmowę o bezpieczeństwie, celu funkcjonalnym i codziennym kontekście. Po potwierdzeniu informacji i osobnej zgodzie odpowiedzi oraz opcjonalny profil zapisują się jako prywatny szkic; trener otrzyma je dopiero po świadomym przekazaniu. Wycofanie zgody blokuje dalsze udostępnianie i użycie zapisanych informacji do czasu odrębnego rozstrzygnięcia. Wycofanie nie oznacza automatycznego usunięcia. Podstawy prawne, retencja, dostawcy i pełna informacja wymagają decyzji właściciela oraz przeglądu RODO. Nie wpisuj danych innych osób, diagnoz ani dokumentacji, jeżeli nie są potrzebne do tej rozmowy.","noticeVersion":"pwd-v34-notice-draft-20261206","optionalAnswerIds":["safety_details","trainer_depth"],"profileContract":{"adultConfirmed":true,"emergencyContactEnabledDefault":false,"emergencyFields":["name","phone"]},"releaseState":"candidate","rendererKey":"pre_pwd_v34_candidate","requiredAnswerIds":["safety_current","safety_restrictions","functional_goal","life_context"],"submissionContract":{"requiresConsciousTransfer":true,"validatorVersion":"pre_pwd_v34_candidate_v1"},"versionCode":"3.4-candidate"};
+
+export function validatePwdV34(answers = {}, profile = {}, complete = false) {
+  if (!answers || typeof answers !== "object" || Array.isArray(answers) || !profile || typeof profile !== "object" || Array.isArray(profile)) return { valid: false, invalid: ["__payload__"], missing: [] };
+  if (new TextEncoder().encode(JSON.stringify({answers,profile})).length > 16384) return { valid: false, invalid: ["__payload__"], missing: [] };
+  const allowed = [...PRE_PWD_V34_CANDIDATE.requiredAnswerIds, ...PRE_PWD_V34_CANDIDATE.optionalAnswerIds];
+  const invalid = Object.entries(answers).filter(([id,value]) => !allowed.includes(id) || typeof value !== "string" || value.length > 2000 || (["safety_current", "safety_restrictions"].includes(id) && !PRE_PWD_V34_CANDIDATE.answerStates.includes(value))).map(([id]) => id);
+  if (Object.keys(profile).some(key => !["adultConfirmed","emergencyContactEnabled","emergencyContact"].includes(key))) invalid.push("__profile__");
+  if (profile.adultConfirmed !== undefined && typeof profile.adultConfirmed !== "boolean") invalid.push("adultConfirmed");
+  if (profile.emergencyContactEnabled !== undefined && typeof profile.emergencyContactEnabled !== "boolean") invalid.push("emergencyContactEnabled");
+  if (profile.emergencyContact !== undefined && (!profile.emergencyContact || typeof profile.emergencyContact !== "object" || Array.isArray(profile.emergencyContact))) invalid.push("emergencyContact");
+  const contact = profile.emergencyContact && typeof profile.emergencyContact === "object" ? profile.emergencyContact : {};
+  if (Object.keys(contact).some(key => !["name","phone"].includes(key)) || Object.values(contact).some(value => typeof value !== "string" || value.length > 160)) invalid.push("emergencyContact");
+  if (!profile.emergencyContactEnabled && Object.values(contact).some(Boolean)) invalid.push("emergencyContact");
+  const missing = complete ? PRE_PWD_V34_CANDIDATE.requiredAnswerIds.filter(id => !String(answers[id] || "").trim()) : [];
+  if (complete && profile.adultConfirmed !== true) missing.push("adultConfirmed");
+  return { valid: !invalid.length && !missing.length, invalid, missing };
+}

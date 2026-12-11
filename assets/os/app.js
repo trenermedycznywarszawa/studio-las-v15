@@ -5,7 +5,7 @@ import { TrainerWorkspaceLoader } from "./trainer-workspace-loader.js";
 import { collectWorkspaceSignals } from "./trainer-signals.js";
 import { loadClientAppRuntime } from "./client-app-runtime.js";
 import { QuestionnaireApi } from "./questionnaire-api.js";
-import { guidanceActions } from "./guidance-actions.js";
+import { guidanceActions, guidanceLoopActions } from "./guidance-actions.js";
 import { assertNoPersistentHealthData, clearAuthArtifactsFromUrl, getPasswordSetupContext, getRuntimeConfig, isInsufficientAal, submitPasswordLogin, userSafeError } from "./runtime.js";
 import { StudioLasRepository, SupabaseAuth } from "./data.js";
 import { InquiryController } from "./inquiries-controller.js";
@@ -318,6 +318,7 @@ function renderTrainerState() {
         state.repository.recordHomePlanGuidanceDelivery(homePlanId, deliveryStatus), reloadWorkspace
       );
     },
+    ...guidanceLoopActions(state.repository, clientId, withWrite, reloadWorkspace),
     onSaveCycleDecision: async values => {
       await withWrite("Zapisywanie decyzji co dalej", () => state.repository.saveCycleDecision(
         state.profile.id, state.activeClientId, values
