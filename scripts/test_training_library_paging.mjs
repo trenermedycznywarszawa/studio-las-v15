@@ -14,7 +14,7 @@ async function setup(page) {
    textReviewStatus:"draft_needs_trainer_review",videoReviewStatus:"not_reviewed",rightsStatus:"unconfirmed",
    contentRevision:1,contentSha256:`synthetic-hash-${i}`, approvedVideoUrl:null
   }));
-  const state={rows,requests:[],writes:[],pending:new Map(),notifications:[],deny:false};
+  const state={rows,requests:[],writes:[],pending:new Map(),notifications:[],deny:false,holdWrite:false,outcome:null};
   const catalog = args => {
    const search=(args.search || "").toLocaleLowerCase("pl");
    // Synthetic server projection, not a production search implementation.
@@ -28,12 +28,17 @@ async function setup(page) {
    if(String(args.search).startsWith("slow"))return new Promise((ok,fail)=>state.pending.set(args.search,{ok,fail}));
    return Promise.resolve(catalog(args));
   },qualifyExerciseText:async args=>{
-   if(state.deny)throw Error("Brak dostępu trenera");
+   if(state.deny)throw Object.assign(Error("Brak dostępu trenera"),{status:403});
    state.writes.push({kind:"text",...args});const row=rows.find(r=>r.id===args.exerciseId);
    if(args.expectedHash!==row.contentSha256)throw Error("Stale hash");
-   row.instruction=args.clientInstruction;row.textReviewStatus=args.decision;return structuredClone(row);
+   if(state.holdWrite)await new Promise(ok=>{state.releaseWrite=ok;});
+   const outcome=state.outcome;state.outcome=null;
+   if(outcome==="uncertain")throw TypeError("FIKCJA lost response");
+   row.instruction=args.clientInstruction;row.textReviewStatus=args.decision;
+   if(outcome==="confirmed")throw Object.assign(Error("FIKCJA saved, refresh failed"),{writeConfirmed:true});
+   return structuredClone(row);
   },qualifyExerciseMedia:async args=>{
-   if(state.deny)throw Error("Brak dostępu trenera");
+   if(state.deny)throw Object.assign(Error("Brak dostępu trenera"),{status:403});
    state.writes.push({kind:"media",...args});const row=rows.find(r=>r.id===args.exerciseId);
    if(args.expectedRevision!==row.contentRevision || args.rightsStatus!=="confirmed" || !args.videoUrl.startsWith("https://"))throw Error("Denied qualification");
    Object.assign(row,{videoReviewStatus:args.videoDecision,rightsStatus:args.rightsStatus,approvedVideoUrl:args.videoUrl});return structuredClone(row);
@@ -47,6 +52,71 @@ const next=page=>page.getByRole("button",{name:"Następna strona",exact:true});
 const prev=page=>page.getByRole("button",{name:"Poprzednia strona",exact:true});
 const waitPage=(page,n)=>page.getByText(new RegExp(`^Strona ${n} ·`)).waitFor();
 const search=async(page,text)=>{await page.locator('input[type="search"]').fill(text);await page.locator('input[type="search"]').press("Enter");};
+async function guardRegression(page) {
+ const card=cards(page).first(), other=cards(page).nth(1);
+ const approve=()=>card.getByRole("button",{name:"Zatwierdź wersję tekstu",exact:true});
+ const refresh=()=>page.getByRole("button",{name:"Odśwież katalog",exact:true}).click();
+ const count=()=>page.evaluate(()=>libraryFixture.state.requests.length);
+ const answer=async(action,accept=false,pattern=/Masz niezapisane zmiany/)=>{
+  const response=page.waitForEvent("dialog").then(async d=>{const message=d.message();await (accept?d.accept():d.dismiss());return message;});
+  await action();assert.match(await response,pattern);
+ };
+ await card.locator("summary").click();await card.locator("textarea").fill("Szkic chroniony — FIKCJA");
+ const requests=await count();
+ await answer(()=>prev(page).click());await waitPage(page,2);
+ assert.equal(await card.locator("textarea").inputValue(),"Szkic chroniony — FIKCJA");
+ await answer(()=>page.locator('input[type="search"]').fill("Long row"));
+ assert.equal(await page.locator('input[type="search"]').inputValue(),"");
+ await answer(()=>page.locator('input[type="checkbox"]').click());
+ assert.equal(await page.locator('input[type="checkbox"]').isChecked(),false);
+ assert.equal(await count(),requests);
+ await answer(()=>next(page).click(),true);await waitPage(page,3);
+ assert.equal(await page.evaluate(()=>libraryFixture.state.writes.length),0);
+ await prev(page).click();await waitPage(page,2);
+ // The saved text must not acknowledge unsaved media or another card's text.
+ await card.locator("textarea").fill("Wysyłana instrukcja — FIKCJA");
+ await card.locator('input[type="url"]').fill("https://example.invalid/unsaved-media");
+ await other.locator("summary").click();await other.locator("textarea").fill("Drugi szkic — FIKCJA");
+ await page.evaluate(()=>{libraryFixture.state.holdWrite=true;});
+ const beforeSave=await count();await approve().click();
+ await page.waitForFunction(()=>typeof libraryFixture.state.releaseWrite==="function");
+ assert.equal(await card.locator("textarea").isDisabled(),true);assert.equal(await approve().isDisabled(),true);
+ await next(page).click();await prev(page).click();await refresh();
+ await page.locator('input[type="search"]').fill("Long row");
+ await page.locator('input[type="checkbox"]').click();
+ assert.equal(await page.locator('input[type="search"]').inputValue(),"");
+ assert.equal(await page.locator('input[type="checkbox"]').isChecked(),false);
+ assert.equal(await count(),beforeSave);await waitPage(page,2);
+ assert.equal(await page.getByText(/^Zapisano kwalifikację/).count(),0);
+ await answer(()=>page.evaluate(()=>{libraryFixture.state.holdWrite=false;libraryFixture.state.releaseWrite();}));
+ await page.getByText("Zapisano kwalifikację tekstu (reviewed).",{exact:true}).waitFor();
+ assert.equal(await card.locator("textarea").inputValue(),"Wysyłana instrukcja — FIKCJA");
+ assert.equal(await card.locator('input[type="url"]').inputValue(),"https://example.invalid/unsaved-media");
+ assert.equal(await other.locator("textarea").inputValue(),"Drugi szkic — FIKCJA");
+ await answer(()=>next(page).click());await answer(()=>next(page).click(),true);await waitPage(page,3);
+ await prev(page).click();await waitPage(page,2);
+ // Lost response: retain draft, prevent repeat writes, and require an uncertainty warning.
+ await card.locator("textarea").fill("Niepewny zapis — FIKCJA");
+ await page.evaluate(()=>{libraryFixture.state.outcome="uncertain";});await approve().click();
+ await page.getByText(/^Nie potwierdzono wyniku zapisu/).waitFor();
+ const attempts=await page.evaluate(()=>libraryFixture.state.writes.length);
+ assert.equal(await approve().isDisabled(),true);
+ await approve().evaluate(button=>button.click());
+ assert.equal(await page.evaluate(()=>libraryFixture.state.writes.length),attempts);
+ await answer(()=>next(page).click(),false,/Nie potwierdzono wyniku wysłanego zapisu/);
+ assert.equal(await card.locator("textarea").inputValue(),"Niepewny zapis — FIKCJA");
+ await answer(refresh,true,/Nie potwierdzono wyniku wysłanego zapisu/);await waitPage(page,1);
+ await next(page).click();await waitPage(page,2);
+ // A known confirmed write has a different message and cannot be submitted again.
+ await card.locator("textarea").fill("Potwierdzony zapis — FIKCJA");
+ await page.evaluate(()=>{libraryFixture.state.outcome="confirmed";});await approve().click();
+ await page.getByText(/^Zapis potwierdzony, ale odświeżenie/).waitFor();
+ assert.equal(await approve().isDisabled(),true);await refresh();await waitPage(page,1);
+ await next(page).click();await waitPage(page,2);
+ assert.equal(await card.locator("textarea").inputValue(),"Potwierdzony zapis — FIKCJA");
+ assert.equal(await approve().isEnabled(),true);await card.locator("summary").click();
+ return {cancelRetainsDraft:true,explicitDiscardNavigates:true,savingBlocksNavigation:true,independentFormDraftsRetained:true,uncertainWriteRetainedAndRetryBlocked:true,confirmedWriteDistinguished:true};
+}
 async function suite(page,origin,artifactDir) {
  const errors=[],results=[];page.on("pageerror",e=>errors.push(e.message));
  await page.route(origin+"/__library_paging__",route=>route.fulfill({contentType:"text/html",body:'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/assets/os/styles.css"><main id="app"></main>'}));
@@ -81,16 +151,17 @@ async function suite(page,origin,artifactDir) {
   await page.evaluate(()=>libraryFixture.state.pending.get("slow-error").fail(Error("Stale error must not render")));
   await page.waitForTimeout(20);assert.match(await cards(page).innerText(),/0002/);assert.equal(await page.getByText("Stale error must not render",{exact:true}).count(),0);
   await search(page,"");await waitPage(page,1);await next(page).click();await waitPage(page,2);
+  const guards=await guardRegression(page), baselineWrites=await page.evaluate(()=>libraryFixture.state.writes.length);
   const card=cards(page).first(),name=await card.locator("strong").innerText();await card.locator("summary").click();
   await card.locator("textarea").fill("Nowa instrukcja — FIKCJA");await card.getByRole("button",{name:"Zatwierdź wersję tekstu",exact:true}).click();await waitPage(page,2);
   assert.equal(await cards(page).first().locator("strong").innerText(),name);
   await cards(page).first().getByRole("button",{name:"Zatwierdź wideo i prawa",exact:true}).waitFor();
   await cards(page).first().locator('input[type="url"]').fill("https://example.invalid/synthetic-approved-video");
   await cards(page).first().getByRole("button",{name:"Zatwierdź wideo i prawa",exact:true}).click();await waitPage(page,2);
-  const writes=await page.evaluate(()=>structuredClone(libraryFixture.state.writes));assert.equal(writes.length,2);assert.equal(writes[0].exerciseId,writes[1].exerciseId);
+  const writes=await page.evaluate(()=>structuredClone(libraryFixture.state.writes));assert.equal(writes.length,baselineWrites+2);assert.equal(writes.at(-2).exerciseId,writes.at(-1).exerciseId);
   await page.evaluate(()=>{libraryFixture.state.deny=true;});
   await cards(page).first().getByRole("button",{name:"Wycofaj do szkicu",exact:true}).click();await page.getByText("Brak dostępu trenera",{exact:true}).waitFor();
-  assert.equal(await page.evaluate(()=>libraryFixture.state.writes.length),2);
+  assert.equal(await page.evaluate(()=>libraryFixture.state.writes.length),baselineWrites+2);
   await cards(page).first().locator("summary").click();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.screenshot({path:resolve(artifactDir,`library-${width}.png`),fullPage:true});
@@ -98,7 +169,7 @@ async function suite(page,origin,artifactDir) {
   // Removing the view while a request is pending must never revive the old view.
   await search(page,"slow-detached");await page.evaluate(()=>{document.querySelector("#app").replaceChildren();libraryFixture.state.pending.get("slow-detached").ok({items:[libraryFixture.state.rows[0]]});});
   await page.waitForTimeout(20);assert.equal(await cards(page).count(),0);
-  results.push({width,status:"PASS",uniqueRecords:800,pages:14,queue:30,serverSearchPLandEN:true,qualificationTargetPreserved:true,staleResponsesAndWritesBlocked:true});
+  results.push({width,status:"PASS",uniqueRecords:800,pages:14,queue:30,serverSearchPLandEN:true,qualificationTargetPreserved:true,staleResponsesAndWritesBlocked:true,...guards});
  }
  assert.deepEqual(errors,[]);await writeFile(resolve(artifactDir,"library-paging-results.json"),JSON.stringify({results,errors,scope:"Real frontend and existing API shape; synthetic server projection, NOT real SQL/Auth acceptance"},null,2));
  return {results,pageErrors:errors};
