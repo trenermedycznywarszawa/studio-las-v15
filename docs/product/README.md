@@ -17,6 +17,10 @@ Design heuristic:
 
 This heuristic protects the trainer-led method; it does not require paper for every client or task. Home guidance may use paper, the app, or a deliberate hybrid. The trainer remains accountable for meaning and publication.
 
+## External research and visual references
+
+See the [benchmark library](../benchmarks/README.md), [MOS Health / LonVit adaptation notes](../benchmarks/01_FUNCTIONAL_ADAPTATION_MOS_LONVIT.md), and [future Design reference library](../benchmarks/02_DESIGN_REFERENCE_LIBRARY.md). They are subordinate research references, not Product contracts. They do not authorize new scope or replace the trainer-led method, Master Spec, or Architecture/PRD gates.
+
 ## Reading order
 
 1. `00_PRODUCT_MODEL.md` — what the product is and what it is not.
