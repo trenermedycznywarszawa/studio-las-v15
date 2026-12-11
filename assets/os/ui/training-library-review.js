@@ -13,7 +13,7 @@ function badgeText(label, status) {
   return `${label}: ${status || "brak"}`;
 }
 
-function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, onToggle }) {
+function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, onToggle, isCurrent }) {
   const card = create("article", { className: "record training-library-item" }, [
     create("div", { className: "training-item-head" }, [
       create("strong", { text: item.name || item.catalogId }),
@@ -45,6 +45,7 @@ function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, o
   const rejectTextBtn = create("button", { type: "button", className: "secondary-btn", text: "Odrzuć tekst" });
 
   async function saveTextDecision(decision) {
+    if (!isCurrent()) return;
     statusEl.textContent = "Zapisuję kwalifikację tekstu…";
     try {
       const cues = cuesInput.value.split("|").map(s => s.trim()).filter(Boolean);
@@ -56,10 +57,11 @@ function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, o
         clientInstruction: instrInput.value.trim(),
         cues
       });
+      if (!isCurrent()) return;
       statusEl.textContent = `Zapisano kwalifikację tekstu (${updated.textReviewStatus}).`;
       onUpdated(updated);
     } catch (error) {
-      statusEl.textContent = error.message;
+      if (isCurrent()) statusEl.textContent = error.message;
     }
   }
 
@@ -99,6 +101,7 @@ function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, o
   const markNoVideoBtn = create("button", { type: "button", className: "secondary-btn", text: "Bez wideo (tylko tekst)" });
 
   async function saveMediaDecision(videoDecision, rightsStatus, rightsScope, urlVal) {
+    if (!isCurrent()) return;
     statusEl.textContent = "Zapisuję kwalifikację materiału wideo i praw…";
     try {
       const updated = await api.qualifyExerciseMedia({
@@ -110,10 +113,11 @@ function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, o
         rightsScope,
         rightsNote: rightsNoteInput.value.trim() || null
       });
+      if (!isCurrent()) return;
       statusEl.textContent = `Zapisano kwalifikację materiału (${updated.videoReviewStatus} · ${updated.rightsStatus}).`;
       onUpdated(updated);
     } catch (error) {
-      statusEl.textContent = error.message;
+      if (isCurrent()) statusEl.textContent = error.message;
     }
   }
 
@@ -158,50 +162,74 @@ export function libraryReviewPanel(api, onCatalogChanged) {
   const statusEl = create("p", { className: "status", ariaLive: "polite" });
   const listEl = create("div", { className: "record-list" });
   const expandedIds = new Set();
-  let loaded = false;
+  const pageSize = 60;
+  const previous = create("button", { type: "button", className: "secondary-btn", text: "Poprzednia strona", disabled: true });
+  const next = create("button", { type: "button", className: "secondary-btn", text: "Następna strona", disabled: true });
+  const pageStatus = create("p", { className: "muted", role: "status", "aria-live": "polite" });
+  const paging = create("div", { className: "actions", "aria-label": "Strony biblioteki" }, [previous, next]);
+  let loaded = false, generation = 0, offset = 0, loading = false, hasNext = false;
 
-  async function refresh() {
+  function invalidate() {
+    generation++;
+    offset = 0; loading = false; hasNext = false;
+    previous.disabled = true; next.disabled = true;
+    clear(listEl); pageStatus.textContent = "";
+    listEl.setAttribute("aria-busy", "false");
+    statusEl.textContent = "Zmieniono kryteria. Naciśnij Enter lub Odśwież katalog.";
+  }
+  async function refresh(requestedOffset = 0) {
+    const version = ++generation;
+    const search = searchInput.value.trim() || null, onlyQueue = queueOnlyInput.checked;
+    const isCurrent = () => box.isConnected && generation === version
+      && (searchInput.value.trim() || null) === search && queueOnlyInput.checked === onlyQueue;
+    let ready = false;
+    loading = true; previous.disabled = true; next.disabled = true;
+    clear(listEl); pageStatus.textContent = "";
+    listEl.setAttribute("aria-busy", "true");
     statusEl.textContent = "Wczytuję katalog ćwiczeń…";
     try {
-      const result = await api.exerciseLibraryCatalog({
-        search: searchInput.value.trim() || null,
-        onlyQueue: queueOnlyInput.checked,
-        limit: 60,
-        offset: 0
-      });
-      loaded = true;
+      // One look-ahead row determines whether this filtered view has another page.
+      // The global totals are not the number of matches for the current search.
+      const result = await api.exerciseLibraryCatalog({ search, onlyQueue, limit: pageSize + 1, offset: requestedOffset });
+      if (!isCurrent()) return;
+      const rows = result.items || [];
+      if (!rows.length && requestedOffset > 0) { await refresh(0); return; }
+      ready = true; loaded = true; offset = requestedOffset; hasNext = rows.length > pageSize;
+      const items = rows.slice(0, pageSize);
       summaryEl.textContent = `Razem w bibliotece: ${result.total ?? 0} · Kolejka 30: ${result.queueTotal ?? 0} · Zatwierdzone teksty: ${result.reviewedTextTotal ?? 0} · Zatwierdzone wideo+prawa: ${result.reviewedMediaTotal ?? 0}`;
       statusEl.textContent = "";
-      clear(listEl);
-      const items = result.items || [];
-      if (!items.length) {
-        listEl.append(create("p", { className: "muted", text: "Brak pasujących rekordów w tym widoku." }));
-        return;
-      }
-      items.forEach(item => {
-        listEl.append(renderCatalogItem(item, {
-          api,
-          statusEl,
-          expanded: expandedIds.has(item.id),
-          onToggle: (id, open) => { if (open) expandedIds.add(id); else expandedIds.delete(id); },
-          onUpdated: updated => {
-            expandedIds.add(updated.id || item.id);
-            if (typeof onCatalogChanged === "function") onCatalogChanged(updated);
-            refresh();
-          }
-        }));
-      });
+      pageStatus.textContent = items.length ? `Strona ${Math.floor(offset / pageSize) + 1} · Pozycje ${offset + 1}–${offset + items.length} w tym widoku` : "Brak pasujących rekordów w tym widoku.";
+      items.forEach(item => listEl.append(renderCatalogItem(item, {
+        api, statusEl, isCurrent,
+        expanded: expandedIds.has(item.id),
+        onToggle: (id, open) => { if (open) expandedIds.add(id); else expandedIds.delete(id); },
+        onUpdated: updated => {
+          if (!isCurrent()) return;
+          expandedIds.add(updated.id || item.id);
+          if (typeof onCatalogChanged === "function") onCatalogChanged(updated);
+          refresh(offset);
+        }
+      })));
     } catch (error) {
-      statusEl.textContent = error.message;
+      if (isCurrent()) statusEl.textContent = error.message;
+    } finally {
+      if (isCurrent()) {
+        loading = false;
+        listEl.setAttribute("aria-busy", "false");
+        previous.disabled = !ready || offset === 0;
+        next.disabled = !ready || !hasNext;
+      }
     }
   }
-
-  loadBtn.addEventListener("click", refresh);
-  queueOnlyInput.addEventListener("change", () => { if (loaded) refresh(); });
-  searchInput.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();refresh();}});
-  box.addEventListener("toggle", () => { if (box.open && !loaded) refresh(); });
+  loadBtn.addEventListener("click", () => refresh(0));
+  previous.addEventListener("click", () => { if (!loading && offset > 0) refresh(Math.max(0, offset - pageSize)); });
+  next.addEventListener("click", () => { if (!loading && hasNext) refresh(offset + pageSize); });
+  queueOnlyInput.addEventListener("change", () => { invalidate(); if (loaded) refresh(0); });
+  searchInput.addEventListener("input", invalidate);
+  searchInput.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); refresh(0); } });
+  box.addEventListener("toggle", () => { if (box.open && !loaded) refresh(0); });
   controls.append(searchInput, queueToggle, loadBtn);
-  content.append(controls, summaryEl, statusEl, listEl);
+  content.append(controls, summaryEl, statusEl, pageStatus, listEl, paging);
   box.append(content);
   return box;
 }
