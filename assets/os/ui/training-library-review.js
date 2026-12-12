@@ -1,4 +1,5 @@
 import { clear, create, trackFormEdits, confirmFormNavigation } from "./common.js";
+import { referenceRelations, catalogNavigationOptions } from "./training-reference-relations.js";
 import { writeThenRefresh } from "../write-outcome.js";
 
 function safeHttpsHref(rawUrl) {
@@ -14,8 +15,8 @@ function badgeText(label, status) {
   return `${label}: ${status || "brak"}`;
 }
 
-function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, onToggle, isCurrent }) {
-  const card = create("article", { className: "record training-library-item" }, [
+function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, onToggle, isCurrent, onInspect, labelFor }) {
+  const card = create("article", { className: "record training-library-item", "data-catalog-id": item.catalogId || "" }, [
     create("div", { className: "training-item-head" }, [
       create("strong", { text: item.name || item.catalogId }),
       item.reviewQueueRank ? create("span", { className: "badge", text: `Kolejka #${item.reviewQueueRank}` }) : null
@@ -140,7 +141,7 @@ function renderCatalogItem(item, { api, onUpdated, statusEl, expanded = false, o
     create("div", { className: "details-content" }, [textForm, mediaForm])
   ]);
   details.addEventListener("toggle", () => { if (onToggle) onToggle(item.id, details.open); });
-  card.append(details);
+  card.append(referenceRelations(item,api,{onInspect,labelFor}),details);
   return card;
 }
 
@@ -206,8 +207,7 @@ export function libraryReviewPanel(api, onCatalogChanged) {
       pageStatus.textContent = items.length ? `Strona ${Math.floor(offset / pageSize) + 1} · Pozycje ${offset + 1}–${offset + items.length} w tym widoku` : "Brak pasujących rekordów w tym widoku.";
       items.forEach(item => listEl.append(renderCatalogItem(item, {
         api, statusEl, isCurrent,
-        expanded: expandedIds.has(item.id),
-        onToggle: (id, open) => { if (open) expandedIds.add(id); else expandedIds.delete(id); },
+        ...catalogNavigationOptions(item, { items, searchInput, queueOnlyInput, invalidate, refresh, expandedIds }),
         onUpdated: updated => {
           if (!isCurrent()) return;
           expandedIds.add(updated.id || item.id);
