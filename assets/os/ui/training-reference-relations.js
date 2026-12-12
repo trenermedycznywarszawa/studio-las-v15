@@ -29,3 +29,16 @@ export function referenceRelations(item,api,{onInspect,labelFor}={}) {
  if(typeof api.chooseForPlan==='function')section.append(create('button',{type:'button',className:'secondary-btn',text:'Przygotuj w planie',disabled:item.textReviewStatus!=='reviewed',onclick:()=>api.chooseForPlan(item.id)}));
  return section;
 }
+
+/** Keep relation navigation and expansion state on the existing guarded catalog path. */
+export function catalogNavigationOptions(item, { items, searchInput, queueOnlyInput, invalidate, refresh, expandedIds }) {
+  return {
+    labelFor: id => items.find(row => row.catalogId === id)?.name,
+    onInspect: id => {
+      searchInput.value = id; queueOnlyInput.checked = false;
+      if (invalidate()) refresh(0);
+    },
+    expanded: expandedIds.has(item.id),
+    onToggle: (id, open) => { if (open) expandedIds.add(id); else expandedIds.delete(id); }
+  };
+}

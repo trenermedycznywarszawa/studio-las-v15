@@ -1,5 +1,5 @@
 import { clear, create, trackFormEdits, confirmFormNavigation } from "./common.js";
-import { referenceRelations } from "./training-reference-relations.js";
+import { referenceRelations, catalogNavigationOptions } from "./training-reference-relations.js";
 import { writeThenRefresh } from "../write-outcome.js";
 
 function safeHttpsHref(rawUrl) {
@@ -207,13 +207,7 @@ export function libraryReviewPanel(api, onCatalogChanged) {
       pageStatus.textContent = items.length ? `Strona ${Math.floor(offset / pageSize) + 1} · Pozycje ${offset + 1}–${offset + items.length} w tym widoku` : "Brak pasujących rekordów w tym widoku.";
       items.forEach(item => listEl.append(renderCatalogItem(item, {
         api, statusEl, isCurrent,
-        labelFor: id => items.find(row=>row.catalogId===id)?.name,
-        onInspect: id => {
-          searchInput.value = id; queueOnlyInput.checked = false;
-          if (invalidate()) refresh(0);
-        },
-        expanded: expandedIds.has(item.id),
-        onToggle: (id, open) => { if (open) expandedIds.add(id); else expandedIds.delete(id); },
+        ...catalogNavigationOptions(item, { items, searchInput, queueOnlyInput, invalidate, refresh, expandedIds }),
         onUpdated: updated => {
           if (!isCurrent()) return;
           expandedIds.add(updated.id || item.id);
