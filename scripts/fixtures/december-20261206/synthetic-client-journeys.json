@@ -1,0 +1,1401 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "title": "Studio Las — entirely synthetic December local journeys",
+    "created": "2026-12-06",
+    "baselineCommit": "6b9b8d7c842ee463826d06bf4ebe0c5c5d730e21",
+    "baselineTree": "6f77226cf89411eb82eed36cc54e4fe1288f3dd8",
+    "syntheticFromInception": true,
+    "copiedFromRealClient": false,
+    "adultOnly": true,
+    "clinicalGuidance": false,
+    "legalApproval": false,
+    "executionScope": "disposable_local_only",
+    "remoteTargetsAllowed": false,
+    "deliveryAddressesAreExamples": true,
+    "retentionDurationApproved": null,
+    "legalBasisChosen": null,
+    "runtimeAcceptanceClaimed": false,
+    "outcomeSemantics": "expected outcomes, not observations; fixture validation alone is not E2E"
+  },
+  "candidateBindings": {
+    "pwdRpc": "pwd_v34_command",
+    "pwdVersion": "3.4-candidate",
+    "noticeBinding": "Read exact current local assignment noticeVersion/noticeHash; do not make up evidence.",
+    "revisionBinding": "Resolve actual returned revisions at runtime; do not assume initial revision numbering.",
+    "lifecycleGate": "New candidate only, false by default; enable solely inside disposable local lab.",
+    "manualIntakeGate": "closed",
+    "pwd33": "inactive",
+    "adapters": "Inputs to existing or candidate services; not a second production domain model."
+  },
+  "actors": {
+    "trainer_owner": {
+      "id": "8d1d71d6-2e26-5a82-9eb6-993e56da5ccd",
+      "role": "trainer",
+      "aal": "aal2",
+      "email": "owner@staff.example.test"
+    },
+    "trainer_other": {
+      "id": "6bc30e76-f9bb-58a1-83f1-e350a7d8f5e5",
+      "role": "trainer",
+      "aal": "aal2",
+      "email": "other@staff.example.test"
+    },
+    "trainer_owner_aal1": {
+      "id": "8d1d71d6-2e26-5a82-9eb6-993e56da5ccd",
+      "role": "trainer",
+      "aal": "aal1",
+      "email": "owner@staff.example.test"
+    },
+    "anonymous": {
+      "id": null,
+      "role": "anonymous",
+      "aal": null,
+      "email": null
+    },
+    "client_a": {
+      "id": "ce84fa5a-6987-5386-a542-ee9816bf8bb5",
+      "role": "client",
+      "aal": "aal1",
+      "email": "a@clients.example.test",
+      "clientKey": "SYN-A"
+    },
+    "client_b": {
+      "id": "a8e0a5d7-ade4-54bc-ba38-41dd1a35dddc",
+      "role": "client",
+      "aal": "aal1",
+      "email": "b@clients.example.test",
+      "clientKey": "SYN-B"
+    },
+    "client_c": {
+      "id": "4a69430c-301a-56f5-b342-9462733c0523",
+      "role": "client",
+      "aal": "aal1",
+      "email": "c@clients.example.test",
+      "clientKey": "SYN-C"
+    },
+    "client_d": {
+      "id": "133ccf83-7cdf-5042-9c44-c7bfbd1fcb2b",
+      "role": "client",
+      "aal": "aal1",
+      "email": "d@clients.example.test",
+      "clientKey": "SYN-D"
+    },
+    "client_e": {
+      "id": "cada7835-c995-57fe-9524-7341bf613e7d",
+      "role": "client",
+      "aal": "aal1",
+      "email": "e@clients.example.test",
+      "clientKey": "SYN-E"
+    },
+    "client_f": {
+      "id": "9b6887ac-6c04-54fe-98b6-c3450bf39208",
+      "role": "client",
+      "aal": "aal1",
+      "email": "f@clients.example.test",
+      "clientKey": "SYN-F"
+    }
+  },
+  "clients": [
+    {
+      "key": "SYN-A",
+      "label": "FIKCJA / Spacer i spotkania rodzinne",
+      "clientId": "90f6642f-3484-5102-844b-8c2f514f6bff",
+      "actorKey": "client_a",
+      "ownerActorKey": "trainer_owner",
+      "inquiryId": "2fed0805-eb1d-5a2e-a6a4-f37ef3ac18cc",
+      "pwdAssignmentId": "329e51bd-155a-5aff-93b3-eee135da8dcf",
+      "adultConfirmed": true,
+      "identity": {
+        "displayName": "Syntetyczna osoba A",
+        "email": "a@clients.example.test"
+      },
+      "purpose": "Entirely fictional local acceptance input; not a medical assessment or clinical guidance.",
+      "goal": "Chcę spokojnie przejść wybraną trasę do parku i dołączyć do rodzinnego spaceru.",
+      "lifeContext": "Praca przy biurku; mogę wybrać dwa krótkie okna w tygodniu.",
+      "channel": {
+        "primary": "app",
+        "hybridAuthority": null
+      },
+      "presenceDecisionContext": {
+        "presence": "occasional_meetings",
+        "decisions": "frequent_short_decisions",
+        "automaticAdjustmentAllowed": false
+      },
+      "pwd": {
+        "candidateVersion": "3.4-candidate",
+        "savePayload": {
+          "answers": {
+            "safety_current": "none",
+            "safety_restrictions": "none",
+            "functional_goal": "Chcę spokojnie przejść wybraną trasę do parku i dołączyć do rodzinnego spaceru.",
+            "life_context": "Praca przy biurku; mogę wybrać dwa krótkie okna w tygodniu."
+          },
+          "profileContext": {
+            "adultConfirmed": true,
+            "emergencyContactEnabled": false
+          }
+        },
+        "answerStates": [
+          {
+            "field": "safety_current",
+            "state": "provided"
+          },
+          {
+            "field": "safety_restrictions",
+            "state": "provided"
+          },
+          {
+            "field": "functional_goal",
+            "state": "provided"
+          },
+          {
+            "field": "life_context",
+            "state": "provided"
+          },
+          {
+            "field": "trainer_depth",
+            "state": "not_asked",
+            "reason": "Optional deepening is not routinely collected."
+          },
+          {
+            "field": "emergency_contact",
+            "state": "not_asked",
+            "reason": "Optional emergency contact not enabled by default; the client was not asked for third-party details."
+          }
+        ],
+        "noticeEvidence": "Resolve noticeVersion and noticeHash from the local candidate assignment; never invent acknowledgement."
+      },
+      "expectations": {
+        "noAutomaticTrainerDecision": true,
+        "noAutomaticPublication": true,
+        "noDefaultEmergencyContact": true,
+        "noAutosaveToSharedProfile": true,
+        "manualIntakeGateRemainsClosed": true,
+        "remotePwd33RemainsInactive": true
+      },
+      "timeline": [
+        {
+          "id": "SYN-A-contact",
+          "kind": "inquiry_source",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [],
+          "sourceRevision": 1,
+          "fictionalSource": "local_fixture_only"
+        },
+        {
+          "id": "SYN-A-qualification",
+          "kind": "phone_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-contact"
+          ],
+          "explicitAction": true,
+          "decision": "arrange_pwd",
+          "clinicalClearance": false
+        },
+        {
+          "id": "SYN-A-draft",
+          "kind": "pwd_draft",
+          "actorKey": "client_a",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-qualification"
+          ],
+          "sourceRevision": 1,
+          "trainerReadable": false
+        },
+        {
+          "id": "SYN-A-submitted",
+          "kind": "pwd_submission",
+          "actorKey": "client_a",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-draft"
+          ],
+          "sourceRevision": 2,
+          "requiresNoticeAndGrant": true
+        },
+        {
+          "id": "SYN-A-start",
+          "kind": "pwd_trainer_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-submitted"
+          ],
+          "sourceRevision": 1,
+          "decision": "continue_guidance",
+          "explicitAction": true,
+          "canonicalMapping": "START",
+          "runtimeBindingRequired": true
+        },
+        {
+          "id": "SYN-A-guidance-draft",
+          "kind": "guidance_draft",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-start"
+          ],
+          "version": 1,
+          "clientReadable": false
+        },
+        {
+          "id": "SYN-A-guidance-approved",
+          "kind": "guidance_approval",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-guidance-draft"
+          ],
+          "exactVersion": 1,
+          "explicitAction": true,
+          "clientReadable": false
+        },
+        {
+          "id": "SYN-A-guidance-published",
+          "kind": "guidance_publication",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-guidance-approved"
+          ],
+          "exactVersion": 1,
+          "explicitAction": true,
+          "clientReadable": true
+        },
+        {
+          "id": "SYN-A-execution",
+          "kind": "execution_response",
+          "actorKey": "client_a",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-guidance-published"
+          ],
+          "sourceRevision": 1,
+          "response": "changed_or_partial",
+          "questionSeparate": true,
+          "question": "Czy możemy omówić wariant na dzień z krótszym oknem czasu?",
+          "interpretation": null
+        },
+        {
+          "id": "SYN-A-interpretation",
+          "kind": "trainer_interpretation",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-execution"
+          ],
+          "sourceRevision": 1,
+          "meaning": "Fikcyjna interpretacja do testu: bariera organizacyjna wymaga rozmowy, a nie oceny dyscypliny.",
+          "clientReadable": false
+        },
+        {
+          "id": "SYN-A-review",
+          "kind": "review",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-execution",
+            "SYN-A-interpretation"
+          ],
+          "sourceRevision": 1,
+          "mixedProgress": true,
+          "automaticProgression": false
+        },
+        {
+          "id": "SYN-A-next",
+          "kind": "next_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-A",
+          "sourceEventIds": [
+            "SYN-A-review"
+          ],
+          "decision": "continue_1_to_1",
+          "explicitAction": true,
+          "presenceChanged": false,
+          "decisionsChanged": true,
+          "newGuidanceStillUnpublished": true,
+          "guidanceAdjustment": "simplify"
+        }
+      ]
+    },
+    {
+      "key": "SYN-B",
+      "label": "FIKCJA / Siła na potrzeby hobby",
+      "clientId": "eb127d59-7a7e-52bb-95f7-db9778b709d8",
+      "actorKey": "client_b",
+      "ownerActorKey": "trainer_owner",
+      "inquiryId": "3628412b-9dcb-5c3e-8875-dd176e7dbb5f",
+      "pwdAssignmentId": "63ed4296-158a-59d2-b6f8-ae1a4b4a3f9c",
+      "adultConfirmed": true,
+      "identity": {
+        "displayName": "Syntetyczna osoba B",
+        "email": "b@clients.example.test"
+      },
+      "purpose": "Entirely fictional local acceptance input; not a medical assessment or clinical guidance.",
+      "goal": "Chcę samodzielnie przenosić lekkie materiały do fikcyjnego warsztatu hobbystycznego.",
+      "lifeContext": "Wolę regularne spotkania i rozmowę, choć potrafię wykonać ustalone zadanie samodzielnie.",
+      "channel": {
+        "primary": "paper",
+        "hybridAuthority": null
+      },
+      "presenceDecisionContext": {
+        "presence": "frequent_meetings_by_choice",
+        "decisions": "stable_decisions",
+        "automaticAdjustmentAllowed": false
+      },
+      "pwd": {
+        "candidateVersion": "3.4-candidate",
+        "savePayload": {
+          "answers": {
+            "safety_current": "none",
+            "safety_restrictions": "none",
+            "functional_goal": "Chcę samodzielnie przenosić lekkie materiały do fikcyjnego warsztatu hobbystycznego.",
+            "life_context": "Wolę regularne spotkania i rozmowę, choć potrafię wykonać ustalone zadanie samodzielnie."
+          },
+          "profileContext": {
+            "adultConfirmed": true,
+            "emergencyContactEnabled": false
+          }
+        },
+        "answerStates": [
+          {
+            "field": "safety_current",
+            "state": "provided"
+          },
+          {
+            "field": "safety_restrictions",
+            "state": "provided"
+          },
+          {
+            "field": "functional_goal",
+            "state": "provided"
+          },
+          {
+            "field": "life_context",
+            "state": "provided"
+          },
+          {
+            "field": "trainer_depth",
+            "state": "not_asked",
+            "reason": "Optional deepening is not routinely collected."
+          },
+          {
+            "field": "emergency_contact",
+            "state": "not_applicable",
+            "reason": "In this branch the fictional client explicitly selects no emergency-contact arrangement; this is not inferred from silence.",
+            "clientExplicitApplicabilityStatement": true
+          }
+        ],
+        "noticeEvidence": "Resolve noticeVersion and noticeHash from the local candidate assignment; never invent acknowledgement."
+      },
+      "expectations": {
+        "noAutomaticTrainerDecision": true,
+        "noAutomaticPublication": true,
+        "noDefaultEmergencyContact": true,
+        "noAutosaveToSharedProfile": true,
+        "manualIntakeGateRemainsClosed": true,
+        "remotePwd33RemainsInactive": true
+      },
+      "timeline": [
+        {
+          "id": "SYN-B-contact",
+          "kind": "inquiry_source",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [],
+          "sourceRevision": 1,
+          "fictionalSource": "local_fixture_only"
+        },
+        {
+          "id": "SYN-B-qualification",
+          "kind": "phone_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-contact"
+          ],
+          "explicitAction": true,
+          "decision": "arrange_pwd",
+          "clinicalClearance": false
+        },
+        {
+          "id": "SYN-B-draft",
+          "kind": "pwd_draft",
+          "actorKey": "client_b",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-qualification"
+          ],
+          "sourceRevision": 1,
+          "trainerReadable": false
+        },
+        {
+          "id": "SYN-B-submitted",
+          "kind": "pwd_submission",
+          "actorKey": "client_b",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-draft"
+          ],
+          "sourceRevision": 2,
+          "requiresNoticeAndGrant": true
+        },
+        {
+          "id": "SYN-B-start",
+          "kind": "pwd_trainer_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-submitted"
+          ],
+          "decision": "continue_guidance",
+          "explicitAction": true,
+          "canonicalMapping": "START",
+          "runtimeBindingRequired": true
+        },
+        {
+          "id": "SYN-B-guidance-draft",
+          "kind": "guidance_draft",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-start"
+          ],
+          "version": 1,
+          "clientReadable": false
+        },
+        {
+          "id": "SYN-B-guidance-approved",
+          "kind": "guidance_approval",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-guidance-draft"
+          ],
+          "exactVersion": 1,
+          "explicitAction": true,
+          "clientReadable": false
+        },
+        {
+          "id": "SYN-B-guidance-published",
+          "kind": "guidance_publication",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-guidance-approved"
+          ],
+          "exactVersion": 1,
+          "explicitAction": true,
+          "clientReadable": true
+        },
+        {
+          "id": "SYN-B-execution",
+          "kind": "execution_response",
+          "actorKey": "client_b",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-guidance-published"
+          ],
+          "sourceRevision": 1,
+          "response": "done_as_planned",
+          "questionSeparate": true,
+          "interpretation": null
+        },
+        {
+          "id": "SYN-B-interpretation",
+          "kind": "trainer_interpretation",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-execution"
+          ],
+          "sourceRevision": 1,
+          "meaning": "Fikcyjna interpretacja do testu: samodzielność i chęć spotkań są odrębnymi informacjami.",
+          "clientReadable": false
+        },
+        {
+          "id": "SYN-B-review",
+          "kind": "review",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-execution",
+            "SYN-B-interpretation"
+          ],
+          "sourceRevision": 1,
+          "capableIndependently": true,
+          "clientPrefersMeetings": true,
+          "automaticProgression": false
+        },
+        {
+          "id": "SYN-B-next",
+          "kind": "next_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-B",
+          "sourceEventIds": [
+            "SYN-B-review"
+          ],
+          "decision": "continue_1_to_1",
+          "explicitAction": true,
+          "presenceChanged": true,
+          "decisionsChanged": false,
+          "reason": "Deliberate relationship choice; no automatic reduction of trainer contact.",
+          "guidanceAdjustment": "continue"
+        }
+      ]
+    },
+    {
+      "key": "SYN-C",
+      "label": "FIKCJA / Codzienna funkcja przy pracy zmianowej",
+      "clientId": "3a68c991-b479-5051-a61e-f30c3a3d57e6",
+      "actorKey": "client_c",
+      "ownerActorKey": "trainer_owner",
+      "inquiryId": "4892e219-57c3-56c8-af11-cfce7eda6cd8",
+      "pwdAssignmentId": "df85876d-e053-5938-bd5e-94fc30e2c50f",
+      "adultConfirmed": true,
+      "identity": {
+        "displayName": "Syntetyczna osoba C",
+        "email": "c@clients.example.test"
+      },
+      "purpose": "Entirely fictional local acceptance input; not a medical assessment or clinical guidance.",
+      "goal": "Chcę łatwiej pokonywać schody i przenosić zakupy do fikcyjnego mieszkania.",
+      "lifeContext": "Zmienny grafik pracy i opieka nad bliską osobą; potrzebuję prostego wariantu na trudniejszy tydzień.",
+      "channel": {
+        "primary": "hybrid",
+        "hybridAuthority": "paper"
+      },
+      "presenceDecisionContext": {
+        "presence": "variable_meetings",
+        "decisions": "clarification_before_decision",
+        "automaticAdjustmentAllowed": false
+      },
+      "pwd": {
+        "candidateVersion": "3.4-candidate",
+        "savePayload": {
+          "answers": {
+            "safety_current": "unknown",
+            "safety_restrictions": "unknown",
+            "functional_goal": "Chcę łatwiej pokonywać schody i przenosić zakupy do fikcyjnego mieszkania.",
+            "life_context": "Zmienny grafik pracy i opieka nad bliską osobą; potrzebuję prostego wariantu na trudniejszy tydzień."
+          },
+          "profileContext": {
+            "adultConfirmed": true,
+            "emergencyContactEnabled": false
+          }
+        },
+        "answerStates": [
+          {
+            "field": "safety_current",
+            "state": "unknown"
+          },
+          {
+            "field": "safety_restrictions",
+            "state": "unknown"
+          },
+          {
+            "field": "functional_goal",
+            "state": "provided"
+          },
+          {
+            "field": "life_context",
+            "state": "provided"
+          },
+          {
+            "field": "trainer_depth",
+            "state": "not_asked",
+            "reason": "Optional deepening is not routinely collected."
+          },
+          {
+            "field": "emergency_contact",
+            "state": "not_asked",
+            "reason": "Optional emergency contact not enabled by default; the client was not asked for third-party details."
+          }
+        ],
+        "noticeEvidence": "Resolve noticeVersion and noticeHash from the local candidate assignment; never invent acknowledgement."
+      },
+      "expectations": {
+        "noAutomaticTrainerDecision": true,
+        "noAutomaticPublication": true,
+        "noDefaultEmergencyContact": true,
+        "noAutosaveToSharedProfile": true,
+        "manualIntakeGateRemainsClosed": true,
+        "remotePwd33RemainsInactive": true
+      },
+      "timeline": [
+        {
+          "id": "SYN-C-contact",
+          "kind": "inquiry_source",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-C",
+          "sourceEventIds": [],
+          "sourceRevision": 1,
+          "fictionalSource": "local_fixture_only"
+        },
+        {
+          "id": "SYN-C-qualification",
+          "kind": "phone_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-C",
+          "sourceEventIds": [
+            "SYN-C-contact"
+          ],
+          "explicitAction": true,
+          "decision": "arrange_pwd",
+          "clinicalClearance": false
+        },
+        {
+          "id": "SYN-C-draft",
+          "kind": "pwd_draft",
+          "actorKey": "client_c",
+          "clientKey": "SYN-C",
+          "sourceEventIds": [
+            "SYN-C-qualification"
+          ],
+          "sourceRevision": 1,
+          "trainerReadable": false
+        },
+        {
+          "id": "SYN-C-submitted",
+          "kind": "pwd_submission",
+          "actorKey": "client_c",
+          "clientKey": "SYN-C",
+          "sourceEventIds": [
+            "SYN-C-draft"
+          ],
+          "sourceRevision": 2,
+          "requiresNoticeAndGrant": true
+        },
+        {
+          "id": "SYN-C-clarify",
+          "kind": "pwd_trainer_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-C",
+          "sourceEventIds": [
+            "SYN-C-submitted"
+          ],
+          "decision": "defer_or_refer",
+          "explicitAction": true,
+          "unknownIsClearance": false,
+          "createsGuidance": false,
+          "canonicalMapping": "DEFER_CONSULT",
+          "runtimeBindingRequired": true
+        }
+      ]
+    },
+    {
+      "key": "SYN-D",
+      "label": "FIKCJA / Wybór zakresu udostępnienia",
+      "clientId": "043374dd-01b3-5576-b3fe-37e1023badc4",
+      "actorKey": "client_d",
+      "ownerActorKey": "trainer_owner",
+      "inquiryId": "051f3ad0-7cfa-58ba-8e86-6bce783e2ce0",
+      "pwdAssignmentId": "ea266299-5687-50a0-adaa-d3f12f3c98ce",
+      "adultConfirmed": true,
+      "identity": {
+        "displayName": "Syntetyczna osoba D",
+        "email": "d@clients.example.test"
+      },
+      "purpose": "Entirely fictional local acceptance input; not a medical assessment or clinical guidance.",
+      "goal": "Chcę wrócić do rekreacyjnego tańca bez narzuconego codziennego raportowania.",
+      "lifeContext": "declined",
+      "channel": {
+        "primary": "app",
+        "hybridAuthority": null
+      },
+      "presenceDecisionContext": {
+        "presence": "not_decided",
+        "decisions": "not_decided",
+        "automaticAdjustmentAllowed": false
+      },
+      "pwd": {
+        "candidateVersion": "3.4-candidate",
+        "savePayload": {
+          "answers": {
+            "safety_current": "declined",
+            "safety_restrictions": "declined",
+            "functional_goal": "Chcę wrócić do rekreacyjnego tańca bez narzuconego codziennego raportowania.",
+            "life_context": "declined"
+          },
+          "profileContext": {
+            "adultConfirmed": true,
+            "emergencyContactEnabled": false
+          }
+        },
+        "answerStates": [
+          {
+            "field": "safety_current",
+            "state": "declined"
+          },
+          {
+            "field": "safety_restrictions",
+            "state": "declined"
+          },
+          {
+            "field": "functional_goal",
+            "state": "provided"
+          },
+          {
+            "field": "life_context",
+            "state": "declined"
+          },
+          {
+            "field": "trainer_depth",
+            "state": "not_asked",
+            "reason": "Optional deepening is not routinely collected."
+          },
+          {
+            "field": "emergency_contact",
+            "state": "not_asked",
+            "reason": "Optional emergency contact not enabled by default; the client was not asked for third-party details."
+          }
+        ],
+        "noticeEvidence": "Resolve noticeVersion and noticeHash from the local candidate assignment; never invent acknowledgement."
+      },
+      "expectations": {
+        "noAutomaticTrainerDecision": true,
+        "noAutomaticPublication": true,
+        "noDefaultEmergencyContact": true,
+        "noAutosaveToSharedProfile": true,
+        "manualIntakeGateRemainsClosed": true,
+        "remotePwd33RemainsInactive": true
+      },
+      "timeline": [
+        {
+          "id": "SYN-D-contact",
+          "kind": "inquiry_source",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-D",
+          "sourceEventIds": [],
+          "sourceRevision": 1,
+          "fictionalSource": "local_fixture_only"
+        },
+        {
+          "id": "SYN-D-qualification",
+          "kind": "phone_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-D",
+          "sourceEventIds": [
+            "SYN-D-contact"
+          ],
+          "explicitAction": true,
+          "decision": "arrange_pwd",
+          "clinicalClearance": false
+        },
+        {
+          "id": "SYN-D-draft",
+          "kind": "pwd_draft",
+          "actorKey": "client_d",
+          "clientKey": "SYN-D",
+          "sourceEventIds": [
+            "SYN-D-qualification"
+          ],
+          "sourceRevision": 1,
+          "trainerReadable": false
+        },
+        {
+          "id": "SYN-D-grant-declined",
+          "kind": "permission_declined",
+          "actorKey": "client_d",
+          "clientKey": "SYN-D",
+          "sourceEventIds": [
+            "SYN-D-draft"
+          ],
+          "healthContentPersisted": false,
+          "createsGuidance": false
+        }
+      ]
+    },
+    {
+      "key": "SYN-E",
+      "label": "FIKCJA / Wycofanie udostępnienia",
+      "clientId": "eb687dd3-b2c6-5f13-b5ce-dd924a6fecb9",
+      "actorKey": "client_e",
+      "ownerActorKey": "trainer_owner",
+      "inquiryId": "3aa2e148-60bc-51fe-930b-a06c99a30dc2",
+      "pwdAssignmentId": "873340b4-5f61-5af6-8157-34e84bf15ff9",
+      "adultConfirmed": true,
+      "identity": {
+        "displayName": "Syntetyczna osoba E",
+        "email": "e@clients.example.test"
+      },
+      "purpose": "Entirely fictional local acceptance input; not a medical assessment or clinical guidance.",
+      "goal": "Chcę dłużej zajmować się fikcyjnym balkonowym ogrodem.",
+      "lifeContext": "Dwa przewidywalne okna w tygodniu; po przekazaniu ankiety zmieniam decyzję o udostępnieniu.",
+      "channel": {
+        "primary": "app",
+        "hybridAuthority": null
+      },
+      "presenceDecisionContext": {
+        "presence": "not_decided",
+        "decisions": "not_decided",
+        "automaticAdjustmentAllowed": false
+      },
+      "pwd": {
+        "candidateVersion": "3.4-candidate",
+        "savePayload": {
+          "answers": {
+            "safety_current": "needs_discussion",
+            "safety_restrictions": "none",
+            "functional_goal": "Chcę dłużej zajmować się fikcyjnym balkonowym ogrodem.",
+            "life_context": "Dwa przewidywalne okna w tygodniu; po przekazaniu ankiety zmieniam decyzję o udostępnieniu."
+          },
+          "profileContext": {
+            "adultConfirmed": true,
+            "emergencyContactEnabled": false
+          }
+        },
+        "answerStates": [
+          {
+            "field": "safety_current",
+            "state": "provided"
+          },
+          {
+            "field": "safety_restrictions",
+            "state": "provided"
+          },
+          {
+            "field": "functional_goal",
+            "state": "provided"
+          },
+          {
+            "field": "life_context",
+            "state": "provided"
+          },
+          {
+            "field": "trainer_depth",
+            "state": "not_asked",
+            "reason": "Optional deepening is not routinely collected."
+          },
+          {
+            "field": "emergency_contact",
+            "state": "not_asked",
+            "reason": "Optional emergency contact not enabled by default; the client was not asked for third-party details."
+          }
+        ],
+        "noticeEvidence": "Resolve noticeVersion and noticeHash from the local candidate assignment; never invent acknowledgement."
+      },
+      "expectations": {
+        "noAutomaticTrainerDecision": true,
+        "noAutomaticPublication": true,
+        "noDefaultEmergencyContact": true,
+        "noAutosaveToSharedProfile": true,
+        "manualIntakeGateRemainsClosed": true,
+        "remotePwd33RemainsInactive": true
+      },
+      "timeline": [
+        {
+          "id": "SYN-E-contact",
+          "kind": "inquiry_source",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-E",
+          "sourceEventIds": [],
+          "sourceRevision": 1,
+          "fictionalSource": "local_fixture_only"
+        },
+        {
+          "id": "SYN-E-qualification",
+          "kind": "phone_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-E",
+          "sourceEventIds": [
+            "SYN-E-contact"
+          ],
+          "explicitAction": true,
+          "decision": "arrange_pwd",
+          "clinicalClearance": false
+        },
+        {
+          "id": "SYN-E-draft",
+          "kind": "pwd_draft",
+          "actorKey": "client_e",
+          "clientKey": "SYN-E",
+          "sourceEventIds": [
+            "SYN-E-qualification"
+          ],
+          "sourceRevision": 1,
+          "trainerReadable": false
+        },
+        {
+          "id": "SYN-E-submitted",
+          "kind": "pwd_submission",
+          "actorKey": "client_e",
+          "clientKey": "SYN-E",
+          "sourceEventIds": [
+            "SYN-E-draft"
+          ],
+          "sourceRevision": 2,
+          "requiresNoticeAndGrant": true
+        },
+        {
+          "id": "SYN-E-withdrawn",
+          "kind": "pwd_withdrawal",
+          "actorKey": "client_e",
+          "clientKey": "SYN-E",
+          "sourceEventIds": [
+            "SYN-E-submitted"
+          ],
+          "explicitAction": true,
+          "newDisclosureAllowed": false,
+          "automaticErasure": false,
+          "retentionDecision": "unresolved",
+          "createsGuidance": false
+        }
+      ]
+    },
+    {
+      "key": "SYN-F",
+      "label": "FIKCJA / Prawa osoby i zakończenie relacji",
+      "clientId": "9e03bffa-83fe-5d7c-b619-777d224dcc72",
+      "actorKey": "client_f",
+      "ownerActorKey": "trainer_owner",
+      "inquiryId": "ff650f98-2e3e-540c-a095-4363a15136c2",
+      "pwdAssignmentId": "f4581125-bc4c-5909-a82e-2f4087e710d3",
+      "adultConfirmed": true,
+      "identity": {
+        "displayName": "Syntetyczna osoba F",
+        "email": "f@clients.example.test"
+      },
+      "purpose": "Entirely fictional local acceptance input; not a medical assessment or clinical guidance.",
+      "goal": "Chcę wygodniej wsiadać do autobusu i samodzielnie uczestniczyć w spotkaniach grupy hobbystycznej.",
+      "lifeContext": "Mało czasu; wolę ustalone minimum i papierowy zapis kierunku.",
+      "channel": {
+        "primary": "paper",
+        "hybridAuthority": null
+      },
+      "presenceDecisionContext": {
+        "presence": "occasional_meetings",
+        "decisions": "stable_decisions",
+        "automaticAdjustmentAllowed": false
+      },
+      "pwd": {
+        "candidateVersion": "3.4-candidate",
+        "savePayload": {
+          "answers": {
+            "safety_current": "none",
+            "safety_restrictions": "none",
+            "functional_goal": "Chcę wygodniej wsiadać do autobusu i samodzielnie uczestniczyć w spotkaniach grupy hobbystycznej.",
+            "life_context": "Mało czasu; wolę ustalone minimum i papierowy zapis kierunku."
+          },
+          "profileContext": {
+            "adultConfirmed": true,
+            "emergencyContactEnabled": false
+          }
+        },
+        "answerStates": [
+          {
+            "field": "safety_current",
+            "state": "provided"
+          },
+          {
+            "field": "safety_restrictions",
+            "state": "provided"
+          },
+          {
+            "field": "functional_goal",
+            "state": "provided"
+          },
+          {
+            "field": "life_context",
+            "state": "provided"
+          },
+          {
+            "field": "trainer_depth",
+            "state": "not_asked",
+            "reason": "Optional deepening is not routinely collected."
+          },
+          {
+            "field": "emergency_contact",
+            "state": "not_asked",
+            "reason": "Optional emergency contact not enabled by default; the client was not asked for third-party details."
+          }
+        ],
+        "noticeEvidence": "Resolve noticeVersion and noticeHash from the local candidate assignment; never invent acknowledgement."
+      },
+      "expectations": {
+        "noAutomaticTrainerDecision": true,
+        "noAutomaticPublication": true,
+        "noDefaultEmergencyContact": true,
+        "noAutosaveToSharedProfile": true,
+        "manualIntakeGateRemainsClosed": true,
+        "remotePwd33RemainsInactive": true
+      },
+      "timeline": [
+        {
+          "id": "SYN-F-contact",
+          "kind": "inquiry_source",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [],
+          "sourceRevision": 1,
+          "fictionalSource": "local_fixture_only"
+        },
+        {
+          "id": "SYN-F-qualification",
+          "kind": "phone_decision",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-contact"
+          ],
+          "explicitAction": true,
+          "decision": "arrange_pwd",
+          "clinicalClearance": false
+        },
+        {
+          "id": "SYN-F-draft",
+          "kind": "pwd_draft",
+          "actorKey": "client_f",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-qualification"
+          ],
+          "sourceRevision": 1,
+          "trainerReadable": false
+        },
+        {
+          "id": "SYN-F-submitted",
+          "kind": "pwd_submission",
+          "actorKey": "client_f",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-draft"
+          ],
+          "sourceRevision": 2,
+          "requiresNoticeAndGrant": true
+        },
+        {
+          "id": "SYN-F-export",
+          "kind": "privacy_export",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-submitted"
+          ],
+          "requiresVerification": true,
+          "operationalExportNotAutomaticDsarDisclosure": true
+        },
+        {
+          "id": "SYN-F-restricted",
+          "kind": "privacy_restriction",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-export"
+          ],
+          "reasonCode": "request",
+          "normalAccessDenied": true,
+          "dedicatedOwnerAal2ApiOnly": true
+        },
+        {
+          "id": "SYN-F-plan",
+          "kind": "erasure_plan",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-restricted"
+          ],
+          "qualifiedDecisionRef": "DRAFT-LOCAL-FIXTURE-ONLY",
+          "dryRun": true
+        },
+        {
+          "id": "SYN-F-authorized",
+          "kind": "erasure_authorization",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-plan"
+          ],
+          "explicitAction": true,
+          "authorizationRef": "LOCAL-SYNTHETIC-ERASURE-F-ONLY"
+        },
+        {
+          "id": "SYN-F-erased",
+          "kind": "application_erasure",
+          "actorKey": "trainer_owner",
+          "clientKey": "SYN-F",
+          "sourceEventIds": [
+            "SYN-F-authorized"
+          ],
+          "expectedPlanHashRequired": true,
+          "confirmation": "ERASE-APPLICATION-DATA",
+          "otherClientsUnchanged": [
+            "SYN-A",
+            "SYN-B",
+            "SYN-C",
+            "SYN-D",
+            "SYN-E"
+          ],
+          "residuals": [
+            "auth",
+            "storage",
+            "providers",
+            "backups"
+          ],
+          "completeGlobalErasureClaimAllowed": false
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "id": "pwd-notice-before-grant",
+      "case": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "notice",
+      "requestId": "77de4ac8-7043-587f-b21b-ee101fb84406",
+      "expected": "notice_evidence_recorded_without_health_content"
+    },
+    {
+      "id": "pwd-grant",
+      "case": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "grant",
+      "requestId": "bfe9f63e-3c41-5c1f-8db3-0763ce75358d",
+      "noticeBinding": "exact_notice_from_pwd-notice-before-grant",
+      "expected": "notice_bound_grant_without_health_content"
+    },
+    {
+      "id": "pwd-no-grant-save",
+      "case": "SYN-D",
+      "rpc": "pwd_v34_command",
+      "action": "save",
+      "requestId": "87cdd300-4126-5fe2-9dbd-56bdb5bbcb31",
+      "expected": "denied",
+      "precondition": "no_grant",
+      "sensitivePayloadPersisted": false
+    },
+    {
+      "id": "pwd-save",
+      "case": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "save",
+      "requestId": "ecae1e7e-a962-5469-accd-be49dd1e8dc7",
+      "payloadRef": "clients.SYN-A.pwd.savePayload",
+      "revisionBinding": "current_after_grant",
+      "expected": "draft_saved_not_visible_to_trainer"
+    },
+    {
+      "id": "pwd-retry",
+      "case": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "save",
+      "requestId": "ecae1e7e-a962-5469-accd-be49dd1e8dc7",
+      "samePayloadAs": "pwd-save",
+      "sameRevisionAs": "pwd-save",
+      "expected": "same_result_no_duplicate_revision"
+    },
+    {
+      "id": "pwd-stale-revision",
+      "case": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "save",
+      "requestId": "5d1b562e-9925-593d-a98d-f04d921234fe",
+      "revisionBinding": "before_last_successful_save",
+      "expected": "conflict_no_overwrite"
+    },
+    {
+      "id": "pwd-cross-client",
+      "case": "SYN-A",
+      "actorKey": "client_b",
+      "targetClientKey": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "save",
+      "requestId": "90051f26-046c-573e-a9e9-0bbae2c9dad5",
+      "expected": "denied"
+    },
+    {
+      "id": "pwd-other-trainer",
+      "case": "SYN-A",
+      "actorKey": "trainer_other",
+      "targetClientKey": "SYN-A",
+      "operation": "read_submission",
+      "expected": "denied"
+    },
+    {
+      "id": "pwd-owner-aal1",
+      "case": "SYN-A",
+      "actorKey": "trainer_owner_aal1",
+      "operation": "read_submission",
+      "expected": "denied"
+    },
+    {
+      "id": "pwd-anonymous",
+      "case": "SYN-A",
+      "actorKey": "anonymous",
+      "operation": "read_submission",
+      "expected": "denied"
+    },
+    {
+      "id": "pwd-submit",
+      "case": "SYN-A",
+      "rpc": "pwd_v34_command",
+      "action": "submit",
+      "requestId": "0c661140-9376-5de9-bca9-5c762eefea89",
+      "revisionBinding": "current_after_save",
+      "expected": "submitted_exact_answers_visible_to_owner_not_other_clients"
+    },
+    {
+      "id": "pwd-withdraw",
+      "case": "SYN-E",
+      "rpc": "pwd_v34_command",
+      "action": "withdraw",
+      "requestId": "404ea32b-3a94-5124-a3b2-2e82a4933edd",
+      "revisionBinding": "current_after_submit",
+      "expected": "no_new_source_disclosure_or_automatic_trainer_decision"
+    },
+    {
+      "id": "lifecycle-export",
+      "case": "SYN-F",
+      "actorKey": "trainer_owner",
+      "rpc": "privacy_export_client",
+      "requestId": "613ce36a-29f1-5f28-88db-974bedc3bbb5",
+      "verificationRef": "LOCAL-VERIFIED-FICTION-F",
+      "expected": "client_scoped_operational_export_and_manifest"
+    },
+    {
+      "id": "lifecycle-cross-export",
+      "case": "SYN-F",
+      "actorKey": "client_a",
+      "targetClientKey": "SYN-F",
+      "rpc": "privacy_export_client",
+      "requestId": "ed86bf20-e5da-5775-902f-16ac5675b629",
+      "expected": "denied"
+    },
+    {
+      "id": "lifecycle-other-trainer",
+      "case": "SYN-F",
+      "actorKey": "trainer_other",
+      "targetClientKey": "SYN-F",
+      "rpc": "privacy_export_client",
+      "requestId": "d0965ab2-ed9e-599f-bd22-7e927f2b296e",
+      "expected": "denied"
+    },
+    {
+      "id": "lifecycle-restrict",
+      "case": "SYN-F",
+      "actorKey": "trainer_owner",
+      "rpc": "privacy_restrict_client",
+      "requestId": "1e2b61df-bae5-53c0-abd5-25888d64247d",
+      "reasonCode": "request",
+      "expected": "normal_client_and_trainer_reads_denied_owner_aal2_lifecycle_api_retained"
+    },
+    {
+      "id": "lifecycle-plan",
+      "case": "SYN-F",
+      "actorKey": "trainer_owner",
+      "rpc": "privacy_erasure_plan",
+      "requestId": "062b593d-1916-5b75-9893-fe71492d76d2",
+      "qualifiedDecisionRef": "DRAFT-LOCAL-FIXTURE-ONLY",
+      "expected": "inventory_counts_and_plan_hash_no_deletion"
+    },
+    {
+      "id": "lifecycle-authorize",
+      "case": "SYN-F",
+      "actorKey": "trainer_owner",
+      "rpc": "privacy_authorize_erasure",
+      "planRequestId": "062b593d-1916-5b75-9893-fe71492d76d2",
+      "authorizationRef": "LOCAL-SYNTHETIC-ERASURE-F-ONLY",
+      "expected": "exact_plan_authorized_no_deletion"
+    },
+    {
+      "id": "lifecycle-hash-mismatch",
+      "case": "SYN-F",
+      "actorKey": "trainer_owner",
+      "rpc": "privacy_erase_client",
+      "planRequestId": "062b593d-1916-5b75-9893-fe71492d76d2",
+      "expectedHashBinding": "incorrect_hash",
+      "confirmation": "ERASE-APPLICATION-DATA",
+      "expected": "denied_no_deletion"
+    },
+    {
+      "id": "lifecycle-erase",
+      "case": "SYN-F",
+      "actorKey": "trainer_owner",
+      "rpc": "privacy_erase_client",
+      "planRequestId": "062b593d-1916-5b75-9893-fe71492d76d2",
+      "expectedHashBinding": "manifest_from_lifecycle-plan",
+      "confirmation": "ERASE-APPLICATION-DATA",
+      "expected": "supported_application_inventory_removed_other_clients_unchanged_minimal_receipt"
+    }
+  ],
+  "operationalPrivacyScenarios": [
+    {
+      "key": "OPS-01",
+      "case": "SYN-F",
+      "purpose": "Verified operational export",
+      "steps": [
+        "verify requester outside exported content",
+        "owner AAL2 exact client",
+        "export and compare manifest",
+        "review trainer-only and third-party material before any DSAR delivery"
+      ],
+      "notClaimed": [
+        "legal DSAR approval",
+        "all provider copies exported"
+      ]
+    },
+    {
+      "key": "OPS-02",
+      "case": "SYN-F",
+      "purpose": "Restrict normal use without pretending deletion",
+      "steps": [
+        "record request reason",
+        "restrict exact client",
+        "confirm normal trainer/client access denied",
+        "verify other client unchanged",
+        "dedicated owner AAL2 lifecycle API only"
+      ],
+      "notClaimed": [
+        "Auth session invalidation",
+        "provider processing stopped by this SQL alone"
+      ]
+    },
+    {
+      "key": "OPS-03",
+      "case": "SYN-F",
+      "purpose": "Controlled erasure in disposable lab only",
+      "steps": [
+        "prepare inventory plan",
+        "obtain separate exact-plan authorization",
+        "deny wrong hash",
+        "erase with expected hash and confirmation",
+        "verify selected content removal and minimal receipt",
+        "record Auth/Storage/provider/backup residuals"
+      ],
+      "notClaimed": [
+        "automatic retention period",
+        "complete global erasure",
+        "production erase authorization"
+      ]
+    },
+    {
+      "key": "OPS-04",
+      "case": "SYN-E",
+      "purpose": "Withdraw PWD sharing grant",
+      "steps": [
+        "submit exact notice-bound revision",
+        "withdraw",
+        "deny subsequent source disclosure/use through candidate boundary",
+        "retain only supported minimized history",
+        "refer retention/lawful continuing use to owner and qualified reviewer"
+      ],
+      "notClaimed": [
+        "erasure by withdrawal alone",
+        "retroactive removal from backups",
+        "lawful basis decision"
+      ]
+    }
+  ],
+  "answerStateVocabulary": {
+    "provided": "Client supplied a value; none is a real answer, not missing data.",
+    "unknown": "Client explicitly cannot determine the answer; never negative clearance.",
+    "declined": "Client chose not to answer; no invented fallback health answer.",
+    "not_asked": "No request was made for optional deepening; never infer N/A.",
+    "not_applicable": "Explicit applicability state for an unselected optional flow; not a substitute for unknown health information."
+  }
+}

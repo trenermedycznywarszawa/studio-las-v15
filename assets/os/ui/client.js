@@ -12,15 +12,31 @@ import { clientContactForm } from "./client-contact.js";
 import { clientResponseForm } from "./client-response.js";
 import { activeQuestionnaire, questionnaireList } from "./client-questionnaires.js";
 
+const renderedPortals = new WeakMap();
+const actionStamp = states => JSON.stringify(Object.entries(states || {}).map(([id, entry]) =>
+  [id, entry.status, entry.receipt?.id, entry.message]));
+function portalStamp(model) {
+  return { snapshot:model.snapshot, profile:model.profile, error:model.error, loading:model.loading,
+    accessClosed:model.accessClosed, responses:actionStamp(model.responseStates), contacts:actionStamp(model.contactStates) };
+}
+function samePortal(a,b) { return a && Object.keys(b).every(key => a[key] === b[key]); }
+
 function guidanceVideo(value) {
   try { const url = new URL(value); return url.protocol === "https:" ? create("a", {href:url.href,text:"Film do wskazówki",target:"_blank",rel:"noopener noreferrer"}) : null; }
   catch { return null; }
 }
 
 export function renderClient(root, model) {
-  clear(root);
   const snapshot = model.snapshot;
   const questionnaire = model.questionnaire || {};
+  const stamp = portalStamp(model);
+  const candidatePane = root.querySelector("[data-pwd34-root]");
+  if (snapshot && !model.accessClosed && questionnaire.candidate && questionnaire.assignment &&
+      samePortal(renderedPortals.get(root),stamp) && candidatePane?.isConnected &&
+      candidatePane.renderKey === questionnaire.renderKey && candidatePane.dataset.assignmentId === questionnaire.assignment.id) {
+    if (activeQuestionnaire(questionnaire) === candidatePane) return true;
+  }
+  clear(root);
 
   const header = create("header", { className: "topbar client-topbar" }, [
     create("div", {}, [
@@ -28,13 +44,23 @@ export function renderClient(root, model) {
       create("h1", { text: `Dzień dobry, ${snapshot?.client?.firstName || ""}`.trim() })
     ]),
     create("div", { className: "top-actions" }, [
-      button("Odśwież", { onclick: model.onReload, disabled: model.loading }),
+      button("Odśwież", { onclick: model.onReload, disabled: model.loading || model.accessClosed }),
       button("Wyloguj", { className: "button danger", onclick: model.onLogout })
     ])
   ]);
 
   if (!snapshot) {
-    root.append(header, statusBox(model.error || "Ładowanie Twoich ustaleń…", model.error ? "error" : "info"));
+    renderedPortals.delete(root);
+    const closed = model.accessClosed && model.accessReason === "withdrawal";
+    const unavailable = model.accessClosed && !closed;
+    root.append(header, statusBox(closed
+      ? "Widok portalu został zamknięty po potwierdzonym wycofaniu zgody."
+      : unavailable ? "Nie można potwierdzić dostępu do ustaleń. Wyloguj się i zaloguj ponownie."
+      : model.error || "Ładowanie Twoich ustaleń…", model.error || unavailable ? "error" : "info"));
+    // Keep only the confirmed withdrawal receipt, never the stale snapshot,
+    // questionnaires list, Guidance or actions from the previous access epoch.
+    if (closed && questionnaire.candidate && questionnaire.snapshot?.withdrawnAt)
+      root.append(activeQuestionnaire(questionnaire));
     return;
   }
 
@@ -108,4 +134,5 @@ export function renderClient(root, model) {
     if (top < visibleTop) window.scrollBy(0, top - visibleTop);
   }));
   root.append(header, main);
+  renderedPortals.set(root,stamp);
 }

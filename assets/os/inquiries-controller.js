@@ -22,7 +22,8 @@ export class InquiryController {
   async refresh(preferredInquiryId = this.activeInquiryId) {
     this.error = null;
     const cap = await this.repository.manualCapability();
-    Object.assign(this.manual, {installed: Boolean(cap), enabled: cap?.enabled === true});
+    Object.assign(this.manual, {installed: Boolean(cap), enabled: cap?.enabled === true,
+      privacyContract: cap?.privacyContract || null});
     this.inquiries = await this.repository.listInquiries(50, Boolean(cap));
     this.activeInquiryId = preferredInquiryId && this.inquiries.some(item => item.id === preferredInquiryId)
       ? preferredInquiryId

@@ -1,3 +1,14 @@
+export function guidanceLoopActions(repository, clientId, withWrite, reloadWorkspace) {
+  return {
+    onOpenGuidanceLoop: values => withWrite("Zapisywanie początku epizodu", () => repository.rpc("open_guidance_loop", values), reloadWorkspace),
+    onSetGuidanceFocus: values => withWrite("Zapisywanie decyzji o focus", () => repository.rpc("set_guidance_focus", values), reloadWorkspace),
+    onBindGuidanceFocus: values => withWrite("Wiązanie dokładnej wersji focus", () => repository.rpc("bind_guidance_focus", values), reloadWorkspace),
+    onRecordGuidanceReview: values => withWrite("Zapisywanie świadomego Review", () => repository.rpc("record_guidance_review", values), reloadWorkspace),
+    onReadGuidanceReviewContext: () => repository.getClientWorkspace(clientId),
+    onCloseGuidanceLoop: values => withWrite("Zamykanie epizodu zgodnie z decyzją", () => repository.rpc("close_guidance_loop", values), reloadWorkspace)
+  };
+}
+
 export function guidanceActions(repository, clientId, withWrite, reloadWorkspace) {
   return {
     onResolveSignalContact: async (id, note) => {

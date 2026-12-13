@@ -1,3 +1,4 @@
+import { pwdV34CandidateTrainerBrief } from "./pre-pwd-v34-candidate-form.js";
 import { buildPrePwdV31TrainerBrief, buildPrePwdV31FullAnswers } from "../questionnaires/pre-pwd-v31-trainer-brief.js";
 import { create, detailsForm, formatDate, panel } from "./common.js";
 
@@ -110,6 +111,8 @@ function fullSubmittedAnswers(submission) {
  * @returns {HTMLElement|null} Panel DOM z podsumowaniem lub null, jeśli klient nie przekazał ankiet.
  */
 export function questionnaireBriefPanel(workspace) {
+  const candidate = pwdV34CandidateTrainerBrief(workspace.questionnaireSubmissions || []);
+  if (candidate) return candidate;
   const submissions = submittedPrePwdV31Submissions(workspace.questionnaireSubmissions || []);
   const submission = submissions[0];
   if (!submission) return null;

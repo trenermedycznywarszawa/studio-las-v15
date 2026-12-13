@@ -590,3 +590,10 @@ summary { padding-block: 10px; }
   }
   .workspace :where(h2, h3, summary, input, select, textarea, button, a) { scroll-margin-top: 112px; }
 }
+
+/* Candidate PWD: stable controls, explicit accessible validation. */
+.pwd-v34 :focus-visible, .pwd-v34 [aria-invalid="true"]:focus { outline: 3px solid #6b432d; outline-offset: 3px; }
+.pwd-v34 [aria-invalid="true"] { border-color: #9c2f26; }
+.pwd-v34 .field-error { color: #84281f; margin-top: -.25rem; }
+.pwd-v34 .status ul { padding-left: 1.5rem; }
+.pwd-v34 [hidden] { display: none !important; }

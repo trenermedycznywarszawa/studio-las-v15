@@ -5,15 +5,28 @@ export class ClientPortalController {
     this.repository = repository; this.onChange = onChange; this.makeId = makeId;
     this.contacts = new ClientContactController(this);
     this.snapshot = null; this.responses = {}; this.contacts.reset(); this.error = ""; this.loading = false; this.disposed = false; this.readVersion = 0;
+    this.accessEpoch = 0; this.accessClosed = false; this.accessReason = "";
   }
-  emit() { if (!this.disposed) this.onChange({snapshot:this.snapshot,responseStates:this.responses,contactStates:this.contacts.states,error:this.error,loading:this.loading}); }
-  reset() { this.disposed = true; this.snapshot = null; this.responses = {}; this.contacts.reset(); }
+  emit() { if (!this.disposed) this.onChange({snapshot:this.snapshot,responseStates:this.responses,contactStates:this.contacts.states,error:this.error,loading:this.loading,accessClosed:this.accessClosed,accessReason:this.accessReason}); }
+  isLive(epoch = this.accessEpoch) { return !this.disposed && !this.accessClosed && epoch === this.accessEpoch; }
+  reset() { this.disposed = true; this.accessEpoch++; this.readVersion++; this.snapshot = null; this.responses = {}; this.contacts.reset(); this.loading = false; }
+  // UI invalidation follows the already confirmed server contract. It does not
+  // log out Auth, change publication or make any new legal/domain decision.
+  invalidateAccess(reason = "withdrawal") {
+    if (this.disposed) return;
+    this.accessEpoch++; this.readVersion++;
+    this.accessClosed = true; this.accessReason = reason === "withdrawal" ? "withdrawal" : "access_unavailable";
+    this.snapshot = null; this.responses = {}; this.contacts.reset(); this.loading = false; this.error = "";
+    this.emit();
+  }
   async load(afterSave = null) {
+    if (!this.isLive()) return;
+    const epoch = this.accessEpoch;
     const version = ++this.readVersion;
     this.loading = true; this.error = ""; this.emit();
     try {
       const snapshot = await this.repository.getClientPortalSnapshot();
-      if (this.disposed || version !== this.readVersion) return;
+      if (!this.isLive(epoch) || version !== this.readVersion) return;
       this.snapshot = snapshot;
       this.contacts.reconcile(snapshot);
       for (const [id, entry] of Object.entries(this.responses)) {
@@ -26,7 +39,7 @@ export class ClientPortalController {
         }
       }
     } catch (error) {
-      if (this.disposed || version !== this.readVersion) return;
+      if (!this.isLive(epoch) || version !== this.readVersion) return;
       if ([401,403].includes(Number(error.status))) {
         this.snapshot = null; this.responses = {}; this.contacts.reset();
         this.error = "Nie można potwierdzić dostępu. Zaloguj się ponownie lub skontaktuj się z Damianem.";
@@ -34,9 +47,11 @@ export class ClientPortalController {
         this.error = afterSave ? "Odpowiedź została zapisana. Nie udało się odświeżyć widoku. Nie wysyłaj jej ponownie." : "Nie udało się odświeżyć danych. Możesz spróbować ponownie.";
         if (afterSave && this.responses[afterSave]) this.responses[afterSave].status = "saved_refresh_failed";
       }
-    } finally { if (version === this.readVersion) { this.loading = false; this.emit(); } }
+    } finally { if (this.isLive(epoch) && version === this.readVersion) { this.loading = false; this.emit(); } }
   }
   async submit(itemId, text, contactRequested = false) {
+    if (!this.isLive()) return;
+    const epoch = this.accessEpoch;
     const existing = this.responses[itemId];
     if (existing && ["saving","saved","saved_refresh_failed"].includes(existing.status)) return;
     const item = this.snapshot?.homePlan?.items?.find(row => row.id === itemId);
@@ -49,11 +64,11 @@ export class ClientPortalController {
     entry.status = "saving"; entry.message = ""; this.responses[itemId] = entry; this.emit();
     try {
       const receipt = await this.repository.saveClientCheckin(entry);
-      if (this.disposed) return;
+      if (!this.isLive(epoch)) return;
       if (!receipt?.id || !receipt?.savedAt) throw new Error("Missing save receipt");
       entry.receipt = receipt; entry.status = "saved"; this.emit();
     } catch (error) {
-      if (this.disposed) return;
+      if (!this.isLive(epoch)) return;
       const status = Number(error.status || 0);
       if ([401,403].includes(status)) { this.snapshot = null; this.responses = {}; this.contacts.reset(); this.error = "Nie można potwierdzić dostępu. Zaloguj się ponownie."; }
       else {
@@ -62,10 +77,11 @@ export class ClientPortalController {
       }
       this.emit(); return;
     }
-    await this.load(itemId);
+    if (this.isLive(epoch)) await this.load(itemId);
   }
   async retry(itemId) {
+    if (!this.isLive()) return;
     await this.load();
-    if (!this.error && this.responses[itemId]?.status === "uncertain") await this.submit(itemId);
+    if (this.isLive() && !this.error && this.responses[itemId]?.status === "uncertain") await this.submit(itemId);
   }
 }

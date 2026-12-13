@@ -1,3 +1,4 @@
+import { PwdV34CandidateController } from "./pwd-v34-candidate-controller.js";
 import {
   PRE_PWD_V31_DEFINITION,
   findPrePwdV31Question
@@ -34,7 +35,7 @@ function stripHealthAnswers(answers) {
 }
 
 export class ClientQuestionnaireController {
-  constructor(api, { onChange = () => {}, onPortalReload = async () => {} } = {}) {
+  constructor(api, { onChange = () => {}, onPortalReload = async () => {}, onPortalInvalidated = () => {} } = {}) {
     this.api = api;
     this.onChange = onChange;
     this.onPortalReload = onPortalReload;
@@ -42,9 +43,13 @@ export class ClientQuestionnaireController {
     this.profileTimer = null;
     this.saveChain = Promise.resolve();
     this.reset();
+    this.candidateController = new PwdV34CandidateController(api, { onChange: () => this.onChange(this.model), onPortalReload, onPortalInvalidated });
+    this.candidateActive = false;
   }
 
   reset() {
+    this.candidateController?.reset();
+    this.candidateActive = false;
     if (this.draftTimer) clearTimeout(this.draftTimer);
     if (this.profileTimer) clearTimeout(this.profileTimer);
     this.draftTimer = null;
@@ -66,6 +71,7 @@ export class ClientQuestionnaireController {
   }
 
   get model() {
+    if (this.candidateActive) return this.candidateController.model;
     return {
       ...this.state,
       open: assignment => this.open(assignment),
@@ -84,6 +90,8 @@ export class ClientQuestionnaireController {
 
   async open(assignment) {
     if (!assignment?.id || !assignment.canOpen) return;
+    this.candidateActive = assignment.rendererKey === "pre_pwd_v34_candidate";
+    if (this.candidateActive) return this.candidateController.open(assignment);
     this.state.loading = true;
     this.state.error = "";
     this.state.assignment = assignment;

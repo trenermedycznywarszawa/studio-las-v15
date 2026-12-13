@@ -1,3 +1,4 @@
+import { prePwdV34CandidateForm } from "./pre-pwd-v34-candidate-form.js";
 import { button, create, formatDate, panel, recordList, statusBox } from "./common.js";
 import { prePwdV31Form } from "./pre-pwd-v31-form.js";
 
@@ -21,10 +22,10 @@ export function questionnaireList(items, questionnaire) {
         ? `Przekazano: ${formatDate(item.submittedAt)}`
         : `Przypisano: ${formatDate(item.assignedAt)}`
     }),
-    ["assigned", "in_progress"].includes(item.status) && item.canOpen
-      ? button(item.status === "in_progress" ? "Kontynuuj" : "Wypełnij", {
+    (["assigned", "in_progress"].includes(item.status) || (item.status === "submitted" && item.rendererKey === "pre_pwd_v34_candidate")) && item.canOpen
+      ? button(item.status === "submitted" ? "Zobacz / wycofaj zgodę" : item.status === "in_progress" ? "Kontynuuj" : "Wypełnij", {
           onclick: () => questionnaire.open(item),
-          disabled: questionnaire.loading || questionnaire.submitting
+          disabled: questionnaire.loading || questionnaire.submitting || questionnaire.busy || questionnaire.retryPending
         })
       : ["assigned", "in_progress"].includes(item.status)
         ? create("p", { className: "muted", text: "Ta wersja ankiety nie jest jeszcze dostępna do bezpiecznego wypełnienia." })
@@ -34,6 +35,7 @@ export function questionnaireList(items, questionnaire) {
 
 export function activeQuestionnaire(questionnaire) {
   if (!questionnaire?.assignment) return null;
+  if (questionnaire.candidate) return prePwdV34CandidateForm(questionnaire);
   if (questionnaire.loading && !questionnaire.snapshot) {
     return panel("Ankieta przed pierwszą wizytą", statusBox("Wczytywanie ankiety…", "info"));
   }

@@ -1,3 +1,5 @@
+import { currentLoopEpisode, latestLoopTwelveWeekReview } from "./guidance-review-loop.js";
+import { currentCycleBoundary, timestamp } from "./guidance-cycle-boundary.js";
 export const CYCLE_DECISION_OPTIONS = Object.freeze([
   Object.freeze({ value: "independent", label: "Samodzielność" }),
   Object.freeze({ value: "continue_1_to_1", label: "Dalsze 1:1" }),
@@ -93,18 +95,12 @@ export function latestCycleDecision(rows = []) {
   })[0] || null;
 }
 
-function timestamp(value) { const parsed = Date.parse(String(value || "")); return Number.isFinite(parsed) ? parsed : 0; }
-
-function currentCycleBoundary(workspace) {
-  const client = workspace?.client || {};
-  const latestPwdTime = Math.max(0, ...(workspace?.sessions || [])
-    .filter(session => session.session_type === "pwd")
-    .map(session => timestamp(session.date || session.created_at)));
-  const explicitBoundary = Math.max(timestamp(client.start_date), latestPwdTime);
-  return explicitBoundary || timestamp(client.created_at);
-}
-
 export function currentCycleDecision(workspace = {}) {
+  const episode = currentLoopEpisode(workspace.guidanceLoop);
+  if (episode) {
+    const reviews = new Set((workspace.guidanceLoop.reviews || []).filter(r=>r.episode_id === episode.id && r.anchor_week === 12).map(r=>r.id));
+    return latestCycleDecision((workspace.cycleDecisions || []).filter(d=>reviews.has(d.loop_review_id)));
+  }
   return latestCycleDecision((workspace.cycleDecisions || []).filter(decision =>
     isInCurrentCycle(workspace, decision.decided_at || decision.created_at)
   ));
@@ -116,4 +112,4 @@ export function isInCurrentCycle(workspace = {}, value) {
   return Boolean(boundary && valueTime >= boundary);
 }
 
-export function isCycleDecisionStage(workspace = {}) { return Number(workspace.client?.stage) === 4; }
+export function isCycleDecisionStage(workspace = {}) { return currentLoopEpisode(workspace.guidanceLoop) ? Boolean(latestLoopTwelveWeekReview(workspace.guidanceLoop)) : Number(workspace.client?.stage) === 4; }
