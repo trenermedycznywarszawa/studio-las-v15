@@ -181,7 +181,8 @@ for (const clientId of ["client-1", "client-2"]) {
   assert.equal(coreCalls, 1);
 }
 assert.match(app, /withoutReviewedSignals/);
-assert.match(app, /onSaveCycleDecision/);
+assert.match(app, /trainerRecordActions\(state, trainerLoader, trainerAttentionController, withWrite, reloadWorkspace\)/);
+await import("./test_trainer_record_context.mjs");
 assert.match(app, /onReviewSignal/);
 assert.match(trainerState, /panel\("Teraz"/);
 assert.match(trainerState, /Wymaga decyzji co dalej/);
