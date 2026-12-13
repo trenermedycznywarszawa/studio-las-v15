@@ -5,7 +5,7 @@ export function referenceRelations(item,api,{onInspect,labelFor}={}) {
  const section=create('section',{'aria-label':'Warianty i materiały alternatywne'});
  const relations=Array.isArray(item.variantRelations)?item.variantRelations:[];
  if(relations.length){
-  section.append(create('h4',{text:'Powiązane warianty'}),create('p',{className:'muted',text:'Robocze relacje. Wybór wariantu wymaga osobnej oceny instrukcji i dopasowania przez trenera.'}));
+  const note=create('p',{className:'muted',text:'Robocze relacje. Wybór wariantu wymaga osobnej oceny instrukcji i dopasowania przez trenera.'});
   const list=create('ul');
   for(const relation of relations){
    const id=relation.exercise_id;if(typeof id!=='string')continue;
@@ -15,7 +15,10 @@ export function referenceRelations(item,api,{onInspect,labelFor}={}) {
    if(typeof inspect==='function')row.append(create('button',{type:'button',className:'secondary-btn',text:`Otwórz wariant: ${label}`,onclick:()=>inspect(id)}));
    list.append(row);
   }
-  section.append(list);
+  section.append(create('details',{className:'details-card'},[
+   create('summary',{text:`Powiązane warianty (${list.childElementCount})`}),
+   create('div',{className:'details-content'},[note,list])
+  ]));
  }
  const alternatives=api.referenceAlternatives?.(item.catalogId)||[];
  if(alternatives.length){
