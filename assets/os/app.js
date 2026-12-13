@@ -14,7 +14,7 @@ import { consumePasswordCallback, preparePasswordSetup, renderPasswordSetup, ren
 import { renderFatal, renderLoading, renderLogin } from "./ui/common.js";
 import { renderTrainer } from "./ui/trainer.js";
 import { TrainerMfaController } from "./trainer-mfa.js";
-import { savePwdWorkflow } from "./pwd.js";
+import { trainerRecordActions } from "./trainer-record-actions.js";
 import { renderTrainerMfa } from "./ui/trainer-mfa.js";
 import { createRuntimeFeedback } from "./ui/runtime-feedback.js";
 import { mountTrainerTraining } from "./training-workspace.js";
@@ -274,29 +274,7 @@ function renderTrainerState() {
     onManageMfa: () => showMfaManagement(),
     onUpdateClient: clientUpdateAction(state, trainerLoader, trainerAttentionController, withWrite, loadTrainerWorkspace),
     onAssignQuestionnaire: () => withWrite("Przypisywanie ankiety", () => state.questionnaireApi.assignActive(clientId), reloadWorkspace).catch(handleRuntimeError),
-    onSavePwd: async values => {
-      await withWrite("Zapisywanie pierwszej wizyty diagnostycznej", () => savePwdWorkflow(state.repository, state.activeClientId, values), reloadWorkspace);
-    },
-    onSaveSession: async values => {
-      await withWrite("Zapisywanie sesji", () => state.repository.saveSession(state.activeClientId, values), reloadWorkspace);
-    },
-    onSaveMeasurement: async values => {
-      await withWrite("Zapisywanie pomiaru", () => state.repository.saveMeasurement(state.activeClientId, values), reloadWorkspace);
-    },
-    onSaveTrainingLoad: async values => {
-      await withWrite("Zapisywanie odczytu", () => state.repository.saveTrainingLoad(state.activeClientId, values), reloadWorkspace);
-    },
-    onSaveAssessment: async values => {
-      await withWrite("Zapisywanie obserwacji", () => state.repository.saveAssessment(state.activeClientId, values), reloadWorkspace);
-    },
-    onSaveHomePlan: async values => {
-      await withWrite("Zapisywanie planu", () => state.repository.saveHomePlan(state.activeClientId, values), reloadWorkspace);
-    },
-    onSaveHomePlanItem: async (homePlanId, values) => {
-      await withWrite("Zapisywanie zadania", () =>
-        state.repository.saveHomePlanItem(state.activeClientId, homePlanId, values), reloadWorkspace
-      );
-    },
+    ...trainerRecordActions(state, trainerLoader, trainerAttentionController, withWrite, reloadWorkspace),
     ...guidanceActions(state.repository, state.activeClientId, withWrite, reloadWorkspace),
     onResolveSignalContact: (id, note) => withWrite("Zapisywanie kontaktu", async () => {
       await assertCurrentReviewOwner(state.repository, clientId, state.profile.id);
@@ -318,11 +296,6 @@ function renderTrainerState() {
         state.repository.recordHomePlanGuidanceDelivery(homePlanId, deliveryStatus), reloadWorkspace
       );
     },
-    onSaveCycleDecision: async values => {
-      await withWrite("Zapisywanie decyzji co dalej", () => state.repository.saveCycleDecision(
-        state.profile.id, state.activeClientId, values
-      ), reloadWorkspace);
-    },
     onReviewSignal: async (signalKey, outcome) => {
       await withWrite("Zapisywanie przeglądu sygnału", async () => {
         await assertCurrentReviewOwner(state.repository, clientId, state.profile.id);
@@ -332,11 +305,6 @@ function renderTrainerState() {
     onTransitionReport: (report, action, reason) => withWrite(
       action === "approve" ? "Zatwierdzanie raportu" : action === "publish" ? "Publikowanie raportu" : "Wycofywanie raportu",
       () => state.repository.transitionReport(report, action, reason), reloadWorkspace),
-    onSaveReport: async values => {
-      await withWrite("Zapisywanie raportu", () =>
-        state.repository.saveReport(state.profile.id, state.activeClientId, values), reloadWorkspace
-      );
-    }
   });
 
   if (!state.trainerAttentionView) state.inquiryController.render(root.querySelector(".workspace"), {
