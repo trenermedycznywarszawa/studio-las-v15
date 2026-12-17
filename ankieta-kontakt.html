@@ -1,280 +1,1813 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pierwszy kontakt | Studio Las</title>
-  <meta name="description" content="Pierwszy kontakt ze Studio Las w Pracach Dużych pod Tarczynem. Zostaw kontakt i wybierz, co chcesz odzyskać albo poprawić." />
-  <link rel="canonical" href="https://trenermedycznywarszawa.github.io/studio-las-v15/ankieta-kontakt.html" />
-  <meta property="og:url" content="https://trenermedycznywarszawa.github.io/studio-las-v15/ankieta-kontakt.html" />
-  <meta property="og:locale" content="pl_PL" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierwszy kontakt | Studio Las · Prace Duże</title>
+  <meta name="description" content="Pierwszy kontakt ze Studio Las w Pracach Dużych pod Tarczynem. Rozmowa wstępna 0 zł, spotkanie wprowadzające 220 zł brutto, sesja 1:1 250 zł brutto.">
+  <link rel="canonical" href="https://trenermedycznywarszawa.github.io/studio-las-v15/ankieta-kontakt.html">
+  <meta property="og:url" content="https://trenermedycznywarszawa.github.io/studio-las-v15/ankieta-kontakt.html">
+  <meta property="og:locale" content="pl_PL">
+  <meta name="theme-color" content="#F6F7F5">
+  <meta name="color-scheme" content="light">
+
+  <link rel="preload" href="./fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+
   <style>
+    /* ==========================================================================
+       1. VIEW TRANSITIONS, INTERPOLATION & LOCAL TYPOGRAPHY
+       ========================================================================== */
     @view-transition {
       navigation: auto;
     }
 
     @font-face {
-      font-family: 'Newsreader Local';
-      src: url('./fonts/newsreader-regular.woff2') format('woff2');
+      font-family: "Inter";
+      src: url("./fonts/inter-regular.woff2") format("woff2");
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
+
     @font-face {
-      font-family: 'Newsreader Local';
-      src: url('./fonts/newsreader-italic.woff2') format('woff2');
+      font-family: "Inter";
+      src: url("./fonts/inter-medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Newsreader";
+      src: url("./fonts/newsreader-italic.woff2") format("woff2");
       font-weight: 400;
       font-style: italic;
       font-display: swap;
     }
-    @font-face {
-      font-family: 'Newsreader Local';
-      src: url('./fonts/newsreader-medium.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Inter Local';
-      src: url('./fonts/inter-regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Inter Local';
-      src: url('./fonts/inter-medium.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
+
+    /* ==========================================================================
+       2. DESIGN TOKENS — LIGHT-FIRST ARCHITECTURAL LUXURY 2026
+       ========================================================================== */
+    :root {
+      interpolate-size: allow-keywords;
+
+      --bg-alabaster: #F6F7F5;
+      --bg-white: #FFFFFF;
+      --bg-linen: #EFF2EF;
+      --bg-forest: #14231B;
+      --bg-forest-deep: #0E1913;
+      --bg-forest-elevated: #1B2E24;
+
+      --border-hairline: #E2E6E3;
+      --border-strong: #C6CFC9;
+      --border-dark: rgba(167, 196, 177, 0.2);
+      --border-dark-strong: rgba(167, 196, 177, 0.42);
+
+      --text-primary: #0F1612;
+      --text-secondary: #525E57;
+      --text-on-dark: #F6F7F5;
+      --text-on-dark-muted: #B6C7BD;
+      --accent-sage: #A7C4B1;
+      --error-red: #B33B2E;
+      --error-bg: #FFF7F5;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+      --container-max: 86rem;
+      --gutter: clamp(1.25rem, 4.2vw, 3.25rem);
+      --section-pad: clamp(3.5rem, 6.5vw, 5.5rem);
+
+      --radius-card: 22px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-tactile: cubic-bezier(0.32, 0.72, 0, 1);
+
+      --elev-card:
+        0 0 0 1px rgba(15, 22, 18, 0.055),
+        0 1px 2px rgba(15, 22, 18, 0.035),
+        0 18px 40px -26px rgba(15, 22, 18, 0.12);
+      --elev-hud:
+        0 0 0 1px rgba(226, 230, 227, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 16px 40px -16px rgba(15, 22, 18, 0.16);
+
+      --grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
-:root{
-  --forest:#1C2B24;--anthracite:#2D2D2D;--cedar:#B8935A;--cedar-light:#D4AC78;
-  --offwhite:#F7F4EF;--white:#FFFFFF;--grey-soft:#E8E4DC;--grey-text:#6B6560;
-  --font-display:'Newsreader Local',Georgia,serif;--font-body:'Inter Local',system-ui,-apple-system,sans-serif;
-  --max-w:1120px;--t:.3s ease;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
-body{font-family:var(--font-body);font-weight:300;color:var(--anthracite);background:var(--offwhite);line-height:1.7;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}.container{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 24px}
-#navbar{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:var(--forest);box-shadow:0 2px 24px rgba(0,0,0,.15)}
-.nav-logo{font-family:var(--font-display);font-size:1.35rem;font-weight:500;letter-spacing:.08em;color:var(--white)}
-.nav-links{display:flex;align-items:center;gap:clamp(18px,2vw,32px);list-style:none}.nav-links a{font-size:.8rem;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);transition:color var(--t)}.nav-links a:hover,.nav-links a.active{color:var(--cedar-light)}
-.nav-cta{color:var(--white)!important;border:1px solid var(--cedar);padding:9px 20px}.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px}.nav-hamburger span{display:block;width:24px;height:2px;background:var(--white)}
-.nav-mobile{display:none;position:fixed;top:68px;left:0;right:0;background:var(--forest);padding:24px;z-index:99;flex-direction:column;gap:12px}.nav-mobile.open{display:flex}.nav-mobile a{color:rgba(255,255,255,.88);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.1)}
-#page-hero{background:var(--forest);padding:136px 0 70px}.breadcrumb{display:flex;gap:8px;margin-bottom:30px;font-size:.75rem;color:rgba(255,255,255,.42)}.page-hero-label{font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cedar-light);margin-bottom:18px}.page-hero-title{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:300;line-height:1.05;color:var(--white);max-width:760px;margin-bottom:18px}.page-hero-title em{font-style:italic;color:var(--cedar-light)}.page-hero-sub{max-width:620px;color:rgba(255,255,255,.68);font-size:1rem;line-height:1.8}
-.page-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);max-width:var(--max-w);margin:0 auto;background:var(--white)}
-#ankieta{padding:72px 64px 80px 24px}.side{padding:72px 24px 80px 64px;background:var(--offwhite)}
-.section-label{display:block;font-size:.68rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--cedar);margin-bottom:16px}.form-title,.side-title{font-family:var(--font-display);font-size:clamp(2rem,3vw,2.75rem);font-weight:300;line-height:1.15;margin-bottom:14px}.form-intro,.side-intro{font-size:.92rem;color:var(--grey-text);line-height:1.8;margin-bottom:28px;max-width:520px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form-group{margin-bottom:20px}.form-label{display:block;font-size:.75rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;margin-bottom:8px}.req{color:var(--cedar)}.form-sublabel{display:block;font-size:.75rem;color:var(--grey-text);margin:-4px 0 8px}.form-input,.form-select,.form-textarea{width:100%;border:1px solid var(--grey-soft);background:var(--offwhite);padding:14px 16px;font:300 .92rem var(--font-body);color:var(--anthracite);outline:none;border-radius:0}.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--cedar);background:var(--white)}.form-input.err,.form-select.err,.form-textarea.err{border-color:#b33b2e}.form-textarea{min-height:105px;resize:vertical;line-height:1.6}.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23B8935A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}.form-err-msg{display:none;font-size:.72rem;color:#b33b2e;margin-top:5px}.form-err-msg.show{display:block}.choice-group{display:flex;flex-direction:column;gap:9px}.choice-item{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--grey-soft);background:var(--offwhite);cursor:pointer}.choice-item:has(input:checked){border-color:var(--cedar);background:var(--white)}.choice-item input{margin-top:3px;accent-color:var(--cedar);width:16px;height:16px}.choice-label{font-size:.88rem;line-height:1.5}.divider{margin:28px 0 22px;border-top:1px solid var(--grey-soft)}
-.consent{display:flex;gap:12px;align-items:flex-start;padding:15px 16px;border:1px solid var(--grey-soft);background:var(--offwhite);font-size:.78rem;color:var(--grey-text);line-height:1.65}.consent input{margin-top:3px;accent-color:var(--cedar);width:16px;height:16px;flex:0 0 auto}.submit-btn{width:100%;margin-top:24px;border:0;background:var(--cedar);color:var(--white);padding:18px 22px;font:500 .83rem var(--font-body);letter-spacing:.11em;text-transform:uppercase;cursor:pointer}.submit-btn:hover{background:var(--cedar-light)}.submit-btn:disabled{opacity:.6;cursor:wait}.submit-note{margin-top:11px;text-align:center;font-size:.75rem;color:var(--grey-text);line-height:1.55}.status{display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--grey-soft);background:var(--offwhite);font-size:.78rem;text-align:center}.status.show{display:block}.status.err{border-color:#b33b2e;color:#b33b2e;background:#fff7f5}.success{display:none;padding:42px 30px;border:1px solid var(--grey-soft);text-align:center}.success.show{display:block}.success-mark{width:58px;height:58px;border:1px solid var(--cedar);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:var(--cedar);font-size:1.4rem}.success h3{font-family:var(--font-display);font-size:2rem;font-weight:400;margin-bottom:12px}.success p{color:var(--grey-text);font-size:.9rem;line-height:1.8}
-.contact-card{background:var(--white);border:1px solid var(--grey-soft);padding:20px;margin-bottom:12px}.contact-label{font-size:.66rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--cedar);margin-bottom:6px}.contact-value{font-size:.92rem}.hours{margin-top:28px;padding:22px;background:var(--forest);color:var(--white)}.hours-label{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cedar-light);margin-bottom:10px}.hours p{font-size:.86rem;color:rgba(255,255,255,.72)}.hours strong{color:var(--white);font-weight:500}
-.practical{margin-top:34px}.practical h3{font-family:var(--font-display);font-size:1.65rem;font-weight:400;margin-bottom:14px}.practical-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--grey-soft);border-left:1px solid var(--grey-soft)}.practical-item{background:var(--white);padding:16px;border-right:1px solid var(--grey-soft);border-bottom:1px solid var(--grey-soft)}.practical-label{font-size:.66rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--cedar);margin-bottom:5px}.practical-value{font-size:.82rem;color:var(--grey-text);line-height:1.55}
-footer{background:#16211c;color:rgba(255,255,255,.7);padding:38px 0}.footer-grid{display:flex;justify-content:space-between;gap:24px;align-items:flex-start}.footer-logo{font-family:var(--font-display);font-size:1.35rem;color:var(--white)}.footer-copy{font-size:.74rem;text-align:right}
-@media(max-width:900px){.nav-links{display:none}.nav-hamburger{display:flex}.page-body{grid-template-columns:1fr}.side{padding:56px 24px}.page-body{max-width:none}#ankieta{padding:56px 24px}.form-row{grid-template-columns:1fr}.footer-grid{flex-direction:column}.footer-copy{text-align:left}}
-@media(max-width:520px){#page-hero{padding:116px 0 52px}.page-hero-title{font-size:2.65rem}.container{padding:0 18px}#ankieta,.side{padding-left:18px;padding-right:18px}.practical-grid{grid-template-columns:1fr}}
+    /* ==========================================================================
+       3. RESET, BASE & ACCESSIBILITY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg-alabaster);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-synthesis-weight: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--text-primary);
+      font-size: clamp(0.96875rem, 0.94rem + 0.14vw, 1.03125rem);
+      line-height: 1.62;
+      overflow-x: clip;
+    }
+
+    img, picture, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--bg-forest);
+      outline-offset: 3px;
+    }
+
+    .surface-dark :focus-visible {
+      outline-color: var(--accent-sage);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transform: translateY(-240%);
+      transition: transform 0.28s var(--ease-architectural);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .tabular {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .has-grain {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .has-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--grain-svg);
+      background-size: 180px 180px;
+      opacity: 0.028;
+      mix-blend-mode: overlay;
+      border-radius: inherit;
+    }
+
+    .has-grain > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       4. TOP 2PX SCROLL PROGRESS BAR
+       ========================================================================== */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 95;
+      pointer-events: none;
+    }
+
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--bg-forest) 0%, #4E7861 100%);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    @supports (animation-timeline: scroll()) {
+      .scroll-progress__bar {
+        animation: scroll-progress-grow linear both;
+        animation-timeline: scroll(root);
+      }
+      @keyframes scroll-progress-grow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    }
+
+    /* ==========================================================================
+       5. LAYOUT & TYPOGRAPHY PRIMITIVES
+       ========================================================================== */
+    .container {
+      width: min(100% - (var(--gutter) * 2), var(--container-max));
+      margin-inline: auto;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.45;
+    }
+
+    .surface-dark .section-eyebrow {
+      color: var(--accent-sage);
+    }
+
+    .display-h1 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(2.65rem, 5.4vw, 4.75rem);
+      line-height: 0.99;
+      letter-spacing: -0.044em;
+      text-wrap: balance;
+      color: var(--text-primary);
+    }
+
+    .display-h2 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+      line-height: 1.06;
+      letter-spacing: -0.036em;
+      text-wrap: balance;
+      color: var(--text-primary);
+    }
+
+    .editorial-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      padding-right: 0.04em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 48px;
+      padding: 0.8rem 1.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition:
+        background-color 0.28s var(--ease-architectural),
+        color 0.28s var(--ease-architectural),
+        border-color 0.28s var(--ease-architectural),
+        box-shadow 0.28s var(--ease-architectural),
+        transform 0.2s var(--ease-tactile);
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn--forest {
+      background-color: var(--bg-forest);
+      color: var(--text-on-dark);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 10px 24px -12px rgba(20, 35, 27, 0.55);
+    }
+
+    .btn--forest:hover {
+      background-color: #1C3327;
+    }
+
+    .btn--forest:disabled {
+      opacity: 0.62;
+      cursor: wait;
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.86rem;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon--sm {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* ==========================================================================
+       6. FLOATING HUD NAVIGATION
+       ========================================================================== */
+    .hud-header {
+      position: fixed;
+      top: clamp(0.75rem, 2vw, 1.25rem);
+      left: 0;
+      right: 0;
+      z-index: 85;
+      pointer-events: none;
+    }
+
+    .hud-bar {
+      pointer-events: auto;
+      width: min(100% - (var(--gutter) * 1.3), 76rem);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.42rem 0.48rem 0.42rem 1.35rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(226, 230, 227, 0.92);
+      color: var(--text-primary);
+      box-shadow: var(--elev-hud);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+    }
+
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 500;
+      font-size: 0.96rem;
+      letter-spacing: -0.022em;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+
+    .hud-brand__mark {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg-forest);
+      box-shadow: 0 0 0 3px rgba(20, 35, 27, 0.1);
+    }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .hud-nav a {
+      padding: 0.52rem 0.95rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+
+    .hud-nav a:hover {
+      background: var(--bg-linen);
+      color: var(--text-primary);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .hud-cta {
+      min-height: 44px;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.855rem;
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      box-shadow: none;
+    }
+
+    .hud-cta:hover {
+      background: #1D3528;
+    }
+
+    .hud-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .hud-mobile-drawer {
+      pointer-events: auto;
+      width: min(100% - (var(--gutter) * 1.3), 76rem);
+      margin: 0.55rem auto 0;
+      padding: 0.85rem;
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--elev-hud);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      color: var(--text-primary);
+    }
+
+    .hud-mobile-drawer[hidden] {
+      display: none;
+    }
+
+    .hud-mobile-drawer nav {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .hud-mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-inner);
+      font-weight: 500;
+      font-size: 0.98rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .hud-mobile-drawer a:hover,
+    .hud-mobile-drawer a[aria-current="page"] {
+      background: var(--bg-alabaster);
+      color: var(--bg-forest);
+    }
+
+    /* ==========================================================================
+       7. OPENING HERO (ALABASTER)
+       ========================================================================== */
+    .contact-hero {
+      padding-top: clamp(7.25rem, 12vw, 10rem);
+      padding-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+      background: var(--bg-alabaster);
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .breadcrumb a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--border-strong);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--text-primary);
+    }
+
+    .contact-hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+      align-items: end;
+    }
+
+    .contact-hero__lead {
+      margin-top: 1.35rem;
+      font-size: clamp(1.04rem, 1.25vw, 1.2rem);
+      line-height: 1.62;
+      color: var(--text-secondary);
+      max-width: 54ch;
+    }
+
+    .price-strip {
+      display: grid;
+      gap: 0.65rem;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--elev-card);
+    }
+
+    .price-strip__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.9rem;
+    }
+
+    .price-strip__row:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .price-strip__label {
+      color: var(--text-secondary);
+    }
+
+    .price-strip__value {
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       8. MAIN WORKSPACE: FORM (#ankieta) + SIDEBAR
+       ========================================================================== */
+    .contact-workspace {
+      padding-bottom: clamp(4.5rem, 8vw, 7.5rem);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: clamp(1.75rem, 3.5vw, 3rem);
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: clamp(1.65rem, 3.5vw, 2.75rem);
+      box-shadow: var(--elev-card);
+      scroll-margin-top: 6rem;
+    }
+
+    .form-intro {
+      margin-top: 0.75rem;
+      margin-bottom: 2rem;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 52ch;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.35rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 500;
+      letter-spacing: -0.008em;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-label-opt {
+      font-weight: 400;
+      color: var(--text-secondary);
+    }
+
+    .req {
+      color: var(--bg-forest);
+    }
+
+    .form-sublabel {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      padding: 0.75rem 1rem;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: #6B7770;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--bg-forest);
+      background: var(--bg-white);
+      box-shadow: 0 0 0 3px rgba(20, 35, 27, 0.12);
+    }
+
+    .form-input.err,
+    .form-select.err,
+    .form-textarea.err {
+      border-color: var(--error-red);
+      background: var(--error-bg);
+    }
+
+    .form-textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2314231B' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    .form-err-msg {
+      display: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--error-red);
+      margin-top: 0.42rem;
+    }
+
+    .form-err-msg.show {
+      display: block;
+    }
+
+    .divider {
+      margin: 1.75rem 0 1.5rem;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .choice-group {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .choice-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: center;
+      min-height: 48px;
+      padding: 0.72rem 1rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .choice-item:hover {
+      border-color: var(--border-strong);
+    }
+
+    .choice-item:has(input:checked) {
+      border-color: var(--bg-forest);
+      background: var(--bg-white);
+      box-shadow: 0 0 0 1px var(--bg-forest);
+    }
+
+    .choice-item input {
+      accent-color: var(--bg-forest);
+      width: 20px;
+      height: 20px;
+      flex: none;
+      cursor: pointer;
+    }
+
+    .choice-label {
+      font-size: 0.93rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+    }
+
+    .consent {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      min-height: 48px;
+      padding: 0.95rem 1.05rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      cursor: pointer;
+    }
+
+    .consent input {
+      margin-top: 0.15rem;
+      accent-color: var(--bg-forest);
+      width: 20px;
+      height: 20px;
+      flex: none;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 1.5rem;
+      min-height: 52px;
+    }
+
+    .submit-note {
+      margin-top: 0.85rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .status {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .status.err {
+      border-color: var(--error-red);
+      color: var(--error-red);
+      background: var(--error-bg);
+    }
+
+    .success {
+      display: none;
+      padding: 2.75rem 1.75rem;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      text-align: center;
+    }
+
+    .success.show {
+      display: block;
+    }
+
+    .success-mark {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--bg-forest);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1.25rem;
+      color: var(--bg-forest);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+
+    .success h3 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: -0.028em;
+      margin-bottom: 0.65rem;
+    }
+
+    .success p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 44ch;
+      margin-inline: auto;
+    }
+
+    /* ==========================================================================
+       9. SIDEBAR CARDS & DARK FOREST MONOLITH
+       ========================================================================== */
+    .side-stack {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .side-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--elev-card);
+    }
+
+    .channel-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .channel-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 0.3rem;
+    }
+
+    .channel-value {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .channel-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    .copy-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-alabaster);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .copy-pill:hover {
+      background: var(--bg-linen);
+      border-color: var(--bg-forest);
+    }
+
+    .forest-panel {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-card);
+      padding: 1.65rem;
+      box-shadow: 0 24px 52px -30px rgba(14, 25, 19, 0.55);
+    }
+
+    .forest-panel__title {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+      margin-bottom: 0.85rem;
+    }
+
+    .forest-panel__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .forest-panel__item-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .forest-panel__item-val {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-on-dark);
+    }
+
+    .forest-panel__note {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text-on-dark-muted);
+    }
+
+    .forest-panel__note strong {
+      color: var(--text-on-dark);
+      font-weight: 500;
+    }
+
+    .practical-title {
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+
+    .practical-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .practical-item {
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .practical-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bg-forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .practical-value {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    /* ==========================================================================
+       10. DARK FOREST FOOTER & LEGAL DIALOGS
+       ========================================================================== */
+    .site-footer-band {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      padding-block: 2.5rem;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: 0.84rem;
+      color: var(--text-on-dark-muted);
+    }
+
+    .footer-legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: 0;
+      padding: 0.35rem 0;
+      min-height: 44px;
+      color: var(--text-on-dark-muted);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(167, 196, 177, 0.35);
+      transition: color 0.2s ease, text-decoration-color 0.2s ease;
+    }
+
+    .footer-link-btn:hover {
+      color: var(--text-on-dark);
+      text-decoration-color: var(--accent-sage);
+    }
+
+    dialog.legal-dialog {
+      width: min(100% - 2rem, 44rem);
+      max-height: min(86svh, 46rem);
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-card);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      box-shadow: 0 0 0 1px rgba(15, 22, 18, 0.08), 0 32px 80px -24px rgba(15, 22, 18, 0.42);
+      overflow: hidden;
+    }
+
+    dialog.legal-dialog::backdrop {
+      background: rgba(14, 25, 19, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .dialog-shell {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      max-height: min(86svh, 46rem);
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 1.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .dialog-head h2 {
+      font-size: 1.18rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .dialog-close {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-alabaster);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .dialog-close:hover {
+      background: var(--bg-forest);
+      border-color: var(--bg-forest);
+      color: var(--text-on-dark);
+    }
+
+    .dialog-body {
+      padding: 1.5rem 1.65rem;
+      overflow-y: auto;
+      display: grid;
+      gap: 1rem;
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .dialog-body h3 {
+      font-size: 0.97rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-top: 0.35rem;
+    }
+
+    .dialog-body strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .dialog-foot {
+      padding: 1rem 1.65rem;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-alabaster);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 2rem;
+      z-index: 95;
+      transform: translate(-50%, 16px);
+      padding: 0.7rem 1.3rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark-strong);
+      box-shadow: 0 14px 32px -12px rgba(14, 25, 19, 0.5);
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out-expo);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE BREAKPOINTS & REDUCED MOTION
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .contact-hero__grid,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hud-nav {
+        display: none;
+      }
+
+      .hud-menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hud-bar {
+        padding-left: 1rem;
+      }
+
+      .hud-cta {
+        padding-inline: 0.95rem;
+        font-size: 0.82rem;
+      }
+
+      .form-row,
+      .forest-panel__grid,
+      .practical-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-<nav id="navbar" aria-label="Główna nawigacja">
-  <a class="nav-logo" href="./index.html">Studio Las</a>
-  <ul class="nav-links">
-    <li><a href="./index.html">Strona główna</a></li>
-    <li><a href="./metoda-i-pakiety.html">Metoda i pakiety</a></li>
-    <li><a href="./blog.html">Blog</a></li>
-    <li><a href="./ankieta-kontakt.html#ankieta" class="nav-cta active">Kontakt</a></li>
-  </ul>
-  <button class="nav-hamburger" id="hamburger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="navMobile" type="button"><span></span><span></span><span></span></button>
-</nav>
-<div class="nav-mobile" id="navMobile">
-  <a href="./index.html">Strona główna</a>
-  <a href="./metoda-i-pakiety.html">Metoda i pakiety</a>
-  <a href="./blog.html">Blog</a>
-  <a href="./ankieta-kontakt.html#ankieta">Kontakt</a>
-</div>
+  <a class="skip-link" href="#tresc-glowna">Przejdź do treści głównej</a>
 
-<header id="page-hero">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Okruszki"><a href="./index.html">Strona główna</a><span>›</span><span>Pierwszy kontakt</span></nav>
-    <p class="page-hero-label">Pierwszy krok</p>
-    <h1 class="page-hero-title">Najpierw <em>porozmawiajmy.</em></h1>
-    <p class="page-hero-sub">Zostaw kontakt. Odezwę się w wybranym przez Ciebie czasie i ustalimy krótki, spokojny moment na rozmowę.</p>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
   </div>
-</header>
 
-<main class="page-body">
-  <section id="ankieta" aria-labelledby="contactTitle">
-    <span class="section-label">Pierwszy kontakt</span>
-    <h2 class="form-title" id="contactTitle">Zostaw kontakt</h2>
-    <p class="form-intro">Kilka krótkich informacji wystarczy, żebym przygotował się do rozmowy.</p>
+  <!-- ======================================================================
+       FLOATING HUD NAVIGATION
+       ====================================================================== -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-bar">
+      <a href="./v2.html" class="hud-brand" aria-label="Studio Las — strona główna">
+        <span class="hud-brand__mark" aria-hidden="true"></span>
+        <span>Studio Las</span>
+      </a>
 
-    <form id="mainForm" name="pierwszy-kontakt" action="https://ufcumhbnuyernuwepcij.supabase.co/functions/v1/public-inquiry-ingress" method="POST" novalidate>
-      <input type="text" name="honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+      <nav class="hud-nav" aria-label="Nawigacja główna">
+        <a href="./v2.html">Strona główna</a>
+        <a href="./v2.html#metoda">Metoda</a>
+        <a href="./v2.html#plan-i-cennik">Plan i cennik</a>
+        <a href="./o-mnie.html">O mnie</a>
+      </nav>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label" for="imie">Imię <span class="req">*</span></label>
-          <input class="form-input" id="imie" name="Imię" type="text" autocomplete="given-name" placeholder="Twoje imię" required />
-          <span class="form-err-msg" id="err-imie">Podaj imię.</span>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="telefon">Telefon <span class="req">*</span></label>
-          <input class="form-input" id="telefon" name="Telefon" type="tel" autocomplete="tel" placeholder="np. 600 123 456" required />
-          <span class="form-err-msg" id="err-telefon">Podaj numer telefonu.</span>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="email">E-mail <span style="font-weight:300;text-transform:none;letter-spacing:0;color:var(--grey-text)">— opcjonalnie</span></label>
-        <input class="form-input" id="email" name="Email" type="email" autocomplete="email" placeholder="twoj@email.pl" />
-        <span class="form-err-msg" id="err-email">Sprawdź adres e-mail albo pozostaw pole puste.</span>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="pora">Kiedy najlepiej się z Tobą skontaktować? <span class="req">*</span></label>
-        <select class="form-select" id="pora" name="Preferowana pora kontaktu" required>
-          <option value="">— Wybierz —</option>
-          <option>16:00–18:00</option>
-          <option>18:00–20:00</option>
-          <option>20:00–22:00</option>
-          <option>Najpierw napisz SMS i ustalmy termin</option>
-          <option>Inny termin — ustalimy wiadomością</option>
-        </select>
-        <span class="form-err-msg" id="err-pora">Wybierz najwygodniejszą porę lub sposób kontaktu.</span>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="form-group">
-        <label class="form-label">Co chciałbyś odzyskać albo poprawić? <span class="req">*</span></label>
-        <span class="form-sublabel">Wybierz jedną odpowiedź, która jest dziś najbliżej Twojego celu.</span>
-        <div class="choice-group" id="goalChoices">
-          <label class="choice-item"><input type="radio" name="Główny cel" value="Swobodniejsze poruszanie się na co dzień" /><span class="choice-label">Swobodniej poruszać się na co dzień</span></label>
-          <label class="choice-item"><input type="radio" name="Główny cel" value="Powrót do aktywności lub sportu" /><span class="choice-label">Wrócić do aktywności albo sportu</span></label>
-          <label class="choice-item"><input type="radio" name="Główny cel" value="Siła i kondycja po przerwie" /><span class="choice-label">Odzyskać siłę i kondycję po przerwie</span></label>
-          <label class="choice-item"><input type="radio" name="Główny cel" value="Większa pewność w ruchu" /><span class="choice-label">Poczuć się pewniej w ruchu</span></label>
-          <label class="choice-item"><input type="radio" name="Główny cel" value="Chcę najpierw porozmawiać" /><span class="choice-label">Jeszcze nie umiem tego nazwać — chcę najpierw porozmawiać</span></label>
-        </div>
-        <span class="form-err-msg" id="err-cel">Wybierz jedną odpowiedź.</span>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="zdanie">Jeżeli chcesz: jedno zdanie o tym, co chciałbyś znowu móc robić</label>
-        <span class="form-sublabel">Bez diagnozy i dokumentacji. Przykład: „Chcę znowu spokojnie chodzić po górach z rodziną”.</span>
-        <textarea class="form-textarea" id="zdanie" name="Co chce znowu móc robić" maxlength="280" placeholder="Opcjonalnie — jedno krótkie zdanie"></textarea>
-      </div>
-
-      <div class="divider"></div>
-
-      <div class="consent">
-        <input type="checkbox" id="zgoda" name="Prośba o kontakt" value="Tak" required />
-        <label for="zgoda">Proszę o kontakt w sprawie Studio Las i zgadzam się na wykorzystanie podanych danych do obsługi mojego zapytania. <span class="req">*</span></label>
-      </div>
-      <span class="form-err-msg" id="err-zgoda">Potwierdź prośbę o kontakt.</span>
-
-      <button class="submit-btn" type="submit">Poproś o kontakt →</button>
-      <p class="submit-note">Najpierw krótka rozmowa. Kolejny krok ustalimy dopiero po niej.</p>
-      <div class="status" id="formStatus" role="status" aria-live="polite"></div>
-    </form>
-
-    <div class="success" id="formSuccess" role="status" aria-live="polite">
-      <div class="success-mark">✓</div>
-      <h3>Dziękuję. Mam Twój kontakt.</h3>
-      <p>Odezwę się zgodnie z wybraną porą lub najpierw wiadomością, żeby ustalić dogodny moment rozmowy.</p>
-    </div>
-  </section>
-
-  <aside class="side" id="kontakt-lokalizacja" aria-labelledby="whereTitle">
-    <span class="section-label">Kontakt i lokalizacja</span>
-    <h2 class="side-title" id="whereTitle">Studio Las —<br>Prace Duże pod Tarczynem</h2>
-    <p class="side-intro">Prywatne studio 1:1. Bez przypadkowych osób obok, bez pośpiechu i bez atmosfery typowej siłowni.</p>
-
-    <div class="contact-card"><div class="contact-label">Adres</div><div class="contact-value">ul. Pracka 1J, 05-504 Prace Duże<br><small>gmina Tarczyn, mazowieckie</small></div></div>
-    <div class="contact-card"><div class="contact-label">Telefon</div><div class="contact-value"><a href="tel:+48503975998">503 975 998</a></div></div>
-    <div class="contact-card"><div class="contact-label">E-mail</div><div class="contact-value"><a href="mailto:trenermedycznywarszawa@gmail.com">trenermedycznywarszawa@gmail.com</a></div></div>
-
-    <div class="hours"><div class="hours-label">Godziny pracy</div><p>Poniedziałek–Piątek<br><strong>16:00–22:00</strong></p><p style="margin-top:10px">Weekend<br><strong>po wcześniejszym ustaleniu</strong></p></div>
-
-    <div class="practical">
-      <h3>Co zabrać na pierwsze spotkanie</h3>
-      <div class="practical-grid">
-        <div class="practical-item"><div class="practical-label">Strój</div><div class="practical-value">Wygodny strój sportowy</div></div>
-        <div class="practical-item"><div class="practical-label">Obuwie</div><div class="practical-value">Buty sportowe — część ćwiczeń robimy boso</div></div>
-        <div class="practical-item"><div class="practical-label">Woda i ręcznik</div><div class="practical-value">Nie musisz — są na miejscu</div></div>
-        <div class="practical-item"><div class="practical-label">Dokumentacja</div><div class="practical-value">Wyniki badań, opis MRI — jeśli masz</div></div>
-        <div class="practical-item"><div class="practical-label">Prysznic</div><div class="practical-value">Dostępny na miejscu</div></div>
-        <div class="practical-item"><div class="practical-label">Parking</div><div class="practical-value">Bezpłatny, bezpośrednio przy studio</div></div>
+      <div class="hud-actions">
+        <a href="#ankieta" class="btn hud-cta tabular">Rozmowa wstępna · 0 zł</a>
+        <button
+          type="button"
+          class="hud-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenuDrawer"
+          aria-label="Otwórz menu nawigacji"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
       </div>
     </div>
-  </aside>
-</main>
 
-<footer><div class="container footer-grid"><div><div class="footer-logo">Studio Las</div><p style="font-size:.76rem;margin-top:7px">Prywatna praca 1:1 · Prace Duże</p></div><p class="footer-copy">© 2026 Studio Las · Damian Krawiec<br><a href="mailto:trenermedycznywarszawa@gmail.com">trenermedycznywarszawa@gmail.com</a></p></div></footer>
+    <div class="hud-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <nav aria-label="Nawigacja mobilna">
+        <a href="./v2.html">Strona główna</a>
+        <a href="./v2.html#metoda">Metoda i punkty wyjścia</a>
+        <a href="./v2.html#plan-i-cennik">Plan 12 tygodni i cennik</a>
+        <a href="./o-mnie.html">O mnie · Podejście i wykształcenie</a>
+        <a href="#ankieta" aria-current="page">Kontakt · Formularz 1 min</a>
+      </nav>
+    </div>
+  </header>
 
-<script>
-const toggle=document.getElementById('hamburger');
-const mobile=document.getElementById('navMobile');
-function setMenu(open){mobile.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'Zamknij menu':'Otwórz menu')}
-toggle.addEventListener('click',()=>setMenu(!mobile.classList.contains('open')));
-mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+  <main id="tresc-glowna">
+    <!-- ====================================================================
+         OPENING HERO (ALABASTER)
+         ==================================================================== -->
+    <section class="contact-hero" aria-labelledby="hero-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Okruszki">
+          <a href="./v2.html">Strona główna</a>
+          <span aria-hidden="true">›</span>
+          <span>Pierwszy kontakt</span>
+        </nav>
 
-const INGRESS_URL='https://ufcumhbnuyernuwepcij.supabase.co/functions/v1/public-inquiry-ingress';
-const REQUEST_STORAGE_KEY='studio-las-first-contact-request-id';
-const FORM_VERSION='first-contact-v1';
-const PRIVACY_NOTICE_VERSION='first-contact-consent-v1';
-const form=document.getElementById('mainForm');
-const statusEl=document.getElementById('formStatus');
-const successEl=document.getElementById('formSuccess');
-const byId=id=>document.getElementById(id);
-function showError(id,show){byId(id)?.classList.toggle('show',show)}
-function validateField(id,errorId,invalid){const el=byId(id);el.classList.toggle('err',invalid);showError(errorId,invalid);return !invalid}
-function setStatus(message,error=false){statusEl.textContent=message;statusEl.classList.add('show');statusEl.classList.toggle('err',error)}
-function requestId(){
-  let value=sessionStorage.getItem(REQUEST_STORAGE_KEY);
-  if(value)return value;
-  value=crypto.randomUUID();
-  sessionStorage.setItem(REQUEST_STORAGE_KEY,value);
-  return value;
-}
-function clearRequestId(){sessionStorage.removeItem(REQUEST_STORAGE_KEY)}
-function buildPayload(goal){return {
-  requestId:requestId(),
-  name:byId('imie').value.trim(),
-  phone:byId('telefon').value.trim(),
-  email:byId('email').value.trim()||null,
-  preferredContactWindow:byId('pora').value,
-  broadGoal:goal.value,
-  personWords:byId('zdanie').value.trim()||null,
-  contactConsent:byId('zgoda').checked,
-  privacyNoticeVersion:PRIVACY_NOTICE_VERSION,
-  formVersion:FORM_VERSION,
-  honeypot:String(form.elements.honeypot?.value||'').trim()
-}}
+        <div class="contact-hero__grid">
+          <div>
+            <p class="section-eyebrow">Pierwszy krok · Studio Las</p>
+            <h1 class="display-h1" id="hero-title">
+              Najpierw <span class="editorial-italic">porozmawiajmy.</span>
+            </h1>
+            <p class="contact-hero__lead">
+              Zostaw kontakt. Odezwę się w wybranym przez Ciebie czasie i ustalimy krótki, spokojny moment na rozmowę wstępną bez zobowiązań.
+            </p>
+          </div>
 
-form.addEventListener('submit',async event=>{
-  event.preventDefault();
-  let ok=true;
-  const imie=byId('imie');const telefon=byId('telefon');const email=byId('email');const pora=byId('pora');
-  ok=validateField('imie','err-imie',!imie.value.trim())&&ok;
-  ok=validateField('telefon','err-telefon',telefon.value.replace(/\D/g,'').length<9)&&ok;
-  ok=validateField('email','err-email',Boolean(email.value.trim())&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))&&ok;
-  ok=validateField('pora','err-pora',!pora.value)&&ok;
-  const goal=form.querySelector('input[name="Główny cel"]:checked');showError('err-cel',!goal);if(!goal)ok=false;
-  const consent=byId('zgoda');showError('err-zgoda',!consent.checked);if(!consent.checked)ok=false;
-  if(!ok){form.querySelector('.err,.form-err-msg.show')?.scrollIntoView({behavior:'smooth',block:'center'});return}
+          <div class="price-strip" aria-label="Przejrzysty cennik brutto">
+            <div class="price-strip__row">
+              <span class="price-strip__label">Rozmowa wstępna (ok. 15 min)</span>
+              <span class="price-strip__value tabular">0 zł</span>
+            </div>
+            <div class="price-strip__row">
+              <span class="price-strip__label">Spotkanie wprowadzające (60–75 min)</span>
+              <span class="price-strip__value tabular">220 zł brutto</span>
+            </div>
+            <div class="price-strip__row">
+              <span class="price-strip__label">Sesja treningowa 1:1 (60 min)</span>
+              <span class="price-strip__value tabular">250 zł brutto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  const submit=form.querySelector('button[type="submit"]');const oldText=submit.textContent;submit.disabled=true;submit.textContent='Wysyłam...';setStatus('Wysyłam prośbę o kontakt...');
-  try{
-    const response=await fetch(INGRESS_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(buildPayload(goal))});
-    if(!response.ok)throw new Error(`Ingress ${response.status}`);
-    clearRequestId();form.reset();form.style.display='none';statusEl.classList.remove('show');successEl.classList.add('show');successEl.scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(error){
-    setStatus('Nie udało się wysłać formularza. Spróbuj ponownie za chwilę albo zadzwoń pod 503 975 998.',true);
-  }finally{submit.disabled=false;submit.textContent=oldText}
-});
-</script>
+    <!-- ====================================================================
+         MAIN WORKSPACE: SURVEY FORM (#ankieta) + LOCATION & PRACTICALS
+         ==================================================================== -->
+    <section class="contact-workspace" aria-label="Formularz pierwszego kontaktu i dane studia">
+      <div class="container workspace-grid">
+        <section class="form-card" id="ankieta" aria-labelledby="contactTitle">
+          <p class="section-eyebrow">Formularz · 1 min</p>
+          <h2 class="display-h2" id="contactTitle">Zostaw kontakt</h2>
+          <p class="form-intro">Kilka krótkich informacji wystarczy, żebym przygotował się do rozmowy.</p>
+
+          <form id="mainForm" name="pierwszy-kontakt" action="https://ufcumhbnuyernuwepcij.supabase.co/functions/v1/public-inquiry-ingress" method="POST" novalidate>
+            <input type="text" name="honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="imie">Imię <span class="req">*</span></label>
+                <input class="form-input" id="imie" name="Imię" type="text" autocomplete="given-name" placeholder="Twoje imię" aria-describedby="err-imie" required>
+                <span class="form-err-msg" id="err-imie" role="alert">Podaj imię.</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="telefon">Telefon <span class="req">*</span></label>
+                <input class="form-input tabular" id="telefon" name="Telefon" type="tel" autocomplete="tel" placeholder="np. 600 123 456" aria-describedby="err-telefon" required>
+                <span class="form-err-msg" id="err-telefon" role="alert">Podaj numer telefonu (minimum 9 cyfr).</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">E-mail <span class="form-label-opt">— opcjonalnie</span></label>
+              <input class="form-input" id="email" name="Email" type="email" autocomplete="email" placeholder="twoj@email.pl" aria-describedby="err-email">
+              <span class="form-err-msg" id="err-email" role="alert">Sprawdź adres e-mail albo pozostaw pole puste.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pora">Kiedy najlepiej się z Tobą skontaktować? <span class="req">*</span></label>
+              <select class="form-select" id="pora" name="Preferowana pora kontaktu" aria-describedby="err-pora" required>
+                <option value="">— Wybierz —</option>
+                <option>16:00–18:00</option>
+                <option>18:00–20:00</option>
+                <option>20:00–22:00</option>
+                <option>Najpierw napisz SMS i ustalmy termin</option>
+                <option>Inny termin — ustalimy wiadomością</option>
+              </select>
+              <span class="form-err-msg" id="err-pora" role="alert">Wybierz najwygodniejszą porę lub sposób kontaktu.</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-group" role="radiogroup" aria-labelledby="goalGroupLabel" aria-describedby="err-cel">
+              <span class="form-label" id="goalGroupLabel">Co chciałbyś odzyskać albo poprawić? <span class="req">*</span></span>
+              <span class="form-sublabel">Wybierz jedną odpowiedź, która jest dziś najbliżej Twojego celu.</span>
+              <div class="choice-group" id="goalChoices">
+                <label class="choice-item"><input type="radio" name="Główny cel" value="Swobodniejsze poruszanie się na co dzień"><span class="choice-label">Swobodniej poruszać się na co dzień</span></label>
+                <label class="choice-item"><input type="radio" name="Główny cel" value="Powrót do aktywności lub sportu"><span class="choice-label">Wrócić do aktywności albo sportu</span></label>
+                <label class="choice-item"><input type="radio" name="Główny cel" value="Siła i kondycja po przerwie"><span class="choice-label">Odzyskać siłę i kondycję po przerwie</span></label>
+                <label class="choice-item"><input type="radio" name="Główny cel" value="Większa pewność w ruchu"><span class="choice-label">Poczuć się pewniej w ruchu</span></label>
+                <label class="choice-item"><input type="radio" name="Główny cel" value="Chcę najpierw porozmawiać"><span class="choice-label">Jeszcze nie umiem tego nazwać — chcę najpierw porozmawiać</span></label>
+              </div>
+              <span class="form-err-msg" id="err-cel" role="alert">Wybierz jedną odpowiedź.</span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="zdanie">Jeżeli chcesz: jedno zdanie o tym, co chciałbyś znowu móc robić</label>
+              <span class="form-sublabel">Bez diagnozy i dokumentacji. Przykład: „Chcę znowu spokojnie chodzić po górach z rodziną”.</span>
+              <textarea class="form-textarea" id="zdanie" name="Co chce znowu móc robić" maxlength="280" placeholder="Opcjonalnie — jedno krótkie zdanie"></textarea>
+            </div>
+
+            <div class="divider"></div>
+
+            <label class="consent" for="zgoda">
+              <input type="checkbox" id="zgoda" name="Prośba o kontakt" value="Tak" aria-describedby="err-zgoda" required>
+              <span>Proszę o kontakt w sprawie Studio Las i zgadzam się na wykorzystanie podanych danych do obsługi mojego zapytania (art. 6 ust. 1 lit. b oraz lit. f RODO). <span class="req">*</span></span>
+            </label>
+            <span class="form-err-msg" id="err-zgoda" role="alert">Potwierdź prośbę o kontakt.</span>
+
+            <button class="btn btn--forest submit-btn" type="submit">Poproś o kontakt →</button>
+            <p class="submit-note">Najpierw krótka rozmowa (0 zł). Kolejny krok ustalimy dopiero po niej.</p>
+            <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="success" id="formSuccess" role="status" aria-live="polite">
+            <div class="success-mark" aria-hidden="true">✓</div>
+            <h3>Dziękuję. Mam Twój kontakt.</h3>
+            <p>Odezwę się zgodnie z wybraną porą lub najpierw wiadomością, żeby ustalić dogodny moment rozmowy.</p>
+          </div>
+        </section>
+
+        <aside class="side-stack" id="kontakt-lokalizacja" aria-labelledby="whereTitle">
+          <div class="side-card">
+            <p class="section-eyebrow" style="margin-bottom: 0.75rem;">Kontakt i lokalizacja</p>
+            <h2 class="display-h2" id="whereTitle" style="font-size: clamp(1.45rem, 2.2vw, 1.9rem);">
+              Studio Las — Prace Duże pod Tarczynem
+            </h2>
+            <p class="channel-sub" style="margin-top: 0.65rem;">
+              Prywatne studio 1:1. Bez przypadkowych osób obok, bez pośpiechu i bez atmosfery typowej siłowni.
+            </p>
+          </div>
+
+          <div class="side-card">
+            <span class="channel-label">Adres</span>
+            <p class="channel-value">ul. Pracka 1J, 05-504 Prace Duże</p>
+            <p class="channel-sub">gmina Tarczyn, mazowieckie · 5 min od trasy S7</p>
+          </div>
+
+          <div class="side-card channel-row">
+            <div>
+              <span class="channel-label">Telefon · Rozmowa wstępna 0 zł</span>
+              <a class="channel-value tabular" href="tel:+48503975998">503 975 998</a>
+            </div>
+            <button type="button" class="copy-pill" data-copy="503 975 998" data-copy-label="Skopiowano numer telefonu">
+              Kopiuj
+            </button>
+          </div>
+
+          <div class="side-card channel-row">
+            <div>
+              <span class="channel-label">E-mail</span>
+              <a class="channel-value" href="mailto:trenermedycznywarszawa@gmail.com">trenermedycznywarszawa@gmail.com</a>
+            </div>
+            <button type="button" class="copy-pill" data-copy="trenermedycznywarszawa@gmail.com" data-copy-label="Skopiowano adres e-mail">
+              Kopiuj
+            </button>
+          </div>
+
+          <div class="forest-panel surface-dark has-grain">
+            <p class="forest-panel__title">Godziny pracy i granica kompetencji</p>
+            <div class="forest-panel__grid">
+              <div>
+                <span class="forest-panel__item-label">Poniedziałek–Piątek</span>
+                <span class="forest-panel__item-val tabular">16:00–22:00</span>
+              </div>
+              <div>
+                <span class="forest-panel__item-label">Weekend</span>
+                <span class="forest-panel__item-val">po wcześniejszym ustaleniu</span>
+              </div>
+            </div>
+            <p class="forest-panel__note">
+              <strong>Uczciwa granica Studio Las:</strong> prowadzimy trening siłowy i ruchowy 1:1 (również po zakończonej rehabilitacji). Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty — w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.
+            </p>
+          </div>
+
+          <div class="side-card">
+            <h3 class="practical-title">Co zabrać na pierwsze spotkanie</h3>
+            <div class="practical-grid">
+              <div class="practical-item">
+                <div class="practical-label">Strój</div>
+                <div class="practical-value">Wygodny strój sportowy</div>
+              </div>
+              <div class="practical-item">
+                <div class="practical-label">Obuwie</div>
+                <div class="practical-value">Buty sportowe — część ćwiczeń robimy boso</div>
+              </div>
+              <div class="practical-item">
+                <div class="practical-label">Woda i ręcznik</div>
+                <div class="practical-value">Nie musisz — są na miejscu</div>
+              </div>
+              <div class="practical-item">
+                <div class="practical-label">Dokumentacja</div>
+                <div class="practical-value">Wyniki badań, opis MRI — jeśli masz</div>
+              </div>
+              <div class="practical-item">
+                <div class="practical-label">Prysznic</div>
+                <div class="practical-value">Dostępny na miejscu</div>
+              </div>
+              <div class="practical-item">
+                <div class="practical-label">Parking</div>
+                <div class="practical-value">Bezpłatny, bezpośrednio przy studio</div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-band surface-dark has-grain">
+    <div class="container site-footer">
+      <div>
+        <span>Damian Krawiec — Studio Las</span>
+        <!-- TODO: NIP/CEIDG przed uruchomieniem -->
+        <span> · ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn)</span>
+      </div>
+
+      <div class="footer-legal-links">
+        <button type="button" class="footer-link-btn" data-open-dialog="dialog-rodo">
+          Polityka prywatności (RODO)
+        </button>
+        <button type="button" class="footer-link-btn" data-open-dialog="dialog-usude">
+          Informacje prawne (UŚUDE)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================================================================
+       NATIVE <DIALOG> MODALS — RODO & UŚUDE
+       ====================================================================== -->
+  <dialog class="legal-dialog" id="dialog-rodo" aria-labelledby="rodo-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="rodo-title">Polityka prywatności i informacja RODO</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Zamknij okno RODO">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>
+          <strong>Administrator danych osobowych:</strong> Damian Krawiec — Studio Las, ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn).
+          <!-- TODO: NIP/CEIDG przed uruchomieniem -->
+          Kontakt w sprawach ochrony danych: <span class="tabular">503 975 998</span> oraz trenermedycznywarszawa@gmail.com.
+        </p>
+
+        <h3>1. Zakres i cel przetwarzania</h3>
+        <p>
+          Dane przekazywane dobrowolnie podczas kontaktu telefonicznego, mailowego, przez SMS/WhatsApp lub formularz pierwszego kontaktu przetwarzane są wyłącznie w celu udzielenia odpowiedzi, umówienia rozmowy wstępnej (0 zł) lub spotkania wprowadzającego oraz organizacji treningów 1:1 (art. 6 ust. 1 lit. b oraz lit. f RODO).
+        </p>
+
+        <h3>2. Czas przechowywania i odbiorcy</h3>
+        <p>
+          Dane kontaktowe przechowywane są przez okres niezbędny do obsługi zapytania lub prowadzenia współpracy, a następnie przez czas wynikający z obowiązków rachunkowych lub przedawnienia roszczeń. Strona nie korzysta z zewnętrznych narzędzi śledzących, reklamowych ani profilowania marketingowego.
+        </p>
+
+        <h3>3. Twoje prawa</h3>
+        <p>
+          Przysługuje Ci prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych, wniesienia sprzeciwu oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO).
+        </p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn--forest btn--sm" data-close-dialog>Zamknij</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="dialog-usude" aria-labelledby="usude-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="usude-title">Informacje prawne (UŚUDE) i charakter usług</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Zamknij okno informacji prawnych">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>
+          <strong>Usługodawca:</strong> Damian Krawiec — Studio Las, ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn).
+          <!-- TODO: NIP/CEIDG przed uruchomieniem -->
+          Telefon: <span class="tabular">503 975 998</span>, e-mail: trenermedycznywarszawa@gmail.com.
+        </p>
+
+        <h3>1. Usługi świadczone drogą elektroniczną</h3>
+        <p>
+          Niniejsza strona internetowa umożliwia zapoznanie się z zasadami pracy, cennikiem brutto oraz przesłanie formularza pierwszego kontaktu. Korzystanie ze strony jest bezpłatne i wymaga standardowej, aktualnej przeglądarki internetowej.
+        </p>
+
+        <h3>2. Charakter działalności i granica kompetencji</h3>
+        <p>
+          Studio Las świadczy usługi treningu siłowego i ruchowego 1:1, w tym trening po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty. <strong>Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.</strong>
+        </p>
+
+        <h3>3. Warunki cennika i reklamacje</h3>
+        <p>
+          Wszystkie ceny podane na stronie są cenami brutto w złotych polskich (PLN): rozmowa wstępna <span class="tabular">0 zł</span>, spotkanie wprowadzające <span class="tabular">220 zł brutto</span>, sesja treningowa 1:1 <span class="tabular">250 zł brutto</span>. Uwagi lub reklamacje dotyczące funkcjonowania strony można zgłaszać na adres trenermedycznywarszawa@gmail.com (odpowiedź w terminie do 14 dni).
+        </p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn--forest btn--sm" data-close-dialog>Zamknij</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* ====================================================================
+         1. MOBILE MENU DRAWER
+         ==================================================================== */
+      const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+      const mobileMenuDrawer = document.getElementById("mobileMenuDrawer");
+
+      if (mobileMenuToggle && mobileMenuDrawer) {
+        const closeDrawer = () => {
+          mobileMenuToggle.setAttribute("aria-expanded", "false");
+          mobileMenuDrawer.hidden = true;
+        };
+
+        mobileMenuToggle.addEventListener("click", () => {
+          const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+          mobileMenuToggle.setAttribute("aria-expanded", String(!isOpen));
+          mobileMenuDrawer.hidden = isOpen;
+        });
+
+        mobileMenuDrawer.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", closeDrawer);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !mobileMenuDrawer.hidden) {
+            closeDrawer();
+            mobileMenuToggle.focus();
+          }
+        });
+      }
+
+      /* ====================================================================
+         2. COPY TO CLIPBOARD + TOAST
+         ==================================================================== */
+      const copyToast = document.getElementById("copyToast");
+      let toastTimer = null;
+
+      const showToast = (message) => {
+        if (!copyToast) return;
+        copyToast.textContent = message;
+        copyToast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          copyToast.classList.remove("is-visible");
+        }, 2400);
+      };
+
+      const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+        document.body.appendChild(helper);
+        helper.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(helper);
+        return ok;
+      };
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const value = button.dataset.copy || "";
+          const toastMsg = button.dataset.copyLabel || "Skopiowano";
+          try {
+            await copyText(value);
+            showToast(toastMsg);
+          } catch {
+            showToast("Nie udało się skopiować — zaznacz tekst ręcznie");
+          }
+        });
+      });
+
+      /* ====================================================================
+         3. NATIVE <DIALOG> MODALS (RODO & UŚUDE)
+         ==================================================================== */
+      document.querySelectorAll("[data-open-dialog]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const dialogId = trigger.getAttribute("data-open-dialog");
+          const dialog = dialogId ? document.getElementById(dialogId) : null;
+          if (dialog && typeof dialog.showModal === "function") {
+            dialog.showModal();
+          }
+        });
+      });
+
+      document.querySelectorAll("dialog.legal-dialog").forEach((dialog) => {
+        dialog.querySelectorAll("[data-close-dialog]").forEach((closeBtn) => {
+          closeBtn.addEventListener("click", () => dialog.close());
+        });
+
+        dialog.addEventListener("click", (event) => {
+          const rect = dialog.getBoundingClientRect();
+          const inside =
+            event.clientX >= rect.left &&
+            event.clientX <= rect.right &&
+            event.clientY >= rect.top &&
+            event.clientY <= rect.bottom;
+          if (!inside) {
+            dialog.close();
+          }
+        });
+      });
+
+      /* ====================================================================
+         4. FIRST-CONTACT FORM VALIDATION & INGRESS SUBMISSION
+         ==================================================================== */
+      const INGRESS_URL = "https://ufcumhbnuyernuwepcij.supabase.co/functions/v1/public-inquiry-ingress";
+      const REQUEST_STORAGE_KEY = "studio-las-first-contact-request-id";
+      const FORM_VERSION = "first-contact-v1";
+      const PRIVACY_NOTICE_VERSION = "first-contact-consent-v1";
+
+      const form = document.getElementById("mainForm");
+      const statusEl = document.getElementById("formStatus");
+      const successEl = document.getElementById("formSuccess");
+      const byId = (id) => document.getElementById(id);
+
+      const showError = (id, show) => {
+        byId(id)?.classList.toggle("show", show);
+      };
+
+      const validateField = (id, errorId, invalid) => {
+        const el = byId(id);
+        if (!el) return true;
+        el.classList.toggle("err", invalid);
+        el.setAttribute("aria-invalid", invalid ? "true" : "false");
+        showError(errorId, invalid);
+        return !invalid;
+      };
+
+      const setStatus = (message, error = false) => {
+        statusEl.textContent = message;
+        statusEl.classList.add("show");
+        statusEl.classList.toggle("err", error);
+      };
+
+      const requestId = () => {
+        let value = sessionStorage.getItem(REQUEST_STORAGE_KEY);
+        if (value) return value;
+        value = crypto.randomUUID();
+        sessionStorage.setItem(REQUEST_STORAGE_KEY, value);
+        return value;
+      };
+
+      const clearRequestId = () => sessionStorage.removeItem(REQUEST_STORAGE_KEY);
+
+      const buildPayload = (goal) => ({
+        requestId: requestId(),
+        name: byId("imie").value.trim(),
+        phone: byId("telefon").value.trim(),
+        email: byId("email").value.trim() || null,
+        preferredContactWindow: byId("pora").value,
+        broadGoal: goal.value,
+        personWords: byId("zdanie").value.trim() || null,
+        contactConsent: byId("zgoda").checked,
+        privacyNoticeVersion: PRIVACY_NOTICE_VERSION,
+        formVersion: FORM_VERSION,
+        honeypot: String(form.elements.honeypot?.value || "").trim(),
+      });
+
+      if (form) {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          let ok = true;
+          const imie = byId("imie");
+          const telefon = byId("telefon");
+          const email = byId("email");
+          const pora = byId("pora");
+
+          ok = validateField("imie", "err-imie", !imie.value.trim()) && ok;
+          ok = validateField("telefon", "err-telefon", telefon.value.replace(/\D/g, "").length < 9) && ok;
+          ok = validateField("email", "err-email", Boolean(email.value.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
+          ok = validateField("pora", "err-pora", !pora.value) && ok;
+
+          const goal = form.querySelector('input[name="Główny cel"]:checked');
+          showError("err-cel", !goal);
+          if (!goal) ok = false;
+
+          const consent = byId("zgoda");
+          consent.setAttribute("aria-invalid", !consent.checked ? "true" : "false");
+          showError("err-zgoda", !consent.checked);
+          if (!consent.checked) ok = false;
+
+          if (!ok) {
+            form.querySelector(".err, .form-err-msg.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+
+          const submit = form.querySelector('button[type="submit"]');
+          const oldText = submit.textContent;
+          submit.disabled = true;
+          submit.textContent = "Wysyłam...";
+          setStatus("Wysyłam prośbę o kontakt...");
+
+          try {
+            const response = await fetch(INGRESS_URL, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify(buildPayload(goal)),
+            });
+            if (!response.ok) throw new Error(`Ingress ${response.status}`);
+            clearRequestId();
+            form.reset();
+            form.style.display = "none";
+            statusEl.classList.remove("show");
+            successEl.classList.add("show");
+            successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          } catch {
+            setStatus("Nie udało się wysłać formularza. Spróbuj ponownie za chwilę albo zadzwoń pod 503 975 998.", true);
+          } finally {
+            submit.disabled = false;
+            submit.textContent = oldText;
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
