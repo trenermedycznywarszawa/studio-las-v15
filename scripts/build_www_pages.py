@@ -3,6 +3,8 @@ import argparse, hashlib, json, subprocess
 from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "config/www-pages-allowlist.json"
+V14_COMMIT = "cb91468a7d5f44b8453b99009dbf46e1e8527e90"
+V14_FILES = frozenset({"v14/index.html", "v14/desktop.jpg", "v14/telefon.jpg"})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -25,6 +27,8 @@ def load_manifest():
         raise ValueError("Unreviewed generated files")
     paths = [r["path"] for r in m["files"]]
     if paths != sorted(set(paths)): raise ValueError("Duplicate/unsorted WWW allowlist")
+    if {p for p in paths if p.startswith("v14/")} != V14_FILES:
+        raise ValueError("Unexpected V14 preview files")
     for p in paths: safe_path(p)
     return m
 
@@ -37,9 +41,11 @@ def build(repository, output):
     payload = {}
     for row in m["files"]:
         path = row["path"]
-        mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", m["wwwSourceCommit"], "--", path]).decode().split()[0]
+        # The public homepage and every existing URL stay on the original baseline.
+        source = V14_COMMIT if path in V14_FILES else m["wwwSourceCommit"]
+        mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", source, "--", path]).decode().split()[0]
         if mode not in {"100644", "100755"}: raise ValueError("Links/non-files forbidden")
-        data = subprocess.check_output(["git", "-C", str(repository), "show", m["wwwSourceCommit"] + ":" + path])
+        data = subprocess.check_output(["git", "-C", str(repository), "show", source + ":" + path])
         if sha(data) != row["sha256"]: raise ValueError("Baseline hash mismatch: " + path)
         for change in row["transforms"]:
             if not (path.startswith("blog/") and change["remove"] in {
