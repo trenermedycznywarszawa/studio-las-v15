@@ -686,6 +686,24 @@
       "outputSha256": "1e5080f3d76beabc8bd46ebf621a59f4c86a6320fde63d316a0269d21572ba6b"
     },
     {
+      "path": "v14/desktop.jpg",
+      "sha256": "08262707fff89b572fc0d6632e97792100d40c4570e8ca32f3831ee2db287bff",
+      "transforms": [],
+      "outputSha256": "08262707fff89b572fc0d6632e97792100d40c4570e8ca32f3831ee2db287bff"
+    },
+    {
+      "path": "v14/index.html",
+      "sha256": "eb116cec9cd92d1a93e380e1d1162d56976c7e94bb96cac3f6b355610aca3ce0",
+      "transforms": [],
+      "outputSha256": "eb116cec9cd92d1a93e380e1d1162d56976c7e94bb96cac3f6b355610aca3ce0"
+    },
+    {
+      "path": "v14/telefon.jpg",
+      "sha256": "58dcb4c3d68a317905575ee0debd7754d621af945d0c04bf083e9f561fef9487",
+      "transforms": [],
+      "outputSha256": "58dcb4c3d68a317905575ee0debd7754d621af945d0c04bf083e9f561fef9487"
+    },
+    {
       "path": "v2.html",
       "sha256": "e64b2824bedc3f7ca44f0c75e01168bbf6e56c1defc22f6a74340bb8a489cb46",
       "transforms": [],
@@ -696,5 +714,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "b2c149aad6085c1e12a9fdc2de08a7ceafc1e0c61d4567254494864e9141ae63"
+  "approvedArtifactSha256": "f700445ac4d19958f2449ed844e443275f3cbd679a0224c25c19b454ab873f03"
 }
