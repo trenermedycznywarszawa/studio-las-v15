@@ -591,17 +591,13 @@
     }
 
     .hud-brand__mark {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent-sage);
-      box-shadow: 0 0 0 3px rgba(167, 196, 177, 0.22);
-      transition: background-color 0.4s ease, box-shadow 0.4s ease;
+      width: 25px;
+      height: 28px;
+      color: #FFDC9B;
     }
 
     .hud-header.is-scrolled .hud-brand__mark {
-      background: var(--bg-forest);
-      box-shadow: 0 0 0 3px rgba(20, 35, 27, 0.1);
+      color: var(--bg-forest);
     }
 
     .hud-nav {
@@ -749,85 +745,96 @@
       object-position: 62% center;
     }
 
-    /* Daylight forest remains luminous on right; rich architectural scrim on left (> 7:1 contrast) */
-    .hero__scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(
-          98deg,
-          rgba(14, 25, 19, 0.88) 0%,
-          rgba(20, 35, 27, 0.72) 38%,
-          rgba(20, 35, 27, 0.24) 70%,
-          rgba(20, 35, 27, 0.04) 100%
-        ),
-        linear-gradient(
-          180deg,
-          rgba(14, 25, 19, 0.42) 0%,
-          rgba(14, 25, 19, 0) 24%,
-          rgba(14, 25, 19, 0.56) 100%
-        );
+    .hero {
+      --sun: #FFDC9B;
     }
 
     .hero__content {
       position: relative;
       z-index: 2;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-top: clamp(7rem, 13vh, 9.5rem);
-      padding-bottom: clamp(3rem, 7vh, 5rem);
-      max-width: 52rem;
-    }
-
-    .hero__tag {
-      display: inline-flex;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
       align-items: center;
-      gap: 0.7rem;
-      width: fit-content;
-      padding: 0.48rem 1.05rem;
-      border-radius: var(--radius-pill);
-      background: rgba(246, 247, 245, 0.1);
-      border: 1px solid rgba(246, 247, 245, 0.22);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      font-size: 0.8rem;
-      font-weight: 500;
-      letter-spacing: 0.03em;
-      color: var(--text-on-dark);
-      margin-bottom: 2rem;
+      max-width: 76rem;
+      padding-top: clamp(6.25rem, 11svh, 9.5rem);
+      padding-bottom: clamp(2.2rem, 5svh, 5rem);
     }
 
-    .hero__tag-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent-sage);
+    .hero__intro {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__intro .display-h1 {
+      font-size: clamp(3rem, 6.35vw, 5.85rem);
+      text-wrap: initial;
+      line-height: 1.01;
+      letter-spacing: -0.058em;
+    }
+
+    .hero__intro .editorial-italic {
+      color: var(--sun);
+      font-size: 1.07em;
     }
 
     .hero__lead {
-      margin-top: 1.85rem;
-      max-width: 45ch;
       font-size: clamp(1.04rem, 1.35vw, 1.24rem);
       line-height: 1.58;
-      color: rgba(246, 247, 245, 0.9);
-      font-weight: 400;
+      color: var(--text-on-dark);
+      max-width: 39ch;
+      margin-top: 1.5rem;
     }
 
     .hero__actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.9rem;
-      margin-top: 2.5rem;
+      gap: .9rem;
+      margin-top: 1.9rem;
+    }
+
+    .hero__tag {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      letter-spacing: 0.095em;
+      text-transform: uppercase;
+      color: var(--sun);
+    }
+
+    .hero__tag::before {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .hero__actions .btn--light {
+      background: var(--sun);
+    }
+
+    .hero__actions .btn--light:hover {
+      background: #FFECC9;
+      transform: translateY(-2px);
+    }
+
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(6,23,19,.93), rgba(7,28,21,.78) 44%, rgba(3,18,16,.48) 80%),
+        linear-gradient(180deg, rgba(6,19,16,.26), rgba(6,19,16,.18) 30%, #061814 100%);
     }
 
     .hero__meta-strip {
       position: relative;
       z-index: 2;
       border-top: 1px solid rgba(246, 247, 245, 0.16);
-      background: rgba(14, 25, 19, 0.36);
+      background: rgba(8,26,21,.86);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
     }
@@ -862,6 +869,214 @@
       font-size: 0.91rem;
       color: var(--text-on-dark);
       font-weight: 400;
+    }
+
+    /* Interactive 12-week trail */
+    .trail {
+      visibility: hidden;
+      position: relative;
+      isolation: isolate;
+      margin-inline: -5%;
+      color: #FFF9ED;
+    }
+
+    .trail.is-ready { visibility: visible; }
+
+    .trail__scene {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: radial-gradient(ellipse closest-side, #97BC893F 18%, transparent 100%);
+    }
+
+    .trail canvas {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      cursor: grab;
+      touch-action: pan-y pinch-zoom;
+    }
+
+    .trail canvas:active { cursor: grabbing; }
+
+    .trail button {
+      background: #0B241E;
+      border: 1px solid #B4C4AF;
+      border-radius: 100px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      min-width: 44px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color .22s, color .22s, border-color .22s;
+    }
+
+    .trail .trail__rotate {
+      position: absolute;
+      left: 5%;
+      top: 2%;
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      padding-inline: .85rem;
+      background: #0C231DD9;
+      font-size: .86rem;
+    }
+
+    .trail .icon { width: 21px; height: 21px; }
+
+    .trail__pin {
+      position: absolute;
+      transform: translate(-50%, -100%) translateY(calc(-1 * var(--stem, 22px)));
+      font-size: 1rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+      box-shadow: 0 5px 16px #04171077, 0 0 0 4px #07191154;
+    }
+
+    .trail__pin::before, .trail__pin::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      width: 1px;
+      height: var(--stem, 22px);
+      background: var(--sun);
+      pointer-events: none;
+    }
+
+    .trail__pin::after {
+      top: calc(100% + var(--stem, 22px));
+      width: 7px;
+      height: 7px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: #FFFAE3;
+      box-shadow: 0 0 8px 3px #FFAE32;
+    }
+
+    /* Place week six below the bend so the path and the cabin stay visible. */
+    .trail__pin--bend {
+      transform: translate(-50%, var(--stem, 22px));
+    }
+    .trail__pin--bend::before,
+    .trail__pin--bend::after { top: calc(-1 * var(--stem, 22px)); }
+
+    .trail button[aria-pressed="true"] {
+      background: var(--sun);
+      border-color: #FFF0D0;
+      color: #0B241E;
+      box-shadow: 0 0 0 5px #FFDC9B44, 0 0 22px #FFB63566;
+    }
+
+    @media (hover: hover) {
+      .trail button:hover {
+        background: #FFEECE;
+        border-color: #FFEECE;
+        color: #0B241E;
+      }
+    }
+
+    .hero .trail button:focus-visible {
+      box-shadow: 0 0 0 3px #0B241E;
+      outline-color: white;
+    }
+
+    .trail__controls {
+      display: flex;
+      gap: .7rem;
+      align-items: center;
+      justify-content: space-between;
+      width: min(94%, 28rem);
+      min-height: 4.5rem;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.4;
+      font-size: 1rem;
+      text-wrap: balance;
+    }
+
+    .trail__step {
+      display: block;
+      font-size: .79rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: .35rem;
+      color: var(--sun);
+    }
+
+    .axis-checkpoint.is-current .axis-node-dot {
+      background: #FFCE7A;
+      box-shadow: 0 0 0 5px white, 0 0 0 7px #365745;
+    }
+
+    .axis-checkpoint.is-current .axis-code {
+      background: var(--bg-forest);
+      color: white;
+    }
+
+    @media (max-width: 1050px) {
+      .hero__actions .btn { padding-inline: 1rem; }
+      .hero__actions { gap: .65rem; }
+      .trail__controls { font-size: .95rem; }
+    }
+
+    @media (min-width: 861px) and (max-width: 980px) {
+      .hud-nav a { padding-inline: .5rem; }
+      .hud-bar { gap: .55rem; }
+      .hud-cta { padding-inline: .9rem; }
+    }
+
+    @media (max-width: 860px) {
+      .hero__content {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 36rem;
+        padding-block: 6.25rem 1.75rem;
+      }
+      .hero__scrim {
+        background: linear-gradient(90deg, #041611DD, #051C16A8 72%, #11201C7A),
+                    linear-gradient(180deg, #06131040 24%, #061814 89%);
+      }
+      .hero__tag { font-size: .75rem; margin-bottom: 1.2rem; }
+      .hero__intro .display-h1 {
+        font-size: clamp(2.4rem, 11.6vw, 4.65rem);
+        letter-spacing: -.052em;
+      }
+      .hero__intro .display-h1 br { display: none; }
+      .hero__lead { font-size: 1rem; margin-top: 1rem; line-height: 1.52; }
+      .hero__actions { margin-top: 1.25rem; }
+      .hero__actions .btn { font-size: .9rem; }
+      .trail { margin: .55rem -5% 0; }
+      .trail__controls { min-height: 6rem; }
+      .trail .trail__rotate { top: 0; }
+    }
+
+    @media (max-width: 420px) {
+      .hero__actions .btn { padding-inline: .65rem; }
+      .trail { margin-top: 1.15rem; }
+      .trail .trail__rotate { padding-inline: .65rem; }
+      .hero__actions .icon { display: none; }
+      .hero__tag { font-size: .72rem; gap: .5rem; letter-spacing: .06em; }
+      .hero__tag::before { width: 1.15rem; }
+      .trail__pin { --stem: 13px; }
+    }
+
+    @media (scripting: none) { .trail { display: none; } }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__intro { animation: forest-arrive .78s var(--ease-architectural) both; }
+      @keyframes forest-arrive {
+        from { transform: translateY(14px); }
+        to { transform: none; }
+      }
+      .gallery-slide { perspective: 1300px; }
+      .gallery-slide:not(.is-active) .gallery-frame {
+        transform: rotateY(12deg) scale(.96);
+        transform-origin: left center;
+      }
+      .gallery-frame { transition: transform .68s var(--ease-architectural); }
     }
 
     /* ==========================================================================
@@ -1164,11 +1379,6 @@
       box-shadow: 0 0 0 5px var(--bg-white);
       flex: none;
       z-index: 1;
-    }
-
-    .axis-checkpoint--end .axis-node-dot {
-      background: var(--bg-forest);
-      box-shadow: 0 0 0 5px var(--bg-white), 0 0 0 7px rgba(20, 35, 27, 0.16);
     }
 
     .axis-code {
@@ -1886,10 +2096,12 @@
         opacity 0.25s ease;
     }
 
-    .gallery-arrow:hover:not(:disabled) {
-      background: var(--bg-forest);
-      border-color: var(--bg-forest);
-      color: var(--text-on-dark);
+    @media (hover: hover) {
+      .gallery-arrow:hover:not(:disabled) {
+        background-color: var(--bg-forest);
+        border-color: var(--bg-forest);
+        color: var(--text-on-dark);
+      }
     }
 
     .gallery-arrow:active:not(:disabled) {
@@ -2010,6 +2222,105 @@
     .gallery-caption__desc {
       font-size: 0.89rem;
       color: var(--text-secondary);
+    }
+
+    .gallery-hud { flex-wrap: wrap; }
+    .gallery-mode { display: none; }
+    .gallery-hud .gallery-mode:not([hidden]) {
+      display: inline-flex;
+      gap: .55rem;
+      width: auto;
+      padding-inline: 1rem;
+      border-radius: var(--radius-pill);
+      font-size: .9rem;
+      background: #FFDC9B;
+      color: #0B241E;
+      border-color: #785B2B;
+    }
+
+    .gallery-viewer {
+      width: min(94vw, 82rem);
+      max-width: 100vw;
+      max-height: 96dvh;
+      margin: auto;
+      border: 0;
+      border-radius: var(--radius-card);
+      background: #0B1B16;
+      padding: 0;
+      color: var(--text-on-dark);
+      overscroll-behavior: contain;
+    }
+
+    .gallery-viewer::backdrop {
+      background: rgba(3,14,9,.86);
+      backdrop-filter: blur(12px);
+    }
+
+    html:has(.gallery-viewer[open]) { overflow: hidden; }
+
+    .gallery-viewer .gallery-hud {
+      margin: 0 auto;
+      padding: .85rem;
+      width: fit-content;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: #0B1B16;
+    }
+
+    .gallery-viewer .gallery-counter,
+    .gallery-viewer .gallery-caption__title { color: white; }
+    .gallery-viewer .gallery-counter span,
+    .gallery-viewer .gallery-caption__desc { color: #D7E0D9; }
+    .gallery-viewer .gallery-progress-fill { background: #FFDC9B; }
+    .gallery-viewer .gallery-progress-track { background: #5F7168; }
+
+    .gallery-viewer .gallery-track {
+      grid-auto-columns: 100%;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+      text-align: center;
+    }
+
+    .gallery-viewer .gallery-frame {
+      height: 65vh;
+      height: 65dvh;
+      width: 100%;
+      aspect-ratio: auto;
+      background: #06120F;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .gallery-viewer .gallery-frame img {
+      object-fit: contain;
+      object-position: center;
+      transform: none;
+      animation: none;
+    }
+
+    .gallery-viewer .gallery-caption { padding: 0 1rem .5rem; }
+
+    @media (max-width: 560px) {
+      .gallery-hud { gap: .65rem; }
+      .gallery-progress-track { display: none; }
+      .gallery-viewer { width: 100vw; }
+      .gallery-viewer .gallery-hud { padding-inline: .5rem; }
+      .gallery-hud .gallery-mode:not([hidden]) { padding-inline: .75rem; }
+      .gallery-viewer .gallery-frame { height: min(120vw, 58dvh); }
+    }
+
+    @media (max-width: 365px) {
+      .gallery-hud .gallery-mode .icon { display: none; }
+      .gallery-hud { gap: .45rem; }
+    }
+
+    @media (min-width: 561px) and (prefers-reduced-motion: no-preference) {
+      .gallery-viewer[open] { animation: gallery-open .42s var(--ease-architectural); }
+      @keyframes gallery-open {
+        from { transform: perspective(1100px) translateZ(-110px) rotateX(5deg); }
+        to { transform: none; }
+      }
     }
 
     /* ==========================================================================
@@ -2758,7 +3069,9 @@
   <header class="hud-header" id="hudHeader">
     <div class="hud-bar">
       <a href="#start" class="hud-brand" aria-label="Studio Las — początek strony">
-        <span class="hud-brand__mark" aria-hidden="true"></span>
+        <svg class="hud-brand__mark" viewBox="0 0 28 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 23 14 3l10 20M9 23l5-10 5 10M14 22v5M1 22l4-8m18 0 4 8"/>
+        </svg>
         <span>Studio Las</span>
       </a>
 
@@ -2830,30 +3143,53 @@
       <div class="hero__scrim" aria-hidden="true"></div>
 
       <div class="container hero__content">
-        <div class="hero__tag">
-          <span class="hero__tag-dot" aria-hidden="true"></span>
-          <span>Prywatne studio 1:1 przy lesie · Prace Duże, 5 min od S7</span>
+        <div class="hero__intro">
+          <div class="hero__tag">Prywatne studio · Prace Duże</div>
+          <h1 class="display-h1" id="hero-title">
+            Siła i ruch, <br>które <span class="editorial-italic">zostają</span> <br>na lata.
+          </h1>
+          <p class="hero__lead">
+            Trening personalny 1:1 dla osób <span style="white-space: nowrap">35–60+</span>. Masz salę dla siebie. Ćwiczymy to, co chcesz znów robić swobodnie.
+          </p>
+          <div class="hero__actions">
+            <a href="#kontakt" class="btn btn--light tabular">
+              <span>Umów rozmowę · 0 zł</span>
+              <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </a>
+            <a href="#plan-i-cennik" class="btn btn--outline-light">
+              <span>Plan i ceny</span>
+            </a>
+          </div>
         </div>
 
-        <h1 class="display-h1" id="hero-title">
-          Siła i ruch, które <span class="editorial-italic">zostają</span> na lata.
-        </h1>
-
-        <p class="hero__lead">
-          Prywatny trening dla osób 35–60+. Zaczynamy od tego, co chcesz znów robić swobodnie. Podczas spotkania masz salę dla siebie.
-        </p>
-
-        <div class="hero__actions">
-          <a href="#kontakt" class="btn btn--light tabular">
-            <span>Umów rozmowę · 0 zł</span>
-            <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <path d="m13 6 6 6-6 6"></path>
-            </svg>
-          </a>
-          <a href="#plan-i-cennik" class="btn btn--outline-light">
-            <span>Zobacz plan i ceny</span>
-          </a>
+        <div class="trail" role="group" aria-label="Pierwsze 12 tygodni współpracy. Wybierz tydzień.">
+          <div class="trail__scene">
+            <canvas width="720" height="480" aria-hidden="true"></canvas>
+            <button type="button" class="trail__rotate" aria-label="Obróć model lasu" title="Obróć model lub przeciągnij go w bok">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 17C6 17 2 14.8 2 12s4-5 10-5 10 2.2 10 5c0 1.65-1.6 3.1-4 4M9 14l3 3-3 3"/>
+              </svg>
+              Obróć
+            </button>
+            <button type="button" class="trail__pin" aria-label="Tydzień 01" aria-pressed="true" aria-controls="trailCaption">01</button>
+            <button type="button" class="trail__pin trail__pin--bend" aria-label="Tydzień 06" aria-pressed="false" aria-controls="trailCaption">06</button>
+            <button type="button" class="trail__pin" aria-label="Tydzień 12" aria-pressed="false" aria-controls="trailCaption">12</button>
+          </div>
+          <div class="trail__controls">
+            <button type="button" aria-label="Poprzedni etap" aria-controls="trailCaption">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+            </button>
+            <div id="trailCaption" aria-live="polite" aria-atomic="true">
+              <span class="trail__step">Tydzień 1 z 12</span>
+              <p>Ustalamy cel, np. dłuższy spacer.</p>
+            </div>
+            <button type="button" aria-label="Następny etap" aria-controls="trailCaption">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -2966,13 +3302,13 @@
           <article class="bento-card bento-card--timeline reveal" aria-labelledby="axis-heading">
             <div class="axis-header">
               <div>
-                <p class="bento-kicker">Plan współpracy</p>
+                <p class="bento-kicker" id="axis-example">Przykład · Powrót do spacerów</p>
                 <h3 class="bento-title" id="axis-heading" style="margin-top: 0.45rem;">
                   Pierwsze <span class="tabular">12</span> tygodni
                 </h3>
               </div>
               <p class="axis-subtitle">
-                Trzy razy wrócimy do tego samego celu i sprawdzimy, co zmienia się na co dzień.
+                Trzy razy wrócimy do tego samego zadania. Zmień punkt wyjścia powyżej, żeby zobaczyć inny przykład.
               </p>
             </div>
 
@@ -2986,7 +3322,7 @@
                 </div>
                 <strong class="axis-title">Punkt wyjścia</strong>
                 <p class="axis-desc">
-                  Wybieramy codzienne zadanie i zapisujemy, co sprawia trudność.
+                  Ustalamy, po jakim czasie na spacerze potrzebujesz przerwy.
                 </p>
               </div>
 
@@ -2997,7 +3333,7 @@
                 </div>
                 <strong class="axis-title">Przegląd planu</strong>
                 <p class="axis-desc">
-                  Sprawdzamy, co udaje się zrobić w tygodniu. W razie potrzeby zmieniamy zadanie.
+                  Jeśli w tygodniu brakuje czasu na dłuższe wyjście, próbujemy dwóch krótszych spacerów.
                 </p>
               </div>
 
@@ -3008,7 +3344,7 @@
                 </div>
                 <strong class="axis-title">Co się zmieniło?</strong>
                 <p class="axis-desc">
-                  Porównujemy tę samą próbę w podobnych warunkach i ustalamy dalszy krok.
+                  Wracamy na tę samą trasę. Porównujemy liczbę przerw i odczuwany wysiłek.
                 </p>
               </div>
             </div>
@@ -3371,6 +3707,12 @@
                 </svg>
               </button>
             </div>
+            <button type="button" class="gallery-arrow gallery-mode" id="galleryMode" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+              </svg>
+              <span>Pełny kadr</span>
+            </button>
           </div>
         </div>
       </div>
@@ -3944,6 +4286,12 @@
          ==================================================================== */
       const profileData = {
         przerwa: {
+          example: [
+            "Powrót do spacerów",
+            "Ustalamy, po jakim czasie na spacerze potrzebujesz przerwy.",
+            "Jeśli w tygodniu brakuje czasu na dłuższe wyjście, próbujemy dwóch krótszych spacerów.",
+            "Wracamy na tę samą trasę. Porównujemy liczbę przerw i odczuwany wysiłek."
+          ],
           headline: "Powrót do ćwiczeń po przerwie",
           copy: "Zaczniemy od kilku prostych ruchów. Obciążenie dobierzemy do tego, jak się czujesz w trakcie treningu i następnego dnia.",
           points: [
@@ -3954,6 +4302,12 @@
           note: "Na kolejnym spotkaniu omówimy, co poszło łatwo, a co wymaga zmiany."
         },
         siedzaca: {
+          example: [
+            "Ruch po pracy przy biurku",
+            "Sprawdzamy, jak wstaje Ci się z krzesła po kilku godzinach pracy.",
+            "Gdy spotkania zajmują cały dzień, wybieramy jeden ruch do wykonania między rozmowami.",
+            "Powtarzamy próbę na tym samym krześle i sprawdzamy, czy łatwiej Ci wstać."
+          ],
           headline: "Więcej ruchu po pracy przy biurku",
           copy: "Sprawdzimy, które ruchy są dla Ciebie trudne po kilku godzinach siedzenia. Na tej podstawie wybierzemy ćwiczenia.",
           points: [
@@ -3964,6 +4318,12 @@
           note: "Wspólnie wybierzemy porę, w której łatwiej znaleźć czas na ćwiczenia."
         },
         rehabilitacja: {
+          example: [
+            "Powrót do ustalonego zadania",
+            "Wybieramy ruch zgodny z zaleceniami specjalisty i zapisujemy zakres zadania.",
+            "Omawiamy samopoczucie po sesji. Dostosowujemy liczbę powtórzeń w granicach zaleceń.",
+            "Wracamy do tego samego ruchu. Porównujemy odczuwany wysiłek i ustalamy dalszy plan."
+          ],
           headline: "Powrót po zakończonej rehabilitacji",
           copy: "Na podstawie zaleceń specjalisty ustalimy, od jakiego wysiłku zacząć i kiedy wrócić do oceny zadania.",
           points: [
@@ -3974,6 +4334,12 @@
           note: "Przypomnienie: Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta."
         },
         sila: {
+          example: [
+            "Wnoszenie zakupów",
+            "Wybieramy ciężar torby i sprawdzamy, jak daleko możesz ją wygodnie przenieść.",
+            "Jeśli trudno utrzymać torbę, ćwiczymy chwyt na krótszym odcinku.",
+            "Porównujemy tę samą trasę z takim samym ciężarem. Sprawdzamy, czy potrzebujesz przerwy."
+          ],
           headline: "Siła w codziennych czynnościach",
           copy: "Wybierzmy zadanie, przy którym brakuje Ci siły. Może to być wniesienie zakupów na piętro.",
           points: [
@@ -4021,6 +4387,11 @@
           profileCopy.textContent = data.copy;
           profilePoints.innerHTML = data.points.map((item) => `<li>${item}</li>`).join("");
           profileNote.textContent = data.note;
+          const [title, ...weeks] = data.example;
+          document.getElementById("axis-example").textContent = "Przykład · " + title;
+          document.querySelectorAll(".axis-desc").forEach((item, i) => {
+            item.textContent = weeks[i];
+          });
         });
       };
 
@@ -4242,7 +4613,11 @@
 
         const computeClosestSlide = () => {
           rafPending = false;
-          const trackLeft = galleryTrack.getBoundingClientRect().left;
+          const trackLeft = galleryTrack.getBoundingClientRect().left + parseFloat(getComputedStyle(galleryTrack).paddingLeft);
+          if (galleryTrack.scrollWidth - galleryTrack.clientWidth - galleryTrack.scrollLeft <= 1) {
+            syncGalleryUI(totalSlides - 1);
+            return;
+          }
           let closestIdx = 0;
           let smallestDist = Infinity;
 
@@ -4308,6 +4683,50 @@
         window.addEventListener("pointerup", () => {
           isDragging = false;
         });
+
+        // Keep one carousel, one set of captions and one current slide in both views.
+        const expand = document.getElementById("galleryMode");
+        const controls = expand.closest(".gallery-hud");
+        const viewer = document.createElement("dialog");
+        if (typeof viewer.showModal === "function") {
+          viewer.className = "gallery-viewer surface-dark";
+          viewer.setAttribute("aria-label", "Pełne kadry Studio Las");
+          document.body.append(viewer);
+          const controlsRow = controls.parentElement;
+          const section = galleryTrack.parentElement;
+          expand.hidden = false;
+          const restoreSlide = index => {
+            const stride = slides[1].offsetLeft - slides[0].offsetLeft;
+            galleryTrack.scrollTo({left: stride * index, behavior: "instant"});
+            syncGalleryUI(index);
+          };
+          expand.addEventListener("click", () => {
+            if (viewer.open) return viewer.close();
+            const index = currentSlideIndex;
+            section.style.minHeight = section.offsetHeight + "px";
+            viewer.append(controls, galleryTrack);
+            expand.querySelector("span").textContent = "Zamknij";
+            viewer.showModal();
+            restoreSlide(index);
+            expand.focus({preventScroll: true});
+          });
+          viewer.addEventListener("close", () => {
+            const index = currentSlideIndex;
+            controlsRow.append(controls);
+            section.append(galleryTrack);
+            section.style.minHeight = "";
+            expand.querySelector("span").textContent = "Pełny kadr";
+            restoreSlide(index);
+            expand.focus({preventScroll: true});
+          });
+          viewer.addEventListener("keydown", event => {
+            if (event.defaultPrevented) return;
+            if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+              event.preventDefault();
+              scrollToSlide(currentSlideIndex + (event.key === "ArrowRight" ? 1 : -1));
+            }
+          });
+        }
 
         syncGalleryUI(0);
       }
@@ -4422,6 +4841,374 @@
           }
         });
       });
+    })();
+  </script>
+  <script>
+    // A cutaway landscape in model coordinates [east, south, height].
+    // The path, trees and button anchors share the same contour geometry.
+    (() => {
+      "use strict";
+      const trail = document.querySelector(".trail");
+      const canvas = trail.querySelector("canvas");
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        trail.hidden = true;
+        return;
+      }
+
+      const pins = [...trail.querySelectorAll(".trail__pin")];
+      const checkpoints = [...document.querySelectorAll(".axis-checkpoint")];
+      const caption = document.getElementById("trailCaption");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const { sin, cos, PI } = Math;
+      const TAU = 2 * PI;
+      const layers = 18;
+      const contour = (t, a) => {
+        const radius = 1 + .058 * sin(3*a + t) + .043 * sin(5*a - 2*t)
+          + .028 * sin(8*a + 3*t) + .016 * cos(13*a - t) + .009 * sin(20*a + 4*t);
+        return [
+          58*t + (299 - 192*t) * cos(a) * radius,
+          -45*t + (220 - 140*t) * sin(a) * radius,
+          112*t
+        ];
+      };
+
+      const rings = Array.from({length: layers+1}, (_, i) =>
+        Array.from({length: 192}, (_, j) => contour(i/layers, TAU*j/192)));
+      const path = Array.from({length: 121}, (_, i) => {
+        const u = i/120;
+        const t = .03 + .97*u;
+        const a = 2.5 - 2*u - .458*sin(4*PI*u) + .29*sin(PI*u);
+        return contour(t, a);
+      });
+
+      // The same grove grows on every visit. Cache the fine needles once.
+      let seed = 41;
+      function random() {
+        seed = (1664525 * seed + 1013904223) >>> 0;
+        return seed / 4294967296;
+      }
+
+      function pine(tone) {
+        const sprite = document.createElement("canvas");
+        sprite.width = 144;
+        sprite.height = 320;
+        const pen = sprite.getContext("2d");
+        pen.translate(72, 0);
+        pen.fillStyle = "#342D20";
+        pen.fillRect(-3, 10, 6, 310);
+        for (let i = 40; i > 0; --i) {
+          const y = i * 5.85;
+          const radius = (5 + 60 * Math.pow(i/40,.81)) * (.56 + (i%5)*.11 + random()*.14);
+          for (let j = 0; j < 11; j++) {
+            const a = j * TAU/11 + random()*.38;
+            const x = radius * cos(a);
+            const end = y + radius * (.31 + .34*sin(a) + random()*.28);
+            const light = 12 + tone + 7*random() - 11*cos(a) - 5*sin(a) + (40-i)*.31 + (i%5)*1.3;
+            pen.fillStyle = `hsl(${141+cos(a)*35-tone} 28% ${light}%)`;
+            pen.beginPath();
+            pen.moveTo(0, y - 10);
+            for (let k = 1; k <= 6; k++) {
+              pen.lineTo(x*k/6, y+(end-y)*k/6 - 8*random());
+            }
+            pen.lineTo(x, end);
+            for (let k = 6; k >= 0; k--) {
+              pen.lineTo(x*k/6, y+(end-y)*k/6 + 8*random());
+            }
+            pen.fill();
+          }
+        }
+        return sprite;
+      }
+
+      const needles = [-3, 1, 4, 8, 11].map(pine);
+      const forest = [];
+      for (let i = 0; i < 215; i++) {
+        const t = (.5 + Math.floor(random()*layers))/layers;
+        const a = TAU*random();
+        const pos = contour(t, a);
+        const [x,z] = pos;
+        const rear = z < -15;
+        if (path.some(([px,pz]) => Math.hypot(x-px, z-pz) < 36)) continue;
+        if (z > 20 && x > -130 && x < 137) continue;
+        if (forest.some(tree => Math.hypot(x-tree.pos[0], z-tree.pos[1]) < 29)) continue;
+        const height = (rear ? 66 : 22) + random()*(rear ? 96 : 56);
+        forest.push({pos, height, image: needles[Math.floor(random()*needles.length)]});
+      }
+      const motes = Array.from({length: 66}, () => ({
+        pos: [(random()-.5)*675, (random()-.6)*365, random()*225],
+        radius: .38 + random()*1.25
+      }));
+
+      let yaw = 0;
+      let progress = 0;
+      function project([x,z,h]) {
+        const depth = z*cos(yaw) - x*sin(yaw);
+        return [360 + x*cos(yaw) + z*sin(yaw), 300 + depth*.44 - h*.898, depth];
+      }
+
+      function line(points, color, width) {
+        ctx.beginPath();
+        for (const [x,y] of points) ctx.lineTo(x, y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+
+      function gradient(x1,y1,x2,y2, ...colors) {
+        const paint = ctx.createLinearGradient(x1,y1,x2,y2);
+        colors.forEach((c,i) => paint.addColorStop(i/(colors.length-1), c));
+        return paint;
+      }
+
+      function glow(x,y,r,color) {
+        const paint = ctx.createRadialGradient(x, y, 0, x, y, r);
+        paint.addColorStop(0, color);
+        paint.addColorStop(1, "transparent");
+        ctx.fillStyle = paint;
+        ctx.fillRect(x-r,y-r,2*r,2*r);
+      }
+
+      function terrain() {
+        // Draw the cut edges below each terrace, then the moss and sunlit lip.
+        const side = gradient(50,0,665,0, "#11241E","#4B533C","#223E31","#0C211D","#385040");
+        rings.forEach((ring, i) => {
+          const shape = new Path2D();
+          for (const p of ring) {
+            const [x,y] = project(p);
+            shape.lineTo(x,y);
+          }
+          shape.closePath();
+          ctx.save();
+          ctx.fillStyle = side;
+          if (!i) {
+            for (let k=42; k>0; k-=6) {
+              ctx.save();
+              ctx.translate(0,k);
+              ctx.fill(shape);
+              ctx.lineWidth = k === 36 ? 1.4 : .7;
+              ctx.strokeStyle = k === 36 ? "#D5B579" : "#101D19AA";
+              ctx.stroke(shape);
+              ctx.restore();
+            }
+          } else {
+            ctx.translate(0,6);
+            ctx.fill(shape);
+          }
+          ctx.restore();
+          const t = i/layers;
+          ctx.fillStyle = gradient(150,90,536,357, "#BDBF71",`hsl(${144-33*t} 26% ${22+20*t}%)`,"#1E4737");
+          ctx.fill(shape);
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = "rgba(224,235,174,.52)";
+          ctx.stroke(shape);
+        });
+      }
+
+      // Timber pavilion. Roof, glazing and slats are projected separately.
+      function cabin() {
+        const pt = (x,z,h) => project([43 + x*1.01 + z*.40, -56 + z*1.01 - x*.40, 112+h*1.04]);
+        const face = (color,...points) => {
+          ctx.beginPath();
+          for (const p of points) ctx.lineTo(...pt(...p).slice(0,2));
+          ctx.closePath();
+          ctx.fillStyle = color;
+          ctx.fill();
+        };
+        face("#AC8553", [-51,-40,1],[51,-40,1],[51,51,1],[-51,51,1]);
+        face("#5C442E", [-51,51,1],[51,51,1],[51,51,-4],[-51,51,-4]);
+        for (const x of [-43,43]) {
+          face("#654222", [x,-38,0],[x,36,0],[x,36,45],[x,-38,45]);
+          for (let z=-35;z<36;z+=6) line([pt(x,z,2),pt(x,z,45)],"#AE794C",2);
+          face("#14221F", [x*1.12,-45,39],[x*1.12,45,39],[0,45,90],[0,-45,90]);
+          for (let z=-43;z<44;z+=7) line([pt(x*1.12,z,39),pt(0,z,90)],"#586961",1);
+        }
+        face("#2F231A", [-43,37,2],[43,37,2],[43,37,44],[0,37,88],[-43,37,44]);
+        face(gradient(...pt(0,38,77).slice(0,2),...pt(0,38,2).slice(0,2),"#A35F29","#FFD986","#FFAF42"),
+          [-37,38,4],[37,38,4],[37,38,42],[0,38,79],[-37,38,42]);
+        for (let x=-32;x<=32;x+=16) line([pt(x,38,4),pt(x,38,79-Math.abs(x))],"#493322",3);
+        line([pt(-39,38,42),pt(39,38,42)],"#493322",3);
+        line([pt(-48,45,39),pt(0,45,90),pt(48,45,39)],"#E1B980",4);
+        const [x,y] = pt(0,40,28);
+        glow(x,y,82,"#FFAF437F");
+      }
+
+      let fullWidth = 0;
+      function draw(moving = false) {
+        // Cap the buffer while rotating. Restore fine details on the final frame.
+        const width = moving ? Math.min(720, fullWidth) : fullWidth;
+        if (!width) return;
+        if (width !== canvas.width) {
+          canvas.width = width;
+          canvas.height = Math.round(width*2/3);
+        }
+        ctx.setTransform(width/720,0,0,canvas.height/480,0,0);
+        ctx.clearRect(0,0,720,480);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        const trees = forest.map(tree => ({...tree, p: project(tree.pos)}))
+          .sort((a,b) => a.p[2]-b.p[2]);
+        // The light travels across the canopy as the visitor selects a week.
+        const sunX = 228 + progress*185 + yaw*57;
+        const sunY = 79 - sin(progress*PI)*26;
+        glow(sunX,sunY,sunY,"#FFBC52B8");
+        ctx.fillStyle = gradient(0,sunY-33,0,sunY+33, "#FFF1C2","#EDAF62");
+        ctx.beginPath();
+        ctx.arc(sunX,sunY,34,0,TAU);
+        ctx.fill();
+        terrain();
+        for (const {p:[x,y], height} of trees) {
+          ctx.fillStyle = "#071C1777";
+          ctx.beginPath();
+          ctx.ellipse(x+height*.065,y,height*.16,height*.046,-.13,0,TAU);
+          ctx.fill();
+        }
+
+        const route = path.map(project);
+        line(route,"#241B09A6",8);
+        line(route,"#F3CC85",4);
+        const lit = route.slice(0, 1 + Math.round(120*progress));
+        line(lit,"#FFAF3377",10);
+        line(lit,"#FFF4B7",3.6);
+
+        const studioDepth = project([43,-56,112])[2];
+        let studioDrawn = false;
+        for (const {p:[x,y,d], height:h, image} of trees) {
+          if (!studioDrawn && d > studioDepth) {
+            cabin();
+            studioDrawn = true;
+          }
+          ctx.drawImage(image, x-h*.365, y-h, h*.73, h);
+        }
+        if (!studioDrawn) cabin();
+
+        for (const {pos,radius:r} of motes) {
+          const [x,y] = project(pos);
+          if (y<18 || x<12 || x>708) continue;
+          if (r>1.3) glow(x,y,10,"#FFD1676B");
+          ctx.fillStyle = r>1.3 ? "#FFE8AA" : "#FFF6C582";
+          ctx.beginPath();
+          ctx.arc(x,y,r,0,TAU);
+          ctx.fill();
+        }
+
+        const [x,y] = route[Math.round(progress*120)];
+        glow(x,y,36,"#FFB83BC9");
+        glow(x,y,8,"#FFFFD6");
+        pins.forEach((pin,i) => {
+          pin.style.left = route[i*60][0] / 7.2 + "%";
+          pin.style.top = route[i*60][1] / 4.8 + "%";
+        });
+      }
+
+      // Render on demand. No persistent animation loop or scroll handler.
+      let drag = null;
+      let frame = 0;
+      let target = 0;
+      let step = 0;
+      function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      function settle() {
+        stop();
+        progress = step/2;
+        yaw = target;
+        draw(Boolean(drag));
+      }
+      function moveTo(angle, duration = 820) {
+        stop();
+        target = angle;
+        if (motion.matches || document.hidden) return settle();
+        const from = yaw;
+        const pathStart = progress;
+        const start = performance.now();
+        function tick(time) {
+          const t = Math.max(0, Math.min(1,(time-start)/duration));
+          const eased = t*t*(3-2*t);
+          yaw = from + (angle-from)*eased;
+          progress = pathStart + (step/2-pathStart)*eased;
+          draw(t < 1);
+          frame = t < 1 ? requestAnimationFrame(tick) : 0;
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      function resize() {
+        const w = Math.min(1440, Math.ceil(canvas.clientWidth * Math.max(devicePixelRatio,1.5)));
+        if (!w || w === fullWidth) return;
+        fullWidth = w;
+        draw(Boolean(frame || drag));
+      }
+
+      const stages = [
+        [1, caption.querySelector("p").textContent, 0],
+        [6, "Mało czasu? Dzielimy spacer na dwa krótsze.", .31],
+        [12, "Porównujemy przerwy na tej samej trasie.", -.28]
+      ];
+      function select(index) {
+        step = (index + stages.length) % stages.length;
+        const [week, description, angle] = stages[step];
+        pins.forEach((pin,i) => {
+          pin.setAttribute("aria-pressed", String(step===i));
+          checkpoints[i].classList.toggle("is-current", step===i);
+        });
+        caption.querySelector("span").textContent = "Tydzień " + week + " z 12";
+        caption.querySelector("p").textContent = description;
+        moveTo(angle);
+      }
+
+      pins.forEach((pin,i) => {
+        pin.addEventListener("click", () => select(i));
+        pin.addEventListener("keydown", event => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          select(i + (event.key === "ArrowRight" ? 1 : -1));
+          pins[step].focus({preventScroll:true});
+        });
+      });
+      const [prev,next] = trail.querySelectorAll(".trail__controls button");
+      prev.addEventListener("click", () => select(step-1));
+      next.addEventListener("click", () => select(step+1));
+      const rotate = trail.querySelector(".trail__rotate");
+      rotate.addEventListener("click", () => moveTo(target > .18 ? -.52 : target < -.18 ? 0 : .52));
+
+      // Bound the view to the front of the ridge so every marker stays reachable.
+      canvas.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        canvas.setPointerCapture(event.pointerId);
+        stop();
+        drag = {id: event.pointerId, x: event.clientX, angle: yaw};
+      });
+      canvas.addEventListener("pointermove", event => {
+        if (event.pointerId !== drag?.id) return;
+        const delta = 2.4 * (event.clientX - drag.x)/canvas.clientWidth;
+        target = Math.max(-.52,Math.min(.52,drag.angle+delta));
+        if (!frame) frame = requestAnimationFrame(settle);
+      });
+      canvas.addEventListener("lostpointercapture", event => {
+        if (event.pointerId !== drag?.id) return;
+        drag = null;
+        if (!frame) target = yaw;
+        settle();
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && frame) settle();
+      });
+      motion.addEventListener?.("change", settle);
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting && frame) settle();
+        }).observe(canvas);
+      }
+      if ("ResizeObserver" in window) new ResizeObserver(resize).observe(canvas);
+      else window.addEventListener("resize", resize);
+
+      trail.classList.add("is-ready");
+      checkpoints[0].classList.add("is-current");
+      yaw = motion.matches ? 0 : -.42;
+      resize();
+      if (yaw) moveTo(0, 2600);
     })();
   </script>
 </body>

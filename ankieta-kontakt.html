@@ -412,11 +412,9 @@
     }
 
     .hud-brand__mark {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--bg-forest);
-      box-shadow: 0 0 0 3px rgba(20, 35, 27, 0.1);
+      width: 25px;
+      height: 28px;
+      color: var(--bg-forest);
     }
 
     .hud-nav {
@@ -1284,7 +1282,9 @@
   <header class="hud-header" id="hudHeader">
     <div class="hud-bar">
       <a href="./index.html" class="hud-brand" aria-label="Studio Las — strona główna">
-        <span class="hud-brand__mark" aria-hidden="true"></span>
+        <svg class="hud-brand__mark" viewBox="0 0 28 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 23 14 3l10 20M9 23l5-10 5 10M14 22v5M1 22l4-8m18 0 4 8"/>
+        </svg>
         <span>Studio Las</span>
       </a>
 
