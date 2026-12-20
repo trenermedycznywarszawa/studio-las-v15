@@ -62,15 +62,16 @@
 
       --border-hairline: #E2E6E3;
       --border-strong: #C6CFC9;
+      --border-control: #65756B;
       --border-dark: rgba(167, 196, 177, 0.2);
-      --border-dark-strong: rgba(167, 196, 177, 0.42);
+      --border-dark-strong: rgba(167, 196, 177, 0.68);
 
       --text-primary: #0F1612;
       --text-secondary: #525E57;
       --text-on-dark: #F6F7F5;
       --text-on-dark-muted: #B6C7BD;
       --accent-sage: #A7C4B1;
-      --error-red: #B33B2E;
+      --error-red: #992F23;
       --error-bg: #FFF7F5;
 
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
@@ -152,13 +153,17 @@
       list-style: none;
     }
 
+    /* Keep both edges of the focus ring visible on light, dark and photo surfaces. */
     :focus-visible {
-      outline: 2px solid var(--bg-forest);
+      outline: 3px solid var(--bg-forest);
       outline-offset: 3px;
+      box-shadow: 0 0 0 3px var(--bg-white);
+      scroll-margin-block: 6rem;
     }
 
     .surface-dark :focus-visible {
-      outline-color: var(--accent-sage);
+      outline-color: var(--bg-white);
+      box-shadow: 0 0 0 3px var(--bg-forest);
     }
 
     .skip-link {
@@ -421,6 +426,9 @@
     }
 
     .hud-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 0.52rem 0.95rem;
       border-radius: var(--radius-pill);
       font-size: 0.875rem;
@@ -460,7 +468,7 @@
       width: 44px;
       height: 44px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       background: transparent;
       color: inherit;
       cursor: pointer;
@@ -524,10 +532,19 @@
       margin-bottom: 1.5rem;
     }
 
+    .breadcrumb a,
+    a.channel-value {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
     .breadcrumb a {
       text-decoration: underline;
       text-underline-offset: 4px;
-      text-decoration-color: var(--border-strong);
+      text-decoration-color: var(--border-control);
     }
 
     .breadcrumb a:hover {
@@ -617,17 +634,18 @@
 
     .form-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.15rem;
     }
 
     .form-group {
+      min-width: 0;
       margin-bottom: 1.35rem;
     }
 
     .form-label {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.9375rem;
       font-weight: 500;
       letter-spacing: -0.008em;
       color: var(--text-primary);
@@ -644,7 +662,7 @@
     }
 
     .form-sublabel {
-      display: block;
+      font-size: 0.9375rem;
       font-size: 0.83rem;
       color: var(--text-secondary);
       margin-bottom: 0.65rem;
@@ -655,29 +673,39 @@
     .form-textarea {
       width: 100%;
       min-height: 48px;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-control);
       border-radius: var(--radius-inner);
       background: var(--bg-alabaster);
       padding: 0.75rem 1rem;
-      font-size: 0.96rem;
+      font-size: 1rem;
       color: var(--text-primary);
       transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .form-input::placeholder,
     .form-textarea::placeholder {
-      color: #6B7770;
+      color: var(--text-secondary);
+      opacity: 1;
     }
 
     .form-input:focus,
     .form-select:focus,
     .form-textarea:focus {
-      outline: none;
+      outline: 3px solid var(--bg-forest);
+      outline-offset: 3px;
       border-color: var(--bg-forest);
-      background: var(--bg-white);
-      box-shadow: 0 0 0 3px rgba(20, 35, 27, 0.12);
+      background-color: var(--bg-white);
+      box-shadow: 0 0 0 3px var(--bg-white);
     }
 
+    .choice-item:has(input:focus-visible),
+    .consent:has(input:focus-visible) {
+      outline: 3px solid var(--bg-forest);
+      outline-offset: 2px;
+    }
+
+    .choice-item:has(input[aria-invalid="true"]),
+    .consent:has(input[aria-invalid="true"]),
     .form-input.err,
     .form-select.err,
     .form-textarea.err {
@@ -701,7 +729,7 @@
 
     .form-err-msg {
       display: none;
-      font-size: 0.82rem;
+      font-size: 0.9375rem;
       font-weight: 500;
       color: var(--error-red);
       margin-top: 0.42rem;
@@ -727,7 +755,7 @@
       align-items: center;
       min-height: 48px;
       padding: 0.72rem 1rem;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       border-radius: var(--radius-inner);
       background: var(--bg-alabaster);
       cursor: pointer;
@@ -735,7 +763,7 @@
     }
 
     .choice-item:hover {
-      border-color: var(--border-strong);
+      border-color: var(--bg-forest);
     }
 
     .choice-item:has(input:checked) {
@@ -746,14 +774,14 @@
 
     .choice-item input {
       accent-color: var(--bg-forest);
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       flex: none;
       cursor: pointer;
     }
 
     .choice-label {
-      font-size: 0.93rem;
+      font-size: 1rem;
       line-height: 1.45;
       color: var(--text-primary);
     }
@@ -764,10 +792,10 @@
       align-items: flex-start;
       min-height: 48px;
       padding: 0.95rem 1.05rem;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       border-radius: var(--radius-inner);
       background: var(--bg-alabaster);
-      font-size: 0.85rem;
+      font-size: 0.9375rem;
       color: var(--text-secondary);
       line-height: 1.55;
       cursor: pointer;
@@ -776,8 +804,8 @@
     .consent input {
       margin-top: 0.15rem;
       accent-color: var(--bg-forest);
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       flex: none;
       cursor: pointer;
     }
@@ -791,7 +819,7 @@
     .submit-note {
       margin-top: 0.85rem;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.9375rem;
       color: var(--text-secondary);
     }
 
@@ -910,7 +938,7 @@
       min-height: 44px;
       padding: 0.45rem 1rem;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-control);
       background: var(--bg-alabaster);
       font-size: 0.84rem;
       font-weight: 500;
@@ -1097,7 +1125,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       background: var(--bg-alabaster);
       color: var(--text-primary);
       display: inline-flex;
@@ -1214,6 +1242,32 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    @media (max-width: 25rem) {
+      .hud-bar {
+        gap: 0.35rem;
+        padding-left: 0.75rem;
+      }
+
+      .hud-cta {
+        padding-inline: 0.65rem;
+      }
+
+      .hud-cta__detail {
+        display: none;
+      }
+
+      .hud-menu-toggle {
+        flex: 0 0 44px;
+      }
+    }
+
+    @media (max-width: 22rem) {
+      .hud-brand__mark {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1242,7 +1296,7 @@
       </nav>
 
       <div class="hud-actions">
-        <a href="#ankieta" class="btn hud-cta tabular">Rozmowa wstępna · 0 zł</a>
+        <a href="#ankieta" class="btn hud-cta tabular"><span>Rozmowa<span class="hud-cta__detail"> wstępna</span> · 0 zł</span></a>
         <button
           type="button"
           class="hud-menu-toggle"
@@ -1344,7 +1398,7 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="pora">Kiedy najlepiej się z Tobą skontaktować? <span class="req">*</span></label>
+              <label class="form-label" for="pora">Kiedy mogę zadzwonić?&nbsp;<span class="req">*</span></label>
               <select class="form-select" id="pora" name="Preferowana pora kontaktu" aria-describedby="err-pora" required>
                 <option value="">— Wybierz —</option>
                 <option>16:00–18:00</option>
@@ -1358,15 +1412,15 @@
 
             <div class="divider"></div>
 
-            <div class="form-group" role="radiogroup" aria-labelledby="goalGroupLabel" aria-describedby="err-cel">
-              <span class="form-label" id="goalGroupLabel">Co chciałbyś odzyskać albo poprawić? <span class="req">*</span></span>
+            <div class="form-group" role="radiogroup" aria-required="true" aria-labelledby="goalGroupLabel" aria-describedby="err-cel">
+              <span class="form-label" id="goalGroupLabel">Co chciałbyś odzyskać albo poprawić?&nbsp;<span class="req">*</span></span>
               <span class="form-sublabel">Wybierz jedną odpowiedź, która jest dziś najbliżej Twojego celu.</span>
               <div class="choice-group" id="goalChoices">
-                <label class="choice-item"><input type="radio" name="Główny cel" value="Swobodniejsze poruszanie się na co dzień"><span class="choice-label">Swobodniej poruszać się na co dzień</span></label>
-                <label class="choice-item"><input type="radio" name="Główny cel" value="Powrót do aktywności lub sportu"><span class="choice-label">Wrócić do aktywności albo sportu</span></label>
-                <label class="choice-item"><input type="radio" name="Główny cel" value="Siła i kondycja po przerwie"><span class="choice-label">Odzyskać siłę i kondycję po przerwie</span></label>
-                <label class="choice-item"><input type="radio" name="Główny cel" value="Większa pewność w ruchu"><span class="choice-label">Poczuć się pewniej w ruchu</span></label>
-                <label class="choice-item"><input type="radio" name="Główny cel" value="Chcę najpierw porozmawiać"><span class="choice-label">Jeszcze nie umiem tego nazwać — chcę najpierw porozmawiać</span></label>
+                <label class="choice-item"><input type="radio" required aria-describedby="err-cel" name="Główny cel" value="Swobodniejsze poruszanie się na co dzień"><span class="choice-label">Swobodniej poruszać się na co dzień</span></label>
+                <label class="choice-item"><input type="radio" required aria-describedby="err-cel" name="Główny cel" value="Powrót do aktywności lub sportu"><span class="choice-label">Wrócić do aktywności albo sportu</span></label>
+                <label class="choice-item"><input type="radio" required aria-describedby="err-cel" name="Główny cel" value="Siła i kondycja po przerwie"><span class="choice-label">Odzyskać siłę i kondycję po przerwie</span></label>
+                <label class="choice-item"><input type="radio" required aria-describedby="err-cel" name="Główny cel" value="Większa pewność w ruchu"><span class="choice-label">Poczuć się pewniej w ruchu</span></label>
+                <label class="choice-item"><input type="radio" required aria-describedby="err-cel" name="Główny cel" value="Chcę najpierw porozmawiać"><span class="choice-label">Jeszcze nie umiem tego nazwać — chcę najpierw porozmawiać</span></label>
               </div>
               <span class="form-err-msg" id="err-cel" role="alert">Wybierz jedną odpowiedź.</span>
             </div>
@@ -1753,6 +1807,32 @@
       });
 
       if (form) {
+        const goalGroup = byId("goalChoices").closest('[role="radiogroup"]');
+        const setGoalError = (invalid) => {
+          goalGroup.setAttribute("aria-invalid", String(invalid));
+          goalGroup.querySelectorAll('input[type="radio"]').forEach((radio) => {
+            radio.setAttribute("aria-invalid", String(invalid));
+          });
+          showError("err-cel", invalid);
+        };
+
+        const invalidField = {
+          imie: (value) => !value.trim(),
+          telefon: (value) => value.replace(/\D/g, "").length < 9,
+          email: (value) => Boolean(value.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()),
+          pora: (value) => !value,
+        };
+
+        // Clear errors only once the corrected field passes the same check as on submit.
+        form.addEventListener("input", ({ target }) => {
+          if (target.getAttribute("aria-invalid") !== "true") return;
+          if (target.type === "radio") {
+            setGoalError(false);
+          } else if (target.id === "zgoda" ? target.checked : !invalidField[target.id](target.value)) {
+            validateField(target.id, "err-" + target.id, false);
+          }
+        });
+
         form.addEventListener("submit", async (event) => {
           event.preventDefault();
           let ok = true;
@@ -1761,13 +1841,13 @@
           const email = byId("email");
           const pora = byId("pora");
 
-          ok = validateField("imie", "err-imie", !imie.value.trim()) && ok;
-          ok = validateField("telefon", "err-telefon", telefon.value.replace(/\D/g, "").length < 9) && ok;
-          ok = validateField("email", "err-email", Boolean(email.value.trim()) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
-          ok = validateField("pora", "err-pora", !pora.value) && ok;
+          ok = validateField("imie", "err-imie", invalidField.imie(imie.value)) && ok;
+          ok = validateField("telefon", "err-telefon", invalidField.telefon(telefon.value)) && ok;
+          ok = validateField("email", "err-email", invalidField.email(email.value)) && ok;
+          ok = validateField("pora", "err-pora", invalidField.pora(pora.value)) && ok;
 
           const goal = form.querySelector('input[name="Główny cel"]:checked');
-          showError("err-cel", !goal);
+          setGoalError(!goal);
           if (!goal) ok = false;
 
           const consent = byId("zgoda");
@@ -1776,7 +1856,11 @@
           if (!consent.checked) ok = false;
 
           if (!ok) {
-            form.querySelector(".err, .form-err-msg.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            const firstInvalid = form.querySelector('input[aria-invalid="true"], select[aria-invalid="true"]');
+            if (firstInvalid) {
+              firstInvalid.focus({ preventScroll: true });
+              firstInvalid.scrollIntoView({ block: "center", behavior: "instant" });
+            }
             return;
           }
 
@@ -1798,7 +1882,9 @@
             form.style.display = "none";
             statusEl.classList.remove("show");
             successEl.classList.add("show");
-            successEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            successEl.setAttribute("tabindex", "-1");
+            successEl.focus({ preventScroll: true });
+            successEl.scrollIntoView({ block: "center", behavior: "instant" });
           } catch {
             setStatus("Nie udało się wysłać formularza. Spróbuj ponownie za chwilę albo zadzwoń pod 503 975 998.", true);
           } finally {

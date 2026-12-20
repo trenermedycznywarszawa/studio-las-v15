@@ -97,8 +97,9 @@
 
       --border-hairline: #E2E6E3;
       --border-strong: #C6CFC9;
+      --border-control: #65756B;
       --border-dark: rgba(167, 196, 177, 0.2);
-      --border-dark-strong: rgba(167, 196, 177, 0.42);
+      --border-dark-strong: rgba(167, 196, 177, 0.68);
 
       --text-primary: #0F1612;
       --text-secondary: #525E57;
@@ -191,15 +192,19 @@
       list-style: none;
     }
 
+    /* Keep both edges of the focus ring visible on light, dark and photo surfaces. */
     :focus-visible {
-      outline: 2px solid var(--bg-forest);
+      outline: 3px solid var(--bg-forest);
       outline-offset: 3px;
+      box-shadow: 0 0 0 3px var(--bg-white);
+      scroll-margin-block: 6rem;
     }
 
     .surface-dark :focus-visible,
     .hero :focus-visible,
     .hud-header:not(.is-scrolled) :focus-visible {
-      outline-color: var(--accent-sage);
+      outline-color: var(--bg-white);
+      box-shadow: 0 0 0 3px var(--bg-forest);
     }
 
     .skip-link {
@@ -441,7 +446,7 @@
     .btn--outline-dark {
       background-color: transparent;
       color: var(--text-primary);
-      border-color: var(--border-strong);
+      border-color: var(--border-control);
     }
 
     .btn--outline-dark:hover {
@@ -450,16 +455,16 @@
     }
 
     .btn--outline-light {
-      background-color: rgba(255, 255, 255, 0.08);
+      background-color: rgba(14, 25, 19, 0.64);
       color: var(--text-on-dark);
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: var(--text-on-dark);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
     }
 
     .btn--outline-light:hover {
-      background-color: rgba(255, 255, 255, 0.17);
-      border-color: rgba(255, 255, 255, 0.56);
+      background-color: rgba(14, 25, 19, 0.82);
+      border-color: var(--text-on-dark);
     }
 
     .btn--sm {
@@ -554,7 +559,7 @@
       gap: 1rem;
       padding: 0.42rem 0.48rem 0.42rem 1.35rem;
       border-radius: var(--radius-pill);
-      background: rgba(18, 32, 24, 0.42);
+      background: rgba(18, 32, 24, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 16px 36px -18px rgba(0, 0, 0, 0.42);
       backdrop-filter: blur(22px) saturate(145%);
@@ -568,7 +573,7 @@
     }
 
     .hud-header.is-scrolled .hud-bar {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.96);
       border-color: rgba(226, 230, 227, 0.92);
       color: var(--text-primary);
       box-shadow: var(--elev-hud);
@@ -606,6 +611,9 @@
     }
 
     .hud-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 0.52rem 0.95rem;
       border-radius: var(--radius-pill);
       font-size: 0.875rem;
@@ -663,7 +671,7 @@
       width: 44px;
       height: 44px;
       border-radius: var(--radius-pill);
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      border: 1px solid var(--text-on-dark);
       background: transparent;
       color: inherit;
       cursor: pointer;
@@ -671,7 +679,7 @@
     }
 
     .hud-header.is-scrolled .hud-menu-toggle {
-      border-color: var(--border-hairline);
+      border-color: var(--border-control);
     }
 
     .hud-mobile-drawer {
@@ -734,6 +742,7 @@
 
     .hero__media picture,
     .hero__media img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -903,6 +912,7 @@
       color: var(--text-secondary);
     }
 
+    .surface-dark .bento-kicker,
     .bento-card--forest .bento-kicker {
       color: var(--accent-sage);
     }
@@ -924,7 +934,7 @@
       padding: 0.35rem;
       border-radius: 18px;
       background: var(--bg-alabaster);
-      box-shadow: 0 0 0 1px rgba(15, 22, 18, 0.06) inset;
+      box-shadow: 0 0 0 1px var(--border-control) inset;
       width: fit-content;
       max-width: 100%;
     }
@@ -1309,7 +1319,7 @@
       padding: 0.32rem;
       border-radius: var(--radius-pill);
       background: var(--bg-alabaster);
-      box-shadow: 0 0 0 1px rgba(15, 22, 18, 0.08) inset;
+      box-shadow: 0 0 0 1px var(--border-control) inset;
     }
 
     .segmented-btn {
@@ -1649,7 +1659,7 @@
       border-radius: 16px;
       border: 0;
       background: var(--bg-white);
-      box-shadow: 0 0 0 1px rgba(15, 22, 18, 0.07);
+      box-shadow: 0 0 0 1px var(--border-control);
       color: var(--text-secondary);
       cursor: pointer;
       transition:
@@ -1661,7 +1671,7 @@
 
     .step-trigger:hover {
       color: var(--text-primary);
-      box-shadow: 0 0 0 1px rgba(15, 22, 18, 0.18);
+      box-shadow: 0 0 0 1px var(--bg-forest);
     }
 
     .step-trigger:active {
@@ -1678,7 +1688,7 @@
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.1em;
-      opacity: 0.72;
+      line-height: 1.4;
       display: block;
       margin-bottom: 0.22rem;
     }
@@ -1692,7 +1702,7 @@
     .step-trigger__dur {
       font-size: 0.8rem;
       white-space: nowrap;
-      opacity: 0.8;
+      font-variant-numeric: tabular-nums;
     }
 
     .stepper-stage {
@@ -1864,7 +1874,7 @@
       width: 46px;
       height: 46px;
       border-radius: 50%;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       background: var(--bg-white);
       color: var(--text-primary);
       cursor: pointer;
@@ -2100,7 +2110,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       color: var(--bg-forest);
-      opacity: 0.68;
+      font-variant-numeric: tabular-nums;
     }
 
     .boundary-box {
@@ -2262,7 +2272,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--border-strong);
+      border: 1px solid var(--border-control);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -2326,13 +2336,16 @@
       gap: 0.9rem;
       justify-self: end;
       width: 100%;
+      min-width: 0;
       max-width: 29rem;
     }
 
     .contact-primary-cta {
       width: 100%;
       min-height: 60px;
-      padding: 1rem 1.75rem;
+      padding: 1rem clamp(1rem, 4vw, 1.75rem);
+      white-space: normal;
+      overflow-wrap: anywhere;
       font-size: 0.98rem;
       justify-content: space-between;
     }
@@ -2493,7 +2506,7 @@
       padding: 0 1.05rem;
       font-size: 0.85rem;
       background: var(--bg-alabaster);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       color: var(--text-primary);
       box-shadow: none;
     }
@@ -2544,7 +2557,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       background: var(--bg-alabaster);
       color: var(--text-primary);
       display: inline-flex;
@@ -2703,6 +2716,32 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    @media (max-width: 25rem) {
+      .hud-bar {
+        gap: 0.35rem;
+        padding-left: 0.75rem;
+      }
+
+      .hud-cta {
+        padding-inline: 0.65rem;
+      }
+
+      .hud-cta__detail {
+        display: none;
+      }
+
+      .hud-menu-toggle {
+        flex: 0 0 44px;
+      }
+    }
+
+    @media (max-width: 22rem) {
+      .hud-brand__mark {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2732,7 +2771,7 @@
       </nav>
 
       <div class="hud-actions">
-        <a href="#kontakt" class="btn hud-cta tabular">Rozmowa wstępna · 0 zł</a>
+        <a href="#kontakt" class="btn hud-cta tabular"><span>Rozmowa<span class="hud-cta__detail"> wstępna</span> · 0 zł</span></a>
         <button
           type="button"
           class="hud-menu-toggle"
@@ -2768,12 +2807,21 @@
     <section class="hero" id="start" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
         <picture>
-          <source media="(min-width: 768px)" srcset="./images/las-hero-desktop-1600.webp" type="image/webp">
+          <source
+            media="(min-width: 768px)"
+            srcset="./images/las-hero-desktop-960.webp 960w, ./images/las-hero-desktop-1600.webp 1600w"
+            sizes="100vw"
+            type="image/webp"
+            width="1600"
+            height="900"
+          >
           <img
             src="./images/las-hero-mobile-780.webp"
+            srcset="./images/las-hero-mobile-480.webp 480w, ./images/las-hero-mobile-780.webp 780w"
+            sizes="100vw"
             alt="Naturalne światło dzienne w lesie przy Studio Las w Pracach Dużych"
-            width="1600"
-            height="1000"
+            width="780"
+            height="1040"
             fetchpriority="high"
             decoding="async"
           >
@@ -2792,19 +2840,19 @@
         </h1>
 
         <p class="hero__lead">
-          Spokojny trening siłowy i ruchowy 1:1 dla dorosłych 35–60+. Cała sala na wyłączność z buforem czasowym między wizytami, jasny plan na 12 tygodni i prowadzenie bez tłumu, pośpiechu i przypadkowych obciążeń.
+          Prywatny trening dla osób 35–60+. Zaczynamy od tego, co chcesz znów robić swobodnie. Podczas spotkania masz salę dla siebie.
         </p>
 
         <div class="hero__actions">
           <a href="#kontakt" class="btn btn--light tabular">
-            <span>Umów rozmowę wstępną · 0 zł</span>
+            <span>Umów rozmowę · 0 zł</span>
             <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m13 6 6 6-6 6"></path>
             </svg>
           </a>
           <a href="#plan-i-cennik" class="btn btn--outline-light">
-            <span>Zobacz plan i cennik brutto</span>
+            <span>Zobacz plan i ceny</span>
           </a>
         </div>
       </div>
@@ -2824,8 +2872,8 @@
             <span class="hero__spec-value tabular">5 min od S7 · parking pod drzwiami</span>
           </div>
           <div class="hero__spec">
-            <span class="hero__spec-label">Pierwszy krok</span>
-            <span class="hero__spec-value tabular">Rozmowa 0 zł · Wprowadzenie 220 zł</span>
+            <span class="hero__spec-label">Koszt spotkań</span>
+            <span class="hero__spec-value tabular">Wprowadzenie 220 zł brutto · sesja 250 zł brutto</span>
           </div>
         </div>
       </div>
@@ -2844,7 +2892,7 @@
             </h2>
           </div>
           <p class="section-lead">
-            Zamiast ogólnych schematów z dużych klubów — spokojna praca w rytmie, który da się utrzymać przy intensywnej pracy zawodowej, rodzinie i codziennych obowiązkach.
+            Wybierz sytuację, która najlepiej opisuje Twój dzień. Zobacz, od czego możemy zacząć.
           </p>
         </div>
 
@@ -2877,22 +2925,22 @@
             <div class="selector-stage" id="panel-punkt-wyjscia" role="tabpanel" aria-labelledby="tab-przerwa" aria-live="polite">
               <div>
                 <h4 class="selector-stage__headline" id="profileTitle">
-                  Bezpieczny powrót do regularności — bez zakwasów na tydzień
+                  Powrót do ćwiczeń po przerwie
                 </h4>
                 <p class="selector-stage__copy" id="profileCopy">
-                  Gdy ostatni regularny trening był kilka lat temu, najgorszym pomysłem jest ostry start. Budujemy tolerancję na obciążenie krok po kroku, w spokojnym tempie i przy pełnej uwadze 1:1.
+                  Zaczniemy od kilku prostych ruchów. Obciążenie dobierzemy do tego, jak się czujesz w trakcie treningu i następnego dnia.
                 </p>
               </div>
               <div class="selector-stage__list">
                 <span class="selector-stage__list-label">Na czym skupiamy pierwsze tygodnie</span>
                 <ul id="profilePoints">
-                  <li>Opanowanie podstawowych wzorców siłowych bez pośpiechu</li>
-                  <li>Dobór ciężaru, po którym następnego dnia normalnie pracujesz</li>
-                  <li>Prosty, 10-minutowy zestaw domowy podtrzymujący nawyk</li>
+                  <li>Podstawowe ćwiczenia siłowe w Twoim tempie</li>
+                  <li>Dobór ciężaru i liczby powtórzeń</li>
+                  <li>Krótki zestaw do domu na 10 minut</li>
                 </ul>
               </div>
               <p class="selector-stage__note" id="profileNote">
-                W Studio Las nie gonimy tętna dla samego zmęczenia. Celem jest trwały powrót do sprawności i pewności w ruchu.
+                Na kolejnym spotkaniu omówimy, co poszło łatwo, a co wymaga zmiany.
               </p>
             </div>
           </article>
@@ -2902,7 +2950,7 @@
             <div>
               <p class="bento-kicker">Manifest przestrzeni</p>
               <p class="manifest-quote" style="margin-top: 1rem;">
-                Cisza, dzienne światło i cała sala na wyłączność. Zero tłumów, zero presji i pełny bufor czasowy między wizytami.
+                Między spotkaniami zostawiam czas na spokojne wyjście i przygotowanie sali.
               </p>
             </div>
 
@@ -2918,13 +2966,13 @@
           <article class="bento-card bento-card--timeline reveal" aria-labelledby="axis-heading">
             <div class="axis-header">
               <div>
-                <p class="bento-kicker">Architektura procesu</p>
+                <p class="bento-kicker">Plan współpracy</p>
                 <h3 class="bento-title" id="axis-heading" style="margin-top: 0.45rem;">
-                  Oś <span class="tabular">12</span> tygodni: <span class="tabular">T01 → T06 → T12</span>
+                  Pierwsze <span class="tabular">12</span> tygodni
                 </h3>
               </div>
               <p class="axis-subtitle">
-                12 tygodni to okres planowania i przeglądu postępów — bez umów abonamentowych z góry.
+                Trzy razy wrócimy do tego samego celu i sprawdzimy, co zmienia się na co dzień.
               </p>
             </div>
 
@@ -2936,9 +2984,9 @@
                   <span class="axis-node-dot" aria-hidden="true"></span>
                   <span class="axis-code tabular">T01 · Start</span>
                 </div>
-                <strong class="axis-title">Baza i wzorce ruchu</strong>
+                <strong class="axis-title">Punkt wyjścia</strong>
                 <p class="axis-desc">
-                  Ustalamy punkty odniesienia, komfortowe zakresy ruchu oraz bezpieczny poziom wyjściowy obciążeń.
+                  Wybieramy codzienne zadanie i zapisujemy, co sprawia trudność.
                 </p>
               </div>
 
@@ -2947,9 +2995,9 @@
                   <span class="axis-node-dot" aria-hidden="true"></span>
                   <span class="axis-code tabular">T06 · Przegląd</span>
                 </div>
-                <strong class="axis-title">Korekta i progres</strong>
+                <strong class="axis-title">Przegląd planu</strong>
                 <p class="axis-desc">
-                  Oceniamy samopoczucie w codziennej pracy i płynnie dokładamy kolejne parametry siłowe.
+                  Sprawdzamy, co udaje się zrobić w tygodniu. W razie potrzeby zmieniamy zadanie.
                 </p>
               </div>
 
@@ -2958,9 +3006,9 @@
                   <span class="axis-node-dot" aria-hidden="true"></span>
                   <span class="axis-code tabular">T12 · Podsumowanie</span>
                 </div>
-                <strong class="axis-title">Mierzalny efekt</strong>
+                <strong class="axis-title">Co się zmieniło?</strong>
                 <p class="axis-desc">
-                  Porównujemy wyniki z tygodniem pierwszym i wspólnie decydujemy o kolejnym bloku.
+                  Porównujemy tę samą próbę w podobnych warunkach i ustalamy dalszy krok.
                 </p>
               </div>
             </div>
@@ -2969,9 +3017,9 @@
           <!-- CARD 4: Swiss Ledger Pricing (Zero Ranges) -->
           <article class="bento-card bento-card--pricing reveal" aria-labelledby="pricing-heading">
             <div>
-              <p class="bento-kicker">Jednoznaczny cennik brutto</p>
+              <p class="bento-kicker">Cennik brutto</p>
               <h3 class="bento-title" id="pricing-heading" style="margin-top: 0.45rem;">
-                Pełna przejrzystość bez widełek.
+                Ile kosztuje współpraca?
               </h3>
             </div>
 
@@ -2986,21 +3034,21 @@
               <div class="price-ledger__row">
                 <div>
                   <span class="price-ledger__name">Spotkanie wprowadzające</span>
-                  <span class="price-ledger__meta tabular">60–75 min · jednorazowo, na pustej sali</span>
+                  <span class="price-ledger__meta tabular">60–75 min · jednorazowo</span>
                 </div>
                 <span class="price-ledger__amount tabular">220 zł brutto</span>
               </div>
               <div class="price-ledger__row">
                 <div>
-                  <span class="price-ledger__name">Prowadzenie 1:1 w cyklu 12 tygodni</span>
-                  <span class="price-ledger__meta tabular">sesja 60 min · rytm 1× lub 2× w tygodniu</span>
+                  <span class="price-ledger__name">Kolejna sesja 1:1</span>
+                  <span class="price-ledger__meta tabular">60 min · raz lub dwa razy w tygodniu</span>
                 </div>
                 <span class="price-ledger__amount tabular">250 zł brutto</span>
               </div>
             </div>
 
             <p class="price-footnote">
-              12 tygodni to okres planowania i przeglądu postępów — bez umów abonamentowych z góry.
+              Po pierwszej wizycie decydujesz, czy chcesz kontynuować. Bez abonamentu i opłaty za cały cykl z góry.
             </p>
           </article>
 
@@ -3010,7 +3058,7 @@
             <div>
               <p class="standard-metric tabular">~15 lat</p>
               <p class="standard-sub" style="margin-top: 1.15rem;">
-                Regularnej edukacji zawodowej i praktyki 1:1. Wykształcenie AWF Warszawa oraz studia podyplomowe uzupełniające warsztat trenerski.
+                Edukacji i pracy 1:1. Damian Krawiec, absolwent AWF w Warszawie.
               </p>
             </div>
             <a href="./o-mnie.html" class="btn btn--outline-dark btn--sm" style="width: fit-content;">
@@ -3038,7 +3086,7 @@
             </h2>
           </div>
           <p class="section-lead">
-            Porównaj dwa sprawdzone rytmy prowadzenia w cyklu 12 tygodni oraz zobacz krok po kroku, jak wygląda jednorazowe spotkanie wprowadzające.
+            Porównaj koszt jednej i dwóch sesji w tygodniu. Poniżej znajdziesz przebieg pierwszej wizyty.
           </p>
         </div>
 
@@ -3046,9 +3094,9 @@
         <div class="instrument-shell reveal">
           <div class="instrument-top">
             <div>
-              <p class="bento-kicker">Instrument rytmu · 12 tygodni</p>
+              <p class="bento-kicker">Przykładowy tydzień</p>
               <h3 class="bento-title" style="margin-top: 0.45rem;">
-                Jak układamy tydzień przy prowadzeniu 1:1?
+                Jak często się spotykamy?
               </h3>
             </div>
 
@@ -3153,7 +3201,7 @@
 
               <div class="instrument-legend">
                 <span id="rhythmCaption">
-                  Rytm 1× w tygodniu sprawdza się przy napiętym kalendarzu zawodowym lub jako solidna baza łączona z aktywnością własną.
+                  Jedno spotkanie w tygodniu możesz połączyć z ruchem w domu lub na spacerze.
                 </span>
                 <div class="legend-swatches" aria-hidden="true">
                   <span class="legend-swatch"><i style="background: var(--bg-forest);"></i>Studio Las 1:1</span>
@@ -3175,11 +3223,11 @@
                   <dd class="tabular">250 zł brutto</dd>
                 </div>
                 <div>
-                  <dt>Sesje w cyklu 12 tyg.</dt>
+                  <dt>Sesje przez 12 tygodni</dt>
                   <dd class="tabular" id="plannerSessions">12 sesji</dd>
                 </div>
                 <div>
-                  <dt>Łącznie w cyklu 12 tyg.</dt>
+                  <dt>Same sesje przez 12 tyg.</dt>
                   <dd class="tabular" id="plannerCycleTotal">3 000 zł brutto</dd>
                 </div>
                 <div>
@@ -3189,7 +3237,7 @@
               </dl>
 
               <p class="readout-note">
-                12 tygodni to okres planowania i przeglądu postępów — bez umów abonamentowych z góry. Konkretny dzień dobieramy pod Twój grafik.
+                Wprowadzenie kosztuje dodatkowo 220 zł brutto. Za kolejne sesje płacisz osobno.
               </p>
             </div>
           </div>
@@ -3201,7 +3249,7 @@
             <div>
               <p class="bento-kicker">Pierwsza wizyta w Studio Las</p>
               <h3 class="bento-title" id="stepper-heading" style="margin-top: 0.45rem;">
-                Spotkanie wprowadzające — 3 spokojne etapy
+                Trzy etapy spotkania wprowadzającego
               </h3>
             </div>
 
@@ -3244,16 +3292,16 @@
           <div class="stepper-stage" id="step-panel" role="tabpanel" aria-labelledby="step-tab-1" aria-live="polite">
             <div>
               <h4 class="stepper-stage__title" id="stepTitle">
-                Spokojna rozmowa przy stole — bez pośpiechu i bez formularza w biegu
+                Twój cel i czas na ćwiczenia
               </h4>
               <p class="stepper-stage__desc" id="stepDesc">
-                Zaczynamy od herbaty lub wody przy stole. Omawiamy Twoją dotychczasową aktywność, codzienny tryb pracy, realną ilość czasu w tygodniu oraz ewentualne zalecenia od lekarza lub fizjoterapeuty, z którymi przychodzisz.
+                Omówimy Twój dzień, dotychczasową aktywność i zalecenia lekarza lub fizjoterapeuty, jeśli je masz.
               </p>
             </div>
             <div class="stepper-stage__aside">
               <strong id="stepHighlightLabel">Po co ten etap?</strong>
               <p id="stepHighlightText">
-                Żeby plan pasował do Twojego kalendarza, snu i regeneracji — a nie odwrotnie. Jeśli z rozmowy wyniknie, że najpierw warto skonsultować się z lekarzem lub fizjoterapeutą, mówię o tym wprost.
+                Ustalimy, czy możemy zacząć. Jeśli najpierw potrzebna jest konsultacja, powiem Ci, co wyjaśnić ze specjalistą.
               </p>
             </div>
           </div>
@@ -3343,7 +3391,7 @@
           </div>
           <figcaption class="gallery-caption">
             <span class="gallery-caption__title">01 · Otoczenie w Pracach Dużych</span>
-            <span class="gallery-caption__desc">Zieleń za oknem i naturalne światło zamiast piwnicznej siłowni z ekranami.</span>
+            <span class="gallery-caption__desc">Naturalne światło i zieleń tuż za oknem.</span>
           </figcaption>
         </figure>
 
@@ -3360,12 +3408,12 @@
               decoding="async"
             >
             <span class="gallery-badge">
-              Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu
+              Wizualizacja wnętrza
             </span>
           </div>
           <figcaption class="gallery-caption">
-            <span class="gallery-caption__title">02 · Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu</span>
-            <span class="gallery-caption__desc">Naturalne drewno, uporządkowany sprzęt siłowy i przestrzeń wyłącznie dla jednej osoby.</span>
+            <span class="gallery-caption__title">02 · Projekt sali treningowej</span>
+            <span class="gallery-caption__desc">Zdjęcia gotowej sali są w przygotowaniu.</span>
           </figcaption>
         </figure>
 
@@ -3384,7 +3432,7 @@
           </div>
           <figcaption class="gallery-caption">
             <span class="gallery-caption__title">03 · Ścieżka tuż obok studia</span>
-            <span class="gallery-caption__desc">Pięć minut od trasy S7, a od razu po wyjściu z auta zostawiasz miejski zgiełk za sobą.</span>
+            <span class="gallery-caption__desc">Prace Duże, pięć minut od trasy S7.</span>
           </figcaption>
         </figure>
       </div>
@@ -3403,7 +3451,7 @@
             </h2>
           </div>
           <p class="section-lead">
-            Wiesz dokładnie, z kim pracujesz, na czym opiera się metoda prowadzenia i gdzie przebiega jasna granica między treningiem a opieką specjalistyczną.
+            Od pierwszej rozmowy po podsumowanie treningów pracujesz z Damianem Krawcem.
           </p>
         </div>
 
@@ -3430,15 +3478,15 @@
             <ul class="coach-credentials">
               <li>
                 <span class="credential-index tabular">01</span>
-                <span><strong>Magister wychowania fizycznego (AWF Warszawa)</strong> — solidna baza w metodyce treningu siłowego, ruchowego i planowaniu obciążeń.</span>
+                <span><strong>Magister wychowania fizycznego (AWF Warszawa)</strong> — planowanie treningu i dobór obciążeń.</span>
               </li>
               <li>
                 <span class="credential-index tabular">02</span>
-                <span><strong>Studia podyplomowe „Fizjoterapia w sporcie”</strong> — świadome uzupełnienie warsztatu trenerskiego, pomocne w bezpiecznym doborze ćwiczeń i współpracy z zaleceniami specjalistów.</span>
+                <span><strong>Studia podyplomowe „Fizjoterapia w sporcie”</strong> — uzupełnienie warsztatu trenerskiego.</span>
               </li>
               <li>
                 <span class="credential-index tabular">03</span>
-                <span><strong class="tabular">~15 lat regularnej edukacji zawodowej i praktyki 1:1</strong> — wieloletnia praca z dorosłymi, którzy cenią spokój, konkret i mierzalny postęp bez skrajności.</span>
+                <span><strong>Około 15 lat edukacji i praktyki 1:1</strong> z dorosłymi.</span>
               </li>
             </ul>
 
@@ -3477,21 +3525,21 @@
                   <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"></path>
                   <circle cx="12" cy="10" r="2.5"></circle>
                 </svg>
-                <span><strong class="tabular">5 min od trasy S7</strong> — sprawny dojazd z południowej Warszawy, Piaseczna, Tarczyna i okolic.</span>
+                <span><strong class="tabular">5 min od trasy S7</strong> — dojazd z Warszawy, Piaseczna i Tarczyna.</span>
               </div>
               <div class="monolith-fact">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                   <path d="M9 15V9h3.5a2 2 0 0 1 0 4H9"></path>
                 </svg>
-                <span><strong>Prywatny parking pod drzwiami</strong> — bez szukania miejsca i bez przechodzenia przez zatłoczoną recepcję.</span>
+                <span><strong>Prywatny parking</strong> przy wejściu.</span>
               </div>
               <div class="monolith-fact">
                 <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"></circle>
                   <path d="M12 7v5l3 2"></path>
                 </svg>
-                <span><strong>Cała sala na wyłączność z buforem czasowym</strong> — między wizytami zachowujemy odstęp, więc trenujesz w pełnym spokoju.</span>
+                <span><strong>Sala na wyłączność</strong> i przerwa między wizytami.</span>
               </div>
             </div>
 
@@ -3538,7 +3586,7 @@
                 </span>
               </summary>
               <div class="faq-body">
-                Nie. Większość osób trafia tu po dłuższej przerwie od ruchu albo przy wielogodzinnej pracy siedzącej. Podczas spotkania wprowadzającego (220 zł brutto, 60–75 min) spokojnie sprawdzamy Twój aktualny punkt startowy i dobieramy obciążenia dokładnie do obecnych możliwości.
+                Nie. Podczas pierwszej wizyty sprawdzimy, jakie ruchy są dla Ciebie wygodne. Do nich dobierzemy obciążenie.
               </div>
             </details>
 
@@ -3550,7 +3598,7 @@
                 </span>
               </summary>
               <div class="faq-body">
-                Tak — prowadzimy trening po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty. Proszę zabrać ze sobą ewentualne zalecenia na spotkanie wprowadzające. Jednocześnie przypominam: Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.
+                Tak, zgodnie z zaleceniami lekarza lub fizjoterapeuty. Zabierz je na spotkanie. Przy ostrym bólu lub świeżym urazie najpierw skontaktuj się ze specjalistą.
               </div>
             </details>
 
@@ -3562,7 +3610,7 @@
                 </span>
               </summary>
               <div class="faq-body">
-                Nie. 12 tygodni to okres planowania i przeglądu postępów (T01 → T06 → T12) — bez umów abonamentowych z góry. Stawka jest stała i jednoznaczna: 250 zł brutto za sesję 60 min (co przy rytmie 1× w tyg. daje 1 000 zł / 4 tyg., a przy 2× w tyg. 2 000 zł / 4 tyg.).
+                Nie. Po 12 tygodniach podsumowujemy postępy. Płacisz za każdą sesję osobno.
               </div>
             </details>
 
@@ -3574,7 +3622,7 @@
                 </span>
               </summary>
               <div class="faq-body">
-                Nie. Pracujemy wyłącznie 1:1, a cała sala jest w tym czasie do Twojej dyspozycji. Między kolejnymi wizytami utrzymujemy bufor czasowy, dzięki czemu nie mijasz się w drzwiach z kolejnymi osobami i masz prywatny parking bezpośrednio przy wejściu.
+                Nie. Ćwiczymy we dwoje. Między spotkaniami jest przerwa.
               </div>
             </details>
 
@@ -3586,7 +3634,7 @@
                 </span>
               </summary>
               <div class="faq-body">
-                Pierwszy krok to krótka rozmowa wstępna (0 zł, ok. 15 min, telefonicznie i bez zobowiązań). Możesz wypełnić 1-minutowy formularz kontaktu albo zadzwonić bezpośrednio na numer 503 975 998. Sprawdzimy, czy Studio Las jest dobrym miejscem dla Twojego celu i ustalimy dogodny termin spotkania wprowadzającego.
+                Wypełnij formularz lub zadzwoń pod 503 975 998. Rozmowa trwa około 15 minut, kosztuje 0 zł i do niczego Cię nie zobowiązuje.
               </div>
             </details>
           </div>
@@ -3606,20 +3654,20 @@
               Zacznijmy od <span class="editorial-italic">spokojnej</span> rozmowy.
             </h2>
             <p class="contact-lead">
-              Rozmowa wstępna trwa ok. 15 minut, odbywa się telefonicznie i kosztuje 0 zł. Ustalimy Twój punkt wyjścia, odpowiem na pytania i sprawdzimy, czy wybrany rytm pasuje do Twojego tygodnia.
+              Przez telefon omówimy Twój cel i pytania. Jeśli zechcesz, ustalimy termin pierwszej wizyty.
             </p>
           </div>
 
           <div class="contact-primary-wrap">
             <a href="./ankieta-kontakt.html#ankieta" class="btn btn--light contact-primary-cta">
-              <span>Przejdź do 1-minutowego formularza kontaktu</span>
+              <span>Formularz kontaktowy</span>
               <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
               </svg>
             </a>
             <p class="contact-primary-note">
-              Krótki formularz (ok. 60 s) pozwala mi dobrze przygotować się do rozmowy i oddzwonić o wybranej porze.
+              Podaj numer telefonu i dogodną porę rozmowy.
             </p>
           </div>
         </div>
@@ -3896,44 +3944,44 @@
          ==================================================================== */
       const profileData = {
         przerwa: {
-          headline: "Bezpieczny powrót do regularności — bez zakwasów na tydzień",
-          copy: "Gdy ostatni regularny trening był kilka lat temu, najgorszym pomysłem jest ostry start. Budujemy tolerancję na obciążenie krok po kroku, w spokojnym tempie i przy pełnej uwadze 1:1.",
+          headline: "Powrót do ćwiczeń po przerwie",
+          copy: "Zaczniemy od kilku prostych ruchów. Obciążenie dobierzemy do tego, jak się czujesz w trakcie treningu i następnego dnia.",
           points: [
-            "Opanowanie podstawowych wzorców siłowych bez pośpiechu",
-            "Dobór ciężaru, po którym następnego dnia normalnie pracujesz",
-            "Prosty, 10-minutowy zestaw domowy podtrzymujący nawyk"
+            "Podstawowe ćwiczenia siłowe w Twoim tempie",
+            "Dobór ciężaru i liczby powtórzeń",
+            "Krótki zestaw do domu na 10 minut"
           ],
-          note: "W Studio Las nie gonimy tętna dla samego zmęczenia. Celem jest trwały powrót do sprawności i pewności w ruchu."
+          note: "Na kolejnym spotkaniu omówimy, co poszło łatwo, a co wymaga zmiany."
         },
         siedzaca: {
-          headline: "Przeciwwaga dla 8–10 godzin przy biurku i za kierownicą",
-          copy: "Wielogodzinne siedzenie odbiera zakres w biodrach, barkach i odcinku piersiowym, a osłabia mięśnie odpowiadające za stabilność. Wzmacniamy dokładnie te obszary, które dźwigają Twój dzień.",
+          headline: "Więcej ruchu po pracy przy biurku",
+          copy: "Sprawdzimy, które ruchy są dla Ciebie trudne po kilku godzinach siedzenia. Na tej podstawie wybierzemy ćwiczenia.",
           points: [
-            "Ruchomość bioder, klatki piersiowej i obręczy barkowej połączona z siłą",
-            "Wzmocnienie pleców, pośladków i tułowia pod realne obciążenia dnia",
-            "Krótki, 10-minutowy zestaw do wykonania między spotkaniami w domu"
+            "Ruch w biodrach, barkach i tułowiu",
+            "Ćwiczenia wzmacniające plecy i nogi",
+            "10 minut ruchu między spotkaniami"
           ],
-          note: "Zamiast przypadkowego rozciągania budujemy silne, sprawne ciało, które dobrze znosi wymagający tydzień pracy."
+          note: "Wspólnie wybierzemy porę, w której łatwiej znaleźć czas na ćwiczenia."
         },
         rehabilitacja: {
-          headline: "Trening po zakończonej rehabilitacji zgodnie z zaleceniami",
-          copy: "Zakończyłeś pracę ze specjalistą i chcesz bezpiecznie wrócić do normalnego obciążenia oraz siły w codziennych czynnościach? Układamy spokojny, stopniowy plan zgodny z otrzymanymi wytycznymi.",
+          headline: "Powrót po zakończonej rehabilitacji",
+          copy: "Na podstawie zaleceń specjalisty ustalimy, od jakiego wysiłku zacząć i kiedy wrócić do oceny zadania.",
           points: [
-            "Uwzględnienie pisemnych lub ustnych zaleceń lekarza lub fizjoterapeuty",
-            "Kontrolowane, stopniowe zwiększanie obciążeń bez ryzykownych skoków",
-            "Stały przegląd odczuć z sesji na sesję w warunkach 1:1"
+            "Zalecenia lekarza lub fizjoterapeuty",
+            "Stopniowe zwiększanie obciążenia",
+            "Omówienie reakcji na poprzedni trening"
           ],
           note: "Przypomnienie: Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta."
         },
         sila: {
-          headline: "Sprawność i rezerwa siłowa 40+/50+ na kolejne dekady",
-          copy: "Po 40. roku życia trening siłowy staje się najważniejszą inwestycją w samodzielność, gęstość tkanek i codzienną energię. Pracujemy mądrze, ciężarem dobranym precyzyjnie do techniki.",
+          headline: "Siła w codziennych czynnościach",
+          copy: "Wybierzmy zadanie, przy którym brakuje Ci siły. Może to być wniesienie zakupów na piętro.",
           points: [
-            "Planowana progresja siłowa mierzona w cyklach T01 → T06 → T12",
-            "Równowaga między budowaniem siły, zakresem ruchu a regeneracją",
-            "Spokojna praca bez presji grupowych zajęć i przypadkowych obwodów"
+            "Dobór ciężaru do wybranego zadania",
+            "Równowaga i kontrola ruchu",
+            "Czas na odpoczynek między sesjami"
           ],
-          note: "Konsekwentny, dobrze zaplanowany trening 1–2 razy w tygodniu daje wyraźną różnicę w sile i komforcie codziennego ruchu."
+          note: "Porównamy to samo zadanie przy podobnym obciążeniu."
         }
       };
 
@@ -3997,7 +4045,7 @@
           monthlySub: "brutto / 4 tygodnie (4 sesje po 60 min)",
           sessions: "12 sesji",
           cycleTotal: "3 000 zł brutto",
-          caption: "Rytm 1× w tygodniu sprawdza się przy napiętym kalendarzu zawodowym lub jako solidna baza łączona z aktywnością własną.",
+          caption: "Jedno spotkanie w tygodniu możesz połączyć z ruchem w domu lub na spacerze.",
           days: [
             { name: "PN", type: "rest", title: "Codzienny ruch", time: "Spacer / lekka aktywność" },
             { name: "WT", type: "studio", title: "Studio Las 1:1", time: "60 min · wyłączność" },
@@ -4013,7 +4061,7 @@
           monthlySub: "brutto / 4 tygodnie (8 sesji po 60 min)",
           sessions: "24 sesje",
           cycleTotal: "6 000 zł brutto",
-          caption: "Rytm 2× w tygodniu zapewnia wyraźnie szybszą adaptację siłową i pełne prowadzenie obu głównych jednostek w Studio Las.",
+          caption: "Przy dwóch spotkaniach w tygodniu obie sesje prowadzę w studiu.",
           days: [
             { name: "PN", type: "studio", title: "Studio Las 1:1", time: "60 min · sesja A" },
             { name: "WT", type: "rest", title: "Odpoczynek", time: "Regeneracja" },
@@ -4093,22 +4141,22 @@
          ==================================================================== */
       const stepData = {
         1: {
-          title: "Spokojna rozmowa przy stole — bez pośpiechu i bez formularza w biegu",
-          desc: "Zaczynamy od herbaty lub wody przy stole. Omawiamy Twoją dotychczasową aktywność, codzienny tryb pracy, realną ilość czasu w tygodniu oraz ewentualne zalecenia od lekarza lub fizjoterapeuty, z którymi przychodzisz.",
+          title: "Twój cel i czas na ćwiczenia",
+          desc: "Omówimy Twój dzień, dotychczasową aktywność i zalecenia lekarza lub fizjoterapeuty, jeśli je masz.",
           label: "Po co ten etap?",
-          highlight: "Żeby plan pasował do Twojego kalendarza, snu i regeneracji — a nie odwrotnie. Jeśli z rozmowy wyniknie, że najpierw warto skonsultować się z lekarzem lub fizjoterapeutą, mówię o tym wprost."
+          highlight: "Ustalimy, czy możemy zacząć. Jeśli najpierw potrzebna jest konsultacja, powiem Ci, co wyjaśnić ze specjalistą."
         },
         2: {
-          title: "Spokojne sprawdzenie ruchu na pustej sali — w Twoim tempie",
-          desc: "Przechodzimy na pustą salę i wykonujemy kilka podstawowych, komfortowych wzorców ruchowych i siłowych. Bez testów wydolnościowych do granic możliwości — sprawdzamy zakresy, kontrolę i odczucia pod lekkim obciążeniem.",
+          title: "Sprawdzenie ruchu na sali",
+          desc: "Jeśli możemy zacząć, wykonasz kilka prostych ruchów w swoim tempie. Sprawdzimy je również pod lekkim obciążeniem.",
           label: "Jak wygląda ta część?",
-          highlight: "Trenujesz w wygodnym stroju, wyłącznie 1:1. Każde ćwiczenie omawiamy na bieżąco, żebyś dokładnie czuł, jak bezpiecznie pracować ciałem i oddechem."
+          highlight: "Zabierz wygodny strój. Omówimy, co czujesz podczas ćwiczeń i kiedy warto przerwać."
         },
         3: {
-          title: "Jasne podsumowanie i konkretny plan na kolejne tygodnie",
-          desc: "Zamykamy spotkanie konkretną propozycją planu: czy lepiej sprawdzi się rytm 1× czy 2× w tygodniu, na jakich 2–3 priorytetach skupimy się w pierwszym bloku i kiedy zrobimy pierwszy przegląd postępów.",
-          label: "Zero presji sprzedaży",
-          highlight: "Po spotkaniu dostajesz pisemne podsumowanie i 10-minutowy zestaw domowy. Decyzję o rozpoczęciu cyklu 12 tygodni podejmujesz na spokojnie."
+          title: "Ustalenia po wizycie",
+          desc: "Zapiszemy następny krok. Jeśli zaczynamy trening, ustalimy częstotliwość spotkań i termin przeglądu.",
+          label: "Co zabierasz do domu?",
+          highlight: "Otrzymasz pisemne podsumowanie. Jeśli możesz ćwiczyć, przećwiczymy też 10-minutowy zestaw do domu."
         }
       };
 
