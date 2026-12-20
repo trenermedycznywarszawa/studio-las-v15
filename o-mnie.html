@@ -59,8 +59,9 @@
 
       --border-hairline: #E2E6E3;
       --border-strong: #C6CFC9;
+      --border-control: #65756B;
       --border-dark: rgba(167, 196, 177, 0.2);
-      --border-dark-strong: rgba(167, 196, 177, 0.42);
+      --border-dark-strong: rgba(167, 196, 177, 0.68);
 
       --text-primary: #0F1612;
       --text-secondary: #525E57;
@@ -151,13 +152,17 @@
       list-style: none;
     }
 
+    /* Keep both edges of the focus ring visible on light, dark and photo surfaces. */
     :focus-visible {
-      outline: 2px solid var(--bg-forest);
+      outline: 3px solid var(--bg-forest);
       outline-offset: 3px;
+      box-shadow: 0 0 0 3px var(--bg-white);
+      scroll-margin-block: 6rem;
     }
 
     .surface-dark :focus-visible {
-      outline-color: var(--accent-sage);
+      outline-color: var(--bg-white);
+      box-shadow: 0 0 0 3px var(--bg-forest);
     }
 
     .skip-link {
@@ -397,7 +402,7 @@
     .btn--outline-dark {
       background-color: transparent;
       color: var(--text-primary);
-      border-color: var(--border-strong);
+      border-color: var(--border-control);
     }
 
     .btn--outline-dark:hover {
@@ -490,11 +495,9 @@
     }
 
     .hud-brand__mark {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--bg-forest);
-      box-shadow: 0 0 0 3px rgba(20, 35, 27, 0.1);
+      width: 25px;
+      height: 28px;
+      color: var(--bg-forest);
     }
 
     .hud-nav {
@@ -504,6 +507,9 @@
     }
 
     .hud-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
       padding: 0.52rem 0.95rem;
       border-radius: var(--radius-pill);
       font-size: 0.875rem;
@@ -549,7 +555,7 @@
       width: 44px;
       height: 44px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       background: transparent;
       color: inherit;
       cursor: pointer;
@@ -1034,13 +1040,16 @@
       gap: 0.9rem;
       justify-self: end;
       width: 100%;
+      min-width: 0;
       max-width: 29rem;
     }
 
     .contact-primary-cta {
       width: 100%;
       min-height: 60px;
-      padding: 1rem 1.75rem;
+      padding: 1rem clamp(1rem, 4vw, 1.75rem);
+      white-space: normal;
+      overflow-wrap: anywhere;
       font-size: 0.98rem;
       justify-content: space-between;
     }
@@ -1201,7 +1210,7 @@
       padding: 0 1.05rem;
       font-size: 0.85rem;
       background: var(--bg-alabaster);
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       color: var(--text-primary);
       box-shadow: none;
     }
@@ -1252,7 +1261,7 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--border-hairline);
+      border: 1px solid var(--border-control);
       background: var(--bg-alabaster);
       color: var(--text-primary);
       display: inline-flex;
@@ -1426,6 +1435,32 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    @media (max-width: 25rem) {
+      .hud-bar {
+        gap: 0.35rem;
+        padding-left: 0.75rem;
+      }
+
+      .hud-cta {
+        padding-inline: 0.65rem;
+      }
+
+      .hud-cta__detail {
+        display: none;
+      }
+
+      .hud-menu-toggle {
+        flex: 0 0 44px;
+      }
+    }
+
+    @media (max-width: 22rem) {
+      .hud-brand__mark {
+        display: none;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1442,7 +1477,9 @@
   <header class="hud-header is-scrolled" id="hudHeader">
     <div class="hud-bar">
       <a href="./index.html" class="hud-brand" aria-label="Studio Las — strona główna">
-        <span class="hud-brand__mark" aria-hidden="true"></span>
+        <svg class="hud-brand__mark" viewBox="0 0 28 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 23 14 3l10 20M9 23l5-10 5 10M14 22v5M1 22l4-8m18 0 4 8"/>
+        </svg>
         <span>Studio Las</span>
       </a>
 
@@ -1454,7 +1491,7 @@
       </nav>
 
       <div class="hud-actions">
-        <a href="#kontakt" class="btn hud-cta tabular">Rozmowa wstępna · 0 zł</a>
+        <a href="#kontakt" class="btn hud-cta tabular"><span>Rozmowa<span class="hud-cta__detail"> wstępna</span> · 0 zł</span></a>
         <button
           type="button"
           class="hud-menu-toggle"
@@ -1641,7 +1678,7 @@
                 decoding="async"
               >
               <span class="space-strip-badge">
-                Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu
+                Wizualizacja wnętrza
               </span>
             </div>
             <figcaption class="space-strip-caption">
@@ -1661,7 +1698,7 @@
           <div>
             <p class="section-eyebrow">02 · Kontrast wartości</p>
             <h2 class="display-h2" id="kontrast-title">
-              Za co płacisz <span class="tabular">250 zł</span> za <span class="editorial-italic">sesję?</span>
+              Za co płacisz <span class="tabular">250 zł brutto</span> za <span class="editorial-italic">sesję?</span>
             </h2>
           </div>
           <p class="section-lead">
@@ -1688,7 +1725,7 @@
             <div class="contrast-row__dim">Pierwszy krok</div>
             <div class="contrast-row__gym">Brak wywiadu lub wyczerpujący test na pierwszym treningu</div>
             <div class="contrast-row__las">
-              <strong>Bezpłatna rozmowa wstępna (<span class="tabular">0 zł</span> / ok. <span class="tabular">15 min</span>)</strong> oraz spokojne spotkanie wprowadzające (<span class="tabular">220 zł brutto</span> / <span class="tabular">60–75 min</span>) z pisemnym podsumowaniem i <span class="tabular">10-minutowym</span> zestawem domowym.
+              <strong>Bezpłatna rozmowa wstępna (<span class="tabular">0 zł</span> / ok. <span class="tabular">15 min</span>)</strong> i spotkanie wprowadzające (<span class="tabular">220 zł brutto</span> / <span class="tabular">60–75 min</span>) z pisemnym podsumowaniem. Jeśli możesz ćwiczyć, poznasz też <span class="tabular">10-minutowy</span> zestaw do domu.
             </div>
           </div>
 
@@ -1833,7 +1870,7 @@
 
           <div class="contact-primary-wrap">
             <a href="./ankieta-kontakt.html#ankieta" class="btn btn--light contact-primary-cta">
-              <span>Przejdź do 1-minutowego formularza kontaktu</span>
+              <span>Formularz kontaktowy</span>
               <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
