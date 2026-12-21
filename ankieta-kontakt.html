@@ -1809,7 +1809,7 @@
             const response = await fetch(INGRESS_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify(buildPayload(goal)),
+              body:JSON.stringify(buildPayload(goal)),
             });
             if (!response.ok) throw new Error(`Ingress ${response.status}`);
             clearRequestId();
