@@ -477,9 +477,9 @@
     },
     {
       "path": "index.html",
-      "sha256": "c74805ae80c13bbc30d7b526be58fefbb9e061643caab22cdf8e07884abb359c",
+      "sha256": "5d3aef67917baf63985670f50352b6e2bb7786b1c120066e39f1b9e18ab51753",
       "transforms": [],
-      "outputSha256": "c74805ae80c13bbc30d7b526be58fefbb9e061643caab22cdf8e07884abb359c"
+      "outputSha256": "5d3aef67917baf63985670f50352b6e2bb7786b1c120066e39f1b9e18ab51753"
     },
     {
       "path": "metoda-i-pakiety.html",
@@ -717,14 +717,14 @@
     },
     {
       "path": "v3.html",
-      "sha256": "8cb50934aa56f362602501996240088b045375a924e273ea9ddc64442b1af395",
+      "sha256": "d8fa26ddb084682b608995c76e98c375e763456acedf827fa7675a2d59a2e4f3",
       "transforms": [],
-      "outputSha256": "8cb50934aa56f362602501996240088b045375a924e273ea9ddc64442b1af395"
+      "outputSha256": "d8fa26ddb084682b608995c76e98c375e763456acedf827fa7675a2d59a2e4f3"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "63f4fdab5bf274a7b5e28332d4f1fb86dbb5fe719b7c22d585089dc0dfc90937"
+  "approvedArtifactSha256": "d4c3a546383fa779544b6537bd4abc4564c3e3494f1a6d4e626feab1a542cc39"
 }
