@@ -5,8 +5,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "config/www-pages-allowlist.json"
 V14_COMMIT = "cb91468a7d5f44b8453b99009dbf46e1e8527e90"
 V14_FILES = frozenset({"v14/index.html", "v14/desktop.jpg", "v14/telefon.jpg"})
-V3_COMMIT = "d9178c7abd0cbd8b65623bf80064039a00ae10f2"
-V3_FILES = frozenset({"v3.html", "images/damian-hero2.webp"})
+V3_COMMIT = "6a18b08bfca6115d22629271ef3b981e9cba1346"
+V3_FILES = frozenset({"index.html", "v3.html", "images/damian-hero2.webp"})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
