@@ -344,6 +344,12 @@
       "outputSha256": "581d44f43727eec7f0bd1e7ed65ccc77241204391027388979b31292c549aa43"
     },
     {
+      "path": "images/damian-hero2.webp",
+      "sha256": "c2cdd3cfcbdc707238cc459895b59bac356c37ccee7882f937993b7e8bf5df42",
+      "transforms": [],
+      "outputSha256": "c2cdd3cfcbdc707238cc459895b59bac356c37ccee7882f937993b7e8bf5df42"
+    },
+    {
       "path": "images/damian-profilowe.webp",
       "sha256": "97e0890726452167dcb537f66738f98337db9ff98872b4ee2bd206ac749bacdf",
       "transforms": [],
@@ -708,11 +714,17 @@
       "sha256": "e64b2824bedc3f7ca44f0c75e01168bbf6e56c1defc22f6a74340bb8a489cb46",
       "transforms": [],
       "outputSha256": "e64b2824bedc3f7ca44f0c75e01168bbf6e56c1defc22f6a74340bb8a489cb46"
+    },
+    {
+      "path": "v3.html",
+      "sha256": "d8fa26ddb084682b608995c76e98c375e763456acedf827fa7675a2d59a2e4f3",
+      "transforms": [],
+      "outputSha256": "d8fa26ddb084682b608995c76e98c375e763456acedf827fa7675a2d59a2e4f3"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "f700445ac4d19958f2449ed844e443275f3cbd679a0224c25c19b454ab873f03"
+  "approvedArtifactSha256": "d4c3a546383fa779544b6537bd4abc4564c3e3494f1a6d4e626feab1a542cc39"
 }
