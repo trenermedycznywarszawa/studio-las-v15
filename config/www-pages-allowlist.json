@@ -15,9 +15,9 @@
     },
     {
       "path": "ankieta-kontakt.html",
-      "sha256": "657dfc15c9fe5ff6d024e7223147526babdf33da12800a71148d066fd279f264",
+      "sha256": "88d4df0c3980125bd6b3e380964f40cdfcfae59d9a952b92464c868f0b048d6f",
       "transforms": [],
-      "outputSha256": "657dfc15c9fe5ff6d024e7223147526babdf33da12800a71148d066fd279f264"
+      "outputSha256": "88d4df0c3980125bd6b3e380964f40cdfcfae59d9a952b92464c868f0b048d6f"
     },
     {
       "path": "blog.html",
@@ -717,14 +717,14 @@
     },
     {
       "path": "v3.html",
-      "sha256": "8cb50934aa56f362602501996240088b045375a924e273ea9ddc64442b1af395",
+      "sha256": "ecc401aa01b7674157e92f99eece3d28ea08c8ce3950681e7dc2b71dffd041d9",
       "transforms": [],
-      "outputSha256": "8cb50934aa56f362602501996240088b045375a924e273ea9ddc64442b1af395"
+      "outputSha256": "ecc401aa01b7674157e92f99eece3d28ea08c8ce3950681e7dc2b71dffd041d9"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "2b87dcae3772b01d59ee8259ae6e7f37164991bf54c59083cd26c7649687d728"
+  "approvedArtifactSha256": "bdb472eaedc6410c3dc576f0a923a8964ddc39abfc46c87acd4c47083e6724b5"
 }
