@@ -7,6 +7,8 @@ V14_COMMIT = "cb91468a7d5f44b8453b99009dbf46e1e8527e90"
 V14_FILES = frozenset({"v14/index.html", "v14/desktop.jpg", "v14/telefon.jpg"})
 V3_COMMIT = "d2dd1a52f3a1a80896be7ff2fe401cb88645dcbd"
 V3_FILES = frozenset({"v3.html", "ankieta-kontakt.html", "images/damian-hero2.webp"})
+V4_COMMIT = "2a13307834c5097d9e44591c659932b3ada3b69d"
+V4_FILES = frozenset({"v4.html"})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -44,7 +46,12 @@ def build(repository, output):
     for row in m["files"]:
         path = row["path"]
         # The public homepage and every existing URL stay on the original baseline.
-        source = V14_COMMIT if path in V14_FILES else (V3_COMMIT if path in V3_FILES else m["wwwSourceCommit"])
+        source = (
+            V14_COMMIT if path in V14_FILES
+            else V3_COMMIT if path in V3_FILES
+            else V4_COMMIT if path in V4_FILES
+            else m["wwwSourceCommit"]
+        )
         mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", source, "--", path]).decode().split()[0]
         if mode not in {"100644", "100755"}: raise ValueError("Links/non-files forbidden")
         data = subprocess.check_output(["git", "-C", str(repository), "show", source + ":" + path])
