@@ -2703,6 +2703,96 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* 12-BLOCK EDITORIAL GRID HELPERS */
+    .cards-grid-2,
+    .cards-grid-3,
+    .cards-grid-4,
+    .pricing-trio {
+      display: grid;
+      gap: clamp(1.1rem, 1.8vw, 1.5rem);
+    }
+    .cards-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-grid-3,
+    .pricing-trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cards-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .editorial-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 2.5vw, 2.1rem);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .editorial-card--muted {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px dashed var(--border-strong);
+      box-shadow: none;
+    }
+    .editorial-card__title {
+      font-size: 1.12rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .editorial-card__desc {
+      font-size: 0.94rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+    .editorial-card__price {
+      font-size: clamp(1.55rem, 2.4vw, 2rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+    }
+    .step-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 1.8vw, 1.4rem);
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .step-list li {
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .step-list__num {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent-forest);
+    }
+    .ecosystem-group + .ecosystem-group {
+      margin-top: 2.25rem;
+    }
+    .ecosystem-group__label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 1040px) {
+      .cards-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards-grid-3,
+      .pricing-trio,
+      .step-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .cards-grid-2,
+      .cards-grid-4 { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -2724,11 +2814,12 @@
       </a>
 
       <nav class="hud-nav" aria-label="Nawigacja główna">
-        <a href="#metoda">Metoda</a>
-        <a href="#plan-i-cennik">Plan i cennik</a>
-        <a href="#przestrzen">Przestrzeń</a>
-        <a href="#prowadzacy">Prowadzący</a>
-        <a href="./o-mnie.html">O mnie</a>
+        <a href="#start">Studio Las</a>
+        <a href="#jak-pracuje">Jak pracuję</a>
+        <a href="#o-mnie">O mnie</a>
+        <a href="#nasze-studio">Nasze studio</a>
+        <a href="./blog.html">Wiedza</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
 
       <div class="hud-actions">
@@ -2751,19 +2842,19 @@
 
     <div class="hud-mobile-drawer" id="mobileMenuDrawer" hidden>
       <nav aria-label="Nawigacja mobilna">
-        <a href="#metoda">Metoda i punkty wyjścia</a>
-        <a href="#plan-i-cennik">Plan 12 tygodni i cennik</a>
-        <a href="#przestrzen">Przestrzeń przy lesie</a>
-        <a href="#prowadzacy">Prowadzący i lokalizacja</a>
-        <a href="./o-mnie.html">O mnie · Podejście i wykształcenie</a>
-        <a href="#kontakt">Kontakt · Rozmowa 0 zł</a>
+        <a href="#start">Studio Las</a>
+        <a href="#jak-pracuje">Jak pracuję</a>
+        <a href="#o-mnie">O mnie</a>
+        <a href="#nasze-studio">Nasze studio</a>
+        <a href="./blog.html">Wiedza</a>
+        <a href="#kontakt">Kontakt</a>
       </nav>
     </div>
   </header>
 
   <main id="tresc-glowna">
     <!-- ====================================================================
-         ACT 1 — CINEMATIC HERO (100SVH)
+         01 — HERO (#start)
          ==================================================================== -->
     <section class="hero" id="start" aria-labelledby="hero-title">
       <div class="hero__media" aria-hidden="true">
@@ -2772,8 +2863,8 @@
           <img
             src="./images/las-hero-mobile-780.webp"
             alt="Naturalne światło dzienne w lesie przy Studio Las w Pracach Dużych"
-            width="1600"
-            height="1000"
+            width="780"
+            height="1040"
             fetchpriority="high"
             decoding="async"
           >
@@ -2784,36 +2875,39 @@
       <div class="container hero__content">
         <div class="hero__tag">
           <span class="hero__tag-dot" aria-hidden="true"></span>
-          <span>Prywatne studio 1:1 przy lesie · Prace Duże, 5 min od S7</span>
+          <span>Prywatne prowadzenie sprawności 1:1 · Prace Duże pod Tarczynem (5 min od S7)</span>
         </div>
 
         <h1 class="display-h1" id="hero-title">
-          Siła i ruch, które <span class="editorial-italic">zostają</span> na lata.
+          Sprawność, do której wracasz bez <span class="editorial-italic">presji</span> — i która zostaje z Tobą na lata.
         </h1>
 
         <p class="hero__lead">
-          Spokojny trening siłowy i ruchowy 1:1 dla dorosłych 35–60+. Cała sala na wyłączność z buforem czasowym między wizytami, jasny plan na 12 tygodni i prowadzenie bez tłumu, pośpiechu i przypadkowych obciążeń.
+          Prowadzę dorosłych indywidualnie, w spokojnej, ogrzewanej sali przy samym lesie. Bez tłumu, bez głośnych maszyn i bez udowadniania czegokolwiek na pierwszym spotkaniu. Najpierw rozmawiamy i sprawdzamy, czego potrzebuje Twoje ciało — potem układamy prosty plan, który da się utrzymać w normalnym życiu.
         </p>
 
         <div class="hero__actions">
           <a href="#kontakt" class="btn btn--light tabular">
-            <span>Umów rozmowę wstępną · 0 zł</span>
+            <span>Porozmawiajmy</span>
             <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m13 6 6 6-6 6"></path>
             </svg>
           </a>
-          <a href="#plan-i-cennik" class="btn btn--outline-light">
-            <span>Zobacz plan i cennik brutto</span>
+          <a href="#jak-pracuje" class="btn btn--outline-light">
+            <span>Jak pracuję</span>
           </a>
         </div>
+        <p class="contact-primary-note" style="margin-top: 0.9rem;">
+          Rozmowa wstępna (ok. 15 min) jest bezpłatna (0 zł) i niezobowiązująca.
+        </p>
       </div>
 
       <div class="hero__meta-strip">
         <div class="container hero__specs">
           <div class="hero__spec">
             <span class="hero__spec-label">Format</span>
-            <span class="hero__spec-value">Wyłącznie 1:1 · pusta sala</span>
+            <span class="hero__spec-value">Wyłącznie 1:1 · sala na wyłączność</span>
           </div>
           <div class="hero__spec">
             <span class="hero__spec-label">Dla kogo</span>
@@ -2832,221 +2926,528 @@
     </section>
 
     <!-- ====================================================================
-         ACT 2 — ARCHITECTURAL BENTO (SLIDING PILL, AXIS, LEDGER, STANDARD)
+         02 — DLA KOGO POWSTAŁO STUDIO LAS (#dla-kogo)
          ==================================================================== -->
-    <section class="section section--alabaster" id="metoda" aria-labelledby="metoda-title">
+    <section class="section section--alabaster" id="dla-kogo" aria-labelledby="dla-kogo-title">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-eyebrow">Akt 01 · Metoda i punkty wyjścia</p>
-            <h2 class="display-h2" id="metoda-title">
-              Trening dobrany do <span class="editorial-italic">realnego</span> życia, nie do mody.
+            <p class="section-eyebrow">01 · Dla kogo</p>
+            <h2 class="display-h2" id="dla-kogo-title">
+              Nie musisz być w dobrej formie, żeby <span class="editorial-italic">zacząć</span>.
             </h2>
           </div>
           <p class="section-lead">
-            Zamiast ogólnych schematów z dużych klubów — spokojna praca w rytmie, który da się utrzymać przy intensywnej pracy zawodowej, rodzinie i codziennych obowiązkach.
+            Większość osób, które trafiają do Prac Dużych, nie szuka sportowych rekordów. Chce po prostu znów ufać swojemu ciału w zwykłym tygodniu. Pracuję głównie z dorosłymi w wieku 35–60+ w czterech sytuacjach:
           </p>
         </div>
 
-        <div class="bento-grid">
-          <!-- CARD 1: Interactive 4 Starting Points Selector with Physics Sliding Pill -->
-          <article class="bento-card bento-card--selector reveal" aria-labelledby="selector-heading">
-            <div>
-              <p class="bento-kicker">Wybierz swój punkt wyjścia</p>
-              <h3 class="bento-title" id="selector-heading" style="margin-top: 0.45rem;">
-                Od czego zaczynamy w praktyce?
-              </h3>
-            </div>
-
-            <div class="sliding-tabs" id="profileTabsTrack" role="tablist" aria-label="Punkty wyjścia do treningu">
-              <div class="sliding-indicator" id="profileIndicator" aria-hidden="true"></div>
-              <button type="button" class="pill-tab" role="tab" id="tab-przerwa" aria-selected="true" aria-controls="panel-punkt-wyjscia" data-profile="przerwa">
-                Powrót po przerwie
-              </button>
-              <button type="button" class="pill-tab" role="tab" id="tab-siedzaca" aria-selected="false" aria-controls="panel-punkt-wyjscia" data-profile="siedzaca">
-                Praca siedząca
-              </button>
-              <button type="button" class="pill-tab" role="tab" id="tab-rehabilitacja" aria-selected="false" aria-controls="panel-punkt-wyjscia" data-profile="rehabilitacja">
-                Po zakończonej rehabilitacji
-              </button>
-              <button type="button" class="pill-tab" role="tab" id="tab-sila" aria-selected="false" aria-controls="panel-punkt-wyjscia" data-profile="sila">
-                Siła 40+/50+
-              </button>
-            </div>
-
-            <div class="selector-stage" id="panel-punkt-wyjscia" role="tabpanel" aria-labelledby="tab-przerwa" aria-live="polite">
-              <div>
-                <h4 class="selector-stage__headline" id="profileTitle">
-                  Bezpieczny powrót do regularności — bez zakwasów na tydzień
-                </h4>
-                <p class="selector-stage__copy" id="profileCopy">
-                  Gdy ostatni regularny trening był kilka lat temu, najgorszym pomysłem jest ostry start. Budujemy tolerancję na obciążenie krok po kroku, w spokojnym tempie i przy pełnej uwadze 1:1.
-                </p>
-              </div>
-              <div class="selector-stage__list">
-                <span class="selector-stage__list-label">Na czym skupiamy pierwsze tygodnie</span>
-                <ul id="profilePoints">
-                  <li>Opanowanie podstawowych wzorców siłowych bez pośpiechu</li>
-                  <li>Dobór ciężaru, po którym następnego dnia normalnie pracujesz</li>
-                  <li>Prosty, 10-minutowy zestaw domowy podtrzymujący nawyk</li>
-                </ul>
-              </div>
-              <p class="selector-stage__note" id="profileNote">
-                W Studio Las nie gonimy tętna dla samego zmęczenia. Celem jest trwały powrót do sprawności i pewności w ruchu.
-              </p>
-            </div>
-          </article>
-
-          <!-- CARD 2: Deep Forest Contrast Manifest Card with SVG Micro-Grain -->
-          <article class="bento-card bento-card--forest bento-card--manifest surface-dark has-grain reveal">
-            <div>
-              <p class="bento-kicker">Manifest przestrzeni</p>
-              <p class="manifest-quote" style="margin-top: 1rem;">
-                Cisza, dzienne światło i cała sala na wyłączność. Zero tłumów, zero presji i pełny bufor czasowy między wizytami.
-              </p>
-            </div>
-
-            <ul class="manifest-points">
-              <li><span>Obecność na sali</span><strong>Wyłącznie 1:1</strong></li>
-              <li><span>Bufor między sesjami</span><strong>Spokojne wejście i wyjście</strong></li>
-              <li><span>Parking</span><strong>Prywatny, pod drzwiami</strong></li>
-              <li><span>Otoczenie</span><strong>Bezpośrednio przy lesie</strong></li>
-            </ul>
-          </article>
-
-          <!-- CARD 3: Connected Precision 12-Week Axis (T01 -> T06 -> T12) -->
-          <article class="bento-card bento-card--timeline reveal" aria-labelledby="axis-heading">
-            <div class="axis-header">
-              <div>
-                <p class="bento-kicker">Architektura procesu</p>
-                <h3 class="bento-title" id="axis-heading" style="margin-top: 0.45rem;">
-                  Oś <span class="tabular">12</span> tygodni: <span class="tabular">T01 → T06 → T12</span>
-                </h3>
-              </div>
-              <p class="axis-subtitle">
-                12 tygodni to okres planowania i przeglądu postępów — bez umów abonamentowych z góry.
-              </p>
-            </div>
-
-            <div class="axis-instrument">
-              <div class="axis-track-line" aria-hidden="true"></div>
-
-              <div class="axis-checkpoint">
-                <div class="axis-marker-row">
-                  <span class="axis-node-dot" aria-hidden="true"></span>
-                  <span class="axis-code tabular">T01 · Start</span>
-                </div>
-                <strong class="axis-title">Baza i wzorce ruchu</strong>
-                <p class="axis-desc">
-                  Ustalamy punkty odniesienia, komfortowe zakresy ruchu oraz bezpieczny poziom wyjściowy obciążeń.
-                </p>
-              </div>
-
-              <div class="axis-checkpoint">
-                <div class="axis-marker-row">
-                  <span class="axis-node-dot" aria-hidden="true"></span>
-                  <span class="axis-code tabular">T06 · Przegląd</span>
-                </div>
-                <strong class="axis-title">Korekta i progres</strong>
-                <p class="axis-desc">
-                  Oceniamy samopoczucie w codziennej pracy i płynnie dokładamy kolejne parametry siłowe.
-                </p>
-              </div>
-
-              <div class="axis-checkpoint axis-checkpoint--end">
-                <div class="axis-marker-row">
-                  <span class="axis-node-dot" aria-hidden="true"></span>
-                  <span class="axis-code tabular">T12 · Podsumowanie</span>
-                </div>
-                <strong class="axis-title">Mierzalny efekt</strong>
-                <p class="axis-desc">
-                  Porównujemy wyniki z tygodniem pierwszym i wspólnie decydujemy o kolejnym bloku.
-                </p>
-              </div>
-            </div>
-          </article>
-
-          <!-- CARD 4: Swiss Ledger Pricing (Zero Ranges) -->
-          <article class="bento-card bento-card--pricing reveal" aria-labelledby="pricing-heading">
-            <div>
-              <p class="bento-kicker">Jednoznaczny cennik brutto</p>
-              <h3 class="bento-title" id="pricing-heading" style="margin-top: 0.45rem;">
-                Pełna przejrzystość bez widełek.
-              </h3>
-            </div>
-
-            <div class="price-ledger">
-              <div class="price-ledger__row">
-                <div>
-                  <span class="price-ledger__name">Rozmowa wstępna</span>
-                  <span class="price-ledger__meta tabular">ok. 15 min · telefonicznie, bez zobowiązań</span>
-                </div>
-                <span class="price-ledger__amount tabular">0 zł</span>
-              </div>
-              <div class="price-ledger__row">
-                <div>
-                  <span class="price-ledger__name">Spotkanie wprowadzające</span>
-                  <span class="price-ledger__meta tabular">60–75 min · jednorazowo, na pustej sali</span>
-                </div>
-                <span class="price-ledger__amount tabular">220 zł brutto</span>
-              </div>
-              <div class="price-ledger__row">
-                <div>
-                  <span class="price-ledger__name">Prowadzenie 1:1 w cyklu 12 tygodni</span>
-                  <span class="price-ledger__meta tabular">sesja 60 min · rytm 1× lub 2× w tygodniu</span>
-                </div>
-                <span class="price-ledger__amount tabular">250 zł brutto</span>
-              </div>
-            </div>
-
-            <p class="price-footnote">
-              12 tygodni to okres planowania i przeglądu postępów — bez umów abonamentowych z góry.
+        <div class="cards-grid-2 reveal">
+          <article class="editorial-card">
+            <h3 class="editorial-card__title">Powrót po długiej przerwie</h3>
+            <p class="editorial-card__desc">
+              Od ostatniej regularnej aktywności minęło kilka lat i obawiasz się, że „wypadłeś z obiegu”. Zaczynamy od poziomu, który jest dla Ciebie bezpieczny i wykonalny dzisiaj.
             </p>
           </article>
 
-          <!-- CARD 5: Open Architectural Standard ~15 lat (Unboxed Editorial Rhythm) -->
-          <article class="bento-card bento-card--standard reveal" aria-labelledby="standard-heading">
-            <p class="bento-kicker" id="standard-heading">Standard prowadzenia</p>
-            <div>
-              <p class="standard-metric tabular">~15 lat</p>
-              <p class="standard-sub" style="margin-top: 1.15rem;">
-                Regularnej edukacji zawodowej i praktyki 1:1. Wykształcenie AWF Warszawa oraz studia podyplomowe uzupełniające warsztat trenerski.
-              </p>
-            </div>
-            <a href="./o-mnie.html" class="btn btn--outline-dark btn--sm" style="width: fit-content;">
-              <span>Poznaj podejście i wykształcenie</span>
-              <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
-              </svg>
-            </a>
+          <article class="editorial-card">
+            <h3 class="editorial-card__title">Wielogodzinna praca siedząca</h3>
+            <p class="editorial-card__desc">
+              Plecy, szyja i biodra przypominają o sobie pod koniec dnia, a wieczorem brakuje energii na zwykły spacer. Szukamy minimum ruchu, które realnie odciąża ciało przy biurku i za kierownicą.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <h3 class="editorial-card__title">Codzienne przeciążenie obowiązkami</h3>
+            <p class="editorial-card__desc">
+              Masz pracę, rodzinę i mało czasu, więc plan na pięć treningów w tygodniu nie ma sensu. Układamy rytm 1× lub 2× w tygodniu, który wspiera dzień, zamiast zabierać z niego resztki sił.
+            </p>
+          </article>
+
+          <article class="editorial-card">
+            <h3 class="editorial-card__title">Powrót do ruchu po zakończonej rehabilitacji</h3>
+            <p class="editorial-card__desc">
+              Etap medyczny się zakończył, ale nie chcesz wracać na zatłoczoną siłownię bez opieki. Prowadzimy spokojny trening siłowy i ruchowy zgodnie z zaleceniami Twojego lekarza lub fizjoterapeuty.
+            </p>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         ACT 3 — PRECISION RHYTHM INSTRUMENT & 3-PHASE FIRST MEETING STEPPER
+         03 — FILOZOFIA: 4 FILARY DOŚWIADCZENIA (#filozofia)
          ==================================================================== -->
-    <section class="section section--alabaster" id="plan-i-cennik" aria-labelledby="plan-title" style="padding-top: 0;">
+    <section class="section section--white" id="filozofia" aria-labelledby="filozofia-title">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <p class="section-eyebrow">Akt 02 · Rytm i pierwsze spotkanie</p>
-            <h2 class="display-h2" id="plan-title">
-              Sprawdź swój <span class="editorial-italic">rytm</span> tygodnia i dokładny koszt.
+            <p class="section-eyebrow">02 · Filozofia</p>
+            <h2 class="display-h2" id="filozofia-title">
+              Cztery filary <span class="editorial-italic">jednego</span> doświadczenia.
             </h2>
           </div>
           <p class="section-lead">
-            Porównaj dwa sprawdzone rytmy prowadzenia w cyklu 12 tygodni oraz zobacz krok po kroku, jak wygląda jednorazowe spotkanie wprowadzające.
+            <em>Sprawność</em>, <em>Regeneracja</em>, <em>Edukacja</em> i <em>Relacje</em> nie są w Studio Las czterema osobnymi produktami do dokupienia. To cztery strony tej samej, spokojnej pracy nad tym, żebyś radził sobie lepiej na co dzień.
           </p>
         </div>
 
+        <div class="cards-grid-4 reveal">
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Sprawność</h3>
+            <p class="editorial-card__desc">
+              Siła, stabilność i swoboda ruchu, które czuć przy wnoszeniu zakupów, wchodzeniu po schodach i dłuższym marszu.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Regeneracja</h3>
+            <p class="editorial-card__desc">
+              Umiejętne dawkowanie wysiłku i oddech, dzięki którym po sesji wychodzisz lżejszy, a nie wyczerpany na resztę tygodnia.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Edukacja</h3>
+            <p class="editorial-card__desc">
+              Rozumiesz, dlaczego wykonujesz dane ćwiczenie i jak reagować na gorszy dzień, żeby z czasem umieć dbać o siebie samodzielnie.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Relacje</h3>
+            <p class="editorial-card__desc">
+              Praca jeden na jeden oparta na zaufaniu, uważnej rozmowie i pamięci o tym, co dzieje się w Twoim życiu między spotkaniami.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 — JAK PRACUJĘ: METODA I KORZYŚCI (#jak-pracuje)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="jak-pracuje" aria-labelledby="jak-pracuje-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow">03 · Metoda i efekty w codzienności</p>
+            <h2 class="display-h2" id="jak-pracuje-title">
+              Najpierw poznaję człowieka, potem dobieram <span class="editorial-italic">obciążenie</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Nie korzystam z gotowych szablonów z internetu. Każde prowadzenie przechodzi przez sześć spokojnych kroków:
+          </p>
+        </div>
+
+        <ol class="step-list reveal">
+          <li>
+            <span class="step-list__num tabular">KROK 01</span>
+            <strong class="editorial-card__title">Poznanie Twojej sytuacji</strong>
+            <p class="editorial-card__desc">Rozmawiamy o pracy, śnie, wcześniejszych urazach i tym, ile realnie masz czasu w tygodniu.</p>
+          </li>
+          <li>
+            <span class="step-list__num tabular">KROK 02</span>
+            <strong class="editorial-card__title">Spokojna ocena startowa</strong>
+            <p class="editorial-card__desc">Bez testów „do odmowy” — sprawdzamy podstawowe wzorce ruchu, zakresy i komfort.</p>
+          </li>
+          <li>
+            <span class="step-list__num tabular">KROK 03</span>
+            <strong class="editorial-card__title">Wspólny cel</strong>
+            <p class="editorial-card__desc">Ustalamy konkret, po którym poznasz, że idziemy w dobrą stronę — bez mglistych obietnic.</p>
+          </li>
+          <li>
+            <span class="step-list__num tabular">KROK 04</span>
+            <strong class="editorial-card__title">Indywidualny plan</strong>
+            <p class="editorial-card__desc">Dobieramy 1× lub 2× sesję w studiu oraz proste, krótkie zadania do wykonania w domu.</p>
+          </li>
+          <li>
+            <span class="step-list__num tabular">KROK 05</span>
+            <strong class="editorial-card__title">Systematyczna praca 1:1</strong>
+            <p class="editorial-card__desc">Podczas całego spotkania sala należy wyłącznie do Ciebie, a tempo dopasowujemy na bieżąco.</p>
+          </li>
+          <li>
+            <span class="step-list__num tabular">KROK 06</span>
+            <strong class="editorial-card__title">Obserwacja i korekty</strong>
+            <p class="editorial-card__desc">Sprawdzamy, jak ciało reaguje po 24–48 godzinach i na tej podstawie korygujemy kolejne tygodnie.</p>
+          </li>
+        </ol>
+
+        <article class="bento-card bento-card--forest surface-dark has-grain reveal" style="margin-top: 1.5rem;">
+          <p class="bento-kicker">Co zmienia się w zwykłym tygodniu?</p>
+          <p class="manifest-quote" style="margin-top: 0.85rem; max-width: 68ch;">
+            Celem tej pracy nie jest wynik na tablicy, tylko lżejsza codzienność: spokojniejszy poranek bez porannej sztywności, wejście na trzecie piętro bez zadyszki, zakupy wniesione bez obawy o plecy oraz większa pewność własnej siły i samodzielności. Nie obiecuję cudów ani rezultatów zdrowotnych z góry — daję rzetelny proces i uważną korektę na każdym etapie.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 — PRZEBIEG WSPÓŁPRACY + KOTWICA CENOWA (#wspolpraca)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="wspolpraca" aria-labelledby="wspolpraca-title" style="padding-top: 0;">
+      <div class="container">
+        <article class="bento-card bento-card--timeline reveal" aria-labelledby="wspolpraca-title">
+          <div class="axis-header">
+            <div>
+              <p class="bento-kicker">04 · Przebieg współpracy</p>
+              <h2 class="bento-title" id="wspolpraca-title" style="margin-top: 0.45rem;">
+                Od pierwszej rozmowy do pierwszych <span class="tabular">12</span> tygodni.
+              </h2>
+            </div>
+            <p class="axis-subtitle">
+              12 tygodni to okres planowania i przeglądu postępów (T01 → T06 → T12) — bez umów abonamentowych z góry.
+            </p>
+          </div>
+
+          <div class="axis-instrument">
+            <div class="axis-track-line" aria-hidden="true"></div>
+
+            <div class="axis-checkpoint">
+              <div class="axis-marker-row">
+                <span class="axis-node-dot" aria-hidden="true"></span>
+                <span class="axis-code tabular">Krok 1 · 0 zł · 15 min</span>
+              </div>
+              <h3 class="axis-title">Rozmowa wstępna</h3>
+              <p class="axis-desc">
+                Dzwonimy do siebie na spokojnie. Słucham, z czym przychodzisz, odpowiadam na pytania i sprawdzamy, czy Studio Las jest dla Ciebie dobrym miejscem.
+              </p>
+            </div>
+
+            <div class="axis-checkpoint">
+              <div class="axis-marker-row">
+                <span class="axis-node-dot" aria-hidden="true"></span>
+                <span class="axis-code tabular">Krok 2 · 220 zł brutto · 60–75 min</span>
+              </div>
+              <h3 class="axis-title">Spotkanie wprowadzające</h3>
+              <p class="axis-desc">
+                Wywiad, spokojna ocena ruchowa na sali i rozmowa o Twoich możliwościach. Wychodzisz z pisemnym podsumowaniem oraz prostym, 10-minutowym zestawem domowym.
+              </p>
+            </div>
+
+            <div class="axis-checkpoint axis-checkpoint--end">
+              <div class="axis-marker-row">
+                <span class="axis-node-dot" aria-hidden="true"></span>
+                <span class="axis-code tabular">Krok 3 · T01 → T06 → T12</span>
+              </div>
+              <h3 class="axis-title">Pierwszy epizod i przegląd (Review)</h3>
+              <p class="axis-desc">
+                Spotykamy się 1× lub 2× w tygodniu w stałym rytmie. W połowie i pod koniec cyklu robimy wspólny przegląd (Review), żeby zobaczyć postęp i zdecydować, co dalej.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 — TRZY PYTANIA, KTÓRYCH NIE ZADAJE KONKURENCJA (#szczegoly-pracy)
+         ==================================================================== -->
+    <section class="section section--white" id="szczegoly-pracy" aria-labelledby="szczegoly-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow">05 · Zanim się umówisz</p>
+            <h2 class="display-h2" id="szczegoly-title">
+              Pytania, które warto zadać przed <span class="editorial-italic">pierwszym</span> treningiem.
+            </h2>
+          </div>
+        </div>
+
+        <div class="cards-grid-3 reveal">
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Co się dzieje, gdy masz trudniejszy dzień?</h3>
+            <p class="editorial-card__desc">
+              Nie dociskam planu na siłę. Jeśli przychodzisz po nieprzespanej nocy albo ciężkim tygodniu w pracy, zmieniamy akcent sesji na ruch, oddech i lżejszą pracę, żebyś wyszedł w lepszym stanie, niż wszedłeś.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Czy mogę przyjść i porozmawiać, zamiast zawsze intensywnie trenować?</h3>
+            <p class="editorial-card__desc">
+              Tak. Czasem piętnaście minut spokojnej rozmowy i korekty nawyków z całego tygodnia daje więcej niż godzina ciężkiego wysiłku. Prowadzenie to opieka nad procesem, nie wyścig o zmęczenie.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <h3 class="editorial-card__title">Czym prowadzenie różni się od kupowania godzin treningowych?</h3>
+            <p class="editorial-card__desc">
+              Nie płacisz za to, że stoję obok i liczę powtórzenia. Płacisz za przemyślaną decyzję przed sesją, bezpieczną kalibrację obciążenia w trakcie oraz pamięć o tym, jak Twoje ciało reaguje między spotkaniami.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 — POZNAJ MNIE (#o-mnie)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="o-mnie" aria-labelledby="o-mnie-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow">06 · Prowadzący</p>
+            <h2 class="display-h2" id="o-mnie-title">
+              Damian Krawiec — <span class="tabular">15</span> lat nauki, coraz <span class="editorial-italic">prostszy</span> sposób prowadzenia.
+            </h2>
+          </div>
+        </div>
+
+        <article class="coach-editorial reveal">
+          <div class="coach-profile-row">
+            <div class="coach-portrait-thumb">
+              <img
+                src="./images/damian-hero2.webp"
+                alt="Damian Krawiec, założyciel i prowadzący Studio Las"
+                width="2377"
+                height="1958"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="coach-header">
+              <h3 class="coach-name">Damian Krawiec</h3>
+              <span class="coach-role">Założyciel i prowadzący · Studio Las</span>
+            </div>
+          </div>
+
+          <p class="editorial-card__desc" style="font-size: 1rem; color: var(--text-primary); max-width: 68ch;">
+            Jestem magistrem wychowania fizycznego (AWF w Warszawie), ukończyłem studia podyplomowe „Fizjoterapia w sporcie” oraz cykl szkoleń specjalistycznych w Instytucie Sportu – PIB. Posiadam wpis REPS Polska (EQF Level 5), pracuję z oddechem w podejściu PNEO i regularnie odświeżam kwalifikacje z pierwszej pomocy. Przez ostatnie kilkanaście lat zrozumiałem jedno: im większa wiedza, tym mniej fajerwerków potrzeba na sali. Liczy się uważne oko, spokojne tempo i szacunek do Twoich granic.
+          </p>
+
+          <div class="boundary-box" role="note" aria-label="Granica kompetencji Studio Las">
+            <span class="boundary-box__label">Granica kompetencji i bezpieczeństwo</span>
+            <p>
+              <strong>Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.</strong>
+            </p>
+            <p>
+              Prowadzimy trening siłowy i ruchowy, w tym trening po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty.
+            </p>
+          </div>
+
+          <a href="./o-mnie.html" class="btn btn--outline-dark btn--sm" style="width: fit-content;">
+            <span>Poznaj moje podejście i wykształcenie</span>
+            <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 — POZNAJ STUDIO LAS (#nasze-studio)
+         ==================================================================== -->
+    <section class="section section--white" id="nasze-studio" aria-labelledby="nasze-studio-title">
+      <div class="container">
+        <div class="gallery-controls-row reveal">
+          <div>
+            <p class="section-eyebrow">07 · Przestrzeń</p>
+            <h2 class="display-h2" id="nasze-studio-title">
+              Prywatna sala przy lesie. Bez atmosfery <span class="editorial-italic">siłowni</span>.
+            </h2>
+            <p class="section-lead" style="margin-top: 0.9rem;">
+              Studio Las mieści się przy ul. Prackiej 1J w Pracach Dużych (gmina Tarczyn, 5 minut od trasy S7). Podczas Twojej wizyty cały obiekt jest na wyłączność — bez obcych spojrzeń, bez kolejki do sprzętu i bez głośnej muzyki w tle. Parkujesz prywatnie pod samymi drzwiami, wchodzisz do ciepłej, ogrzewanej sali z widokiem na zieleń, a po sesji możesz spokojnie skorzystać z prysznica przed powrotem do codziennych spraw.
+            </p>
+          </div>
+
+          <div class="gallery-hud" aria-label="Sterowanie galerią przestrzeni">
+            <div class="gallery-counter tabular" id="galleryCounter" aria-live="polite">
+              01 <span>/ 03</span>
+            </div>
+            <div class="gallery-progress-track" aria-hidden="true">
+              <div class="gallery-progress-fill" id="galleryProgress"></div>
+            </div>
+            <div class="gallery-arrows">
+              <button type="button" class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Poprzednie zdjęcie" disabled>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 12H5"></path>
+                  <path d="m11 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button type="button" class="gallery-arrow gallery-arrow--next" id="galleryNext" aria-label="Następne zdjęcie">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-track" id="galleryTrack" tabindex="0" role="region" aria-roledescription="karuzela" aria-label="Galeria otoczenia i kierunku wnętrza Studio Las">
+        <!-- Slide 01 -->
+        <figure class="gallery-slide is-active" data-slide="1">
+          <div class="gallery-frame">
+            <img
+              class="crop-watermark"
+              src="./images/IMG_4469.webp"
+              alt="Leśna ścieżka w bezpośrednim sąsiedztwie Studio Las w Pracach Dużych"
+              width="1195"
+              height="896"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="gallery-caption">
+            <span class="gallery-caption__title">01 · Leśne otoczenie przy ul. Prackiej 1J</span>
+            <span class="gallery-caption__desc">Pięć minut od trasy S7, a od razu po wyjściu z auta zostawiasz miejski zgiełk za sobą.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Slide 02 (MANDATORY VISUALIZATION BADGE & CAPTION) -->
+        <figure class="gallery-slide" data-slide="2">
+          <div class="gallery-frame">
+            <img
+              class="media-settle"
+              src="./images/studio-drewno.webp"
+              alt="Wizualizacja kierunku wnętrza sali treningowej Studio Las w jasnym drewnie i minimalistycznej estetyce"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
+            <span class="gallery-badge">
+              Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu
+            </span>
+          </div>
+          <figcaption class="gallery-caption">
+            <span class="gallery-caption__title">02 · Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu</span>
+            <span class="gallery-caption__desc">Ciepła, ogrzewana sala na wyłączność z prywatnym parkingiem pod drzwiami i prysznicem.</span>
+          </figcaption>
+        </figure>
+
+        <!-- Slide 03 -->
+        <figure class="gallery-slide" data-slide="3">
+          <div class="gallery-frame">
+            <img
+              class="media-settle"
+              src="./images/las-detal.webp"
+              alt="Naturalny detal leśnego otoczenia wokół Studio Las w Pracach Dużych"
+              width="960"
+              height="1280"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+          <figcaption class="gallery-caption">
+            <span class="gallery-caption__title">03 · Światło dzienne i spokój lasu</span>
+            <span class="gallery-caption__desc">Zieleń za oknem i naturalne światło zamiast piwnicznej siłowni z ekranami.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         09 — EKOSYSTEM STUDIO LAS (#ekosystem)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="ekosystem" aria-labelledby="ekosystem-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow">08 · Ekosystem</p>
+            <h2 class="display-h2" id="ekosystem-title">
+              Co wspiera Twoją pracę między <span class="editorial-italic">spotkaniami</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            <em>„Papier prowadzi poranek. Trener nadaje sens. Aplikacja zapisuje sygnał. Raport pokazuje wzorzec.”</em> Dzielę narzędzia na te, z których korzystasz od razu, i te, nad którymi dopiero pracujemy.
+          </p>
+        </div>
+
+        <div class="ecosystem-group reveal">
+          <p class="ecosystem-group__label">Dostępne dziś</p>
+          <div class="cards-grid-2">
+            <article class="editorial-card">
+              <h3 class="editorial-card__title">Sztuka dbania o siebie (dostępne dziś)</h3>
+              <p class="editorial-card__desc">
+                Drukowany przewodnik i proste karty na papierze, które prowadzą poranny ruch i oddech bez patrzenia w ekran telefonu.
+              </p>
+            </article>
+
+            <article class="editorial-card">
+              <h3 class="editorial-card__title">Studio Las OS (dostępne dziś)</h3>
+              <p class="editorial-card__desc">
+                Cicha aplikacja działająca w tle. Służy wyłącznie do zapisywania krótkich sygnałów samopoczucia, aktualnego planu i ciągłości kontaktu — zero gamifikacji, wykresów dla wykresów i presji codziennych „pass”.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <div class="ecosystem-group reveal">
+          <p class="ecosystem-group__label">Kierunek rozwoju (przyszłość, bez aktywnej sprzedaży dziś)</p>
+          <div class="cards-grid-2">
+            <article class="editorial-card editorial-card--muted">
+              <h3 class="editorial-card__title">Studio Las Recovery (kierunek rozwoju)</h3>
+              <p class="editorial-card__desc">
+                Przestrzeń i spokojne sesje wyciszenia oraz regeneracji — solo lub z bliską osobą.
+              </p>
+            </article>
+
+            <article class="editorial-card editorial-card--muted">
+              <h3 class="editorial-card__title">Studio Las Club (kierunek rozwoju)</h3>
+              <p class="editorial-card__desc">
+                Dobrowolna społeczność osób związanych ze studiem: wspólne spacery w lesie, rozmowy i spokojna edukacja ruchowa.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10 — FORMY WSPÓŁPRACY I KOSZTY (#plan-i-cennik)
+         ==================================================================== -->
+    <section class="section section--white" id="plan-i-cennik" aria-labelledby="plan-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="section-eyebrow">09 · Przejrzysty cennik brutto</p>
+            <h2 class="display-h2" id="plan-title">
+              Stałe stawki, zero umów <span class="editorial-italic">abonamentowych</span> z góry.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Każda cena podana poniżej jest ceną brutto. Po spotkaniu wprowadzającym sam decydujesz, czy i w jakim rytmie pracujemy dalej.
+          </p>
+        </div>
+
+        <div class="pricing-trio reveal" style="margin-bottom: 1.5rem;">
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <span class="bento-kicker">Krok 01 · Telefon · ok. 15 min</span>
+            <p class="editorial-card__price tabular">0 zł</p>
+            <h3 class="editorial-card__title">Rozmowa wstępna</h3>
+            <p class="editorial-card__desc">
+              Poznanie sytuacji, odpowiedzi na pytania, sprawdzenie dopasowania i zero zobowiązań.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <span class="bento-kicker">Krok 02 · Pierwsza wizyta · 60–75 min</span>
+            <p class="editorial-card__price tabular">220 zł brutto</p>
+            <h3 class="editorial-card__title">Spotkanie wprowadzające</h3>
+            <p class="editorial-card__desc">
+              Pełny wywiad, spokojna ocena startowa na sali, pisemne podsumowanie oraz 10-minutowy zestaw domowy.
+            </p>
+          </article>
+
+          <article class="editorial-card" style="background: var(--bg-alabaster);">
+            <span class="bento-kicker">Krok 03 · Sesja 60 min 1:1</span>
+            <p class="editorial-card__price tabular">250 zł brutto</p>
+            <h3 class="editorial-card__title">Prowadzenie indywidualne</h3>
+            <p class="editorial-card__desc">
+              Rytm 1× w tygodniu: 1 000 zł brutto / 4 tyg. · Rytm 2× w tygodniu: 2 000 zł brutto / 4 tyg. Bez opłat abonamentowych z góry.
+            </p>
+          </article>
+        </div>
+
         <!-- PRECISION RHYTHM INSTRUMENT (1x vs 2x with Sliding Pill) -->
-        <div class="instrument-shell reveal">
+        <div class="instrument-shell reveal" style="background: var(--bg-alabaster);">
           <div class="instrument-top">
             <div>
-              <p class="bento-kicker">Instrument rytmu · 12 tygodni</p>
+              <p class="bento-kicker">Kalkulator rytmu · 12 tygodni</p>
               <h3 class="bento-title" style="margin-top: 0.45rem;">
                 Jak układamy tydzień przy prowadzeniu 1:1?
               </h3>
@@ -3189,342 +3590,33 @@
               </dl>
 
               <p class="readout-note">
-                12 tygodni to okres planowania i przeglądu postępów — bez umów abonamentowych z góry. Konkretny dzień dobieramy pod Twój grafik.
+                Kupujesz trafną decyzję, bezpieczne dobranie obciążenia, prywatną przestrzeń na wyłączność i ciągłość prowadzenia w cyklu T01 → T06 → T12 — a nie wynajem 60 minut liczenia powtórzeń.
               </p>
             </div>
           </div>
         </div>
 
-        <!-- 3-PHASE FIRST MEETING STEPPER (220 zł) -->
-        <div class="stepper-band reveal" aria-labelledby="stepper-heading">
-          <div class="stepper-header">
-            <div>
-              <p class="bento-kicker">Pierwsza wizyta w Studio Las</p>
-              <h3 class="bento-title" id="stepper-heading" style="margin-top: 0.45rem;">
-                Spotkanie wprowadzające — 3 spokojne etapy
-              </h3>
-            </div>
-
-            <div class="stepper-price-tag tabular">
-              <strong>220 zł brutto</strong>
-              <span>· 60–75 min · jednorazowo</span>
-            </div>
-          </div>
-
-          <div class="stepper-progress-rail" aria-hidden="true">
-            <div class="stepper-progress-bar" id="stepperProgressBar"></div>
-          </div>
-
-          <div class="stepper-nav" role="tablist" aria-label="Etapy spotkania wprowadzającego">
-            <button type="button" class="step-trigger" role="tab" id="step-tab-1" aria-selected="true" aria-controls="step-panel" data-step="1">
-              <span>
-                <span class="step-trigger__num tabular">ETAP 01</span>
-                <span class="step-trigger__title">Rozmowa przy stole</span>
-              </span>
-              <span class="step-trigger__dur tabular">~20 min</span>
-            </button>
-
-            <button type="button" class="step-trigger" role="tab" id="step-tab-2" aria-selected="false" aria-controls="step-panel" data-step="2">
-              <span>
-                <span class="step-trigger__num tabular">ETAP 02</span>
-                <span class="step-trigger__title">Spokojne sprawdzenie ruchu</span>
-              </span>
-              <span class="step-trigger__dur tabular">~35 min</span>
-            </button>
-
-            <button type="button" class="step-trigger" role="tab" id="step-tab-3" aria-selected="false" aria-controls="step-panel" data-step="3">
-              <span>
-                <span class="step-trigger__num tabular">ETAP 03</span>
-                <span class="step-trigger__title">Podsumowanie i plan</span>
-              </span>
-              <span class="step-trigger__dur tabular">~15 min</span>
-            </button>
-          </div>
-
-          <div class="stepper-stage" id="step-panel" role="tabpanel" aria-labelledby="step-tab-1" aria-live="polite">
-            <div>
-              <h4 class="stepper-stage__title" id="stepTitle">
-                Spokojna rozmowa przy stole — bez pośpiechu i bez formularza w biegu
-              </h4>
-              <p class="stepper-stage__desc" id="stepDesc">
-                Zaczynamy od herbaty lub wody przy stole. Omawiamy Twoją dotychczasową aktywność, codzienny tryb pracy, realną ilość czasu w tygodniu oraz ewentualne zalecenia od lekarza lub fizjoterapeuty, z którymi przychodzisz.
-              </p>
-            </div>
-            <div class="stepper-stage__aside">
-              <strong id="stepHighlightLabel">Po co ten etap?</strong>
-              <p id="stepHighlightText">
-                Żeby plan pasował do Twojego kalendarza, snu i regeneracji — a nie odwrotnie. Jeśli z rozmowy wyniknie, że najpierw warto skonsultować się z lekarzem lub fizjoterapeutą, mówię o tym wprost.
-              </p>
-            </div>
-          </div>
-
-          <div class="takeaway-strip">
-            <span class="takeaway-strip__label">Co zabierasz ze sobą</span>
-            <div class="takeaway-items">
-              <div class="takeaway-item">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                  <path d="M14 2v6h6"></path>
-                  <path d="M8 13h8"></path>
-                  <path d="M8 17h5"></path>
-                </svg>
-                <span>Pisemne podsumowanie po spotkaniu</span>
-              </div>
-              <div class="takeaway-item">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M12 7v5l3 2"></path>
-                </svg>
-                <span class="tabular">10-minutowy zestaw domowy</span>
-              </div>
-              <div class="takeaway-item">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 6 9 17l-5-5"></path>
-                </svg>
-                <span>Rekomendację rytmu 1× lub 2× bez presji</span>
-              </div>
-            </div>
-          </div>
+        <div style="margin-top: 1.75rem; display: flex; justify-content: flex-start;">
+          <a href="#kontakt" class="btn btn--forest tabular">
+            <span>Umów rozmowę wstępną · 0 zł</span>
+            <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         ACT 4 — CINEMATIC SPACE GALLERY (PURE WHITE, FOCUS DIMMING)
+         11 — POZOSTAŁE PYTANIA ZAUFANIA / FAQ (#faq)
          ==================================================================== -->
-    <section class="section section--white" id="przestrzen" aria-labelledby="przestrzen-title">
+    <section class="section section--alabaster" id="faq" aria-labelledby="faq-title">
       <div class="container">
-        <div class="gallery-controls-row reveal">
+        <div class="faq-block reveal" style="margin-top: 0;">
           <div>
-            <p class="section-eyebrow">Akt 03 · Przestrzeń i otoczenie</p>
-            <h2 class="display-h2" id="przestrzen-title">
-              Światło dzienne, drewno i <span class="editorial-italic">spokój</span> lasu.
-            </h2>
-          </div>
-
-          <div class="gallery-hud" aria-label="Sterowanie galerią przestrzeni">
-            <div class="gallery-counter tabular" id="galleryCounter" aria-live="polite">
-              01 <span>/ 03</span>
-            </div>
-            <div class="gallery-progress-track" aria-hidden="true">
-              <div class="gallery-progress-fill" id="galleryProgress"></div>
-            </div>
-            <div class="gallery-arrows">
-              <button type="button" class="gallery-arrow gallery-arrow--prev" id="galleryPrev" aria-label="Poprzednie zdjęcie" disabled>
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M19 12H5"></path>
-                  <path d="m11 18-6-6 6-6"></path>
-                </svg>
-              </button>
-              <button type="button" class="gallery-arrow gallery-arrow--next" id="galleryNext" aria-label="Następne zdjęcie">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14"></path>
-                  <path d="m13 6 6 6-6 6"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="gallery-track" id="galleryTrack" tabindex="0" role="region" aria-roledescription="karuzela" aria-label="Galeria otoczenia i kierunku wnętrza Studio Las">
-        <!-- Slide 01 -->
-        <figure class="gallery-slide is-active" data-slide="1">
-          <div class="gallery-frame">
-            <img
-              class="media-settle"
-              src="./images/las-detal.webp"
-              alt="Naturalny detal leśnego otoczenia wokół Studio Las w Pracach Dużych"
-              width="960"
-              height="1280"
-              loading="lazy"
-              decoding="async"
-            >
-          </div>
-          <figcaption class="gallery-caption">
-            <span class="gallery-caption__title">01 · Otoczenie w Pracach Dużych</span>
-            <span class="gallery-caption__desc">Zieleń za oknem i naturalne światło zamiast piwnicznej siłowni z ekranami.</span>
-          </figcaption>
-        </figure>
-
-        <!-- Slide 02 (MANDATORY BADGE & CAPTION) -->
-        <figure class="gallery-slide" data-slide="2">
-          <div class="gallery-frame">
-            <img
-              class="media-settle"
-              src="./images/studio-drewno.webp"
-              alt="Wizualizacja kierunku wnętrza sali treningowej Studio Las w jasnym drewnie i minimalistycznej estetyce"
-              width="1200"
-              height="800"
-              loading="lazy"
-              decoding="async"
-            >
-            <span class="gallery-badge">
-              Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu
-            </span>
-          </div>
-          <figcaption class="gallery-caption">
-            <span class="gallery-caption__title">02 · Wizualizacja kierunku wnętrza — zdjęcia gotowej sali w przygotowaniu</span>
-            <span class="gallery-caption__desc">Naturalne drewno, uporządkowany sprzęt siłowy i przestrzeń wyłącznie dla jednej osoby.</span>
-          </figcaption>
-        </figure>
-
-        <!-- Slide 03 -->
-        <figure class="gallery-slide" data-slide="3">
-          <div class="gallery-frame">
-            <img
-              class="crop-watermark"
-              src="./images/las.webp"
-              alt="Leśna ścieżka w bezpośrednim sąsiedztwie Studio Las w Pracach Dużych"
-              width="1195"
-              height="896"
-              loading="lazy"
-              decoding="async"
-            >
-          </div>
-          <figcaption class="gallery-caption">
-            <span class="gallery-caption__title">03 · Ścieżka tuż obok studia</span>
-            <span class="gallery-caption__desc">Pięć minut od trasy S7, a od razu po wyjściu z auta zostawiasz miejski zgiełk za sobą.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         ACT 5 — EDITORIAL COACH BIO, FOREST MONOLITH & SILKY NATIVE FAQ
-         ==================================================================== -->
-    <section class="section section--alabaster" id="prowadzacy" aria-labelledby="prowadzacy-title">
-      <div class="container">
-        <div class="section-header reveal">
-          <div>
-            <p class="section-eyebrow">Akt 04 · Prowadzący, granice i adres</p>
-            <h2 class="display-h2" id="prowadzacy-title">
-              Rzetelny warsztat i <span class="editorial-italic">uczciwe</span> granice.
-            </h2>
-          </div>
-          <p class="section-lead">
-            Wiesz dokładnie, z kim pracujesz, na czym opiera się metoda prowadzenia i gdzie przebiega jasna granica między treningiem a opieką specjalistyczną.
-          </p>
-        </div>
-
-        <div class="trust-layout">
-          <!-- Open Editorial Bio + Legal Boundary -->
-          <article class="coach-editorial reveal">
-            <div class="coach-profile-row">
-              <div class="coach-portrait-thumb">
-                <img
-                  src="./images/damian-hero2.webp"
-                  alt="Damian Krawiec, założyciel i prowadzący Studio Las"
-                  width="2377"
-                  height="1958"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </div>
-              <div class="coach-header">
-                <h3 class="coach-name">Damian Krawiec</h3>
-                <span class="coach-role">Prowadzący · Studio Las</span>
-              </div>
-            </div>
-
-            <ul class="coach-credentials">
-              <li>
-                <span class="credential-index tabular">01</span>
-                <span><strong>Magister wychowania fizycznego (AWF Warszawa)</strong> — solidna baza w metodyce treningu siłowego, ruchowego i planowaniu obciążeń.</span>
-              </li>
-              <li>
-                <span class="credential-index tabular">02</span>
-                <span><strong>Studia podyplomowe „Fizjoterapia w sporcie”</strong> — świadome uzupełnienie warsztatu trenerskiego, pomocne w bezpiecznym doborze ćwiczeń i współpracy z zaleceniami specjalistów.</span>
-              </li>
-              <li>
-                <span class="credential-index tabular">03</span>
-                <span><strong class="tabular">~15 lat regularnej edukacji zawodowej i praktyki 1:1</strong> — wieloletnia praca z dorosłymi, którzy cenią spokój, konkret i mierzalny postęp bez skrajności.</span>
-              </li>
-            </ul>
-
-            <div class="boundary-box" role="note" aria-label="Granica kompetencji Studio Las">
-              <span class="boundary-box__label">Granica kompetencji i bezpieczeństwo</span>
-              <p>
-                <strong>Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.</strong>
-              </p>
-              <p>
-                Prowadzimy trening siłowy i ruchowy, w tym trening po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty.
-              </p>
-            </div>
-
-            <a href="./o-mnie.html" class="btn btn--outline-dark btn--sm" style="width: fit-content;">
-              <span>Poznaj podejście i wykształcenie</span>
-              <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m13 6 6 6-6 6"></path>
-              </svg>
-            </a>
-          </article>
-
-          <!-- Deep Forest Location Monolith with SVG Micro-Grain -->
-          <aside class="monolith-card surface-dark has-grain reveal" aria-labelledby="lokalizacja-heading">
-            <div>
-              <p class="bento-kicker">Lokalizacja · Prywatna sala</p>
-              <h3 class="monolith-address" id="lokalizacja-heading">
-                ul. Pracka 1J<br>
-                <span class="tabular">05-504</span> Prace Duże (gm. Tarczyn)
-              </h3>
-            </div>
-
-            <div class="monolith-facts">
-              <div class="monolith-fact">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"></path>
-                  <circle cx="12" cy="10" r="2.5"></circle>
-                </svg>
-                <span><strong class="tabular">5 min od trasy S7</strong> — sprawny dojazd z południowej Warszawy, Piaseczna, Tarczyna i okolic.</span>
-              </div>
-              <div class="monolith-fact">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                  <path d="M9 15V9h3.5a2 2 0 0 1 0 4H9"></path>
-                </svg>
-                <span><strong>Prywatny parking pod drzwiami</strong> — bez szukania miejsca i bez przechodzenia przez zatłoczoną recepcję.</span>
-              </div>
-              <div class="monolith-fact">
-                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M12 7v5l3 2"></path>
-                </svg>
-                <span><strong>Cała sala na wyłączność z buforem czasowym</strong> — między wizytami zachowujemy odstęp, więc trenujesz w pełnym spokoju.</span>
-              </div>
-            </div>
-
-            <div class="monolith-actions">
-              <a
-                href="https://maps.google.com/?q=ul.+Pracka+1J,+05-504+Prace+Du%C5%BCe"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--light btn--sm"
-              >
-                <span>Otwórz w Google Maps</span>
-                <svg class="icon icon--sm icon-arrow-diag" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M8 7h9v9"></path>
-                </svg>
-              </a>
-              <button
-                type="button"
-                class="btn btn--outline-light btn--sm"
-                data-copy="ul. Pracka 1J, 05-504 Prace Duże"
-                data-copy-label="Skopiowano adres"
-              >
-                <span>Kopiuj adres</span>
-              </button>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Silky Native Exclusive FAQ Accordion (<details name="faq">) -->
-        <div class="faq-block reveal" id="faq">
-          <div>
-            <p class="section-eyebrow">Akt 05 · Najczęstsze pytania</p>
-            <h2 class="display-h2" style="font-size: clamp(1.95rem, 3.2vw, 2.85rem);">
+            <p class="section-eyebrow">10 · Pytania i granice</p>
+            <h2 class="display-h2" id="faq-title" style="font-size: clamp(1.95rem, 3.2vw, 2.85rem);">
               Konkretne <span class="editorial-italic">odpowiedzi</span> przed pierwszą rozmową.
             </h2>
           </div>
@@ -3532,61 +3624,73 @@
           <div class="faq-list">
             <details class="faq-item" name="faq" open>
               <summary>
-                <span>Czy muszę mieć dobrą kondycję, żeby zacząć w Studio Las?</span>
+                <span>Dlaczego stworzyłeś Studio Las?</span>
                 <span class="faq-plus" aria-hidden="true">
                   <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
                 </span>
               </summary>
               <div class="faq-body">
-                Nie. Większość osób trafia tu po dłuższej przerwie od ruchu albo przy wielogodzinnej pracy siedzącej. Podczas spotkania wprowadzającego (220 zł brutto, 60–75 min) spokojnie sprawdzamy Twój aktualny punkt startowy i dobieramy obciążenia dokładnie do obecnych możliwości.
+                Chciałem miejsca, w którym dorosły człowiek nie musi konkurować z głośną salą siłowni, tylko może w ciszy i pod opieką odzyskać zaufanie do własnego ciała.
               </div>
             </details>
 
             <details class="faq-item" name="faq">
               <summary>
-                <span>Czy mogę trenować po zakończonej rehabilitacji?</span>
+                <span>Czego możesz ode mnie oczekiwać — a czego nie robię i nie obiecuję?</span>
                 <span class="faq-plus" aria-hidden="true">
                   <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
                 </span>
               </summary>
               <div class="faq-body">
-                Tak — prowadzimy trening po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty. Proszę zabrać ze sobą ewentualne zalecenia na spotkanie wprowadzające. Jednocześnie przypominam: Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.
+                Oczekuj rzetelnego planu, punktualności, dostosowania sesji do Twojego dnia i uczciwej informacji zwrotnej. Nie robię „wycisku na pokaz”, nie sprzedaję cudownych metod i nie obiecuję efektów z góry.
               </div>
             </details>
 
             <details class="faq-item" name="faq">
               <summary>
-                <span>Czy cykl 12 tygodni oznacza umowę lub opłatę z góry?</span>
+                <span>Jak wygląda współpraca po pierwszych 12 tygodniach?</span>
                 <span class="faq-plus" aria-hidden="true">
                   <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
                 </span>
               </summary>
               <div class="faq-body">
-                Nie. 12 tygodni to okres planowania i przeglądu postępów (T01 → T06 → T12) — bez umów abonamentowych z góry. Stawka jest stała i jednoznaczna: 250 zł brutto za sesję 60 min (co przy rytmie 1× w tyg. daje 1 000 zł / 4 tyg., a przy 2× w tyg. 2 000 zł / 4 tyg.).
+                Podczas przeglądu (Review) decydujemy wspólnie: kontynuujemy budowanie siły w studiu, zmniejszamy częstotliwość spotkań albo przechodzimy na w pełni samodzielny plan z okresowym wsparciem.
               </div>
             </details>
 
             <details class="faq-item" name="faq">
               <summary>
-                <span>Czy w trakcie mojej sesji na sali są inne osoby?</span>
+                <span>Jak dbam o Twoją prywatność?</span>
                 <span class="faq-plus" aria-hidden="true">
                   <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
                 </span>
               </summary>
               <div class="faq-body">
-                Nie. Pracujemy wyłącznie 1:1, a cała sala jest w tym czasie do Twojej dyspozycji. Między kolejnymi wizytami utrzymujemy bufor czasowy, dzięki czemu nie mijasz się w drzwiach z kolejnymi osobami i masz prywatny parking bezpośrednio przy wejściu.
+                Podczas sesji obiekt jest zamknięty dla osób trzecich — spotykasz wyłącznie mnie. Twoje dane i notatki z prowadzenia służą tylko naszej pracy i nie są nikomu udostępniane.
               </div>
             </details>
 
             <details class="faq-item" name="faq">
               <summary>
-                <span>Jak wygląda pierwszy krok i ile czasu zajmuje?</span>
+                <span>Dlaczego zależy mi na Twojej samodzielności?</span>
                 <span class="faq-plus" aria-hidden="true">
                   <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
                 </span>
               </summary>
               <div class="faq-body">
-                Pierwszy krok to krótka rozmowa wstępna (0 zł, ok. 15 min, telefonicznie i bez zobowiązań). Możesz wypełnić 1-minutowy formularz kontaktu albo zadzwonić bezpośrednio na numer 503 975 998. Sprawdzimy, czy Studio Las jest dobrym miejscem dla Twojego celu i ustalimy dogodny termin spotkania wprowadzającego.
+                Dobry proces ma Cię wzmacniać, a nie uzależniać od trenera na zawsze. Im lepiej rozumiesz własne ciało, tym pewniej poruszasz się w codziennym życiu.
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>
+                <span>Co jeśli mam ostry ból lub jestem po świeżym urazie?</span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>
+                </span>
+              </summary>
+              <div class="faq-body">
+                Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta. Gdy etap medyczny się zakończy, możemy bezpiecznie kontynuować ruch zgodnie z otrzymanymi zaleceniami.
               </div>
             </details>
           </div>
@@ -3595,18 +3699,18 @@
     </section>
 
     <!-- ====================================================================
-         ACT 6 — CALM CONTACT FINALE (#14231B + GRAIN) & FOOTER
+         12 — KONTAKT, LOKALIZACJA I STOPKA PRAWNA (#kontakt)
          ==================================================================== -->
     <section class="contact-finale surface-dark has-grain" id="kontakt" aria-labelledby="kontakt-title">
       <div class="container">
         <div class="contact-hero-box">
           <div>
-            <p class="section-eyebrow">Akt 06 · Kontakt · Bez zobowiązań</p>
+            <p class="section-eyebrow">11 · Pierwszy krok · Bez zobowiązań</p>
             <h2 class="display-h2" id="kontakt-title">
               Zacznijmy od <span class="editorial-italic">spokojnej</span> rozmowy.
             </h2>
             <p class="contact-lead">
-              Rozmowa wstępna trwa ok. 15 minut, odbywa się telefonicznie i kosztuje 0 zł. Ustalimy Twój punkt wyjścia, odpowiem na pytania i sprawdzimy, czy wybrany rytm pasuje do Twojego tygodnia.
+              Wypełnij krótki, 1-minutowy formularz albo zadzwoń bezpośrednio. Oddzwaniam zazwyczaj tego samego dnia roboczego. Rozmowa wstępna (ok. 15 min) kosztuje 0 zł.
             </p>
           </div>
 
@@ -3619,7 +3723,7 @@
               </svg>
             </a>
             <p class="contact-primary-note">
-              Krótki formularz (ok. 60 s) pozwala mi dobrze przygotować się do rozmowy i oddzwonić o wybranej porze.
+              ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn) · 5 min od S7 · prywatny parking pod drzwiami
             </p>
           </div>
         </div>
@@ -3650,10 +3754,10 @@
             </div>
           </div>
 
-          <!-- Email -->
+          <!-- Email + Location -->
           <div class="channel-card">
             <div>
-              <span class="channel-label">Wiadomość e-mail</span>
+              <span class="channel-label">Wiadomość e-mail i dojazd</span>
               <p class="channel-value">trenermedycznywarszawa@gmail.com</p>
             </div>
             <div class="channel-actions">
@@ -3667,6 +3771,22 @@
               <button type="button" class="channel-pill" data-copy="trenermedycznywarszawa@gmail.com" data-copy-label="Skopiowano adres e-mail">
                 <span>Kopiuj</span>
               </button>
+              <a
+                href="https://maps.google.com/?q=ul.+Pracka+1J,+05-504+Prace+Du%C5%BCe"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="channel-pill"
+              >
+                <span>Google Maps</span>
+              </a>
+              <button
+                type="button"
+                class="channel-pill"
+                data-copy="ul. Pracka 1J, 05-504 Prace Duże"
+                data-copy-label="Skopiowano adres"
+              >
+                <span>Kopiuj adres</span>
+              </button>
             </div>
           </div>
         </div>
@@ -3675,7 +3795,7 @@
           <div>
             <span>Damian Krawiec — Studio Las</span>
             <!-- TODO: NIP/CEIDG przed uruchomieniem -->
-            <span> · ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn)</span>
+            <span> · ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn) · Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty.</span>
           </div>
 
           <div class="footer-legal-links">
@@ -3689,6 +3809,7 @@
         </footer>
       </div>
     </section>
+
   </main>
 
   <!-- ======================================================================
