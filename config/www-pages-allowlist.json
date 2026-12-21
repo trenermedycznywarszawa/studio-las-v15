@@ -720,11 +720,17 @@
       "sha256": "26492f5bf8d1d572908402f668389620ea9a396c051ff2e1e7aee56ba46d649f",
       "transforms": [],
       "outputSha256": "26492f5bf8d1d572908402f668389620ea9a396c051ff2e1e7aee56ba46d649f"
+    },
+    {
+      "path": "v4.html",
+      "sha256": "eec45ec314179bc4eca77ad5fe265cf54f8e6721ee4713b77cd698916fbff3f2",
+      "transforms": [],
+      "outputSha256": "eec45ec314179bc4eca77ad5fe265cf54f8e6721ee4713b77cd698916fbff3f2"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "3fb8113e337556f59dc69831de92e1b80daa883223f1ef6175b777d217fe2f90"
+  "approvedArtifactSha256": "42374918c837cb07faacf64a32c00f3d92660beb4a285f4b4278983dd16d2b0f"
 }
