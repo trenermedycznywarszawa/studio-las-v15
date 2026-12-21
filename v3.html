@@ -392,7 +392,9 @@
       letter-spacing: -0.012em;
       line-height: 1.2;
       cursor: pointer;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
       transition:
         background-color 0.28s var(--ease-architectural),
         color 0.28s var(--ease-architectural),
@@ -582,7 +584,9 @@
       font-weight: 500;
       font-size: 0.96rem;
       letter-spacing: -0.022em;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
       min-height: 44px;
     }
 
@@ -663,6 +667,7 @@
       justify-content: center;
       width: 44px;
       height: 44px;
+      flex-shrink: 0;
       border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.26);
       background: transparent;
@@ -1256,7 +1261,9 @@
       letter-spacing: -0.025em;
       color: var(--bg-forest);
       text-align: right;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
     }
 
     .price-footnote {
@@ -1325,7 +1332,9 @@
       font-size: 0.9rem;
       font-weight: 500;
       cursor: pointer;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
       transition: color 0.3s var(--ease-architectural), transform 0.18s var(--ease-tactile);
     }
 
@@ -1692,7 +1701,9 @@
 
     .step-trigger__dur {
       font-size: 0.8rem;
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
       opacity: 0.8;
     }
 
@@ -1776,7 +1787,9 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--bg-forest);
-      white-space: nowrap;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
     }
 
     .takeaway-items {
@@ -2544,6 +2557,7 @@
     .dialog-close {
       width: 44px;
       height: 44px;
+      flex-shrink: 0;
       border-radius: 50%;
       border: 1px solid var(--border-hairline);
       background: var(--bg-alabaster);
@@ -2668,11 +2682,16 @@
     @media (max-width: 767px) {
       .hud-bar {
         padding-left: 1rem;
+        gap: 0.5rem;
       }
 
       .hud-cta {
         padding-inline: 0.95rem;
         font-size: 0.82rem;
+      }
+
+      .readout-panel {
+        order: -1;
       }
 
       .sliding-tabs {
@@ -2794,6 +2813,22 @@
       .cards-grid-2,
       .cards-grid-4 { grid-template-columns: 1fr; }
     }
+    @media (max-width: 480px) {
+      :root {
+        --section-pad: clamp(2.5rem, 6vw, 3.25rem);
+      }
+      .hud-bar {
+        width: calc(100% - 1rem);
+        padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+      }
+      .hud-cta {
+        padding-inline: 0.8rem;
+        font-size: 0.8rem;
+      }
+      .contact-primary-cta {
+        padding: 0.9rem 1.15rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -2824,7 +2859,7 @@
       </nav>
 
       <div class="hud-actions">
-        <a href="#kontakt" class="btn hud-cta tabular">Rozmowa wstępna · 0 zł</a>
+        <a href="#kontakt" class="btn hud-cta tabular">Kontakt</a>
         <button
           type="button"
           class="hud-menu-toggle"
@@ -2880,23 +2915,23 @@
         </div>
 
         <h1 class="display-h1" id="hero-title">
-          Sprawność, do której wracasz bez <span class="editorial-italic">presji</span> — i która zostaje z Tobą na lata.
+          Sprawność jest <span class="editorial-italic">wolnością</span>.
         </h1>
 
         <p class="hero__lead">
-          Prowadzę dorosłych indywidualnie, w spokojnej, ogrzewanej sali przy samym lesie. Bez tłumu, bez głośnych maszyn i bez udowadniania czegokolwiek na pierwszym spotkaniu. Najpierw rozmawiamy i sprawdzamy, czego potrzebuje Twoje ciało — potem układamy prosty plan, który da się utrzymać w normalnym życiu.
+          Nazywam się Damian Krawiec. Prowadzę dorosłych indywidualnie w spokojnej, ogrzewanej sali przy samym lesie w Pracach Dużych (5 min od S7) — bez tłumu, presji i przypadkowych obciążeń.
         </p>
 
         <div class="hero__actions">
           <a href="#kontakt" class="btn btn--light tabular">
-            <span>Porozmawiajmy</span>
+            <span>Porozmawiajmy · 0 zł</span>
             <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14"></path>
               <path d="m13 6 6 6-6 6"></path>
             </svg>
           </a>
           <a href="#jak-pracuje" class="btn btn--outline-light">
-            <span>Jak pracuję</span>
+            <span>Zobacz, jak pracuję</span>
           </a>
         </div>
         <p class="contact-primary-note" style="margin-top: 0.9rem;">
@@ -3080,6 +3115,14 @@
             Celem tej pracy nie jest wynik na tablicy, tylko lżejsza codzienność: spokojniejszy poranek bez porannej sztywności, wejście na trzecie piętro bez zadyszki, zakupy wniesione bez obawy o plecy oraz większa pewność własnej siły i samodzielności. Nie obiecuję cudów ani rezultatów zdrowotnych z góry — daję rzetelny proces i uważną korektę na każdym etapie.
           </p>
         </article>
+
+        <article class="editorial-card reveal" style="margin-top: 1.25rem;">
+          <span class="bento-kicker">Przykładowy scenariusz decyzji trenerskiej · materiał demonstracyjny (nie opinia klienta)</span>
+          <h3 class="editorial-card__title">Ewa, 58 lat — jak modyfikujemy sesję w gorszym dniu</h3>
+          <p class="editorial-card__desc">
+            Jeśli Ewa przychodzi na salę po nieprzespanej nocy i 9 godzinach przy biurku, nie realizujemy sztywno ciężkiego planu sprzed tygodnia. Zmniejszamy obciążenie osiowe, zaczynamy od 10 minut spokojnej pracy oddechowej i ruchomości bioder, a część siłową opieramy na kontrolowanych wzorcach przy niższym zmęczeniu — tak, by następnego dnia czuła się sprawniejsza, a nie wyczerpana.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -3097,7 +3140,7 @@
               </h2>
             </div>
             <p class="axis-subtitle">
-              12 tygodni to okres planowania i przeglądu postępów (T01 → T06 → T12) — bez umów abonamentowych z góry.
+              12 tygodni to okres planowania i przeglądu postępów (Start → Połowa w 6. tyg. → Podsumowanie w 12. tyg.) — bez umów abonamentowych z góry.
             </p>
           </div>
 
@@ -3129,7 +3172,7 @@
             <div class="axis-checkpoint axis-checkpoint--end">
               <div class="axis-marker-row">
                 <span class="axis-node-dot" aria-hidden="true"></span>
-                <span class="axis-code tabular">Etap 03 · T01 → T06 → T12</span>
+                <span class="axis-code tabular">Etap 03 · 12 tygodni (Start → Połowa → Podsumowanie)</span>
               </div>
               <h3 class="axis-title">Krok 3 · Pierwszy epizod ok. 12 tygodni</h3>
               <p class="axis-desc">
@@ -3189,7 +3232,7 @@
           <div>
             <p class="section-eyebrow">06 · Prowadzący</p>
             <h2 class="display-h2" id="o-mnie-title">
-              Damian Krawiec — <span class="tabular">15</span> lat nauki, coraz <span class="editorial-italic">prostszy</span> sposób prowadzenia.
+              Damian Krawiec — wiedza i spokojne <span class="editorial-italic">prowadzenie</span> 1:1.
             </h2>
           </div>
         </div>
@@ -3213,7 +3256,7 @@
           </div>
 
           <p class="editorial-card__desc" style="font-size: 1rem; color: var(--text-primary); max-width: 68ch;">
-            Jestem magistrem wychowania fizycznego (AWF w Warszawie), ukończyłem studia podyplomowe „Fizjoterapia w sporcie” oraz cykl szkoleń specjalistycznych w Instytucie Sportu – PIB. Posiadam wpis REPS Polska (EQF Level 5), pracuję z oddechem w podejściu PNEO i regularnie odświeżam kwalifikacje z pierwszej pomocy. Przez ostatnie kilkanaście lat zrozumiałem jedno: im większa wiedza, tym mniej fajerwerków potrzeba na sali. Liczy się uważne oko, spokojne tempo i szacunek do Twoich granic.
+            Jestem magistrem wychowania fizycznego (AWF w Warszawie), ukończyłem studia podyplomowe „Fizjoterapia w sporcie” oraz szkolenia specjalistyczne w Instytucie Sportu – PIB. Pracuję z oddechem w podejściu PNEO i regularnie odświeżam kwalifikacje z pierwszej pomocy. Liczy się uważne oko, spokojne tempo i szacunek do Twoich granic.
           </p>
 
           <div class="boundary-box" role="note" aria-label="Granica kompetencji Studio Las">
@@ -3359,8 +3402,8 @@
         </div>
 
         <div class="ecosystem-group reveal">
-          <p class="ecosystem-group__label">Dostępne dziś</p>
-          <div class="cards-grid-2">
+          <p class="ecosystem-group__label">Narzędzia procesu 1:1</p>
+          <div class="cards-grid-3">
             <article class="editorial-card">
               <h3 class="editorial-card__title">Sztuka dbania o siebie</h3>
               <p class="editorial-card__desc">
@@ -3374,23 +3417,11 @@
                 Cicha aplikacja działająca w tle. Służy wyłącznie do zapisywania krótkich sygnałów samopoczucia, aktualnego planu i ciągłości kontaktu — zero gamifikacji, wykresów dla wykresów i presji codziennych „pass”.
               </p>
             </article>
-          </div>
-        </div>
 
-        <div class="ecosystem-group reveal">
-          <p class="ecosystem-group__label">Kierunek rozwoju (przyszłość, bez aktywnej sprzedaży dziś)</p>
-          <div class="cards-grid-2">
-            <article class="editorial-card editorial-card--muted">
-              <h3 class="editorial-card__title">Studio Las Recovery</h3>
+            <article class="editorial-card">
+              <h3 class="editorial-card__title">Przegląd postępów (Review)</h3>
               <p class="editorial-card__desc">
-                Przestrzeń i spokojne sesje wyciszenia oraz regeneracji — solo lub z bliską osobą.
-              </p>
-            </article>
-
-            <article class="editorial-card editorial-card--muted">
-              <h3 class="editorial-card__title">Studio Las Club</h3>
-              <p class="editorial-card__desc">
-                Dobrowolna społeczność osób związanych ze studiem: wspólne spacery w lesie, rozmowy i spokojna edukacja ruchowa.
+                Regularne podsumowanie w połowie (6. tydzień) i na końcu cyklu (12. tydzień), na podstawie którego wspólnie decydujemy o kolejnym kroku.
               </p>
             </article>
           </div>
@@ -3573,6 +3604,10 @@
 
               <dl class="readout-specs">
                 <div>
+                  <dt>Spotkanie wprowadzające (osobno)</dt>
+                  <dd class="tabular">220 zł brutto</dd>
+                </div>
+                <div>
                   <dt>Stawka za sesję 60 min</dt>
                   <dd class="tabular">250 zł brutto</dd>
                 </div>
@@ -3591,7 +3626,7 @@
               </dl>
 
               <p class="readout-note">
-                Kupujesz trafną decyzję, bezpieczne dobranie obciążenia, prywatną przestrzeń na wyłączność i ciągłość prowadzenia w cyklu T01 → T06 → T12 — a nie wynajem 60 minut liczenia powtórzeń.
+                Kupujesz trafną decyzję, bezpieczne dobranie obciążenia, prywatną przestrzeń na wyłączność i ciągłość prowadzenia (Start → Połowa w 6. tyg. → Podsumowanie w 12. tyg.) — a nie wynajem 60 minut liczenia powtórzeń.
               </p>
             </div>
           </div>
@@ -3716,8 +3751,8 @@
           </div>
 
           <div class="contact-primary-wrap">
-            <a href="./ankieta-kontakt.html#ankieta" class="btn btn--light contact-primary-cta">
-              <span>Przejdź do 1-minutowego formularza kontaktu</span>
+            <a href="./ankieta-kontakt.html?from=v3#ankieta" class="btn btn--light contact-primary-cta">
+              <span>Poproś o telefon</span>
               <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m13 6 6 6-6 6"></path>
@@ -3817,7 +3852,7 @@
        FLOATING MOBILE BOTTOM BAR (56px, BLUR 12px, INTERSECTION + INERT)
        ====================================================================== -->
   <aside class="mobile-dock is-hidden" id="mobileDock" aria-label="Szybki kontakt" inert>
-    <a href="./ankieta-kontakt.html#ankieta" class="btn btn--forest mobile-dock__primary">
+    <a href="./ankieta-kontakt.html?from=v3#ankieta" class="btn btn--forest mobile-dock__primary">
       <span>Formularz · 1 min</span>
     </a>
     <a href="tel:+48503975998" class="btn mobile-dock__call tabular" aria-label="Zadzwoń pod numer 503 975 998">
@@ -4011,107 +4046,18 @@
             mobileMenuToggle.focus();
           }
         });
+
+        if (hudHeader) {
+          hudHeader.addEventListener("focusout", (event) => {
+            if (!mobileMenuDrawer.hidden && event.relatedTarget && !hudHeader.contains(event.relatedTarget)) {
+              closeDrawer();
+            }
+          });
+        }
       }
 
       /* ====================================================================
-         2. ACT 2 — BENTO STARTING-POINT SELECTOR (SLIDING PILL + VIEW TRANSITION)
-         ==================================================================== */
-      const profileData = {
-        przerwa: {
-          headline: "Bezpieczny powrót do regularności — bez zakwasów na tydzień",
-          copy: "Gdy ostatni regularny trening był kilka lat temu, najgorszym pomysłem jest ostry start. Budujemy tolerancję na obciążenie krok po kroku, w spokojnym tempie i przy pełnej uwadze 1:1.",
-          points: [
-            "Opanowanie podstawowych wzorców siłowych bez pośpiechu",
-            "Dobór ciężaru, po którym następnego dnia normalnie pracujesz",
-            "Prosty, 10-minutowy zestaw domowy podtrzymujący nawyk"
-          ],
-          note: "W Studio Las nie gonimy tętna dla samego zmęczenia. Celem jest trwały powrót do sprawności i pewności w ruchu."
-        },
-        siedzaca: {
-          headline: "Przeciwwaga dla 8–10 godzin przy biurku i za kierownicą",
-          copy: "Wielogodzinne siedzenie odbiera zakres w biodrach, barkach i odcinku piersiowym, a osłabia mięśnie odpowiadające za stabilność. Wzmacniamy dokładnie te obszary, które dźwigają Twój dzień.",
-          points: [
-            "Ruchomość bioder, klatki piersiowej i obręczy barkowej połączona z siłą",
-            "Wzmocnienie pleców, pośladków i tułowia pod realne obciążenia dnia",
-            "Krótki, 10-minutowy zestaw do wykonania między spotkaniami w domu"
-          ],
-          note: "Zamiast przypadkowego rozciągania budujemy silne, sprawne ciało, które dobrze znosi wymagający tydzień pracy."
-        },
-        rehabilitacja: {
-          headline: "Trening po zakończonej rehabilitacji zgodnie z zaleceniami",
-          copy: "Zakończyłeś pracę ze specjalistą i chcesz bezpiecznie wrócić do normalnego obciążenia oraz siły w codziennych czynnościach? Układamy spokojny, stopniowy plan zgodny z otrzymanymi wytycznymi.",
-          points: [
-            "Uwzględnienie pisemnych lub ustnych zaleceń lekarza lub fizjoterapeuty",
-            "Kontrolowane, stopniowe zwiększanie obciążeń bez ryzykownych skoków",
-            "Stały przegląd odczuć z sesji na sesję w warunkach 1:1"
-          ],
-          note: "Przypomnienie: Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta."
-        },
-        sila: {
-          headline: "Sprawność i rezerwa siłowa 40+/50+ na kolejne dekady",
-          copy: "Po 40. roku życia trening siłowy staje się najważniejszą inwestycją w samodzielność, gęstość tkanek i codzienną energię. Pracujemy mądrze, ciężarem dobranym precyzyjnie do techniki.",
-          points: [
-            "Planowana progresja siłowa mierzona w cyklach T01 → T06 → T12",
-            "Równowaga między budowaniem siły, zakresem ruchu a regeneracją",
-            "Spokojna praca bez presji grupowych zajęć i przypadkowych obwodów"
-          ],
-          note: "Konsekwentny, dobrze zaplanowany trening 1–2 razy w tygodniu daje wyraźną różnicę w sile i komforcie codziennego ruchu."
-        }
-      };
-
-      const profileTabsTrack = document.getElementById("profileTabsTrack");
-      const profileIndicator = document.getElementById("profileIndicator");
-      const profileTabs = Array.from(document.querySelectorAll('[role="tab"][data-profile]'));
-      const profilePanel = document.getElementById("panel-punkt-wyjscia");
-      const profileTitle = document.getElementById("profileTitle");
-      const profileCopy = document.getElementById("profileCopy");
-      const profilePoints = document.getElementById("profilePoints");
-      const profileNote = document.getElementById("profileNote");
-
-      const moveProfileIndicator = createSlidingPill(
-        profileTabsTrack,
-        profileIndicator,
-        () => profileTabs.find((t) => t.getAttribute("aria-selected") === "true")
-      );
-
-      const selectProfile = (key, focusTab = false) => {
-        const data = profileData[key];
-        if (!data || !profilePanel) return;
-
-        profileTabs.forEach((tab) => {
-          const active = tab.dataset.profile === key;
-          tab.setAttribute("aria-selected", String(active));
-          tab.tabIndex = active ? 0 : -1;
-          if (active) {
-            profilePanel.setAttribute("aria-labelledby", tab.id);
-            if (focusTab) tab.focus();
-          }
-        });
-
-        moveProfileIndicator();
-
-        withViewTransition(() => {
-          profileTitle.textContent = data.headline;
-          profileCopy.textContent = data.copy;
-          profilePoints.innerHTML = data.points.map((item) => `<li>${item}</li>`).join("");
-          profileNote.textContent = data.note;
-        });
-      };
-
-      profileTabs.forEach((tab, idx) => {
-        tab.addEventListener("click", () => selectProfile(tab.dataset.profile));
-        tab.addEventListener("keydown", (event) => {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-            event.preventDefault();
-            const dir = event.key === "ArrowRight" ? 1 : -1;
-            const next = profileTabs[(idx + dir + profileTabs.length) % profileTabs.length];
-            selectProfile(next.dataset.profile, true);
-          }
-        });
-      });
-
-      /* ====================================================================
-         3. ACT 3 — PRECISION RHYTHM INSTRUMENT (SLIDING PILL + HOROLOGY GRID)
+         2. PRECISION RHYTHM INSTRUMENT (SLIDING PILL + HOROLOGY GRID)
          ==================================================================== */
       const rhythmConfigs = {
         1: {
@@ -4135,7 +4081,7 @@
           monthlySub: "brutto / 4 tygodnie (8 sesji po 60 min)",
           sessions: "24 sesje",
           cycleTotal: "6 000 zł brutto",
-          caption: "Rytm 2× w tygodniu zapewnia wyraźnie szybszą adaptację siłową i pełne prowadzenie obu głównych jednostek w Studio Las.",
+          caption: "Rytm 2× w tygodniu to dwie regularne sesje 1:1 w tygodniu, z równomiernym rozkładem bodźca i regeneracji.",
           days: [
             { name: "PN", type: "studio", title: "Studio Las 1:1", time: "60 min · sesja A" },
             { name: "WT", type: "rest", title: "Odpoczynek", time: "Regeneracja" },
@@ -4211,77 +4157,7 @@
       });
 
       /* ====================================================================
-         4. ACT 3 — 3-PHASE FIRST MEETING STEPPER (220 zł + PROGRESS RAIL)
-         ==================================================================== */
-      const stepData = {
-        1: {
-          title: "Spokojna rozmowa przy stole — bez pośpiechu i bez formularza w biegu",
-          desc: "Zaczynamy od herbaty lub wody przy stole. Omawiamy Twoją dotychczasową aktywność, codzienny tryb pracy, realną ilość czasu w tygodniu oraz ewentualne zalecenia od lekarza lub fizjoterapeuty, z którymi przychodzisz.",
-          label: "Po co ten etap?",
-          highlight: "Żeby plan pasował do Twojego kalendarza, snu i regeneracji — a nie odwrotnie. Jeśli z rozmowy wyniknie, że najpierw warto skonsultować się z lekarzem lub fizjoterapeutą, mówię o tym wprost."
-        },
-        2: {
-          title: "Spokojne sprawdzenie ruchu na pustej sali — w Twoim tempie",
-          desc: "Przechodzimy na pustą salę i wykonujemy kilka podstawowych, komfortowych wzorców ruchowych i siłowych. Bez testów wydolnościowych do granic możliwości — sprawdzamy zakresy, kontrolę i odczucia pod lekkim obciążeniem.",
-          label: "Jak wygląda ta część?",
-          highlight: "Trenujesz w wygodnym stroju, wyłącznie 1:1. Każde ćwiczenie omawiamy na bieżąco, żebyś dokładnie czuł, jak bezpiecznie pracować ciałem i oddechem."
-        },
-        3: {
-          title: "Jasne podsumowanie i konkretny plan na kolejne tygodnie",
-          desc: "Zamykamy spotkanie konkretną propozycją planu: czy lepiej sprawdzi się rytm 1× czy 2× w tygodniu, na jakich 2–3 priorytetach skupimy się w pierwszym bloku i kiedy zrobimy pierwszy przegląd postępów.",
-          label: "Zero presji sprzedaży",
-          highlight: "Po spotkaniu dostajesz pisemne podsumowanie i 10-minutowy zestaw domowy. Decyzję o rozpoczęciu cyklu 12 tygodni podejmujesz na spokojnie."
-        }
-      };
-
-      const stepTabs = Array.from(document.querySelectorAll('[role="tab"][data-step]'));
-      const stepPanel = document.getElementById("step-panel");
-      const stepTitle = document.getElementById("stepTitle");
-      const stepDesc = document.getElementById("stepDesc");
-      const stepHighlightLabel = document.getElementById("stepHighlightLabel");
-      const stepHighlightText = document.getElementById("stepHighlightText");
-      const stepperProgressBar = document.getElementById("stepperProgressBar");
-
-      const selectStep = (stepNum, focusTab = false) => {
-        const data = stepData[stepNum];
-        if (!data || !stepPanel) return;
-
-        if (stepperProgressBar) {
-          stepperProgressBar.style.width = `${(Number(stepNum) / 3) * 100}%`;
-        }
-
-        withViewTransition(() => {
-          stepTabs.forEach((tab) => {
-            const active = tab.dataset.step === String(stepNum);
-            tab.setAttribute("aria-selected", String(active));
-            tab.tabIndex = active ? 0 : -1;
-            if (active) {
-              stepPanel.setAttribute("aria-labelledby", tab.id);
-              if (focusTab) tab.focus();
-            }
-          });
-
-          stepTitle.textContent = data.title;
-          stepDesc.textContent = data.desc;
-          stepHighlightLabel.textContent = data.label;
-          stepHighlightText.textContent = data.highlight;
-        });
-      };
-
-      stepTabs.forEach((tab, idx) => {
-        tab.addEventListener("click", () => selectStep(tab.dataset.step));
-        tab.addEventListener("keydown", (event) => {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-            event.preventDefault();
-            const dir = event.key === "ArrowRight" ? 1 : -1;
-            const next = stepTabs[(idx + dir + stepTabs.length) % stepTabs.length];
-            selectStep(next.dataset.step, true);
-          }
-        });
-      });
-
-      /* ====================================================================
-         5. ACT 4 — CINEMATIC GALLERY (ACTIVE FOCUS DIMMING + PROGRESS + DRAG)
+         3. CINEMATIC GALLERY (ACTIVE FOCUS DIMMING + PROGRESS + DRAG)
          ==================================================================== */
       const galleryTrack = document.getElementById("galleryTrack");
       const galleryCounter = document.getElementById("galleryCounter");

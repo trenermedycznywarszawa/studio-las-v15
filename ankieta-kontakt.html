@@ -701,10 +701,11 @@
 
     .form-err-msg {
       display: none;
-      font-size: 0.82rem;
+      font-size: 0.9375rem;
       font-weight: 500;
+      line-height: 1.45;
       color: var(--error-red);
-      margin-top: 0.42rem;
+      margin-top: 0.45rem;
     }
 
     .form-err-msg.show {
@@ -1387,6 +1388,10 @@
 
             <button class="btn btn--forest submit-btn" type="submit">Poproś o kontakt →</button>
             <p class="submit-note">Najpierw krótka rozmowa (0 zł). Kolejny krok ustalimy dopiero po niej.</p>
+            <p class="submit-note" style="margin-top: 0.55rem;">
+              <strong>Informacja RODO:</strong> Administratorem danych jest Damian Krawiec — Studio Las (ul. Pracka 1J, 05-504 Prace Duże). Dane przetwarzamy wyłącznie w celu odpowiedzi na zapytanie i umówienia rozmowy wstępnej. Szczegóły w
+              <button type="button" class="footer-link-btn" data-open-dialog="dialog-rodo" style="color: var(--bg-forest); text-decoration: underline;">Polityce prywatności (RODO)</button>.
+            </p>
             <div class="status" id="formStatus" role="status" aria-live="polite"></div>
           </form>
 
@@ -1728,6 +1733,13 @@
         statusEl.classList.toggle("err", error);
       };
 
+      /* Preserve v3.html preview return context when opened via ?from=v3 */
+      if (new URLSearchParams(window.location.search).get("from") === "v3") {
+        document.querySelectorAll('a[href="./index.html"]').forEach((link) => {
+          link.setAttribute("href", "./v3.html");
+        });
+      }
+
       const requestId = () => {
         let value = sessionStorage.getItem(REQUEST_STORAGE_KEY);
         if (value) return value;
@@ -1776,7 +1788,14 @@
           if (!consent.checked) ok = false;
 
           if (!ok) {
-            form.querySelector(".err, .form-err-msg.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            const firstErrField = form.querySelector(".err, [aria-invalid='true']");
+            const target = firstErrField || (!goal ? form.querySelector("#goalChoices input") : null);
+            if (target && typeof target.focus === "function") {
+              target.focus({ preventScroll: true });
+              target.scrollIntoView({ behavior: "smooth", block: "center" });
+            } else {
+              form.querySelector(".form-err-msg.show")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
             return;
           }
 
@@ -1790,7 +1809,7 @@
             const response = await fetch(INGRESS_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify(buildPayload(goal)),
+              body:JSON.stringify(buildPayload(goal)),
             });
             if (!response.ok) throw new Error(`Ingress ${response.status}`);
             clearRequestId();
