@@ -717,14 +717,14 @@
     },
     {
       "path": "v3.html",
-      "sha256": "d8fa26ddb084682b608995c76e98c375e763456acedf827fa7675a2d59a2e4f3",
+      "sha256": "8cb50934aa56f362602501996240088b045375a924e273ea9ddc64442b1af395",
       "transforms": [],
-      "outputSha256": "d8fa26ddb084682b608995c76e98c375e763456acedf827fa7675a2d59a2e4f3"
+      "outputSha256": "8cb50934aa56f362602501996240088b045375a924e273ea9ddc64442b1af395"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "d4c3a546383fa779544b6537bd4abc4564c3e3494f1a6d4e626feab1a542cc39"
+  "approvedArtifactSha256": "2b87dcae3772b01d59ee8259ae6e7f37164991bf54c59083cd26c7649687d728"
 }
