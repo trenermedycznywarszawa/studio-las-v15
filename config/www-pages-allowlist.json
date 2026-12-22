@@ -804,11 +804,245 @@
       "sha256": "723575762436f25a95f9215fff440767dec679b56c70ae1591310eb7f795f1af",
       "transforms": [],
       "outputSha256": "723575762436f25a95f9215fff440767dec679b56c70ae1591310eb7f795f1af"
+    },
+    {
+      "path": "v6/assets/awf.webp",
+      "sha256": "3d37f981fba03eebb326403c6e6d6d24bfaf465a01dccb71daddfea9f156e70e",
+      "transforms": [],
+      "outputSha256": "3d37f981fba03eebb326403c6e6d6d24bfaf465a01dccb71daddfea9f156e70e"
+    },
+    {
+      "path": "v6/assets/biomechanika.webp",
+      "sha256": "9fab35c65846aaebe29eee375633177ae55bf2f7b67a16583e9b981702059fec",
+      "transforms": [],
+      "outputSha256": "9fab35c65846aaebe29eee375633177ae55bf2f7b67a16583e9b981702059fec"
+    },
+    {
+      "path": "v6/assets/bryla.webp",
+      "sha256": "425b29bafb103dbaf8dffdf32fc44bcb7d0bd740e277e8ddc8a6a9fe4613aff3",
+      "transforms": [],
+      "outputSha256": "425b29bafb103dbaf8dffdf32fc44bcb7d0bd740e277e8ddc8a6a9fe4613aff3"
+    },
+    {
+      "path": "v6/assets/damian.webp",
+      "sha256": "379b1ee44067705db4c8f37464521d0a0945d9499c910dafefbc61fa7e6eb794",
+      "transforms": [],
+      "outputSha256": "379b1ee44067705db4c8f37464521d0a0945d9499c910dafefbc61fa7e6eb794"
+    },
+    {
+      "path": "v6/assets/horyzont.webp",
+      "sha256": "894cc28980f9c6367fa61de4ba84c06dcbd04490d0d390f085ae671a3baa39c3",
+      "transforms": [],
+      "outputSha256": "894cc28980f9c6367fa61de4ba84c06dcbd04490d0d390f085ae671a3baa39c3"
+    },
+    {
+      "path": "v6/assets/inter-medium.woff2",
+      "sha256": "7a2a4832506447653f01c6b5421babc0540dac1c35857a121bfa1336cedd6264",
+      "transforms": [],
+      "outputSha256": "7a2a4832506447653f01c6b5421babc0540dac1c35857a121bfa1336cedd6264"
+    },
+    {
+      "path": "v6/assets/inter-regular.woff2",
+      "sha256": "c5ef976fc27b16b9145b977611f41ca32b4838596c35f92615e46521140ccb11",
+      "transforms": [],
+      "outputSha256": "c5ef976fc27b16b9145b977611f41ca32b4838596c35f92615e46521140ccb11"
+    },
+    {
+      "path": "v6/assets/komunikacja.webp",
+      "sha256": "c54debdfd9eb37538e785281802c1fc414839af815e70327a75bb2d4bf2f9368",
+      "transforms": [],
+      "outputSha256": "c54debdfd9eb37538e785281802c1fc414839af815e70327a75bb2d4bf2f9368"
+    },
+    {
+      "path": "v6/assets/korony.webp",
+      "sha256": "ef85b3ac2a3ca47ff8e9b226e20fc5ba43c99fc989d33c061223629505302163",
+      "transforms": [],
+      "outputSha256": "ef85b3ac2a3ca47ff8e9b226e20fc5ba43c99fc989d33c061223629505302163"
+    },
+    {
+      "path": "v6/assets/lake.webp",
+      "sha256": "99846da65021c13137af1c0d42f74bb7da7dcaa6e551068970a40c9174ec2988",
+      "transforms": [],
+      "outputSha256": "99846da65021c13137af1c0d42f74bb7da7dcaa6e551068970a40c9174ec2988"
+    },
+    {
+      "path": "v6/assets/las-detal.webp",
+      "sha256": "3c3f327cd34201c5eec012eb83e3df2121a04faeb7aa6002df67ab809aa35355",
+      "transforms": [],
+      "outputSha256": "3c3f327cd34201c5eec012eb83e3df2121a04faeb7aa6002df67ab809aa35355"
+    },
+    {
+      "path": "v6/assets/las-hero-desktop-1600.webp",
+      "sha256": "70f3b03a82b208c00e019eab58372dff6406ef18ad9ca056492bfd2fbf7b2cc6",
+      "transforms": [],
+      "outputSha256": "70f3b03a82b208c00e019eab58372dff6406ef18ad9ca056492bfd2fbf7b2cc6"
+    },
+    {
+      "path": "v6/assets/las-hero-mobile-780.webp",
+      "sha256": "4af8cc796884a4842eb66598c34af75f0811eb2c1568f3c8510b086e8b70c765",
+      "transforms": [],
+      "outputSha256": "4af8cc796884a4842eb66598c34af75f0811eb2c1568f3c8510b086e8b70c765"
+    },
+    {
+      "path": "v6/assets/las-sciezka.webp",
+      "sha256": "1caf48b37fa2b9ed1bccc8c3d6832b20f4ad74ccfc54d272f080b6e9f4e128de",
+      "transforms": [],
+      "outputSha256": "1caf48b37fa2b9ed1bccc8c3d6832b20f4ad74ccfc54d272f080b6e9f4e128de"
+    },
+    {
+      "path": "v6/assets/newsreader-italic.woff2",
+      "sha256": "b0da16ec656d8d2215e769ab3dec2ed4c68acb46320b145d21aa9ee4b8fe1bf5",
+      "transforms": [],
+      "outputSha256": "b0da16ec656d8d2215e769ab3dec2ed4c68acb46320b145d21aa9ee4b8fe1bf5"
+    },
+    {
+      "path": "v6/assets/newsreader-medium.woff2",
+      "sha256": "14f5c8c180231e7c431e9aef60959e902eae34b9f3e1fa9bd0d01e25cb6e5e99",
+      "transforms": [],
+      "outputSha256": "14f5c8c180231e7c431e9aef60959e902eae34b9f3e1fa9bd0d01e25cb6e5e99"
+    },
+    {
+      "path": "v6/assets/newsreader-regular.woff2",
+      "sha256": "8896261ca589225395b015bf95e06431d77d3aa9a60ae170a25a317f9fa11cf3",
+      "transforms": [],
+      "outputSha256": "8896261ca589225395b015bf95e06431d77d3aa9a60ae170a25a317f9fa11cf3"
+    },
+    {
+      "path": "v6/assets/otwarcie.mp4",
+      "sha256": "f5548fb343bd8f04bcdb94b149e323dce5fbfab5f8af0af308d46c5b06ed91c2",
+      "transforms": [],
+      "outputSha256": "f5548fb343bd8f04bcdb94b149e323dce5fbfab5f8af0af308d46c5b06ed91c2"
+    },
+    {
+      "path": "v6/assets/outdoor.webp",
+      "sha256": "5d8bd9903292a05b88727931d72290ebb0470c4ebcbd7ea6753c04930aefe7ea",
+      "transforms": [],
+      "outputSha256": "5d8bd9903292a05b88727931d72290ebb0470c4ebcbd7ea6753c04930aefe7ea"
+    },
+    {
+      "path": "v6/assets/pfs.webp",
+      "sha256": "b4b2d5b2820599580ea7098aa1cdf95e27ce2ad3c29ae9ec62afa76469bcd47c",
+      "transforms": [],
+      "outputSha256": "b4b2d5b2820599580ea7098aa1cdf95e27ce2ad3c29ae9ec62afa76469bcd47c"
+    },
+    {
+      "path": "v6/assets/pomoc.webp",
+      "sha256": "22da4c2b5581eb32280661a62680128bd353cd6d4c334925cf0a8aca110d7ffb",
+      "transforms": [],
+      "outputSha256": "22da4c2b5581eb32280661a62680128bd353cd6d4c334925cf0a8aca110d7ffb"
+    },
+    {
+      "path": "v6/assets/przewodnik-1.webp",
+      "sha256": "367c2ed48165dfcc985154b108127d4f8f450c095ab872c10385dbc438193e18",
+      "transforms": [],
+      "outputSha256": "367c2ed48165dfcc985154b108127d4f8f450c095ab872c10385dbc438193e18"
+    },
+    {
+      "path": "v6/assets/reps.webp",
+      "sha256": "5f8731e9b9976d51a9ee0856936ed13065f0dcc54bb219ef5730a237fea01d8b",
+      "transforms": [],
+      "outputSha256": "5f8731e9b9976d51a9ee0856936ed13065f0dcc54bb219ef5730a237fea01d8b"
+    },
+    {
+      "path": "v6/assets/rzut.webp",
+      "sha256": "2a01b95785503dc81fd5ba65a33eb6b7bd1b2c277395c088cfc928bce8f810d0",
+      "transforms": [],
+      "outputSha256": "2a01b95785503dc81fd5ba65a33eb6b7bd1b2c277395c088cfc928bce8f810d0"
+    },
+    {
+      "path": "v6/assets/sala.webp",
+      "sha256": "b3f51e8b087a4685b21a0feae647a19af66b6a1f9ea79e773535e66b95d5e75b",
+      "transforms": [],
+      "outputSha256": "b3f51e8b087a4685b21a0feae647a19af66b6a1f9ea79e773535e66b95d5e75b"
+    },
+    {
+      "path": "v6/assets/swiatlo.webp",
+      "sha256": "6bce2a02a9b7d2b2769157e7b2ee92f333f900efa91466a2acc329f9b7900455",
+      "transforms": [],
+      "outputSha256": "6bce2a02a9b7d2b2769157e7b2ee92f333f900efa91466a2acc329f9b7900455"
+    },
+    {
+      "path": "v6/assets/szlak.webp",
+      "sha256": "68a6b775dd3650865e2bf9a5f3e58a5c9eb13c69582ae1868fe9e837bcfc1cae",
+      "transforms": [],
+      "outputSha256": "68a6b775dd3650865e2bf9a5f3e58a5c9eb13c69582ae1868fe9e837bcfc1cae"
+    },
+    {
+      "path": "v6/assets/widok.webp",
+      "sha256": "c6bcb5360f8ee20040a4e97169915d8c407c825c45a6c6d2bfda3a0f2713f2c1",
+      "transforms": [],
+      "outputSha256": "c6bcb5360f8ee20040a4e97169915d8c407c825c45a6c6d2bfda3a0f2713f2c1"
+    },
+    {
+      "path": "v6/assets/wysilek.webp",
+      "sha256": "89316097a9eed93f98c22a057000864e46e1939d734c0b9ca533de15309c3dd6",
+      "transforms": [],
+      "outputSha256": "89316097a9eed93f98c22a057000864e46e1939d734c0b9ca533de15309c3dd6"
+    },
+    {
+      "path": "v6/assets/wzorce.webp",
+      "sha256": "504160cfb82ab1968ccc187bce6b0b4d0ae100d70e2b66af360e0427a775db51",
+      "transforms": [],
+      "outputSha256": "504160cfb82ab1968ccc187bce6b0b4d0ae100d70e2b66af360e0427a775db51"
+    },
+    {
+      "path": "v6/assets/zywienie.webp",
+      "sha256": "e03354ff31097ae47891318c90d9ec1e8be3c1280a628d485f9424564faa3531",
+      "transforms": [],
+      "outputSha256": "e03354ff31097ae47891318c90d9ec1e8be3c1280a628d485f9424564faa3531"
+    },
+    {
+      "path": "v6/edukacja-i-doswiadczenie.html",
+      "sha256": "871f51410070d9b9834bdd88dabef12c1eb102b34c08bb1cb39a181d4f7aef13",
+      "transforms": [],
+      "outputSha256": "871f51410070d9b9834bdd88dabef12c1eb102b34c08bb1cb39a181d4f7aef13"
+    },
+    {
+      "path": "v6/favicon.png",
+      "sha256": "bcb3faaedf6e91d6a7d85e812a8823a59840fb2fac5723f187a11b7e9a7a6055",
+      "transforms": [],
+      "outputSha256": "bcb3faaedf6e91d6a7d85e812a8823a59840fb2fac5723f187a11b7e9a7a6055"
+    },
+    {
+      "path": "v6/historie.js",
+      "sha256": "95c33fb750bf0cea2671c37c5e6e87ee46f1250a37980b4fa352345f3f5edda2",
+      "transforms": [],
+      "outputSha256": "95c33fb750bf0cea2671c37c5e6e87ee46f1250a37980b4fa352345f3f5edda2"
+    },
+    {
+      "path": "v6/index.html",
+      "sha256": "92b9a30df1a7ed4c5c03a7bc1a1a69fec4a8ad8845d56d100107d707152d00eb",
+      "transforms": [],
+      "outputSha256": "92b9a30df1a7ed4c5c03a7bc1a1a69fec4a8ad8845d56d100107d707152d00eb"
+    },
+    {
+      "path": "v6/main.js",
+      "sha256": "b8006e542c30679d0ab3d8223e403b5a83ce4f9d4081ce684967cb93aea27729",
+      "transforms": [],
+      "outputSha256": "b8006e542c30679d0ab3d8223e403b5a83ce4f9d4081ce684967cb93aea27729"
+    },
+    {
+      "path": "v6/mobile.html",
+      "sha256": "dc1dcf47ad2345d22433f1781c5e497089270f9614846d1ce31aa572cce05d1d",
+      "transforms": [],
+      "outputSha256": "dc1dcf47ad2345d22433f1781c5e497089270f9614846d1ce31aa572cce05d1d"
+    },
+    {
+      "path": "v6/ruch.js",
+      "sha256": "974394f799549e2d7c7c5ea3e0bc6092e685c12948a7b44a376a3b1425089bc7",
+      "transforms": [],
+      "outputSha256": "974394f799549e2d7c7c5ea3e0bc6092e685c12948a7b44a376a3b1425089bc7"
+    },
+    {
+      "path": "v6/style.css",
+      "sha256": "7d0099156f97c27150d8abae8bff188b2dda4f7b56446dc1636deb53f616039c",
+      "transforms": [],
+      "outputSha256": "7d0099156f97c27150d8abae8bff188b2dda4f7b56446dc1636deb53f616039c"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "b390e39d12d92cf0c7df5737acc06841c724d26bafaa073d01ff9d0eac38f9d7"
+  "approvedArtifactSha256": "bd530e3f9a9b91f9044657a2e4a832c2a27a2f1345518a178dab8f6325af3001"
 }
