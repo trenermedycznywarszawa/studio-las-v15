@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Las — Sprawność jest wolnością · Damian Krawiec</title>
+<meta name="description" content="Indywidualne prowadzenie sprawności w Pracach Dużych. Poznaj Damiana Krawca, przebieg pierwszej wizyty i trzy przykłady współpracy.">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#122720">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; form-action 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'">
+<link rel="icon" href="favicon.png">
+
+<link rel="stylesheet" href="style.css"><script defer src="historie.js"></script><script defer src="ruch.js"></script><script defer src="main.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="rings" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
+<path d="M25 53C15 53 3 43 3 29 3 15 16 3 27 3s25 9 25 24c0 11-7 22-18 25M25 47C14 47 8 38 8 29 8 18 18 8 27 8s20 9 20 20c0 8-5 16-13 18M25 41c-7 0-12-6-12-12 0-8 7-16 14-16 8 0 15 7 15 15 0 5-3 10-8 12M25 35c-4-1-7-3-7-7 0-5 5-10 10-10 6 0 9 6 9 10 0 2-1 5-3 6M29 52V29m0 8 5-6M29 42l-7-6M29 31l-4-5"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+</defs></svg>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+<header id="header">
+<a class="brand" href="#start" aria-label="Studio Las, początek"><svg aria-hidden="true"><use href="#rings"/></svg><span>STUDIO<b>LAS</b></span></a>
+<nav id="nav" aria-label="Główna"><a href="#metoda">Prowadzenie</a><a href="#wizyta">Pierwsza wizyta</a><a href="#historie">Historie</a><a href="#przewodnik">Przewodnik</a><a href="#damian">Damian</a><a href="#miejsce">Studio</a></nav>
+<div class="head-actions"><button class="pill top-cta" data-contact>Kontakt <i class="arr up"></i></button><button type="button" class="menu" id="menuToggle" aria-expanded="false" aria-controls="nav" aria-label="Otwórz menu"><span></span><span></span></button></div>
+</header>
+<main id="start">
+<section class="hero" aria-labelledby="headline">
+<div class="scenery" aria-hidden="true"><picture><source width="780" height="1040" media="(max-width:680px)" srcset="assets/las-hero-mobile-780.webp"><img width="1600" height="900" src="assets/las-hero-desktop-1600.webp" class="woods" fetchpriority="high" alt=""></picture><img width="1240" height="1653" class="vista" alt="" src="assets/horyzont.webp" fetchpriority="high"><div class="shade"></div><div class="dust"></div></div>
+<div class="hero-text" id="tresc" tabindex="-1">
+<p class="eyebrow location"><span></span> Prace Duże <b>·</b> Prowadzenie 1:1</p>
+<h1 id="headline">Sprawność<br>jest <em>wolnością.</em></h1>
+<p class="lead">Nazywam się Damian Krawiec. <span>Trenujemy razem. Między spotkaniami dopasowujemy plan do Twojego życia.</span></p>
+<div class="actions"><a href="#metoda" class="pill gold">Jak pracujemy? <i class="arr down"></i></a><button class="play" id="openFilm"><span>▶</span> Zobacz film <small>17 s</small></button></div>
+</div>
+<div class="hero-bottom">
+<a href="#metoda" class="scroll"><i class="arr down"></i> Przewiń</a>
+<p><span class="dot"></span> Studio w przygotowaniu</p>
+<button class="motion" id="motion" aria-pressed="false" aria-label="Wstrzymaj ruch tła"><span aria-hidden="true">Ⅱ</span></button><button class="sound" aria-label="Włącz syntetyczny dźwięk natury" aria-pressed="false" id="sound"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="soundLabel">Dźwięk wyłączony</span></button>
+</div>
+</section>
+<section class="pad years cream" id="metoda">
+<div class="split intro"><div><p class="eyebrow">01 &nbsp; / &nbsp; Sprawność na lata</p><h2>Twoja przyszłość<br><em>w ruchu.</em></h2></div>
+<p class="prose">Co chcesz robić za dziesięć lat? Wybierz chwilę, na której Ci zależy. To ćwiczenie wyobraźni, bez prognoz.</p></div>
+<div class="horizon">
+<div class="year-image"><img id="yearImg" data-src="assets/outdoor.webp" alt="Damian patrzy z góry na dolinę" decoding="async" loading="lazy"><div class="tree-time" aria-hidden="true"></div><span class="signed">Archiwum Damiana</span><div class="horizon-stamp" aria-hidden="true"><span id="futureYears"></span><em id="futureWord"></em></div></div>
+<div class="choices"><div id="years" class="switch" role="group" aria-label="Za ile lat?"></div>
+<div class="fieldpair"><label>Chcę nadal…<select id="aspire"></select></label><label>Moja sytuacja<select id="context"></select></label></div>
+<div aria-live="polite" id="prospect"></div><a class="textlink" id="seeCase" href="#historie">Zobacz historię <i class="arr"></i></a></div>
+</div>
+<div class="compare"><h3>Co daje <em>prowadzenie?</em></h3><div><h4>Pojedynczy trening</h4><p>Ćwiczymy wybrany ruch. Możesz go wypróbować i od razu zapytać o technikę.</p></div><div><h4>Stała współpraca</h4><p>Płacisz też za analizę tego, co dzieje się między spotkaniami. Osobno ustalamy, jak często ćwiczymy razem i kiedy wracamy do decyzji o planie.</p></div></div>
+</section>
+<section id="wizyta" class="pad dark visit">
+<div class="split intro"><div><p class="eyebrow">02 &nbsp; / &nbsp; Ocena Startowa</p><h2>Pierwsza <em>wizyta.</em></h2></div><p class="prose">Najpierw ustalimy, czy mogę Ci pomóc. Pierwsze spotkanie służy poznaniu Twojego celu i wyborowi dalszego kroku.</p></div>
+<div class="visit-layout"><div><div id="visitSteps" class="visit-steps" role="group" aria-label="Przebieg spotkania"></div>
+<div id="visitView" aria-live="polite"></div><div class="paging"><button id="vPrev" class="round" aria-label="Poprzedni krok wizyty"><i class="arr back"></i></button><span id="vNum"></span><button id="vNext" class="round" aria-label="Następny krok wizyty"><i class="arr"></i></button></div></div>
+<aside class="visit-cost"><p class="eyebrow">Propozycja do potwierdzenia</p><h3>250 zł</h3><p>Za Ocenę Startową i omówienie wniosków. Cena i czas do potwierdzenia przed wizytą. O kontynuacji decydujesz później.</p>
+<button class="pill gold" data-contact>Jak zacząć? <i class="arr up"></i></button><small>Podgląd bez rezerwacji</small></aside></div>
+<div class="faq">
+<details><summary>Jak się przygotować i co założyć?</summary><p>Wybierz ubranie, w którym możesz swobodnie usiąść, wstać i zrobić kilka kroków. Przygotuj przykład sytuacji, którą chcesz zmienić. Jeśli coś Cię ogranicza, powiedz o tym przed rozpoczęciem ruchu.</p></details>
+<details><summary>Co, jeśli gorzej się poczuję?</summary><p>Możemy przerwać ruch i porozmawiać. Za wybór obciążenia odpowiadam ja. Nie stawiam diagnoz. Jeśli potrzebna jest pilna pomoc medyczna, nie czekaj na odpowiedź trenera ani aplikacji. Brak wiadomości nie jest zgodą na ćwiczenie.</p></details>
+<details><summary>Czy po wizycie trzeba kupić pakiet?</summary><p>Nie. Możesz zakończyć na ocenie i omówieniu wniosków. Jeżeli zdecydujesz się na prowadzenie, wspólnie ustalimy zakres, częstotliwość i koszt przed rozpoczęciem współpracy.</p></details>
+</div>
+</section>
+<section class="pad cream stories" id="historie">
+<div class="split intro"><div><p class="eyebrow">03 &nbsp; / &nbsp; Historie prowadzenia</p><h2>Życie zmienia <em>plan.</em></h2></div><p class="prose">Zmień sytuację i porównaj trening przed korektą i po niej. To fikcyjne przykłady, bez obietnicy wyniku.</p></div>
+<div class="people" role="group" aria-label="Wybierz historię"></div>
+<div id="path" tabindex="-1">
+<div class="situations"><p class="label">Jak wygląda tydzień?</p><div id="situations" class="chips" role="group" aria-label="Scenariusz tygodnia"></div></div>
+<div id="stageNav" class="rail" role="group" aria-label="Wybierz etap historii"></div>
+<div class="narrative" aria-live="polite" aria-atomic="true" id="story"></div>
+<div id="work"></div><div class="stage-foot"><button id="prev" class="textlink"><i class="arr back"></i> Wstecz</button><button class="textlink" id="seeDocs">Materiały <i class="arr down"></i></button><button id="next" class="pill forest">Kolejny etap <i class="arr"></i></button></div>
+</div>
+<section class="lab" id="materialy" aria-labelledby="labTitle"><p class="eyebrow">Pomiędzy spotkaniami</p><h3 id="labTitle">Co zabierasz <em>ze spotkania?</em></h3>
+<p id="which" class="track"></p>
+<div class="tabs" role="tablist" aria-label="Materiały prowadzenia">
+<button role="tab" id="tab-paper" aria-controls="material" data-art="paper">Papier</button>
+<button role="tab" id="tab-app" aria-controls="material" data-art="app">Aplikacja</button>
+<button role="tab" id="tab-guide" aria-controls="material" data-art="guide">Przewodnik</button>
+<button role="tab" id="tab-review" aria-controls="material" data-art="review">Review</button></div>
+<div role="tabpanel" tabindex="0" class="material" id="material"></div>
+<button class="textlink" id="toStage">Zmień sytuację lub etap <i class="arr up"></i></button><p class="notice">Fikcyjny przykład. Aplikacja jest opcjonalna. O zmianach planu decyduje trener po rozmowie z Tobą.</p>
+</section>
+</section>
+<section class="pad book-section" id="przewodnik">
+<div class="intro split"><div><p class="eyebrow">04 &nbsp; / &nbsp; Przewodnik Damiana</p><h2>Sztuka dbania<br><em>o siebie.</em></h2></div><p class="prose">Przewodnik ma 30 lekcji. Tutaj możesz poznać 12 pytań z pilotażowego wydania 2026.</p></div>
+<div class="book-layout">
+<div class="shelf"><button class="cover" data-zoom aria-label="Powiększ okładkę przewodnika"><img src="assets/przewodnik-1.webp" width="973" height="1382" alt="Sztuka dbania o siebie. Okładka pilotażowego przewodnika Studio Las" decoding="async" loading="lazy"></button><button class="textlink" data-zoom>Powiększ okładkę <span aria-hidden="true">＋</span></button></div>
+<div class="reader" id="reader" tabindex="-1">
+<label for="lesson">Wybierz lekcję</label><select id="lesson"></select>
+<div id="excerpt" aria-live="polite"></div><div class="paging"><button class="round" id="lPrev" aria-label="Poprzednia lekcja"><i class="arr back"></i></button><span id="lNum"></span><button class="round" id="lNext" aria-label="Następna lekcja"><i class="arr"></i></button></div>
+<button class="textlink" id="libraryBack" hidden>Wróć do historii <i class="arr up"></i></button>
+</div></div></section>
+<section class="trainer dark" id="damian">
+<figure><img width="900" height="1200" src="assets/damian.webp" loading="lazy" alt="Damian Krawiec, portret archiwalny"><figcaption>Damian Krawiec &nbsp; / &nbsp; archiwum własne</figcaption></figure>
+<div class="trainer-copy"><p class="eyebrow">05 &nbsp; / &nbsp; Twój trener</p><h2>Damian<br><em>Krawiec.</em></h2>
+<p class="prose">Od pływania i siatkówki na AWF w Warszawie po prywatną pracę 1:1. Dziś najważniejsze jest dla mnie pytanie, co przyda Ci się poza salą.</p>
+<div id="expert" class="switch" role="group" aria-label="Co wynika z mojego doświadczenia?"></div>
+<div id="skill" aria-live="polite"></div>
+<a class="textlink" href="edukacja-i-doswiadczenie.html">Edukacja i doświadczenie <i class="arr"></i></a>
+</div></section>
+<section class="place pad cream" id="miejsce">
+<div class="split intro"><div><p class="eyebrow">06 &nbsp; / &nbsp; Prace Duże · gmina Tarczyn</p><h2>Twój czas <em>w lesie.</em></h2></div><p class="prose">Studio jest w przygotowaniu. Zobacz, jak planuję przyjąć Cię w Pracach Dużych, od przyjazdu po wyjście.</p></div>
+<div class="tour" id="tour">
+ <div class="gallery"><img id="scene" alt="Światło między drzewami" src="assets/swiatlo.webp" decoding="async" loading="lazy"><span id="kind"></span></div>
+ <div class="tour-text dark"><div id="tourInfo" aria-live="polite"></div>
+ <div class="paging"><button id="sPrev" class="round" aria-label="Poprzednia scena"><i class="arr back"></i></button><span id="sNum"></span><button class="round" id="sNext" aria-label="Następna scena"><i class="arr"></i></button></div></div>
+</div><div class="views" role="group" aria-label="Etapy planowanej wizyty"></div></section>
+<section class="ending dark pad" id="kontakt"><p class="eyebrow">Pierwszy krok &nbsp; / &nbsp; Prace Duże</p><h2>O czym chcesz<br><em>porozmawiać?</em></h2><p class="prose">Zaczynamy od rozmowy. Jeśli prowadzenie ma sens, ustalimy częstotliwość spotkań, kontakt i koszt.</p>
+<button class="pill gold" data-contact>Wypróbuj pierwszy kontakt <i class="arr up"></i></button>
+<p class="notice">Prototyp bez zapisów. Ocena Startowa · proponowane 250 zł. Cena i czas do potwierdzenia.</p>
+</section>
+</main>
+<footer><span>STUDIO LAS &nbsp; · &nbsp; Damian Krawiec</span><p>Prototyp V20.1 · bez zapisów i zbierania danych</p><a href="#start">Na początek ↑</a></footer>
+<dialog id="contact" aria-labelledby="contactHeading"><div class="modalbody"><button class="round close" aria-label="Zamknij okno">×</button><p class="eyebrow">Próba kontaktu · prototyp</p>
+<h3 id="contactHeading">Co Cię sprowadza?</h3>
+<p>Wybierz przykład. Niczego nie wysyłasz ani nie rezerwujesz.</p><div id="openers" role="group" aria-label="Początek rozmowy"></div><div id="reply" aria-live="polite"></div>
+<div class="paging"><button id="cBack" class="round" aria-label="Poprzedni krok"><i class="arr back"></i></button><button class="pill forest" id="cNext">Co dalej?</button></div>
+<a class="textlink" href="#wizyta">Pierwsza wizyta <i class="arr"></i></a></div></dialog>
+<dialog id="cinema" aria-label="Film z archiwum Damiana"><button class="round close" aria-label="Zamknij film">×</button><video controls playsinline muted preload="none" id="film" data-poster="assets/swiatlo.webp" src="assets/otwarcie.mp4" aria-label="Światło w lesie, Damian na szlaku, pływanie w jeziorze i powrót między drzewa"></video><p>Sprawność jest wolnością · animowane fotografie z archiwum Damiana</p></dialog>
+<dialog id="zoom" aria-label="Okładka w powiększeniu"><button class="round close" aria-label="Zamknij okładkę">×</button><img src="assets/przewodnik-1.webp" alt="Okładka przewodnika w powiększeniu" decoding="async" loading="lazy"></dialog>
+<div id="printRoot"></div>
+</body></html>

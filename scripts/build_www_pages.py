@@ -25,6 +25,48 @@ V5_FILES = frozenset({
     "images/v5/os-klient-ustalenia.webp",
     "images/v5/sciezka-swierki-3x2.webp",
 })
+V6_COMMIT = "7e34d068126c75cb1592f628bc9dbe8464088812"
+V6_FILES = frozenset({
+    "v6/assets/awf.webp",
+    "v6/assets/biomechanika.webp",
+    "v6/assets/bryla.webp",
+    "v6/assets/damian.webp",
+    "v6/assets/horyzont.webp",
+    "v6/assets/inter-medium.woff2",
+    "v6/assets/inter-regular.woff2",
+    "v6/assets/komunikacja.webp",
+    "v6/assets/korony.webp",
+    "v6/assets/lake.webp",
+    "v6/assets/las-detal.webp",
+    "v6/assets/las-hero-desktop-1600.webp",
+    "v6/assets/las-hero-mobile-780.webp",
+    "v6/assets/las-sciezka.webp",
+    "v6/assets/newsreader-italic.woff2",
+    "v6/assets/newsreader-medium.woff2",
+    "v6/assets/newsreader-regular.woff2",
+    "v6/assets/otwarcie.mp4",
+    "v6/assets/outdoor.webp",
+    "v6/assets/pfs.webp",
+    "v6/assets/pomoc.webp",
+    "v6/assets/przewodnik-1.webp",
+    "v6/assets/reps.webp",
+    "v6/assets/rzut.webp",
+    "v6/assets/sala.webp",
+    "v6/assets/swiatlo.webp",
+    "v6/assets/szlak.webp",
+    "v6/assets/widok.webp",
+    "v6/assets/wysilek.webp",
+    "v6/assets/wzorce.webp",
+    "v6/assets/zywienie.webp",
+    "v6/edukacja-i-doswiadczenie.html",
+    "v6/favicon.png",
+    "v6/historie.js",
+    "v6/index.html",
+    "v6/main.js",
+    "v6/mobile.html",
+    "v6/ruch.js",
+    "v6/style.css",
+})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -35,7 +77,7 @@ def safe_path(value):
         raise ValueError(f"Unsafe WWW path: {value}")
     if p.parts[0] in FORBIDDEN_ROOTS or p.name in FORBIDDEN_FILES or "studio-las-os" in value.lower():
         raise ValueError(f"Forbidden WWW surface: {value}")
-    if p.suffix.lower() not in {".html", ".css", ".js", ".webp", ".jpg", ".jpeg", ".png", ".svg", ".ico", ".woff", ".woff2", ".txt", ".xml"}:
+    if p.suffix.lower() not in {".html", ".css", ".js", ".webp", ".jpg", ".jpeg", ".png", ".svg", ".ico", ".woff", ".woff2", ".txt", ".xml", ".mp4"}:
         raise ValueError(f"Unexpected WWW file type: {value}")
     return p
 
@@ -67,6 +109,7 @@ def build(repository, output):
             else V3_COMMIT if path in V3_FILES
             else V4_COMMIT if path in V4_FILES
             else V5_COMMIT if path in V5_FILES
+            else V6_COMMIT if path in V6_FILES
             else m["wwwSourceCommit"]
         )
         mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", source, "--", path]).decode().split()[0]
