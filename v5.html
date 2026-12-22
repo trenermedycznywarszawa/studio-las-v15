@@ -1,0 +1,3531 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Studio Las — prywatne prowadzenie sprawności | Damian Krawiec</title>
+  <meta name="description" content="Indywidualne prowadzenie sprawności, trening, edukacja i świadome dbanie o siebie. Studio Las — żeby dalej robić to, co ważne.">
+  <link rel="canonical" href="https://trenermedycznywarszawa.github.io/studio-las-v15/v5.html">
+  <meta property="og:title" content="Studio Las — prywatne prowadzenie sprawności | Damian Krawiec">
+  <meta property="og:description" content="Indywidualne prowadzenie sprawności, trening, edukacja i świadome dbanie o siebie. Studio Las — żeby dalej robić to, co ważne.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:url" content="https://trenermedycznywarszawa.github.io/studio-las-v15/v5.html">
+  <meta property="og:image" content="https://trenermedycznywarszawa.github.io/studio-las-v15/images/og-studio-las.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2314231B'/%3E%3Cpath d='M32 10 50 54H14L32 10Z' fill='%23A7C4B1'/%3E%3Cpath d='M32 22 42 54H22L32 22Z' fill='%23F6F7F5'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#F6F7F5">
+  <meta name="color-scheme" content="light">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "ExerciseGym"],
+    "name": "Studio Las — Damian Krawiec",
+    "description": "Prywatne prowadzenie sprawności 1:1 przy lesie dla dorosłych w Pracach Dużych (5 min od trasy S7). Miejsce w trakcie realizacji.",
+    "url": "https://trenermedycznywarszawa.github.io/studio-las-v15/index.html",
+    "image": "https://trenermedycznywarszawa.github.io/studio-las-v15/images/og-studio-las.jpg",
+    "telephone": "+48 503 975 998",
+    "email": "trenermedycznywarszawa@gmail.com",
+    "priceRange": "220-250 PLN",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ul. Pracka 1J",
+      "postalCode": "05-504",
+      "addressLocality": "Prace Duże",
+      "addressRegion": "mazowieckie",
+      "addressCountry": "PL"
+    }
+  }
+  </script>
+
+  <link rel="preload" href="./fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+
+    @font-face {
+      font-family: "Inter";
+      src: url("./fonts/inter-regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Inter";
+      src: url("./fonts/inter-medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Newsreader";
+      src: url("./fonts/newsreader-italic.woff2") format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      interpolate-size: allow-keywords;
+
+      --bg-alabaster: #F6F7F5;
+      --bg-paper: #F2EFE8;
+      --bg-paper-deep: #EAE4D8;
+      --bg-white: #FFFFFF;
+      --bg-linen: #EDF1ED;
+      --bg-forest: #14231B;
+      --bg-forest-deep: #0E1913;
+      --bg-forest-elevated: #1B2E24;
+
+      --border-hairline: #E0E5E1;
+      --border-strong: #C3CCC6;
+      --border-paper: #DDD5C7;
+      --border-dark: rgba(167, 196, 177, 0.22);
+      --border-dark-strong: rgba(167, 196, 177, 0.44);
+
+      --text-primary: #0F1612;
+      --text-secondary: #48564F;
+      --text-on-dark: #F6F7F5;
+      --text-on-dark-muted: #BFD0C5;
+      --accent-sage: #A7C4B1;
+      --accent-forest: #1F3B2D;
+      --accent-wood: #7B5D3C;
+
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+      --container-max: 84rem;
+      --gutter: clamp(1.25rem, 4vw, 3.25rem);
+      --section-pad: clamp(4.75rem, 9vw, 8.75rem);
+
+      --radius-card: 20px;
+      --radius-inner: 12px;
+      --radius-pill: 999px;
+
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+      --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-tactile: cubic-bezier(0.32, 0.72, 0, 1);
+
+      --elev-card:
+        0 0 0 1px rgba(15, 22, 18, 0.055),
+        0 2px 4px rgba(15, 22, 18, 0.03),
+        0 18px 40px -26px rgba(15, 22, 18, 0.12);
+      --elev-paper:
+        0 0 0 1px rgba(123, 93, 60, 0.14),
+        0 6px 20px -8px rgba(42, 33, 21, 0.12),
+        0 26px 56px -28px rgba(20, 35, 27, 0.18);
+      --elev-hud:
+        0 0 0 1px rgba(224, 229, 225, 0.92),
+        0 1px 0 rgba(255, 255, 255, 0.85) inset,
+        0 16px 40px -16px rgba(15, 22, 18, 0.16);
+
+      --grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background-color: var(--bg-alabaster);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-synthesis-weight: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-alabaster);
+      color: var(--text-primary);
+      font-size: clamp(0.98rem, 0.94rem + 0.15vw, 1.05rem);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    img, picture, svg { display: block; max-width: 100%; }
+    img { height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+    ul, ol { padding: 0; list-style: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--bg-forest);
+      outline-offset: 3px;
+    }
+    .surface-dark :focus-visible,
+    .hero :focus-visible,
+    .hud-header:not(.is-scrolled) :focus-visible {
+      outline-color: var(--accent-sage);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 1000;
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transform: translateY(-240%);
+      transition: transform 0.28s var(--ease-architectural);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .tabular {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .has-grain { position: relative; isolation: isolate; }
+    .has-grain::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: var(--grain-svg);
+      background-size: 180px 180px;
+      opacity: 0.028;
+      mix-blend-mode: overlay;
+      border-radius: inherit;
+    }
+    .has-grain > * { position: relative; z-index: 1; }
+
+    /* Scroll Progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      z-index: 95;
+      pointer-events: none;
+    }
+    .scroll-progress__bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--bg-forest) 0%, #4E7861 100%);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+    }
+    @supports (animation-timeline: scroll()) {
+      .scroll-progress__bar {
+        animation: scroll-progress-grow linear both;
+        animation-timeline: scroll(root);
+      }
+      @keyframes scroll-progress-grow {
+        from { transform: scaleX(0); }
+        to { transform: scaleX(1); }
+      }
+    }
+
+    /* Typography & Layout Primitives */
+    .container {
+      width: min(100% - (var(--gutter) * 2), var(--container-max));
+      margin-inline: auto;
+    }
+    .section {
+      padding-block: var(--section-pad);
+      scroll-margin-top: 6.5rem;
+    }
+    .section--white {
+      background-color: var(--bg-white);
+      border-block: 1px solid var(--border-hairline);
+    }
+    .section--alabaster { background-color: var(--bg-alabaster); }
+    .section--paper {
+      background-color: var(--bg-paper);
+      border-block: 1px solid var(--border-paper);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+      margin-bottom: 1.15rem;
+    }
+    .section-eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.45;
+    }
+    .surface-dark .section-eyebrow { color: var(--accent-sage); }
+
+    .display-h1 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(2.85rem, 6.4vw, 5.9rem);
+      line-height: 0.96;
+      letter-spacing: -0.044em;
+      text-wrap: balance;
+    }
+    .display-h2 {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(2.05rem, 4vw, 3.65rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+      color: var(--text-primary);
+    }
+    .surface-dark .display-h2 { color: var(--text-on-dark); }
+
+    .editorial-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.012em;
+      padding-right: 0.04em;
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
+    }
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: clamp(0.98rem, 1.12vw, 1.08rem);
+      line-height: 1.66;
+      max-width: 48ch;
+      justify-self: end;
+    }
+
+    /* Buttons & Icons */
+    .icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+    .icon--sm { width: 16px; height: 16px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 48px;
+      padding: 0.8rem 1.55rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: normal;
+      text-align: center;
+      max-width: 100%;
+      transition:
+        background-color 0.28s var(--ease-architectural),
+        color 0.28s var(--ease-architectural),
+        border-color 0.28s var(--ease-architectural),
+        box-shadow 0.28s var(--ease-architectural),
+        transform 0.2s var(--ease-tactile);
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn .icon-arrow { transition: transform 0.3s var(--ease-out-expo); }
+    .btn:hover .icon-arrow { transform: translateX(4px); }
+
+    .btn--light {
+      background: var(--bg-white);
+      color: var(--text-primary);
+      box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.45);
+    }
+    .btn--light:hover { background: #E9EFEA; }
+
+    .btn--outline-light {
+      border-color: rgba(246, 247, 245, 0.36);
+      color: var(--text-on-dark);
+      background: rgba(246, 247, 245, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn--outline-light:hover { background: rgba(246, 247, 245, 0.16); border-color: rgba(246, 247, 245, 0.6); }
+
+    .btn--forest {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      box-shadow: 0 14px 26px -16px rgba(20, 35, 27, 0.65);
+    }
+    .btn--forest:hover { background: #1D3528; }
+
+    .btn--outline-dark {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: transparent;
+    }
+    .btn--outline-dark:hover { border-color: var(--bg-forest); background: var(--bg-linen); }
+    .btn--sm { min-height: 44px; padding: 0.65rem 1.2rem; font-size: 0.875rem; }
+
+    /* ==========================================================================
+       FLOATING HUD HEADER
+       ========================================================================== */
+    .hud-header {
+      position: fixed;
+      top: clamp(0.75rem, 1.8vh, 1.25rem);
+      left: 0;
+      right: 0;
+      z-index: 90;
+      pointer-events: none;
+    }
+    .hud-bar {
+      pointer-events: auto;
+      width: min(100% - (var(--gutter) * 1.2), 78rem);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.42rem 0.48rem 0.42rem 1.25rem;
+      border-radius: var(--radius-pill);
+      background: rgba(18, 32, 24, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 16px 36px -18px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      color: var(--text-on-dark);
+      transition: background-color 0.4s var(--ease-architectural), border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hud-header.is-scrolled .hud-bar {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(224, 229, 225, 0.95);
+      color: var(--text-primary);
+      box-shadow: var(--elev-hud);
+    }
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      min-height: 44px;
+    }
+    .hud-brand__mark {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      color: var(--accent-sage);
+      transition: color 0.4s ease;
+    }
+    .hud-header.is-scrolled .hud-brand__mark { color: var(--bg-forest); }
+
+    .hud-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.15rem;
+    }
+    .hud-nav a {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 400;
+      white-space: nowrap;
+      color: rgba(246, 247, 245, 0.9);
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+    .hud-nav a:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+    .hud-header.is-scrolled .hud-nav a { color: var(--text-secondary); }
+    .hud-header.is-scrolled .hud-nav a:hover { background: var(--bg-linen); color: var(--text-primary); }
+
+    .hud-actions { display: flex; align-items: center; gap: 0.4rem; }
+    .hud-cta {
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.85rem;
+      background: var(--bg-white);
+      color: var(--text-primary);
+      box-shadow: none;
+    }
+    .hud-cta:hover { background: #E8EEEA; }
+    .hud-header.is-scrolled .hud-cta { background: var(--bg-forest); color: var(--text-on-dark); }
+    .hud-header.is-scrolled .hud-cta:hover { background: #1D3528; }
+
+    .hud-menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      flex: none;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+    .hud-header.is-scrolled .hud-menu-toggle { border-color: var(--border-strong); }
+
+    .hud-mobile-drawer {
+      pointer-events: auto;
+      width: min(100% - (var(--gutter) * 1.2), 78rem);
+      margin: 0.55rem auto 0;
+      padding: 0.85rem;
+      border-radius: var(--radius-card);
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: var(--elev-hud);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      color: var(--text-primary);
+    }
+    .hud-mobile-drawer[hidden] { display: none; }
+    .hud-mobile-drawer nav { display: grid; gap: 0.25rem; }
+    .hud-mobile-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-inner);
+      font-weight: 500;
+      font-size: 0.96rem;
+    }
+    .hud-mobile-drawer a:hover { background: var(--bg-alabaster); }
+
+    /* ==========================================================================
+       00 — HERO (#start)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+      background-color: var(--bg-forest);
+      color: var(--text-on-dark);
+    }
+    .hero__media { position: absolute; inset: 0; z-index: 0; }
+    .hero__media picture,
+    .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center center; }
+    .hero__scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(96deg, rgba(14, 25, 19, 0.90) 0%, rgba(18, 32, 24, 0.76) 44%, rgba(20, 35, 27, 0.34) 76%, rgba(20, 35, 27, 0.14) 100%),
+        linear-gradient(180deg, rgba(14, 25, 19, 0.44) 0%, rgba(14, 25, 19, 0) 26%, rgba(14, 25, 19, 0.62) 100%);
+    }
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: clamp(7rem, 13vh, 9.5rem);
+      padding-bottom: clamp(2.75rem, 6vh, 4.5rem);
+      max-width: 52rem;
+    }
+    .hero__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: fit-content;
+      padding: 0.46rem 1.05rem;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 247, 245, 0.11);
+      border: 1px solid rgba(246, 247, 245, 0.24);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-on-dark);
+      margin-bottom: 1.8rem;
+    }
+    .hero__tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-sage); }
+    .hero__lead {
+      margin-top: 1.65rem;
+      max-width: 46ch;
+      font-size: clamp(1.04rem, 1.35vw, 1.22rem);
+      line-height: 1.6;
+      color: rgba(246, 247, 245, 0.92);
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+      margin-top: 2.25rem;
+    }
+    .hero__subnote {
+      margin-top: 1rem;
+      font-size: 0.86rem;
+      color: var(--text-on-dark-muted);
+    }
+    .hero__meta-strip {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(246, 247, 245, 0.16);
+      background: rgba(14, 25, 19, 0.46);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .hero__specs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: 1.15rem;
+    }
+    .hero__spec {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding-inline: 1.25rem;
+      border-left: 1px solid rgba(246, 247, 245, 0.14);
+    }
+    .hero__spec:first-child { padding-left: 0; border-left: 0; }
+    .hero__spec-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-sage);
+    }
+    .hero__spec-value { font-size: 0.91rem; color: var(--text-on-dark); }
+
+    /* ==========================================================================
+       01 — EDITORIAL LEDGER (#dla-kogo) — NO CARD CLUTTER
+       ========================================================================== */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(2.5rem, 5.5vw, 5.5rem);
+      align-items: start;
+    }
+    .sticky-col {
+      position: sticky;
+      top: 6.5rem;
+    }
+    .promo-horizon {
+      margin-top: 2rem;
+      padding-top: 1.65rem;
+      border-top: 1px solid var(--border-strong);
+    }
+    .promo-horizon__q {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+      color: var(--bg-forest);
+      margin-bottom: 0.85rem;
+    }
+    .promo-horizon__list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .promo-horizon__list li {
+      position: relative;
+      padding-left: 0.9rem;
+    }
+    .promo-horizon__list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 5px;
+      height: 1px;
+      background: var(--accent-forest);
+    }
+
+    .ledger-list {
+      border-top: 1px solid var(--border-strong);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+      gap: 1.25rem;
+      padding-block: clamp(1.35rem, 2.5vw, 1.95rem);
+      border-bottom: 1px solid var(--border-hairline);
+      align-items: start;
+    }
+    .ledger-row:last-child { border-bottom-color: var(--border-strong); }
+    .ledger-row__num {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent-forest);
+      padding-top: 0.25rem;
+    }
+    .ledger-row__title {
+      font-size: clamp(1.08rem, 1.4vw, 1.24rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+      line-height: 1.3;
+    }
+    .ledger-row__desc {
+      font-size: 0.95rem;
+      line-height: 1.66;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       02 — POZNAJ MNIE (#o-mnie) — PORTRAIT + HUMAN NARRATIVE
+       ========================================================================== */
+    .founder-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(2.25rem, 5vw, 4.75rem);
+      align-items: start;
+    }
+    .founder-portrait {
+      background: var(--bg-alabaster);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--elev-card);
+    }
+    .founder-portrait img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .founder-portrait figcaption {
+      padding: 0.95rem 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-white);
+    }
+    .founder-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .founder-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.38rem, 2.2vw, 1.85rem);
+      line-height: 1.28;
+      color: var(--bg-forest);
+    }
+    .founder-paragraphs {
+      display: grid;
+      gap: 0.95rem;
+      color: var(--text-secondary);
+      font-size: 0.97rem;
+      line-height: 1.68;
+      max-width: 64ch;
+    }
+    .founder-paragraphs strong { color: var(--text-primary); font-weight: 500; }
+
+    .credentials-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-top: 0.5rem;
+    }
+    .cred-chip {
+      font-size: 0.82rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+    }
+
+    .boundary-callout {
+      margin-top: 0.5rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--bg-forest);
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+    .boundary-callout__label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+    .boundary-callout strong { color: var(--text-primary); font-weight: 500; }
+
+    /* ==========================================================================
+       03 — METODA STUDIO LAS (#metoda) — CONNECTED ARCHITECTURAL TRACK
+       ========================================================================== */
+    .method-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--border-strong);
+      border-left: 1px solid var(--border-hairline);
+    }
+    .method-node {
+      padding: clamp(1.4rem, 2.5vw, 2.1rem);
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      background: rgba(255, 255, 255, 0.45);
+    }
+    .method-node__num {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+    .method-node__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--bg-forest);
+    }
+    .method-node__title {
+      font-size: 1.18rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+    .method-node__desc {
+      font-size: 0.93rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+    .method-anchor-band {
+      margin-top: 2rem;
+      padding: clamp(1.6rem, 3vw, 2.4rem);
+      border-radius: var(--radius-card);
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .method-anchor-band p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      line-height: 1.3;
+      max-width: 52ch;
+    }
+
+    /* ==========================================================================
+       04 — POZNAJ SWOJĄ SPRAWNOŚĆ I KONCEPCYJNY RAPORT (#sprawnosc)
+       ========================================================================== */
+    .capability-index {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem 2.25rem;
+      padding-block: 2rem;
+      border-block: 1px solid var(--border-hairline);
+    }
+    .capability-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .capability-item strong {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .capability-item strong::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-forest);
+      flex: none;
+    }
+    .capability-item span {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    /* Bridge example strip */
+    .bridge-strip {
+      margin-top: 2.25rem;
+      padding: 1.5rem clamp(1.25rem, 2.5vw, 2rem);
+      border-radius: var(--radius-card);
+      background: var(--bg-alabaster);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+    }
+    .bridge-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--accent-forest);
+      margin-bottom: 0.65rem;
+    }
+    .bridge-flow span[aria-hidden] { opacity: 0.5; }
+
+    /* Conceptual Report Sheet (Rebuilt Editorial Artifact) */
+    .report-sheet {
+      margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-card);
+      padding: clamp(1.6rem, 3.2vw, 2.85rem);
+      box-shadow: var(--elev-paper);
+    }
+    .report-sheet__top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-paper);
+    }
+    .concept-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border-strong);
+      padding: 0.36rem 0.82rem;
+      border-radius: var(--radius-pill);
+    }
+    .report-sheet__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      padding-top: 1.75rem;
+      align-items: start;
+    }
+    .report-bars { display: grid; gap: 1.15rem; }
+    .report-bar-row {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 1rem 1.15rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .report-bar-row__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+    }
+    .report-bar-row__title { font-weight: 500; font-size: 0.96rem; color: var(--text-primary); }
+    .report-bar-row__delta { font-size: 1.08rem; font-weight: 500; color: var(--accent-forest); }
+    .report-track {
+      position: relative;
+      height: 8px;
+      border-radius: 99px;
+      background: #E8EDE9;
+      overflow: hidden;
+    }
+    .report-track__start {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      border-radius: 99px;
+      background: #B9C8BE;
+    }
+    .report-track__end {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      border-radius: 99px;
+      background: var(--bg-forest);
+      opacity: 0.85;
+    }
+    .report-bar-row__context {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .report-interpretation {
+      display: grid;
+      gap: 1rem;
+    }
+    .report-note-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 1.15rem 1.25rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .report-note-box__kicker {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+
+    /* ==========================================================================
+       05 — PRZEWODNIK I BIBLIOTEKA WIEDZY (#wiedza)
+       ========================================================================== */
+    .guide-editorial {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: center;
+    }
+    .guide-editorial > * { min-width: 0; }
+    .guide-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem 1rem;
+      padding-block: 1rem;
+      border-block: 1px solid var(--border-strong);
+    }
+    .guide-metrics > div { min-width: 0; }
+    .guide-metrics dt {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+    .guide-metrics dd {
+      font-size: clamp(1.06rem, 3.6vw, 1.45rem);
+      font-weight: 500;
+      color: var(--bg-forest);
+    }
+    .book-stage {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-card);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+      box-shadow: var(--elev-paper);
+      display: grid;
+      gap: 1.15rem;
+    }
+    .book-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .book-tab {
+      min-height: 40px;
+      padding: 0.42rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-paper);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .book-tab[aria-selected="true"] {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      border-color: var(--bg-forest);
+    }
+    .book-frame {
+      display: flex;
+      justify-content: center;
+      padding: 0.5rem;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.6) 0%, rgba(234, 228, 216, 0.65) 100%);
+      border-radius: var(--radius-inner);
+    }
+    .book-frame img {
+      width: min(100%, 370px);
+      aspect-ratio: 997 / 1417;
+      object-fit: cover;
+      border-radius: 6px 10px 10px 6px;
+      box-shadow: -8px 12px 26px -10px rgba(20, 35, 27, 0.34), 2px 0 0 rgba(20, 35, 27, 0.14);
+    }
+    .book-caption {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .education-forms {
+      margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-strong);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem 2rem;
+    }
+    .education-form h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+    .education-form p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.58; }
+
+    .library-box {
+      margin-top: 2.5rem;
+      padding: clamp(1.5rem, 3vw, 2.35rem);
+      border-radius: var(--radius-card);
+      background: var(--bg-white);
+      box-shadow: var(--elev-card);
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 2rem 3rem;
+      align-items: start;
+    }
+    .library-themes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+    .library-theme {
+      font-size: 0.82rem;
+      padding: 0.38rem 0.78rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+    }
+    .reading-links {
+      border-top: 1px solid var(--border-hairline);
+    }
+    .reading-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 0.95rem;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    .reading-link:hover { color: var(--accent-forest); padding-left: 0.35rem; }
+    .reading-link__title { font-weight: 500; font-size: 0.96rem; display: block; }
+    .reading-link__meta { font-size: 0.81rem; color: var(--text-secondary); }
+
+    /* ==========================================================================
+       06 — PRZESTRZEŃ STUDIO LAS (#nasze-studio) — P0 EDITORIAL VISUAL STORY
+       ========================================================================== */
+    .space-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(1.75rem, 4vw, 4rem);
+      align-items: end;
+      margin-bottom: 2.25rem;
+    }
+    .space-mosaic {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+      gap: clamp(1rem, 1.8vw, 1.5rem);
+      align-items: stretch;
+    }
+    .space-figure {
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: var(--bg-alabaster);
+      box-shadow: var(--elev-card);
+      display: flex;
+      flex-direction: column;
+    }
+    .space-figure--hero img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+    .space-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      z-index: 2;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 25, 19, 0.84);
+      color: var(--text-on-dark);
+      font-size: 0.76rem;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+    .space-figure figcaption {
+      padding: 0.95rem 1.2rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-hairline);
+    }
+    .space-side-stack {
+      display: grid;
+      gap: clamp(1rem, 1.8vw, 1.5rem);
+    }
+    .space-side-stack img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+    }
+
+    .space-pillars {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.5rem 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-strong);
+    }
+    .space-pillar h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--text-primary); }
+    .space-pillar p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.58; }
+
+    .practical-strip {
+      margin-top: 2rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: var(--radius-inner);
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+    .practical-strip strong { color: var(--text-primary); font-weight: 500; }
+
+    /* ==========================================================================
+       07 — PROWADZENIE POZA STUDIEM (#poza-studiem) — P0 ECOSYSTEM & ARTIFACTS
+       ========================================================================== */
+    .ecosystem-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .eco-tab {
+      min-height: 46px;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-white);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease;
+    }
+    .eco-tab:hover { color: var(--text-primary); border-color: var(--bg-forest); }
+    .eco-tab[aria-selected="true"] {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      border-color: var(--bg-forest);
+    }
+
+    .eco-panel[hidden] { display: none; }
+    .eco-panel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(1.75rem, 4vw, 3.75rem);
+      align-items: center;
+      background: var(--bg-white);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 3.2vw, 2.75rem);
+      box-shadow: var(--elev-card);
+    }
+
+    /* Authentic Paper A4 Weekly Artifact */
+    .paper-a4 {
+      background: #FCF9F2;
+      border: 1px solid #DCD3C1;
+      border-radius: 6px;
+      padding: clamp(1.35rem, 2.6vw, 2rem);
+      box-shadow: 0 2px 4px rgba(45, 36, 22, 0.05), 0 24px 44px -22px rgba(20, 35, 27, 0.22);
+      position: relative;
+      display: grid;
+      gap: 1rem;
+    }
+    .paper-a4__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1.5px solid var(--bg-forest);
+      font-size: 0.74rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+    .paper-a4__title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.38rem;
+      color: var(--text-primary);
+    }
+    .paper-a4__row {
+      padding: 0.78rem 0.95rem;
+      background: #FFFFFF;
+      border: 1px solid #E5DEC9;
+      border-radius: 6px;
+      display: grid;
+      gap: 0.3rem;
+      font-size: 0.87rem;
+    }
+    .paper-a4__row strong { color: var(--text-primary); font-weight: 500; font-size: 0.93rem; }
+    .paper-a4__variant {
+      margin-top: 0.25rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed #DDD4C2;
+      color: var(--accent-forest);
+      font-size: 0.82rem;
+    }
+    .paper-a4__stop {
+      font-size: 0.82rem;
+      color: #6B322C;
+      background: #F9EFEF;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    /* Real OS Mobile Frames */
+    .phone-showcase {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+    .phone-bezel {
+      background: #14231B;
+      padding: 0.55rem;
+      border-radius: 22px;
+      box-shadow: 0 22px 44px -20px rgba(14, 25, 19, 0.45);
+    }
+    .phone-bezel img {
+      width: 100%;
+      border-radius: 15px;
+      background: #F4EFE6;
+    }
+    .phone-bezel__cap {
+      display: block;
+      margin-top: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--text-on-dark-muted);
+      text-align: center;
+    }
+
+    /* Conceptual Studio Cue Card */
+    .pocket-card {
+      background: linear-gradient(160deg, #FBF8F1 0%, #F0E9DA 100%);
+      border: 1px solid #D5CAB5;
+      border-radius: 16px;
+      padding: clamp(1.4rem, 2.8vw, 2.1rem);
+      box-shadow: var(--elev-paper);
+      display: grid;
+      gap: 0.9rem;
+    }
+    .pocket-card__meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+    .pocket-card dl {
+      display: grid;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(20, 35, 27, 0.12);
+      font-size: 0.89rem;
+    }
+    .pocket-card dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); }
+    .pocket-card dd { color: var(--text-primary); margin-top: 0.1rem; }
+
+    /* Continuity Timeline */
+    .continuity-list {
+      border-left: 2px solid var(--bg-forest);
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 1.1rem;
+    }
+    .continuity-item { position: relative; }
+    .continuity-item::before {
+      content: "";
+      position: absolute;
+      left: -1.72rem;
+      top: 0.4rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--bg-forest);
+      border: 2px solid var(--bg-white);
+    }
+    .continuity-item span { font-size: 0.76rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent-forest); display: block; }
+    .continuity-item strong { font-size: 0.98rem; font-weight: 500; color: var(--text-primary); }
+    .continuity-item p { font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.2rem; }
+
+    /* Sample Week Narrative Ribbon (NOT equal boxes) */
+    .week-story {
+      margin-top: clamp(2.75rem, 5vw, 4rem);
+      padding-top: clamp(2rem, 4vw, 3rem);
+      border-top: 1px solid var(--border-strong);
+    }
+    .week-ribbon {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    .week-moment {
+      padding-top: 1rem;
+      border-top: 2px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .week-moment:first-child,
+    .week-moment:last-child { border-top-color: var(--bg-forest); }
+    .week-moment__tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+    .week-moment h4 { font-size: 1rem; font-weight: 500; color: var(--text-primary); }
+    .week-moment p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.56; }
+
+    /* ==========================================================================
+       08 — TWOJA DROGA, REVIEW I WSPÓŁPRACA (#wspolpraca & #plan-i-cennik)
+       ========================================================================== */
+    .journey-ribbon {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1.25rem 1.5rem;
+      padding-block: 1.85rem;
+      border-block: 1px solid var(--border-hairline);
+      margin-bottom: 2.5rem;
+    }
+    .journey-step__num { font-size: 0.73rem; font-weight: 500; letter-spacing: 0.09em; color: var(--accent-forest); display: block; margin-bottom: 0.35rem; }
+    .journey-step h3 { font-size: 1.02rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.3rem; }
+    .journey-step p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.56; }
+
+    .review-band {
+      background: var(--bg-alabaster);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 1.5rem 2.5rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Clean Architectural Pricing Ledger */
+    .pricing-ledger {
+      background: var(--bg-alabaster);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 3vw, 2.4rem);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 2rem;
+    }
+    .price-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.55fr);
+      gap: 0.75rem 2rem;
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--border-hairline);
+      align-items: center;
+    }
+    .price-row:first-child { border-top: 0; padding-top: 0.25rem; }
+    .price-row:last-child { padding-bottom: 0.25rem; }
+    .price-row__kicker { font-size: 0.73rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-forest); display: block; margin-bottom: 0.2rem; }
+    .price-row__title { font-size: 1.12rem; font-weight: 500; color: var(--text-primary); }
+    .price-row__desc { font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem; max-width: 58ch; }
+    .price-row__val { font-size: clamp(1.45rem, 2.3vw, 1.9rem); font-weight: 500; color: var(--bg-forest); text-align: right; letter-spacing: -0.025em; }
+
+    /* Instrument Calculator — Spacious Non-Cramped Week Grid */
+    .instrument-shell {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: clamp(1.5rem, 3.2vw, 2.75rem);
+    }
+    .instrument-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .segmented-switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 0.3rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+    }
+    .sliding-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      border-radius: var(--radius-pill);
+      background: var(--bg-forest);
+      pointer-events: none;
+      transform: translate3d(var(--ind-x, 0px), var(--ind-y, 0px), 0);
+      width: var(--ind-w, 0px);
+      height: var(--ind-h, 0px);
+      opacity: 0;
+      transition: transform 0.38s var(--ease-out-expo), width 0.38s var(--ease-out-expo), opacity 0.2s ease;
+    }
+    .sliding-indicator.is-ready { opacity: 1; }
+    .sliding-indicator.no-transition { transition: none !important; }
+    .segmented-btn {
+      position: relative;
+      z-index: 1;
+      min-height: 44px;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .segmented-btn[aria-pressed="true"] { color: var(--text-on-dark); }
+
+    .instrument-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 1.75rem 2.5rem;
+      padding-top: 1.75rem;
+      align-items: start;
+    }
+    /* Fix cramped 7-column layout: 4-col upper / clean adaptive flow */
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .day-dial {
+      padding: 0.85rem 0.85rem;
+      border-radius: 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      display: grid;
+      gap: 0.35rem;
+    }
+    .day-dial--studio {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      border-color: var(--bg-forest);
+    }
+    .day-dial--home { background: #E9F0EB; border-color: #C7D8CD; }
+    .day-dial__name { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; color: var(--text-secondary); }
+    .day-dial--studio .day-dial__name { color: var(--accent-sage); }
+    .day-dial__title { font-size: 0.88rem; font-weight: 500; }
+    .day-dial__meta { font-size: 0.76rem; color: var(--text-secondary); }
+    .day-dial--studio .day-dial__meta { color: var(--text-on-dark-muted); }
+
+    .readout-panel {
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      padding: 1.45rem;
+      display: grid;
+      gap: 1rem;
+    }
+    .readout-figure {
+      font-size: clamp(2.15rem, 3.4vw, 2.85rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--bg-forest);
+    }
+    .readout-specs {
+      display: grid;
+      gap: 0.65rem;
+      padding-block: 0.9rem;
+      border-block: 1px solid var(--border-hairline);
+      font-size: 0.87rem;
+    }
+    .readout-specs div { display: flex; justify-content: space-between; gap: 0.75rem; }
+    .readout-specs dt { color: var(--text-secondary); }
+    .readout-specs dd { font-weight: 500; text-align: right; color: var(--text-primary); }
+
+    /* ==========================================================================
+       09 — FAQ (#faq)
+       ========================================================================== */
+    .faq-block {
+      display: grid;
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: start;
+    }
+    .faq-item { border-top: 1px solid var(--border-hairline); overflow: hidden; }
+    .faq-item:last-child { border-bottom: 1px solid var(--border-hairline); }
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 0.42s var(--ease-out-expo), opacity 0.3s ease, content-visibility 0.42s allow-discrete;
+    }
+    .faq-item[open]::details-content { block-size: auto; opacity: 1; }
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 62px;
+      padding-block: 1.2rem;
+      cursor: pointer;
+      font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-plus {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+      color: var(--bg-forest);
+      transition: transform 0.34s var(--ease-out-expo), background-color 0.25s ease, color 0.25s ease;
+    }
+    .faq-item[open] .faq-plus { transform: rotate(45deg); background: var(--bg-forest); border-color: var(--bg-forest); color: var(--text-on-dark); }
+    .faq-body { padding: 0 2rem 1.45rem 0; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.65; max-width: 64ch; }
+
+    /* ==========================================================================
+       10 — KONTAKT I STOPKA (#kontakt)
+       ========================================================================== */
+    .contact-finale {
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      padding-top: clamp(4.5rem, 8.5vw, 7.5rem);
+      padding-bottom: clamp(2.5rem, 4.5vw, 3.25rem);
+      scroll-margin-top: 5rem;
+    }
+    .contact-hero-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: end;
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .contact-lead { margin-top: 1.2rem; color: var(--text-on-dark-muted); font-size: 1.02rem; max-width: 48ch; line-height: 1.64; }
+    .contact-primary-wrap { display: flex; flex-direction: column; gap: 0.85rem; justify-self: end; width: 100%; max-width: 28rem; }
+    .contact-primary-cta { width: 100%; min-height: 58px; justify-content: space-between; }
+    .contact-primary-note { font-size: 0.84rem; color: var(--text-on-dark-muted); }
+
+    .direct-channels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      padding-block: clamp(2rem, 4vw, 3rem);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .channel-card {
+      padding: clamp(1.35rem, 2.5vw, 1.75rem);
+      border-radius: var(--radius-card);
+      background: var(--bg-forest-elevated);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      min-width: 0;
+    }
+    .channel-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-sage); }
+    .channel-value {
+      font-size: clamp(1.06rem, 1.85vw, 1.52rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--text-on-dark);
+      margin-top: 0.35rem;
+      overflow-wrap: break-word;
+    }
+    .channel-value--email {
+      font-size: clamp(0.95rem, 1.55vw, 1.38rem);
+      word-break: normal;
+      overflow-wrap: anywhere;
+    }
+    .channel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .channel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      min-height: 44px;
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-dark-strong);
+      background: rgba(246, 247, 245, 0.06);
+      color: var(--text-on-dark);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .channel-pill:hover { background: rgba(246, 247, 245, 0.15); border-color: var(--accent-sage); }
+
+    .site-footer {
+      padding-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: 0.83rem;
+      color: var(--text-on-dark-muted);
+    }
+    .footer-legal-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.35rem; }
+    .footer-link-btn {
+      background: transparent;
+      border: 0;
+      min-height: 44px;
+      color: var(--text-on-dark-muted);
+      font-size: 0.83rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .footer-link-btn:hover { color: var(--text-on-dark); }
+
+    /* Mobile Dock & Modals */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: max(0.75rem, env(safe-area-inset-bottom));
+      z-index: 80;
+      height: 56px;
+      padding: 0.32rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 1px rgba(224, 229, 225, 0.95), 0 12px 30px -10px rgba(15, 22, 18, 0.24);
+      backdrop-filter: blur(12px);
+      grid-template-columns: 1fr auto;
+      gap: 0.38rem;
+      align-items: center;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .mobile-dock.is-hidden { opacity: 0; transform: translateY(140%); pointer-events: none; }
+    .mobile-dock__primary { height: 100%; min-height: 0; padding: 0 1rem; font-size: 0.85rem; }
+    .mobile-dock__call { height: 100%; min-height: 0; padding: 0 1rem; font-size: 0.85rem; background: var(--bg-alabaster); border: 1px solid var(--border-hairline); color: var(--text-primary); }
+
+    dialog.legal-dialog {
+      width: min(100% - 2rem, 44rem);
+      max-height: min(86svh, 46rem);
+      padding: 0;
+      border: 0;
+      border-radius: var(--radius-card);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      box-shadow: 0 32px 80px -24px rgba(15, 22, 18, 0.45);
+      overflow: hidden;
+    }
+    dialog.legal-dialog::backdrop { background: rgba(14, 25, 19, 0.56); backdrop-filter: blur(8px); }
+    .dialog-shell { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: min(86svh, 46rem); }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-hairline); }
+    .dialog-head h2 { font-size: 1.15rem; font-weight: 500; }
+    .dialog-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-hairline); background: var(--bg-alabaster); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .dialog-body { padding: 1.35rem 1.5rem; overflow-y: auto; display: grid; gap: 0.9rem; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.64; }
+    .dialog-body h3 { font-size: 0.96rem; font-weight: 500; color: var(--text-primary); margin-top: 0.3rem; }
+    .dialog-foot { padding: 0.95rem 1.5rem; border-top: 1px solid var(--border-hairline); background: var(--bg-alabaster); display: flex; justify-content: flex-end; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 5rem;
+      z-index: 95;
+      transform: translate(-50%, 16px);
+      padding: 0.7rem 1.3rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-forest);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark-strong);
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (360, 390, 768, 1024, 1440, 1920 px)
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      .section-header,
+      .split-editorial,
+      .founder-layout,
+      .guide-editorial,
+      .library-box,
+      .space-narrative,
+      .space-mosaic,
+      .eco-panel-grid,
+      .report-sheet__body,
+      .bridge-strip,
+      .review-band,
+      .instrument-body,
+      .faq-block,
+      .contact-hero-box {
+        grid-template-columns: 1fr;
+      }
+      .sticky-col { position: static; }
+      .section-lead,
+      .contact-primary-wrap { justify-self: start; }
+      .method-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .education-forms,
+      .space-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .week-ribbon,
+      .journey-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .hud-nav { display: none; }
+      .hud-menu-toggle { display: inline-flex; }
+      .hero__specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem 1.25rem; }
+      .hero__spec { padding-inline: 0; border-left: 0; }
+      .direct-channels { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .hud-bar { padding-left: 0.95rem; gap: 0.45rem; }
+      .hud-cta { padding-inline: 0.9rem; font-size: 0.82rem; }
+      .capability-index,
+      .method-track,
+      .education-forms,
+      .space-pillars,
+      .week-ribbon,
+      .journey-ribbon,
+      .week-grid,
+      .phone-showcase {
+        grid-template-columns: 1fr;
+      }
+      .price-row { grid-template-columns: 1fr; }
+      .price-row__val { text-align: left; }
+      .mobile-dock { display: grid; }
+      .contact-finale { padding-bottom: 5.5rem; }
+      .readout-panel { order: -1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#tresc-glowna">Przejdź do treści głównej</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar"></div>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING HUD NAVIGATION
+       ====================================================================== -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-bar">
+      <a href="#start" class="hud-brand" aria-label="Studio Las — początek strony">
+        <svg class="hud-brand__mark" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 4 13 18h4l-8 12h26l-8-12h4L22 4Zm0 26v10M8 14 2 24h3.5L1 32h7m28-18 6 10h-3.5l4.5 8h-7"></path>
+        </svg>
+        <span>Studio Las</span>
+      </a>
+
+      <nav class="hud-nav" aria-label="Nawigacja główna">
+        <a href="#o-mnie">O mnie</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#nasze-studio">Studio</a>
+        <a href="#wiedza">Wiedza</a>
+        <a href="#poza-studiem">Poza studiem</a>
+        <a href="#wspolpraca">Współpraca</a>
+      </nav>
+
+      <div class="hud-actions">
+        <a href="#kontakt" class="btn hud-cta">Porozmawiajmy</a>
+        <button
+          type="button"
+          class="hud-menu-toggle"
+          id="mobileMenuToggle"
+          aria-expanded="false"
+          aria-controls="mobileMenuDrawer"
+          aria-label="Otwórz menu nawigacji"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hud-mobile-drawer" id="mobileMenuDrawer" hidden>
+      <nav aria-label="Nawigacja mobilna">
+        <a href="#o-mnie">O mnie</a>
+        <a href="#metoda">Metoda</a>
+        <a href="#nasze-studio">Studio</a>
+        <a href="#wiedza">Wiedza</a>
+        <a href="#poza-studiem">Poza studiem</a>
+        <a href="#wspolpraca">Współpraca i cennik</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="tresc-glowna">
+    <!-- ====================================================================
+         00 — HERO (#start)
+         ==================================================================== -->
+    <section class="hero" id="start" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 768px)" srcset="./images/v5/las-sciezka-hero-16x9.webp" type="image/webp">
+          <img
+            src="./images/v5/las-sciezka-hero-4x5.webp"
+            alt="Leśna ścieżka wśród świerków i zieleni przy Studio Las w Pracach Dużych"
+            width="900"
+            height="1125"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
+      </div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <div class="hero__tag">
+          <span class="hero__tag-dot" aria-hidden="true"></span>
+          <span>PRYWATNE PROWADZENIE SPRAWNOŚCI · Żeby dalej robić to, co ważne.</span>
+        </div>
+
+        <h1 class="display-h1" id="hero-title">
+          Sprawność jest <span class="editorial-italic">wolnością</span>.
+        </h1>
+
+        <p class="hero__lead">
+          Wróć do ciała, któremu znów zaufasz — żeby zwykłe rzeczy znów były łatwiejsze. Prywatna praca 1:1 w kameralnym studiu przy lesie dla osób, które wracają po przerwie albo boją się zacząć, bo ciało już kilka razy zawiodło.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#kontakt" class="btn btn--light">
+            <span>Porozmawiajmy</span>
+            <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 6 6 6-6 6"></path>
+            </svg>
+          </a>
+          <a href="#metoda" class="btn btn--outline-light">
+            <span>Poznaj metodę Studio Las</span>
+          </a>
+        </div>
+        <p class="hero__subnote">
+          Studio Las — Damian Krawiec · Rozmowa wstępna (ok. 15 min) jest bezpłatna (0 zł).
+        </p>
+      </div>
+
+      <div class="hero__meta-strip">
+        <div class="container hero__specs">
+          <div class="hero__spec">
+            <span class="hero__spec-label">Wymiar funkcjonalny</span>
+            <span class="hero__spec-value">Sprawność na co dzień</span>
+          </div>
+          <div class="hero__spec">
+            <span class="hero__spec-label">Wymiar decyzyjny</span>
+            <span class="hero__spec-value">Właściwy kierunek i dawka</span>
+          </div>
+          <div class="hero__spec">
+            <span class="hero__spec-label">Wymiar relacyjny</span>
+            <span class="hero__spec-value">Uważność, rozmowa i 1:1</span>
+          </div>
+          <div class="hero__spec">
+            <span class="hero__spec-label">Lokalizacja</span>
+            <span class="hero__spec-value tabular">Prace Duże · 5 min od S7</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         01 — DLA KOGO POWSTAŁO STUDIO LAS (#dla-kogo)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="dla-kogo" aria-labelledby="dla-kogo-title">
+      <div class="container split-editorial">
+        <div class="sticky-col">
+          <p class="section-eyebrow">01 · Dla kogo powstało Studio Las</p>
+          <h2 class="display-h2" id="dla-kogo-title">
+            Żeby dalej robić to, co <span class="editorial-italic">ważne</span>.
+          </h2>
+          <p class="section-lead" style="justify-self: start; margin-top: 1.25rem;">
+            Nie trenujesz po to, żeby lepiej wyglądać na treningu. Pracuję głównie z dorosłymi w wieku około 35–60+ i starszymi (nie wykluczając młodszych), którzy chcą zachować sprawność przez kolejne lata bez tłumu klubów fitness.
+          </p>
+
+          <div class="promo-horizon">
+            <p class="promo-horizon__q">Co chcesz nadal móc robić za 20 lat?</p>
+            <ul class="promo-horizon__list">
+              <li>Podróżować</li>
+              <li>Chodzić po górach</li>
+              <li>Pracować w ogrodzie</li>
+              <li>Bawić się z wnukami</li>
+              <li>Realizować swoje pasje</li>
+            </ul>
+          </div>
+        </div>
+
+        <ol class="ledger-list">
+          <li class="ledger-row">
+            <span class="ledger-row__num tabular">01</span>
+            <div>
+              <h3 class="ledger-row__title">Zauważasz, że zwykłe czynności wymagają więcej uwagi</h3>
+              <p class="ledger-row__desc">
+                Schody, zakupy czy dłuższy spacer zaczynają wymagać ostrożności i chcesz znów ufać swojemu ciału na co dzień.
+              </p>
+            </div>
+          </li>
+          <li class="ledger-row">
+            <span class="ledger-row__num tabular">02</span>
+            <div>
+              <h3 class="ledger-row__title">Wracasz po przerwie lub spędzasz dzień przy biurku</h3>
+              <p class="ledger-row__desc">
+                Nie szukasz wyścigu ani agresywnych wyzwań — potrzebujesz spokojnego startu dopasowanego do Twojego kalendarza i regeneracji.
+              </p>
+            </div>
+          </li>
+          <li class="ledger-row">
+            <span class="ledger-row__num tabular">03</span>
+            <div>
+              <h3 class="ledger-row__title">Chcesz rozumieć swój organizm, nie tylko wykonywać polecenia</h3>
+              <p class="ledger-row__desc">
+                Ważne jest dla Ciebie, dlaczego wybieramy dane ćwiczenie i jak ruch łączy się ze snem, odpoczynkiem i nawykami poza salą.
+              </p>
+            </div>
+          </li>
+          <li class="ledger-row">
+            <span class="ledger-row__num tabular">04</span>
+            <div>
+              <h3 class="ledger-row__title">Cenisz prywatność oraz kontynuację po zakończonej rehabilitacji</h3>
+              <p class="ledger-row__desc">
+                Rozpoczynasz pracę 1:1 bez widowni i z szacunkiem dla zaleceń lekarza lub fizjoterapeuty, z którymi współpracowałeś wcześniej.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02 — POZNAJ MNIE — DAMIAN KRAWIEC (#o-mnie)
+         ==================================================================== -->
+    <section class="section section--white" id="o-mnie" aria-labelledby="o-mnie-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">02 · Relacja z trenerem</p>
+            <h2 class="display-h2" id="o-mnie-title">
+              Damian Krawiec — <span class="editorial-italic">prowadzenie</span> zaczyna się od rozmowy.
+            </h2>
+          </div>
+          <p class="section-lead">
+            W Studio Las najważniejszym elementem nie jest sprzęt, książka ani aplikacja. Jest nim uważna relacja z człowiekiem, który pomaga Ci bezpiecznie wybrać kierunek.
+          </p>
+        </div>
+
+        <div class="founder-layout">
+          <figure class="founder-portrait">
+            <picture>
+              <source media="(max-width: 767px)" srcset="./images/v5/damian-portret-mobile.webp" type="image/webp">
+              <img
+                src="./images/v5/damian-portret-desktop.webp"
+                alt="Damian Krawiec — założyciel i trener Studio Las, portret archiwalny"
+                width="900"
+                height="1200"
+                decoding="async"
+              >
+            </picture>
+            <figcaption>
+              Damian Krawiec · archiwalny portret z wcześniejszej pracy trenerskiej (sesja zdjęciowa w Studio Las w przygotowaniu).
+            </figcaption>
+          </figure>
+
+          <div class="founder-copy">
+            <p class="founder-quote">
+              „Nie chciałem tworzyć kolejnej siłowni. Chciałem miejsca, w którym człowiek jest ważniejszy niż wynik treningowy.”
+            </p>
+
+            <div class="founder-paragraphs">
+              <p>
+                Prowadzę Studio Las osobiście, jeden na jeden — bez asystentów i bez przekazywania Cię innym osobom. Przez lata pracy z ludźmi widziałem, jak niewystarczające jest patrzenie na sprawność wyłącznie przez pryzmat ciężaru na sztandze. Możesz regularnie ćwiczyć, a mimo to czuć zmęczenie, niepewność lub brak kierunku, jeśli nikt nie pyta, jak śpisz, jak regenerujesz się po pracy i co jest naprawdę ważne w Twoim życiu.
+              </p>
+              <p>
+                Dlatego na naszych spotkaniach jest miejsce zarówno na przemyślany trening siłowy i ruchowy, jak i na spokojną rozmowę. Czasami najważniejsze na dany tydzień jest precyzyjne dobranie dawki wysiłku, a innym razem zatrzymanie się i wyjaśnienie, skąd bierze się trudność. Nie wierzę w szybkie metamorfozy — wierzę w wiedzę, uważność i małe, konsekwentne kroki, które budują Twoją samodzielność na kolejne lata.
+              </p>
+            </div>
+
+            <div class="credentials-strip" aria-label="Potwierdzone wykształcenie">
+              <span class="cred-chip">mgr wychowania fizycznego (AWF w Warszawie)</span>
+              <span class="cred-chip">studia podyplomowe „Fizjoterapia w sporcie”</span>
+              <span class="cred-chip">szkolenia w Instytucie Sportu – PIB</span>
+              <span class="cred-chip">praca z oddechem PNEO</span>
+              <span class="cred-chip">regularnie odświeżana pierwsza pomoc</span>
+            </div>
+
+            <div class="boundary-callout" role="note" aria-label="Granica kompetencji Studio Las">
+              <span class="boundary-callout__label">Granica kompetencji i bezpieczeństwo</span>
+              <p>
+                <strong>Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.</strong>
+              </p>
+              <p>
+                Prowadzę indywidualny trening siłowy i ruchowy, w tym spokojny powrót do aktywności po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty.
+              </p>
+            </div>
+
+            <div>
+              <a href="./o-mnie.html" class="btn btn--outline-dark btn--sm">
+                <span>Więcej o moim podejściu i wykształceniu</span>
+                <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m13 6 6 6-6 6"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03 — METODA STUDIO LAS (#metoda)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="metoda" aria-labelledby="metoda-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">03 · Metoda Studio Las</p>
+            <h2 class="display-h2" id="metoda-title">
+              Więcej niż <span class="editorial-italic">trening</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Spójny proces dbania o Twoją sprawność. Nie pracujemy według sztywnego szablonu — każdy etap pomaga zrozumieć, co dzisiaj służy Ci najbardziej.
+          </p>
+        </div>
+
+        <ol class="method-track">
+          <li class="method-node">
+            <span class="method-node__num tabular"><span class="method-node__dot" aria-hidden="true"></span>01 · Etap</span>
+            <h3 class="method-node__title">Poznajemy</h3>
+            <p class="method-node__desc">Rozmawiamy o Twoich potrzebach, obawach, doświadczeniach i codziennym rytmie życia.</p>
+          </li>
+          <li class="method-node">
+            <span class="method-node__num tabular"><span class="method-node__dot" aria-hidden="true"></span>02 · Etap</span>
+            <h3 class="method-node__title">Oceniamy</h3>
+            <p class="method-node__desc">Przyglądamy się aktualnym możliwościom ruchowym. Pomiary stosujemy wtedy, gdy pomagają podjąć lepszą decyzję.</p>
+          </li>
+          <li class="method-node">
+            <span class="method-node__num tabular"><span class="method-node__dot" aria-hidden="true"></span>03 · Etap</span>
+            <h3 class="method-node__title">Wyjaśniamy</h3>
+            <p class="method-node__desc">Tłumaczę spokojnie, dlaczego wybieramy konkretne działania i jakie mają znaczenie dla Twojego organizmu.</p>
+          </li>
+          <li class="method-node">
+            <span class="method-node__num tabular"><span class="method-node__dot" aria-hidden="true"></span>04 · Etap</span>
+            <h3 class="method-node__title">Działamy</h3>
+            <p class="method-node__desc">Pracujemy nad sprawnością przez rozsądnie dobrany trening 1:1 i proste, wykonalne decyzje na co dzień.</p>
+          </li>
+          <li class="method-node">
+            <span class="method-node__num tabular"><span class="method-node__dot" aria-hidden="true"></span>05 · Etap</span>
+            <h3 class="method-node__title">Obserwujemy</h3>
+            <p class="method-node__desc">Zwracamy uwagę nie tylko na ciężar, lecz na to, czy codzienne czynności stają się spokojniejsze i lżejsze.</p>
+          </li>
+          <li class="method-node">
+            <span class="method-node__num tabular"><span class="method-node__dot" aria-hidden="true"></span>06 · Etap</span>
+            <h3 class="method-node__title">Dostosowujemy</h3>
+            <p class="method-node__desc">Gdy zmienia się Twój tydzień, poziom energii lub priorytet — zmieniamy dawkę, nie dokładając niepotrzebnej presji.</p>
+          </li>
+        </ol>
+
+        <div class="method-anchor-band surface-dark has-grain">
+          <p>Nie chodzi o realizowanie idealnego planu. Chodzi o znalezienie sposobu działania, który ma sens właśnie dla Ciebie.</p>
+          <a href="#kontakt" class="btn btn--light btn--sm">
+            <span>Porozmawiajmy o starcie</span>
+            <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04 — POZNAJ SWOJĄ SPRAWNOŚĆ + KONCEPCYJNY RAPORT (#sprawnosc)
+         ==================================================================== -->
+    <section class="section section--white" id="sprawnosc" aria-labelledby="sprawnosc-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">04 · Poznaj swój punkt wyjścia</p>
+            <h2 class="display-h2" id="sprawnosc-title">
+              Zrozum, gdzie jesteś. Zobacz, jak się <span class="editorial-italic">zmieniasz</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Sprawność to znacznie więcej niż masa ciała. To siła, wydolność, równowaga i swoboda w zwykłych sytuacjach dnia. Wybrane pomiary nie służą ocenianiu — pomagają nam spokojnie zobaczyć punkt startowy i zmiany w czasie.
+          </p>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 74ch;">
+          <strong>Rozwój metody (kierunek prac, nie gotowy pakiet badań ani usługa medyczna):</strong> nigdy nie robimy obowiązkowej baterii testów dla każdego. Dobieramy wyłącznie obserwacje przydatne w Twojej sytuacji:
+        </p>
+
+        <div class="capability-index">
+          <div class="capability-item">
+            <strong>Siła mięśniowa</strong>
+            <span>Możliwości potrzebne przy wstawaniu, podnoszeniu i noszeniu zakupów bez wahania.</span>
+          </div>
+          <div class="capability-item">
+            <strong>Wydolność</strong>
+            <span>Zdolność do podjęcia dłuższego marszu lub wejścia po schodach z bezpiecznym zapasem tchu.</span>
+          </div>
+          <div class="capability-item">
+            <strong>Równowaga i mobilność</strong>
+            <span>Pewność stawiania kroków, kontrola ciała i swoboda w codziennych ruchach.</span>
+          </div>
+          <div class="capability-item">
+            <strong>Sprawność funkcjonalna</strong>
+            <span>Przeniesienie efektów pracy na czynności, które są ważne poza salą treningową.</span>
+          </div>
+          <div class="capability-item">
+            <strong>Skład ciała (opcjonalnie)</strong>
+            <span>Dodatkowy kontekst wyłącznie wtedy, gdy realnie wspiera Twój cel, nigdy jako wyrok.</span>
+          </div>
+          <div class="capability-item">
+            <strong>Zmiany w czasie</strong>
+            <span>Uważne porównywanie wybranych obserwacji co kilka miesięcy podczas wspólnego przeglądu.</span>
+          </div>
+        </div>
+
+        <div class="bridge-strip">
+          <div>
+            <div class="bridge-flow" aria-label="Połączenie edukacji i oceny sprawności">
+              <span>Poznajemy</span><span aria-hidden="true">→</span>
+              <span>Oceniamy</span><span aria-hidden="true">→</span>
+              <span>Wyjaśniamy</span><span aria-hidden="true">→</span>
+              <span>Działamy</span><span aria-hidden="true">→</span>
+              <span>Obserwujemy zmianę</span>
+            </div>
+            <h3 style="font-size: 1.15rem; font-weight: 500; color: var(--text-primary);">
+              Jak ocena łączy się z wiedzą i Twoim dniem?
+            </h3>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.62;">
+            <strong>Przykład ilustracyjny:</strong> Chcesz swobodniej wchodzić po schodach? Najpierw rozmawiamy o tym, kiedy pojawia się zmęczenie lub niepewność. Potem dobieramy prostą obserwację ruchową, wyjaśniam znaczenie siły nóg, tlenu i snu, a po kilku tygodniach wspólnie sprawdzamy, czy w codziennym życiu jest Ci po prostu lżej.
+          </p>
+        </div>
+
+        <!-- KONCEPCYJNY RAPORT STUDIO LAS -->
+        <article class="report-sheet" aria-labelledby="v5-report-title">
+          <div class="report-sheet__top">
+            <div>
+              <span class="concept-pill">Koncepcja przyszłego raportu · Dane fikcyjne i ilustracyjne</span>
+              <h3 class="display-h2" id="v5-report-title" style="font-size: clamp(1.55rem, 2.5vw, 2.15rem); margin-top: 0.85rem;">
+                Twoja sprawność w czasie
+              </h3>
+              <p style="font-size: 0.94rem; color: var(--text-secondary); margin-top: 0.35rem;">
+                Przykładowe zestawienie podczas okresowego Przeglądu postępów (Review) — pokazuje wzorzec i kontekst, a nie suche liczby z aplikacji.
+              </p>
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); max-width: 30ch;">
+              Nie jest to obietnica wyniku, ocena zdrowia ani gotowa usługa rozszerzonej oceny sprawności.
+            </p>
+          </div>
+
+          <div class="report-sheet__body">
+            <div class="report-bars" aria-label="Przykładowe ilustracyjne obserwacje zmian">
+              <div class="report-bar-row">
+                <div class="report-bar-row__head">
+                  <span class="report-bar-row__title">Siła chwytu</span>
+                  <span class="report-bar-row__delta tabular">34 kg → 39 kg</span>
+                </div>
+                <div class="report-track" aria-hidden="true">
+                  <div class="report-track__end" style="width: 78%;"></div>
+                  <div class="report-track__start" style="width: 66%;"></div>
+                </div>
+                <div class="report-bar-row__context">
+                  <span>Punkt wyjścia: 34 kg · Przegląd: 39 kg</span>
+                  <span>Kontekst: pewniejsze noszenie ciężkich zakupów</span>
+                </div>
+              </div>
+
+              <div class="report-bar-row">
+                <div class="report-bar-row__head">
+                  <span class="report-bar-row__title">Wstawanie z krzesła w 30 sekund</span>
+                  <span class="report-bar-row__delta tabular">15 → 21 powtórzeń</span>
+                </div>
+                <div class="report-track" aria-hidden="true">
+                  <div class="report-track__end" style="width: 82%;"></div>
+                  <div class="report-track__start" style="width: 58%;"></div>
+                </div>
+                <div class="report-bar-row__context">
+                  <span>Punkt wyjścia: 15 powt. · Przegląd: 21 powt.</span>
+                  <span>Kontekst: lżejsze wchodzenie po schodach</span>
+                </div>
+              </div>
+
+              <div class="report-bar-row">
+                <div class="report-bar-row__head">
+                  <span class="report-bar-row__title">Szacowana wydolność (VO₂max)</span>
+                  <span class="report-bar-row__delta tabular">30 → 34 ml/kg/min</span>
+                </div>
+                <div class="report-track" aria-hidden="true">
+                  <div class="report-track__end" style="width: 74%;"></div>
+                  <div class="report-track__start" style="width: 64%;"></div>
+                </div>
+                <div class="report-bar-row__context">
+                  <span>Punkt wyjścia: 30 · Przegląd: 34 ml/kg/min</span>
+                  <span>Kontekst: spokojniejszy oddech podczas marszu</span>
+                </div>
+              </div>
+
+              <div class="report-bar-row">
+                <div class="report-bar-row__head">
+                  <span class="report-bar-row__title">Obwód talii</span>
+                  <span class="report-bar-row__delta tabular">96 cm → 91 cm</span>
+                </div>
+                <div class="report-track" aria-hidden="true">
+                  <div class="report-track__start" style="width: 84%;"></div>
+                  <div class="report-track__end" style="width: 72%;"></div>
+                </div>
+                <div class="report-bar-row__context">
+                  <span>Punkt wyjścia: 96 cm · Przegląd: 91 cm</span>
+                  <span>Kontekst: spokojna obserwacja w długim okresie</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-interpretation">
+              <div class="report-note-box">
+                <span class="report-note-box__kicker">Interpretacja trenera</span>
+                <strong style="font-size: 1rem;">Co to oznacza dla Twojego życia?</strong>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                  Sprawdzimy wspólnie, czy zmianom wyników towarzyszy większa swoboda podczas codziennych czynności. Sama liczba z kartki nigdy nie mówi więcej niż Twoje realne funkcjonowanie w domu i pracy.
+                </p>
+              </div>
+
+              <div class="report-note-box">
+                <span class="report-note-box__kicker">Kolejny kierunek działania</span>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                  Utrzymujemy spokojną pracę siłową 1–2 razy w tygodniu i stopniowo dokładamy dłuższy marsz w terenie — bez dokładania nowych obowiązków.
+                </p>
+              </div>
+
+              <div class="report-note-box" style="background: var(--bg-alabaster);">
+                <span class="report-note-box__kicker">Powiązanie z przewodnikiem</span>
+                <p style="font-size: 0.89rem; color: var(--text-primary); font-weight: 500;">
+                  Sztuka dbania o siebie — lekcja 11: „Jak rozpoznać postęp?” (s. 21)
+                </p>
+                <p style="font-size: 0.84rem; color: var(--text-secondary);">
+                  O tym, dlaczego mniejszy wysiłek na schodach bywa ważniejszy od kolejnego kilograma na sztandze.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05 — PRZEWODNIK I BIBLIOTEKA WIEDZY (#wiedza)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="wiedza" aria-labelledby="wiedza-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">05 · Wiedza, która zostaje z Tobą</p>
+            <h2 class="display-h2" id="wiedza-title">
+              Sztuka dbania o <span class="editorial-italic">siebie</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Wiedza na całe życie, nie tylko na czas treningu. Stworzona po to, żebyś rozumiał, po co podejmujemy określone działania.
+          </p>
+        </div>
+
+        <div class="guide-editorial">
+          <div class="book-stage" aria-label="Podgląd autorskiego przewodnika Studio Las">
+            <div class="book-tabs" role="tablist" aria-label="Wybierz widok przewodnika">
+              <button type="button" class="book-tab" role="tab" aria-selected="true" data-book-tab="cover">Okładka wydania</button>
+              <button type="button" class="book-tab" role="tab" aria-selected="false" data-book-tab="index">30 lekcji (Spis)</button>
+              <button type="button" class="book-tab" role="tab" aria-selected="false" data-book-tab="lesson">Lekcja 10 · Skala RPE</button>
+              <button type="button" class="book-tab" role="tab" aria-selected="false" data-book-tab="map">Mapa powrotów</button>
+            </div>
+
+            <div class="book-frame">
+              <img
+                id="bookPreviewImg"
+                src="./images/v5/guide-okladka.webp"
+                alt="Okładka wydania pilotażowego przewodnika Studio Las: Sztuka dbania o siebie"
+                width="997"
+                height="1417"
+                decoding="async"
+              >
+            </div>
+            <p class="book-caption" id="bookPreviewCaption">
+              Autorska okładka wydania pilotażowego (format B5, 52 strony) — publikacja wspierająca współpracę, nie PDF do masowej dystrybucji.
+            </p>
+          </div>
+
+          <div style="display: grid; gap: 1.15rem; min-width: 0;">
+            <p style="font-size: 1.03rem; color: var(--text-primary); line-height: 1.68;">
+              Chcę, żebyś nie tylko wiedział, co robić, ale również rozumiał, dlaczego warto to robić. Dlatego napisałem autorski przewodnik, który porządkuje ruch, regenerację, sen, odżywianie i codzienne decyzje prostym, spokojnym językiem.
+            </p>
+            <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.66;">
+              Nie musisz czytać go od deski do deski ani niczego „zaliczać”. Podczas naszej współpracy wracamy wyłącznie do tych stron, które mają znaczenie dla Twojej obecnej sytuacji.
+            </p>
+            <dl class="guide-metrics">
+              <div>
+                <dt>Objętość</dt>
+                <dd class="tabular">52 strony</dd>
+              </div>
+              <div>
+                <dt>Krótkie tematy</dt>
+                <dd class="tabular">30 lekcji</dd>
+              </div>
+              <div>
+                <dt>Struktura</dt>
+                <dd class="tabular">7 rozdziałów</dd>
+              </div>
+            </dl>
+            <p style="font-size: 0.85rem; color: var(--text-secondary);">
+              <strong>Status publikacji:</strong> ukończone wydanie pilotażowe dla podopiecznych Studio Las (w trakcie przygotowań do małej serii próbnej — bez publicznego udostępniania całego PDF).
+            </p>
+          </div>
+        </div>
+
+        <div class="education-forms">
+          <div class="education-form">
+            <h3>1. Przewodnik</h3>
+            <p>Uporządkowana wiedza w wersji papierowej, do której wracasz spokojnie wtedy, kiedy jej potrzebujesz.</p>
+          </div>
+          <div class="education-form">
+            <h3>2. Rozmowa z trenerem</h3>
+            <p>Odnosimy tematy do Twojej pracy, domu i możliwości — zamiast zostawiać Cię z samą teorią.</p>
+          </div>
+          <div class="education-form">
+            <h3>3. Krótkie opracowania</h3>
+            <p>Jednostronicowe wyjaśnienia konkretnych zagadnień, gdy pojawia się pytanie na dany temat.</p>
+          </div>
+          <div class="education-form">
+            <h3>4. Wsparcie cyfrowe</h3>
+            <p>Dostęp do wybranych materiałów i wskazówek w jednym miejscu — bez obowiązku codziennego klikania.</p>
+          </div>
+        </div>
+
+        <div class="library-box">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom: 0.65rem;">Biblioteka wiedzy Studio Las</p>
+            <h3 style="font-size: clamp(1.35rem, 2.2vw, 1.75rem); font-weight: 400; letter-spacing: -0.025em;">
+              Spokojne miejsce edukacyjne, nie kolejny portal z szumem informacyjnym.
+            </h3>
+            <p style="font-size: 0.91rem; color: var(--text-secondary); margin-top: 0.75rem; line-height: 1.62;">
+              Kategorie rozwijają się stopniowo równolegle z przewodnikiem. Nie publikuję niezweryfikowanych artykułów tylko po to, żeby zapełnić siatkę:
+            </p>
+            <div class="library-themes" aria-label="Siedem obszarów biblioteki wiedzy">
+              <span class="library-theme">Przewodnik</span>
+              <span class="library-theme">Ruch i sprawność</span>
+              <span class="library-theme">Sen i regeneracja</span>
+              <span class="library-theme">Odżywianie i nawodnienie</span>
+              <span class="library-theme">Nawyki i środowisko</span>
+              <span class="library-theme">Relacje i dobrostan</span>
+              <span class="library-theme">Zrozum swoje wyniki</span>
+            </div>
+            <div style="margin-top: 1.25rem;">
+              <a href="./blog.html" class="btn btn--forest btn--sm">
+                <span>Przejdź do opublikowanych wpisów</span>
+                <svg class="icon icon--sm icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <p style="font-size: 0.76rem; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-forest); margin-bottom: 0.5rem;">
+              Wybrane opublikowane materiały na blogu
+            </p>
+            <div class="reading-links">
+              <a href="./blog/post-dlaczego-nie-ma-20-maszyn.html" class="reading-link">
+                <div>
+                  <span class="reading-link__title">Dlaczego w Studio Las nie ma 20 maszyn treningowych</span>
+                  <span class="reading-link__meta">Ruch i sprawność · Filozofia prowadzenia 1:1</span>
+                </div>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./blog/post-stres-w-pracy.html" class="reading-link">
+                <div>
+                  <span class="reading-link__title">Stres w pracy: kiedy ciało mówi dość</span>
+                  <span class="reading-link__meta">Regeneracja i codzienne przeciążenie</span>
+                </div>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./post-3-minutowy-reset.html" class="reading-link">
+                <div>
+                  <span class="reading-link__title">3-minutowy reset w pracy przy biurku</span>
+                  <span class="reading-link__meta">Nawyki i mała dawka ruchu w ciągu dnia</span>
+                </div>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="./blog/post-kim-jestem.html" class="reading-link">
+                <div>
+                  <span class="reading-link__title">Kim jestem i dlaczego stworzyłem miejsce przy lesie</span>
+                  <span class="reading-link__meta">Relacja i historia prowadzenia</span>
+                </div>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06 — PRZESTRZEŃ STUDIO LAS (#nasze-studio) — P0 VISUAL STORY
+         ==================================================================== -->
+    <section class="section section--white" id="nasze-studio" aria-labelledby="nasze-studio-title">
+      <div class="container">
+        <div class="space-narrative">
+          <div>
+            <p class="section-eyebrow">06 · Twoja przestrzeń</p>
+            <h2 class="display-h2" id="nasze-studio-title">
+              Miejsce, w którym możesz skupić się na <span class="editorial-italic">sobie</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Na co dzień wiele rzeczy wymaga Twojej uwagi — praca, rodzina, pośpiech. Studio Las powstaje przy ul. Prackiej 1J w Pracach Dużych po to, żeby przez chwilę najważniejszy był tutaj Twój czas. Bez tłumu, bez porównywania się z innymi i bez presji dużego klubu fitness.
+          </p>
+        </div>
+
+        <div class="space-mosaic">
+          <figure class="space-figure space-figure--hero">
+            <span class="space-badge">Wizualizacja orientacyjna · Studio w trakcie realizacji</span>
+            <img
+              src="./images/studio-drewno.webp"
+              alt="Wizualizacja orientacyjna planowanego wnętrza Studio Las: naturalne drewno, strefa treningowa, miejsce rozmowy na sofie i widok na zieleń"
+              width="1200"
+              height="800"
+              decoding="async"
+            >
+            <figcaption>
+              <strong>Planowany charakter wnętrza (wizualizacja poglądowa):</strong> jasne drewno, miejsce spokojnej rozmowy przed treningiem oraz prosta, przejrzysta przestrzeń pracy 1:1. Fotografie gotowej sali zastąpią wizualizację po ukończeniu budowy.
+            </figcaption>
+          </figure>
+
+          <div class="space-side-stack">
+            <figure class="space-figure">
+              <img
+                src="./images/v5/ogrod-lesny-3x2.webp"
+                alt="Autentyczne zdjęcie lasu i ogrodu świerkowego przy Studio Las w Pracach Dużych"
+                width="1440"
+                height="960"
+                decoding="async"
+              >
+              <figcaption><strong>Autentyczne otoczenie:</strong> świerkowy ogród i cisza tuż przy budynku przy ul. Prackiej 1J.</figcaption>
+            </figure>
+
+            <figure class="space-figure">
+              <img
+                src="./images/v5/sciezka-swierki-3x2.webp"
+                alt="Prawdziwa ścieżka pośród drzew i zieleni otaczającej Studio Las"
+                width="1440"
+                height="960"
+                decoding="async"
+              >
+              <figcaption><strong>Blisko natury:</strong> naturalne światło dzienne i zieleń za oknem zamiast sali bez okien.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="space-pillars">
+          <div class="space-pillar">
+            <h3>Przestrzeń tylko dla Ciebie</h3>
+            <p>Indywidualna praca w prywatnym otoczeniu. Nikt obcy nie patrzy, nie czeka na sprzęt i nie zagłusza rozmowy.</p>
+          </div>
+          <div class="space-pillar">
+            <h3>Czas na rozmowę</h3>
+            <p>Nie każde spotkanie musi zaczynać się od ciężarów. Czasami najpierw potrzebujemy spokojnie porozmawiać o tym, jak minął tydzień.</p>
+          </div>
+          <div class="space-pillar">
+            <h3>Blisko natury</h3>
+            <p>Prawdziwy las, zieleń i światło dzienne pomagają zostawić codzienny pośpiech przed drzwiami.</p>
+          </div>
+          <div class="space-pillar">
+            <h3>Twoje tempo</h3>
+            <p>Intensywność i charakter spotkania dopasowuję do Twoich aktualnych możliwości, snu i regeneracji. <strong>Twój czas. Twoje tempo. Twoja przestrzeń.</strong></p>
+          </div>
+        </div>
+
+        <aside class="practical-strip" aria-label="Informacje praktyczne o dojeździe">
+          <span><strong>Adres:</strong> ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn)</span>
+          <span><strong>Dojazd:</strong> ok. 5 minut od trasy S7</span>
+          <span><strong>Na miejscu:</strong> prywatny parking pod drzwiami i prysznic</span>
+          <span><strong>Status:</strong> przestrzeń w trakcie realizacji · godziny umawiane indywidualnie</span>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07 — PROWADZENIE, KTÓRE TRWA (#poza-studiem) — P0 EKOSYSTEM I TYGODNIÓWKI
+         ==================================================================== -->
+    <section class="section section--alabaster" id="poza-studiem" aria-labelledby="poza-studiem-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">07 · Prowadzenie, które trwa</p>
+            <h2 class="display-h2" id="poza-studiem-title">
+              Nasza współpraca nie kończy się, kiedy wychodzisz ze <span class="editorial-italic">studia</span>.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Większość tygodnia spędzasz poza salą treningową. Stworzyłem zestaw wzajemnie wspierających się materiałów, żeby ważne ustalenia nie uciekały między spotkaniami. Wybieramy tylko te formy, które pasują do Twojej codzienności — <strong>wszystko, czego potrzebujesz, bez zbędnego nadmiaru.</strong>
+          </p>
+        </div>
+
+        <div class="ecosystem-tabs" role="tablist" aria-label="Narzędzia wspierające współpracę poza studiem">
+          <button type="button" class="eco-tab" role="tab" aria-selected="true" data-eco-tab="paper">Papierowa tygodniówka</button>
+          <button type="button" class="eco-tab" role="tab" aria-selected="false" data-eco-tab="app">Aplikacja dla klienta</button>
+          <button type="button" class="eco-tab" role="tab" aria-selected="false" data-eco-tab="card">Karty sprawności</button>
+          <button type="button" class="eco-tab" role="tab" aria-selected="false" data-eco-tab="history">Historia współpracy</button>
+        </div>
+
+        <!-- TAB 1: PAPIEROWA TYGODNIÓWKA -->
+        <div class="eco-panel" id="ecoPanel-paper" role="tabpanel">
+          <div class="eco-panel-grid">
+            <div>
+              <p class="section-eyebrow" style="margin-bottom: 0.7rem;">Papier prowadzi poranek</p>
+              <h3 class="display-h2" style="font-size: clamp(1.6rem, 2.7vw, 2.35rem);">
+                Twój tydzień. Na Twoich <span class="editorial-italic">zasadach</span>.
+              </h3>
+              <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.66;">
+                Nie musisz każdego ranka zastanawiać się, od czego zacząć ani otwierać kolejnej aplikacji w telefonie. Wspólnie wybieramy 1–3 krótkie działania, które mieszczą się w Twoim tygodniu i dostajesz je w czystej, papierowej formie.
+              </p>
+              <p style="margin-top: 0.85rem; color: var(--text-secondary); line-height: 1.66;">
+                Każda tygodniówka ma jasno wpisany prostszy wariant na dzień z mniejszą energią oraz granicę, kiedy warto zwolnić. To spokojna podpowiedź na biurku lub przy ekspresie do kawy — nigdy narzędzie kontroli czy obowiązkowa lista do odhaczania.
+              </p>
+            </div>
+
+            <article class="paper-a4" aria-label="Przykład papierowej tygodniówki Studio Las (dane fikcyjne)">
+              <div class="paper-a4__header">
+                <span>STUDIO LAS · TYGODNIÓWKA A4 · WERSJA 1</span>
+                <span>PRZYKŁAD FIKCYJNY</span>
+              </div>
+              <div>
+                <p class="paper-a4__title">Kierunek na ten tydzień</p>
+                <p style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+                  Utrwalenie spokojnego wstawania i płynności oddechu bez dokładania pośpiechu.
+                </p>
+              </div>
+              <div class="paper-a4__row">
+                <strong>1. Spokojne wstawanie z krzesła · Poniedziałek i Czwartek</strong>
+                <span style="color: var(--text-secondary);">Dawka: 2 serie po 6 powtórzeń · Ruch płynny, pełny wydech przy wstawaniu.</span>
+                <div class="paper-a4__variant">
+                  <strong>Wariant na trudniejszy dzień:</strong> użyj wyższego krzesła lub zmniejsz liczbę powtórzeń do 4 — ważniejsza jest lekkość ruchu niż liczba.
+                </div>
+              </div>
+              <div class="paper-a4__row">
+                <strong>2. Krótki spacer w swoim tempie · 1 raz między spotkaniami</strong>
+                <span style="color: var(--text-secondary);">Czas: 10–15 minut · Zostaw zapas energii, tak żeby rozmowa była swobodna.</span>
+              </div>
+              <div class="paper-a4__stop">
+                <strong>Kiedy przerwać i dać znać:</strong> gdy pojawi się narastający dyskomfort albo niepewność ruchu — nie testuj granic w domu.
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: APLIKACJA DLA KLIENTA -->
+        <div class="eco-panel" id="ecoPanel-app" role="tabpanel" hidden>
+          <div class="eco-panel-grid">
+            <div>
+              <p class="section-eyebrow" style="margin-bottom: 0.7rem;">Wsparcie cyfrowe</p>
+              <h3 class="display-h2" style="font-size: clamp(1.6rem, 2.7vw, 2.35rem);">
+                Studio Las pod ręką. Wtedy, kiedy tego <span class="editorial-italic">potrzebujesz</span>.
+              </h3>
+              <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.66;">
+                Stworzyłem własny, spokojny panel klienta, żeby ważne ustalenia z naszych rozmów nie ginęły między spotkaniami. Bez powiadomień walczących o uwagę, bez punktów za regularność i bez porównywania się z innymi.
+              </p>
+              <ul class="ledger-list" style="margin-top: 1.25rem;">
+                <li class="ledger-row" style="padding-block: 0.85rem; grid-template-columns: 2rem minmax(0, 1fr);">
+                  <span class="ledger-row__num tabular">01</span>
+                  <div style="font-size: 0.91rem; color: var(--text-secondary);"><strong style="color: var(--text-primary);">Widok dzisiejszych ustaleń i instrukcji</strong> — jedno aktualne ćwiczenie, dawka oraz zasada, kiedy zatrzymać ruch.</div>
+                </li>
+                <li class="ledger-row" style="padding-block: 0.85rem; grid-template-columns: 2rem minmax(0, 1fr);">
+                  <span class="ledger-row__num tabular">02</span>
+                  <div style="font-size: 0.91rem; color: var(--text-secondary);"><strong style="color: var(--text-primary);">Krótka informacja zwrotna</strong> — opcjonalnie dajesz znać przed kolejnym spotkaniem, jak ciało zareagowało w domu.</div>
+                </li>
+                <li class="ledger-row" style="padding-block: 0.85rem; grid-template-columns: 2rem minmax(0, 1fr);">
+                  <span class="ledger-row__num tabular">03</span>
+                  <div style="font-size: 0.91rem; color: var(--text-secondary);"><strong style="color: var(--text-primary);">Ostatnie ustalenia i podsumowania</strong> — zapis kierunku, z którego zawsze korzysta wyłącznie Twój proces (dostęp prywatny w pilotażu, brak autonomicznego AI-trenera i brak czatu 24/7).</div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="phone-showcase" aria-label="Prawdziwe ekrany demonstracyjne panelu klienta Studio Las">
+              <figure>
+                <div class="phone-bezel">
+                  <img
+                    src="./images/v5/os-klient-dzisiaj.webp"
+                    alt="Rzeczywisty ekran aplikacji Studio Las: widok aktualnego etapu i planu domowego klienta z danymi fikcyjnymi"
+                    width="820"
+                    height="1474"
+                    decoding="async"
+                  >
+                  <span class="phone-bezel__cap">Aktualny kierunek i instrukcja z granicą</span>
+                </div>
+              </figure>
+              <figure>
+                <div class="phone-bezel">
+                  <img
+                    src="./images/v5/os-klient-ustalenia.webp"
+                    alt="Rzeczywisty ekran aplikacji Studio Las: ostatnie ustalenie trenera oraz przykład 4-tygodniowego przeglądu"
+                    width="820"
+                    height="1242"
+                    decoding="async"
+                  >
+                  <span class="phone-bezel__cap">Ostatnie ustalenia i przegląd (wersja demo)</span>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: KARTY SPRAWNOŚCI -->
+        <div class="eco-panel" id="ecoPanel-card" role="tabpanel" hidden>
+          <div class="eco-panel-grid">
+            <div>
+              <p class="section-eyebrow" style="margin-bottom: 0.7rem;">Karty sprawności</p>
+              <h3 class="display-h2" style="font-size: clamp(1.6rem, 2.7vw, 2.35rem);">
+                To, co ważne, warto mieć pod <span class="editorial-italic">ręką</span>.
+              </h3>
+              <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.66;">
+                Zamiast długich instrukcji z internetu przygotowujemy krótkie karty konkretnej zdolności, nad którą pracujemy — na przykład pewnego schodzenia i wchodzenia po schodach albo spokojnego oddychania po dniu przy biurku.
+              </p>
+              <p style="margin-top: 0.85rem; color: var(--text-secondary); line-height: 1.66;">
+                Karta wiąże konkretny cel z tym, na co zwracasz uwagę w ruchu i jakie pytanie omówimy przy następnym spotkaniu. To koncepcja narzędzia rozmowy dobierana w trakcie współpracy.
+              </p>
+            </div>
+
+            <article class="pocket-card" aria-label="Przykładowa koncepcyjna karta sprawności Studio Las">
+              <div class="pocket-card__meta">
+                <span>KARTA SPRAWNOŚCI · KONCEPCJA</span>
+                <span>PRZYKŁAD ILUSTRACYJNY</span>
+              </div>
+              <h4 style="font-family: var(--font-serif); font-style: italic; font-size: 1.45rem; color: var(--bg-forest);">
+                Pewniejsze wchodzenie po schodach
+              </h4>
+              <dl>
+                <div>
+                  <dt>Dlaczego nad tym pracujemy</dt>
+                  <dd>Żeby wejście na 2. piętro z zakupami nie wymagało zatrzymywania się po drodze ani asekuracji kolana.</dd>
+                </div>
+                <div>
+                  <dt>Na co zwracasz uwagę w ruchu</dt>
+                  <dd>Stopa pewnie na stopniu, spokojny wydech przy wybiciu w górę, brak pośpiechu na ostatnim stopniu.</dd>
+                </div>
+                <div>
+                  <dt>O czym porozmawiamy na sesji</dt>
+                  <dd>Czy po 2 tygodniach krok w górę stał się stabilniejszy i czy obciążenie wymaga zwiększenia albo uproszczenia.</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 4: HISTORIA WSPÓŁPRACY -->
+        <div class="eco-panel" id="ecoPanel-history" role="tabpanel" hidden>
+          <div class="eco-panel-grid">
+            <div>
+              <p class="section-eyebrow" style="margin-bottom: 0.7rem;">Ciągłość relacji</p>
+              <h3 class="display-h2" style="font-size: clamp(1.6rem, 2.7vw, 2.35rem);">
+                Nie zaczynamy za każdym razem od <span class="editorial-italic">początku</span>.
+              </h3>
+              <p style="margin-top: 1rem; color: var(--text-secondary); line-height: 1.66;">
+                Z czasem poznaję Twoje możliwości, reakcje na wysiłek i to, co naprawdę działa w Twoim życiu. Ważne obserwacje, wcześniejsze ustalenia i to, z czego świadomie zrezygnowaliśmy, zostają z nami na kolejne miesiące.
+              </p>
+              <p style="margin-top: 0.85rem; color: var(--text-secondary); line-height: 1.66;">
+                Nie jest to dokumentacja medyczna ani zbieranie prywatnych zwierzeń — zapisuję wyłącznie to, co pomaga, żeby dzisiejsza decyzja była mądrzejsza niż miesiąc temu.
+              </p>
+            </div>
+
+            <div style="background: var(--bg-alabaster); padding: 1.5rem; border-radius: var(--radius-inner); border: 1px solid var(--border-hairline);">
+              <p style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-forest); margin-bottom: 1.1rem;">
+                Przykładowa ciągłość procesu (dane fikcyjne)
+              </p>
+              <div class="continuity-list">
+                <div class="continuity-item">
+                  <span>Start · Spotkanie wprowadzające</span>
+                  <strong>Bezpieczny punkt wyjścia zamiast presji</strong>
+                  <p>Ustalenie celu (swobodny marsz pod górę) i unikanie pozycji wywołujących obawę.</p>
+                </div>
+                <div class="continuity-item">
+                  <span>Ok. 4. tygodnia</span>
+                  <strong>Korekta dawki po cięższym tygodniu w pracy</strong>
+                  <p>Zamiast zwiększać ciężar, uprościliśmy zestaw domowy do 10 minut po południu.</p>
+                </div>
+                <div class="continuity-item">
+                  <span>Ok. 8. tygodnia</span>
+                  <strong>Więcej pewności i stopniowe obciążenie</strong>
+                  <p>Powrót do pełniejszego zakresu ruchu bez konieczności ciągłego dopytywania o technikę.</p>
+                </div>
+                <div class="continuity-item">
+                  <span>Ok. 12. tygodnia · Przegląd postępów</span>
+                  <strong>Świadoma decyzja o kolejnym etapie</strong>
+                  <p>Omówienie zmian w codzienności i wspólny wybór dalszego rytmu współpracy.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRZYKŁADOWY TYDZIEŃ ZE STUDIO LAS (NARRACJA) -->
+        <div class="week-story">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem;">
+            <div>
+              <p class="section-eyebrow" style="margin-bottom: 0.5rem;">Rytm w codziennym życiu</p>
+              <h3 class="display-h2" style="font-size: clamp(1.55rem, 2.5vw, 2.25rem);">
+                Jak Studio Las może wyglądać w Twojej <span class="editorial-italic">codzienności</span>?
+              </h3>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); max-width: 38ch;">
+              Przykładowa sekwencja — nie jest obowiązkowym grafikiem i nie wymaga korzystania ze wszystkich narzędzi naraz.
+            </p>
+          </div>
+
+          <div class="week-ribbon">
+            <article class="week-moment">
+              <span class="week-moment__tag">01 · W studiu</span>
+              <h4>Spotkanie w studiu</h4>
+              <p>Rozmawiamy o Twoim samopoczuciu, spokojnie trenujemy 1:1 i wybieramy 1–2 najważniejsze działania na tydzień.</p>
+            </article>
+            <article class="week-moment">
+              <span class="week-moment__tag">02 · W domu</span>
+              <h4>Kolejny poranek</h4>
+              <p>Zamiast szukać w telefonie, rzucasz okiem na swoją papierową tygodniówkę i od razu wiesz, od czego zacząć.</p>
+            </article>
+            <article class="week-moment">
+              <span class="week-moment__tag">03 · Praktyka</span>
+              <h4>Samodzielne działanie</h4>
+              <p>Wykonujesz uzgodnione ćwiczenia we własnym tempie. W razie wątpliwości masz pod ręką krótką instrukcję w aplikacji.</p>
+            </article>
+            <article class="week-moment">
+              <span class="week-moment__tag">04 · Spokój</span>
+              <h4>Chwila dla siebie</h4>
+              <p>Wracasz do wybranej lekcji z przewodnika przy herbacie albo po prostu odpoczywasz bez wyrzutów sumienia.</p>
+            </article>
+            <article class="week-moment">
+              <span class="week-moment__tag">05 · Kolejny krok</span>
+              <h4>Następne spotkanie</h4>
+              <p>Omawiamy, co zadziałało, co było trudniejsze i na tej podstawie wspólnie korygujemy dalszy kierunek.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         08 — TWOJA DROGA, REVIEW I WSPÓŁPRACA (#wspolpraca & #plan-i-cennik)
+         ==================================================================== -->
+    <section class="section section--white" id="wspolpraca" aria-labelledby="wspolpraca-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-eyebrow">08 · Twoja droga i przejrzyste zasady</p>
+            <h2 class="display-h2" id="wspolpraca-title">
+              Długoterminowy proces, nie <span class="editorial-italic">jednorazowy</span> zryw.
+            </h2>
+          </div>
+          <p class="section-lead">
+            Od pierwszej rozmowy wiesz, na czym stoisz i za co płacisz. Jedna metoda i jasne zasady — bez ukrytych pakietów, długoterminowych umów z góry i dopłat za aplikację.
+          </p>
+        </div>
+
+        <ol class="journey-ribbon" aria-label="Etapy drogi w Studio Las">
+          <li class="journey-step">
+            <span class="journey-step__num tabular">ETAP 01</span>
+            <h3>Pierwszy kontakt</h3>
+            <p>Rozmawiamy telefonicznie ok. 15 min i spokojnie sprawdzamy, czy Studio Las jest dla Ciebie dobrym miejscem.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-step__num tabular">ETAP 02</span>
+            <h3>Spotkanie wprowadzające</h3>
+            <p>Poznajemy Twój cel, historię i aktualne możliwości — dostajesz pisemne podsumowanie i 10-min zestaw domowy.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-step__num tabular">ETAP 03</span>
+            <h3>Indywidualne prowadzenie</h3>
+            <p>Regularne sesje 1:1 (1× lub 2× w tygodniu), rozmowa, edukacja oraz spójne wskazówki na tydzień.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-step__num tabular">ETAP 04</span>
+            <h3>Przegląd postępów (Review)</h3>
+            <p>Co jakiś czas — domyślnie po ok. 12 tygodniach — zatrzymujemy się, żeby podsumować zmiany.</p>
+          </li>
+          <li class="journey-step">
+            <span class="journey-step__num tabular">ETAP 05</span>
+            <h3>Kolejny etap</h3>
+            <p>Świadomie wybieramy dalszy kierunek i rytm dopasowany do Twojego życia, siły oraz kalendarza.</p>
+          </li>
+        </ol>
+
+        <article class="review-band" aria-labelledby="review-title">
+          <div>
+            <p class="section-eyebrow" style="margin-bottom: 0.65rem;">Przegląd postępów (Review)</p>
+            <h3 class="display-h2" id="review-title" style="font-size: clamp(1.5rem, 2.5vw, 2.1rem);">
+              Co jakiś czas zatrzymujemy się, żeby świadomie wybrać dalszy <span class="editorial-italic">kierunek</span>.
+            </h3>
+          </div>
+          <p style="font-size: 0.94rem; color: var(--text-secondary); line-height: 1.66;">
+            Wspólnie przyglądamy się temu, co stało się łatwiejsze, co nadal stawia opór i jakie działania mają dla Ciebie największy sens. Nie chodzi wyłącznie o liczby — najważniejsze jest, jak funkcjonujesz w codziennym życiu. <strong>Około 12 tygodni to naturalny moment takiego podsumowania, nigdy automatyczny koniec współpracy.</strong>
+          </p>
+        </article>
+
+        <div id="plan-i-cennik" style="scroll-margin-top: 6rem;">
+          <div class="pricing-ledger">
+            <div class="price-row">
+              <div>
+                <span class="price-row__kicker tabular">Krok 01 · Telefon · ok. 15 min</span>
+                <h3 class="price-row__title">Rozmowa wstępna</h3>
+                <p class="price-row__desc">Poznanie Twojej sytuacji, odpowiedzi na pytania i spokojne sprawdzenie dopasowania bez zobowiązań.</p>
+              </div>
+              <p class="price-row__val tabular">0 zł</p>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <span class="price-row__kicker tabular">Krok 02 · Pierwsza wizyta · 60–75 min</span>
+                <h3 class="price-row__title">Spotkanie wprowadzające</h3>
+                <p class="price-row__desc">Pełny wywiad, spokojna ocena startowa na sali, pisemne podsumowanie oraz prosty 10-minutowy zestaw domowy.</p>
+              </div>
+              <p class="price-row__val tabular">220 zł brutto</p>
+            </div>
+
+            <div class="price-row">
+              <div>
+                <span class="price-row__kicker tabular">Krok 03 · Sesja indywidualna 1:1 · 60 min</span>
+                <h3 class="price-row__title">Prowadzenie 1:1 (1× lub 2× w tygodniu)</h3>
+                <p class="price-row__desc">Rytm 1× w tygodniu: 1 000 zł brutto / 4 tyg. · Rytm 2× w tygodniu: 2 000 zł brutto / 4 tyg. Przewodnik i wsparcie poza studiem są częścią współpracy — nie płacisz osobno za aplikację.</p>
+              </div>
+              <p class="price-row__val tabular">250 zł brutto</p>
+            </div>
+          </div>
+
+          <div class="instrument-shell">
+            <div class="instrument-top">
+              <div>
+                <p class="section-eyebrow" style="margin-bottom: 0.45rem;">Kalkulator rytmu · 4 tygodnie</p>
+                <h3 style="font-size: clamp(1.3rem, 2.2vw, 1.7rem); font-weight: 400; letter-spacing: -0.025em;">
+                  Jak układamy tydzień przy prowadzeniu 1:1?
+                </h3>
+              </div>
+
+              <div class="segmented-switch" id="rhythmSwitchTrack" role="group" aria-label="Wybierz rytm treningowy w tygodniu">
+                <div class="sliding-indicator" id="rhythmIndicator" aria-hidden="true"></div>
+                <button type="button" class="segmented-btn tabular" id="rhythm1Btn" aria-pressed="true" data-rhythm="1">
+                  1× w tygodniu
+                </button>
+                <button type="button" class="segmented-btn tabular" id="rhythm2Btn" aria-pressed="false" data-rhythm="2">
+                  2× w tygodniu
+                </button>
+              </div>
+            </div>
+
+            <div class="instrument-body" aria-live="polite">
+              <div>
+                <div class="week-grid" id="weekGrid" aria-label="Przykładowy rozkład tygodnia">
+                  <div class="day-dial"><span class="day-dial__name">PN</span><span class="day-dial__title">Codzienny ruch</span><span class="day-dial__meta">Spacer / lekki ruch</span></div>
+                  <div class="day-dial day-dial--studio"><span class="day-dial__name">WT</span><span class="day-dial__title">Studio Las 1:1</span><span class="day-dial__meta tabular">60 min · wyłączność</span></div>
+                  <div class="day-dial"><span class="day-dial__name">ŚR</span><span class="day-dial__title">Odpoczynek</span><span class="day-dial__meta">Regeneracja tkanek</span></div>
+                  <div class="day-dial day-dial--home"><span class="day-dial__name">CZ</span><span class="day-dial__title">Zestaw domowy</span><span class="day-dial__meta tabular">10 min · ruchomość</span></div>
+                  <div class="day-dial"><span class="day-dial__name">PT</span><span class="day-dial__title">Codzienny ruch</span><span class="day-dial__meta">Naturalny rytm dnia</span></div>
+                  <div class="day-dial day-dial--home"><span class="day-dial__name">SO</span><span class="day-dial__title">Zestaw domowy</span><span class="day-dial__meta tabular">10 min + spacer</span></div>
+                  <div class="day-dial"><span class="day-dial__name">ND</span><span class="day-dial__title">Spokojny dzień</span><span class="day-dial__meta">Pełny odpoczynek</span></div>
+                </div>
+                <p id="rhythmCaption" style="margin-top: 1rem; font-size: 0.87rem; color: var(--text-secondary);">
+                  Rytm 1× w tygodniu sprawdza się przy napiętym grafiku lub jako spokojny fundament połączony z własną aktywnością.
+                </p>
+              </div>
+
+              <div class="readout-panel">
+                <div>
+                  <span style="font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-forest); font-weight: 500;">Rozliczenie za 4 tygodnie</span>
+                  <p class="readout-figure tabular" id="plannerMonthly">1 000 zł</p>
+                  <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.35rem;" id="plannerMonthlySub">brutto / 4 tygodnie (4 sesje po 60 min)</p>
+                </div>
+
+                <dl class="readout-specs">
+                  <div><dt>Stawka za sesję 60 min</dt><dd class="tabular">250 zł brutto</dd></div>
+                  <div><dt>Spotkanie wprowadzające</dt><dd class="tabular">220 zł brutto (jednorazowo)</dd></div>
+                  <div><dt>Sesji do przeglądu (ok. 12 tyg.)</dt><dd class="tabular" id="plannerSessions">12 sesji</dd></div>
+                  <div><dt>Zasady płatności</dt><dd>Za 4 tyg. lub po sesji · bez umów z góry</dd></div>
+                </dl>
+
+                <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55;">
+                  Orientacyjnie w cyklu ok. 12 tygodni: <strong class="tabular" id="plannerCycleTotal">3 000 zł brutto</strong> (bez opłat abonamentowych z góry). Wizytę można odwołać lub przełożyć z wyprzedzeniem.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         09 — NAJCZĘSTSZE PYTANIA (#faq)
+         ==================================================================== -->
+    <section class="section section--alabaster" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-block">
+          <div>
+            <p class="section-eyebrow">09 · Najczęstsze pytania</p>
+            <h2 class="display-h2" id="faq-title" style="font-size: clamp(1.95rem, 3.1vw, 2.75rem);">
+              Konkretne <span class="editorial-italic">odpowiedzi</span> przed pierwszą rozmową.
+            </h2>
+          </div>
+
+          <div>
+            <details class="faq-item" name="faq" open>
+              <summary>
+                <span>Dlaczego stworzyłeś Studio Las?</span>
+                <span class="faq-plus" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
+              </summary>
+              <div class="faq-body">
+                Chciałem miejsca, w którym dorosły człowiek nie musi konkurować z głośną salą siłowni, tylko może w ciszy i pod uważną opieką odzyskać zaufanie do własnego ciała.
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>
+                <span>Czym prowadzenie różni się od kupowania pojedynczych treningów?</span>
+                <span class="faq-plus" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
+              </summary>
+              <div class="faq-body">
+                Nie płacisz za liczenie powtórzeń. Płacisz za decyzję dobraną do Twojego dnia, bezpieczne obciążenie, zrozumiałe wskazówki między spotkaniami oraz ciągłość opieki nad tym, co dla Ciebie ważne.
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>
+                <span>Jak wygląda dojazd, godziny spotkań i co zabrać ze sobą?</span>
+                <span class="faq-plus" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
+              </summary>
+              <div class="faq-body">
+                Studio Las powstaje przy ul. Prackiej 1J (05-504 Prace Duże, gm. Tarczyn) — ok. 5 min od trasy S7, z prywatnym parkingiem pod drzwiami. Godziny ustalamy indywidualnie (rano lub po południu). Zabierz wygodny strój i czyste zmienne obuwie (na miejscu planowany jest prysznic).
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>
+                <span>Jak wygląda płatność oraz przekładanie wizyt?</span>
+                <span class="faq-plus" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
+              </summary>
+              <div class="faq-body">
+                Rozliczamy się za cykl 4-tygodniowy lub po sesji — bez umów abonamentowych z góry. Dokładne zasady płatności oraz przekładania wizyt z wyprzedzeniem ustalamy indywidualnie przed startem.
+              </div>
+            </details>
+
+            <details class="faq-item" name="faq">
+              <summary>
+                <span>Co jeśli mam ostry ból lub jestem po świeżym urazie?</span>
+                <span class="faq-plus" aria-hidden="true"><svg class="icon icon--sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
+              </summary>
+              <div class="faq-body">
+                Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta. Gdy etap medyczny się zakończy, możemy bezpiecznie kontynuować ruch zgodnie z otrzymanymi zaleceniami.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10 — KONTAKT I STOPKA PRAWNA (#kontakt)
+         ==================================================================== -->
+    <section class="contact-finale surface-dark has-grain" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container">
+        <div class="contact-hero-box">
+          <div>
+            <p class="section-eyebrow">10 · Pierwszy krok · Bez zobowiązań</p>
+            <h2 class="display-h2" id="kontakt-title">
+              Zacznijmy od <span class="editorial-italic">spokojnej</span> rozmowy.
+            </h2>
+            <p class="contact-lead">
+              Wypełnij krótki, 1-minutowy formularz albo zadzwoń bezpośrednio. Oddzwaniam zazwyczaj tego samego dnia roboczego. Rozmowa wstępna (ok. 15 min) jest bezpłatna (0 zł).
+            </p>
+          </div>
+
+          <div class="contact-primary-wrap">
+            <a href="./ankieta-kontakt.html#ankieta" class="btn btn--light contact-primary-cta">
+              <span>Poproś o telefon</span>
+              <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 6 6 6-6 6"></path>
+              </svg>
+            </a>
+            <p class="contact-primary-note">
+              ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn) · 5 min od S7 · prywatny parking
+            </p>
+          </div>
+        </div>
+
+        <div class="direct-channels" aria-label="Bezpośrednie kanały kontaktu">
+          <div class="channel-card">
+            <div>
+              <span class="channel-label">Telefon · Rozmowa wstępna 0 zł</span>
+              <p class="channel-value tabular">503 975 998</p>
+            </div>
+            <div class="channel-actions">
+              <a href="tel:+48503975998" class="channel-pill">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"></path></svg>
+                <span>Zadzwoń</span>
+              </a>
+              <a href="sms:+48503975998" class="channel-pill"><span>SMS</span></a>
+              <a href="https://wa.me/48503975998" target="_blank" rel="noopener noreferrer" class="channel-pill"><span>WhatsApp</span></a>
+              <button type="button" class="channel-pill" data-copy="503 975 998" data-copy-label="Skopiowano numer telefonu"><span>Kopiuj</span></button>
+            </div>
+          </div>
+
+          <div class="channel-card">
+            <div>
+              <span class="channel-label">Wiadomość e-mail i dojazd</span>
+              <p class="channel-value channel-value--email">trenermedycznywarszawa@gmail.com</p>
+            </div>
+            <div class="channel-actions">
+              <a href="mailto:trenermedycznywarszawa@gmail.com" class="channel-pill">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                <span>Napisz</span>
+              </a>
+              <button type="button" class="channel-pill" data-copy="trenermedycznywarszawa@gmail.com" data-copy-label="Skopiowano adres e-mail"><span>Kopiuj</span></button>
+              <a href="https://maps.google.com/?q=ul.+Pracka+1J,+05-504+Prace+Du%C5%BCe" target="_blank" rel="noopener noreferrer" class="channel-pill"><span>Google Maps</span></a>
+              <button type="button" class="channel-pill" data-copy="ul. Pracka 1J, 05-504 Prace Duże" data-copy-label="Skopiowano adres"><span>Kopiuj adres</span></button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div>
+            <span>Damian Krawiec — Studio Las</span>
+            <!-- TODO: NIP/CEIDG przed uruchomieniem -->
+            <span> · ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn) · Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty.</span>
+          </div>
+
+          <div class="footer-legal-links">
+            <button type="button" class="footer-link-btn" data-open-dialog="dialog-rodo">Polityka prywatności (RODO)</button>
+            <button type="button" class="footer-link-btn" data-open-dialog="dialog-usude">Informacje prawne (UŚUDE)</button>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <aside class="mobile-dock is-hidden" id="mobileDock" aria-label="Szybki kontakt" inert>
+    <a href="./ankieta-kontakt.html#ankieta" class="btn btn--forest mobile-dock__primary">
+      <span>Formularz · 1 min</span>
+    </a>
+    <a href="tel:+48503975998" class="btn mobile-dock__call tabular" aria-label="Zadzwoń pod numer 503 975 998">
+      <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"></path></svg>
+      <span>Zadzwoń</span>
+    </a>
+  </aside>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog class="legal-dialog" id="dialog-rodo" aria-labelledby="rodo-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="rodo-title">Polityka prywatności i informacja RODO</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Zamknij okno RODO">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>
+          <strong>Administrator danych osobowych:</strong> Damian Krawiec — Studio Las, ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn).
+          <!-- TODO: NIP/CEIDG przed uruchomieniem -->
+          Kontakt: <span class="tabular">503 975 998</span> oraz trenermedycznywarszawa@gmail.com.
+        </p>
+        <h3>1. Zakres i cel przetwarzania</h3>
+        <p>
+          Dane przekazywane dobrowolnie podczas kontaktu telefonicznego, mailowego, przez SMS/WhatsApp lub 1-minutowy formularz kontaktu przetwarzane są wyłącznie w celu udzielenia odpowiedzi, umówienia rozmowy wstępnej (0 zł) lub spotkania wprowadzającego oraz organizacji treningów 1:1 (art. 6 ust. 1 lit. b oraz lit. f RODO).
+        </p>
+        <h3>2. Czas przechowywania i odbiorcy</h3>
+        <p>
+          Dane kontaktowe przechowywane są przez okres niezbędny do obsługi zapytania lub prowadzenia współpracy, a następnie przez czas wynikający z obowiązków rachunkowych lub przedawnienia roszczeń. Strona nie korzysta z zewnętrznych narzędzi śledzących, reklamowych ani profilowania marketingowego.
+        </p>
+        <h3>3. Twoje prawa</h3>
+        <p>
+          Przysługuje Ci prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych, wniesienia sprzeciwu oraz wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO).
+        </p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn--forest btn--sm" data-close-dialog>Zamknij</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="legal-dialog" id="dialog-usude" aria-labelledby="usude-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h2 id="usude-title">Informacje prawne (UŚUDE) i charakter usług</h2>
+        <button type="button" class="dialog-close" data-close-dialog aria-label="Zamknij okno informacji prawnych">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <p>
+          <strong>Usługodawca:</strong> Damian Krawiec — Studio Las, ul. Pracka 1J, 05-504 Prace Duże (gm. Tarczyn).
+          <!-- TODO: NIP/CEIDG przed uruchomieniem -->
+          Telefon: <span class="tabular">503 975 998</span>, e-mail: trenermedycznywarszawa@gmail.com.
+        </p>
+        <h3>1. Usługi świadczone drogą elektroniczną</h3>
+        <p>
+          Niniejsza strona internetowa ma charakter informacyjny (wersja koncepcyjna V5 do odbioru właścicielskiego) — prezentuje zasady prowadzenia sprawności 1:1, cennik brutto oraz przejście do formularza kontaktu. Korzystanie ze strony jest bezpłatne i wymaga aktualnej przeglądarki internetowej.
+        </p>
+        <h3>2. Charakter działalności i granica kompetencji</h3>
+        <p>
+          Studio Las świadczy usługi treningu siłowego i ruchowego 1:1, w tym trening po zakończonej rehabilitacji zgodnie z zaleceniami lekarza lub fizjoterapeuty. <strong>Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty; w ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta.</strong>
+        </p>
+        <h3>3. Warunki cennika i reklamacje</h3>
+        <p>
+          Wszystkie ceny podane na stronie są cenami brutto w złotych polskich (PLN). Cykl ok. 12 tygodni stanowi naturalny moment przeglądu postępów i nie wiąże się z umowami abonamentowymi opłacanymi z góry. Uwagi można zgłaszać na adres trenermedycznywarszawa@gmail.com (odpowiedź do 14 dni).
+        </p>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn--forest btn--sm" data-close-dialog>Zamknij</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      const withViewTransition = (updateFn) => {
+        if (typeof document.startViewTransition === "function" && !prefersReducedMotion.matches) {
+          document.startViewTransition(updateFn);
+        } else {
+          updateFn();
+        }
+      };
+
+      const createSlidingPill = (trackEl, indicatorEl, getActiveEl) => {
+        if (!trackEl || !indicatorEl) return () => {};
+        const positionIndicator = (instant = false) => {
+          const activeEl = getActiveEl();
+          if (!activeEl) return;
+          if (instant) indicatorEl.classList.add("no-transition");
+          indicatorEl.style.setProperty("--ind-x", `${activeEl.offsetLeft}px`);
+          indicatorEl.style.setProperty("--ind-y", `${activeEl.offsetTop}px`);
+          indicatorEl.style.setProperty("--ind-w", `${activeEl.offsetWidth}px`);
+          indicatorEl.style.setProperty("--ind-h", `${activeEl.offsetHeight}px`);
+          indicatorEl.classList.add("is-ready");
+          if (instant) {
+            void indicatorEl.offsetWidth;
+            indicatorEl.classList.remove("no-transition");
+          }
+        };
+        requestAnimationFrame(() => positionIndicator(true));
+        if ("ResizeObserver" in window) {
+          new ResizeObserver(() => positionIndicator(true)).observe(trackEl);
+        } else {
+          window.addEventListener("resize", () => positionIndicator(true), { passive: true });
+        }
+        document.fonts?.ready?.then(() => positionIndicator(true));
+        return () => positionIndicator(false);
+      };
+
+      /* 1. HUD Scroll & Mobile Drawer */
+      const hudHeader = document.getElementById("hudHeader");
+      const heroSection = document.getElementById("start");
+      const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+      const mobileMenuDrawer = document.getElementById("mobileMenuDrawer");
+
+      if (hudHeader && heroSection && "IntersectionObserver" in window) {
+        new IntersectionObserver(
+          (entries) => hudHeader.classList.toggle("is-scrolled", !entries[0].isIntersecting),
+          { rootMargin: "-90px 0px 0px 0px", threshold: 0.05 }
+        ).observe(heroSection);
+      }
+
+      if (mobileMenuToggle && mobileMenuDrawer) {
+        const closeDrawer = () => {
+          mobileMenuToggle.setAttribute("aria-expanded", "false");
+          mobileMenuDrawer.hidden = true;
+        };
+        mobileMenuToggle.addEventListener("click", () => {
+          const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+          mobileMenuToggle.setAttribute("aria-expanded", String(!isOpen));
+          mobileMenuDrawer.hidden = isOpen;
+        });
+        mobileMenuDrawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeDrawer));
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !mobileMenuDrawer.hidden) {
+            closeDrawer();
+            mobileMenuToggle.focus();
+          }
+        });
+        hudHeader?.addEventListener("focusout", (event) => {
+          if (!mobileMenuDrawer.hidden && event.relatedTarget && !hudHeader.contains(event.relatedTarget)) {
+            closeDrawer();
+          }
+        });
+      }
+
+      /* 2. Authentic Book Stage Tabs */
+      const bookStates = {
+        cover: {
+          src: "./images/v5/guide-okladka.webp",
+          alt: "Okładka wydania pilotażowego przewodnika Studio Las: Sztuka dbania o siebie",
+          caption: "Autorska okładka wydania pilotażowego (format B5, 52 strony) — publikacja wspierająca współpracę, nie PDF do masowej dystrybucji."
+        },
+        index: {
+          src: "./images/v5/guide-spis.webp",
+          alt: "Strona 04 przewodnika Sztuka dbania o siebie: indeks 30 krótkich lekcji",
+          caption: "Indeks 30 tematów (s. 04) — każda lekcja ma własną stronę; czytasz wybiórczo to, co dotyczy Twojej sytuacji."
+        },
+        lesson: {
+          src: "./images/v5/guide-lekcja10.webp",
+          alt: "Strona 20 przewodnika Sztuka dbania o siebie: Lekcja 10 Jak rozumieć RPE oraz tabela skali powtórzeń w zapasie",
+          caption: "Lekcja 10 (s. 20): „Wysiłek to informacja, nie ocena charakteru.” — strona edukacyjna z wektorową skalą RPE/RIR, bez ilustracji rastrowych."
+        },
+        map: {
+          src: "./images/v5/guide-mapa.webp",
+          alt: "Strona 50 przewodnika Sztuka dbania o siebie: Mapa powrotów Zacznij od tego, co dziś ważne",
+          caption: "Mapa powrotów (s. 50) — szybkie wskazanie lekcji na gorszy dzień, spokojniejszy wieczór lub powrót po przerwie."
+        }
+      };
+
+      const bookTabs = Array.from(document.querySelectorAll("[data-book-tab]"));
+      const bookImg = document.getElementById("bookPreviewImg");
+      const bookCap = document.getElementById("bookPreviewCaption");
+      bookTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const st = bookStates[tab.dataset.bookTab];
+          if (!st || !bookImg) return;
+          bookTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          bookImg.src = st.src;
+          bookImg.alt = st.alt;
+          if (bookCap) bookCap.textContent = st.caption;
+        });
+      });
+
+      /* 3. Outside Studio Ecosystem Artifact Tabs */
+      const ecoTabs = Array.from(document.querySelectorAll("[data-eco-tab]"));
+      const ecoPanels = {
+        paper: document.getElementById("ecoPanel-paper"),
+        app: document.getElementById("ecoPanel-app"),
+        card: document.getElementById("ecoPanel-card"),
+        history: document.getElementById("ecoPanel-history")
+      };
+      ecoTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.dataset.ecoTab;
+          ecoTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          Object.entries(ecoPanels).forEach(([k, panel]) => {
+            if (panel) panel.hidden = k !== key;
+          });
+        });
+      });
+
+      /* 4. Rhythm Calculator (1x / 2x) */
+      const rhythmConfigs = {
+        1: {
+          monthly: "1 000 zł",
+          monthlySub: "brutto / 4 tygodnie (4 sesje po 60 min)",
+          sessions: "12 sesji",
+          cycleTotal: "3 000 zł brutto",
+          caption: "Rytm 1× w tygodniu sprawdza się przy napiętym grafiku lub jako spokojny fundament połączony z własną aktywnością.",
+          days: [
+            { name: "PN", type: "rest", title: "Codzienny ruch", time: "Spacer / lekki ruch" },
+            { name: "WT", type: "studio", title: "Studio Las 1:1", time: "60 min · wyłączność" },
+            { name: "ŚR", type: "rest", title: "Odpoczynek", time: "Regeneracja tkanek" },
+            { name: "CZ", type: "home", title: "Zestaw domowy", time: "10 min · ruchomość" },
+            { name: "PT", type: "rest", title: "Codzienny ruch", time: "Naturalny rytm dnia" },
+            { name: "SO", type: "home", title: "Zestaw domowy", time: "10 min + spacer" },
+            { name: "ND", type: "rest", title: "Spokojny dzień", time: "Pełny odpoczynek" }
+          ]
+        },
+        2: {
+          monthly: "2 000 zł",
+          monthlySub: "brutto / 4 tygodnie (8 sesji po 60 min)",
+          sessions: "24 sesje",
+          cycleTotal: "6 000 zł brutto",
+          caption: "Rytm 2× w tygodniu to dwie regularne sesje 1:1 w tygodniu, z równomiernym rozkładem bodźca i regeneracji.",
+          days: [
+            { name: "PN", type: "studio", title: "Studio Las 1:1", time: "60 min · sesja A" },
+            { name: "WT", type: "rest", title: "Odpoczynek", time: "Regeneracja tkanek" },
+            { name: "ŚR", type: "home", title: "Zestaw domowy", time: "10 min · mobilność" },
+            { name: "CZ", type: "studio", title: "Studio Las 1:1", time: "60 min · sesja B" },
+            { name: "PT", type: "rest", title: "Odpoczynek", time: "Spokojny dzień" },
+            { name: "SO", type: "home", title: "Zestaw domowy", time: "10 min + spacer" },
+            { name: "ND", type: "rest", title: "Spokojny dzień", time: "Pełny odpoczynek" }
+          ]
+        }
+      };
+
+      const rhythmSwitchTrack = document.getElementById("rhythmSwitchTrack");
+      const rhythmIndicator = document.getElementById("rhythmIndicator");
+      const rhythmBtns = Array.from(document.querySelectorAll("[data-rhythm]"));
+      const weekGrid = document.getElementById("weekGrid");
+      const plannerMonthly = document.getElementById("plannerMonthly");
+      const plannerMonthlySub = document.getElementById("plannerMonthlySub");
+      const plannerSessions = document.getElementById("plannerSessions");
+      const plannerCycleTotal = document.getElementById("plannerCycleTotal");
+      const rhythmCaption = document.getElementById("rhythmCaption");
+
+      const moveRhythmIndicator = createSlidingPill(
+        rhythmSwitchTrack,
+        rhythmIndicator,
+        () => rhythmBtns.find((b) => b.getAttribute("aria-pressed") === "true")
+      );
+
+      const updateRhythm = (rate) => {
+        const cfg = rhythmConfigs[rate];
+        if (!cfg || !weekGrid) return;
+        rhythmBtns.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.rhythm === String(rate))));
+        moveRhythmIndicator();
+        withViewTransition(() => {
+          weekGrid.innerHTML = cfg.days.map((day) => {
+            const cls = day.type === "studio" ? "day-dial day-dial--studio" : day.type === "home" ? "day-dial day-dial--home" : "day-dial";
+            return `<div class="${cls}"><span class="day-dial__name">${day.name}</span><span class="day-dial__title">${day.title}</span><span class="day-dial__meta tabular">${day.time}</span></div>`;
+          }).join("");
+          plannerMonthly.textContent = cfg.monthly;
+          plannerMonthlySub.textContent = cfg.monthlySub;
+          plannerSessions.textContent = cfg.sessions;
+          plannerCycleTotal.textContent = cfg.cycleTotal;
+          rhythmCaption.textContent = cfg.caption;
+        });
+      };
+
+      rhythmBtns.forEach((btn) => btn.addEventListener("click", () => updateRhythm(btn.dataset.rhythm)));
+
+      /* 5. Copy to Clipboard + Toast */
+      const copyToast = document.getElementById("copyToast");
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!copyToast) return;
+        copyToast.textContent = msg;
+        copyToast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => copyToast.classList.remove("is-visible"), 2400);
+      };
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const val = btn.dataset.copy || "";
+          const label = btn.dataset.copyLabel || "Skopiowano";
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(val);
+            } else {
+              const t = document.createElement("textarea");
+              t.value = val;
+              t.style.position = "fixed";
+              t.style.opacity = "0";
+              document.body.appendChild(t);
+              t.select();
+              document.execCommand("copy");
+              document.body.removeChild(t);
+            }
+            showToast(label);
+          } catch {
+            showToast("Zaznacz i skopiuj ręcznie");
+          }
+        });
+      });
+
+      /* 6. Floating Mobile Dock */
+      const mobileDock = document.getElementById("mobileDock");
+      const contactSection = document.getElementById("kontakt");
+      if (mobileDock && heroSection && contactSection && "IntersectionObserver" in window) {
+        let heroVisible = true;
+        let contactVisible = false;
+        const syncDock = () => {
+          const hide = heroVisible || contactVisible;
+          mobileDock.classList.toggle("is-hidden", hide);
+          mobileDock.inert = hide;
+        };
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.target === heroSection) heroVisible = e.isIntersecting;
+            if (e.target === contactSection) contactVisible = e.isIntersecting;
+          });
+          syncDock();
+        }, { threshold: 0.12 });
+        obs.observe(heroSection);
+        obs.observe(contactSection);
+      }
+
+      /* 7. Legal Dialogs */
+      document.querySelectorAll("[data-open-dialog]").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const d = document.getElementById(trigger.getAttribute("data-open-dialog") || "");
+          if (d && typeof d.showModal === "function") d.showModal();
+        });
+      });
+      document.querySelectorAll("dialog.legal-dialog").forEach((d) => {
+        d.querySelectorAll("[data-close-dialog]").forEach((b) => b.addEventListener("click", () => d.close()));
+        d.addEventListener("click", (e) => {
+          const r = d.getBoundingClientRect();
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
