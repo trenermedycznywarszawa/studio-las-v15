@@ -476,6 +476,78 @@
       "outputSha256": "9fcc328ad4cc85c718232f108602a67a798f0ec5f1fcd0f6ff00ed328f78a45c"
     },
     {
+      "path": "images/v5/damian-portret-desktop.webp",
+      "sha256": "379b1ee44067705db4c8f37464521d0a0945d9499c910dafefbc61fa7e6eb794",
+      "transforms": [],
+      "outputSha256": "379b1ee44067705db4c8f37464521d0a0945d9499c910dafefbc61fa7e6eb794"
+    },
+    {
+      "path": "images/v5/damian-portret-mobile.webp",
+      "sha256": "42c1696c305a5c2eb54e90bbf7a37373fb338019bfb66bef47d56413f6243ed5",
+      "transforms": [],
+      "outputSha256": "42c1696c305a5c2eb54e90bbf7a37373fb338019bfb66bef47d56413f6243ed5"
+    },
+    {
+      "path": "images/v5/guide-lekcja10.webp",
+      "sha256": "11ac0cf9111525f659f70697546e3f45c790491de340c2b775d7c6c9ca43001d",
+      "transforms": [],
+      "outputSha256": "11ac0cf9111525f659f70697546e3f45c790491de340c2b775d7c6c9ca43001d"
+    },
+    {
+      "path": "images/v5/guide-mapa.webp",
+      "sha256": "9e7fb8cf32ec05112951270ce9058410217033a0fe058d38b6807daceecf57e1",
+      "transforms": [],
+      "outputSha256": "9e7fb8cf32ec05112951270ce9058410217033a0fe058d38b6807daceecf57e1"
+    },
+    {
+      "path": "images/v5/guide-okladka.webp",
+      "sha256": "0a928e6b76bd5e416ee03057b31c78dcf798a6fcea93cd648844316cd01406a6",
+      "transforms": [],
+      "outputSha256": "0a928e6b76bd5e416ee03057b31c78dcf798a6fcea93cd648844316cd01406a6"
+    },
+    {
+      "path": "images/v5/guide-spis.webp",
+      "sha256": "a2d694cde245557a4395a92e5db640281f7080363eb104d3bff6aeefc83a7372",
+      "transforms": [],
+      "outputSha256": "a2d694cde245557a4395a92e5db640281f7080363eb104d3bff6aeefc83a7372"
+    },
+    {
+      "path": "images/v5/las-sciezka-hero-16x9.webp",
+      "sha256": "4e78fd5b3f9757107d707f6a574ea9f6429b42266e0edf9851b2ffa95f266df0",
+      "transforms": [],
+      "outputSha256": "4e78fd5b3f9757107d707f6a574ea9f6429b42266e0edf9851b2ffa95f266df0"
+    },
+    {
+      "path": "images/v5/las-sciezka-hero-4x5.webp",
+      "sha256": "a1059ba4c9cff741501ab643a2a56e54a72ad177e9fa2b885e9f4fa3fba0c75f",
+      "transforms": [],
+      "outputSha256": "a1059ba4c9cff741501ab643a2a56e54a72ad177e9fa2b885e9f4fa3fba0c75f"
+    },
+    {
+      "path": "images/v5/ogrod-lesny-3x2.webp",
+      "sha256": "b72b7d844748300ab7d8d5ca233edd43e6c503625c49c2e9d88801c6b630f578",
+      "transforms": [],
+      "outputSha256": "b72b7d844748300ab7d8d5ca233edd43e6c503625c49c2e9d88801c6b630f578"
+    },
+    {
+      "path": "images/v5/os-klient-dzisiaj.webp",
+      "sha256": "ddcf90e275771513d6ba951dc7a303d3ebcc92eb925f279a21fcf5beb7621fe9",
+      "transforms": [],
+      "outputSha256": "ddcf90e275771513d6ba951dc7a303d3ebcc92eb925f279a21fcf5beb7621fe9"
+    },
+    {
+      "path": "images/v5/os-klient-ustalenia.webp",
+      "sha256": "49aba75865be373dddcaaba879c1e8a95f594061735db3dc1966f9f09363a479",
+      "transforms": [],
+      "outputSha256": "49aba75865be373dddcaaba879c1e8a95f594061735db3dc1966f9f09363a479"
+    },
+    {
+      "path": "images/v5/sciezka-swierki-3x2.webp",
+      "sha256": "247a2b89b2bea3ba0e03240070c852f481c9366a4a4349dfc6f8c891b976656b",
+      "transforms": [],
+      "outputSha256": "247a2b89b2bea3ba0e03240070c852f481c9366a4a4349dfc6f8c891b976656b"
+    },
+    {
       "path": "index.html",
       "sha256": "5d3aef67917baf63985670f50352b6e2bb7786b1c120066e39f1b9e18ab51753",
       "transforms": [],
@@ -726,11 +798,17 @@
       "sha256": "eec45ec314179bc4eca77ad5fe265cf54f8e6721ee4713b77cd698916fbff3f2",
       "transforms": [],
       "outputSha256": "eec45ec314179bc4eca77ad5fe265cf54f8e6721ee4713b77cd698916fbff3f2"
+    },
+    {
+      "path": "v5.html",
+      "sha256": "723575762436f25a95f9215fff440767dec679b56c70ae1591310eb7f795f1af",
+      "transforms": [],
+      "outputSha256": "723575762436f25a95f9215fff440767dec679b56c70ae1591310eb7f795f1af"
     }
   ],
   "generated": {
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "42374918c837cb07faacf64a32c00f3d92660beb4a285f4b4278983dd16d2b0f"
+  "approvedArtifactSha256": "b390e39d12d92cf0c7df5737acc06841c724d26bafaa073d01ff9d0eac38f9d7"
 }

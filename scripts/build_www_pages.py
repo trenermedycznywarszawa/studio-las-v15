@@ -9,6 +9,22 @@ V3_COMMIT = "d2dd1a52f3a1a80896be7ff2fe401cb88645dcbd"
 V3_FILES = frozenset({"v3.html", "ankieta-kontakt.html", "images/damian-hero2.webp"})
 V4_COMMIT = "2a13307834c5097d9e44591c659932b3ada3b69d"
 V4_FILES = frozenset({"v4.html"})
+V5_COMMIT = "2899687e54af1c90ba05e24986f520979d11d85b"
+V5_FILES = frozenset({
+    "v5.html",
+    "images/v5/damian-portret-desktop.webp",
+    "images/v5/damian-portret-mobile.webp",
+    "images/v5/guide-lekcja10.webp",
+    "images/v5/guide-mapa.webp",
+    "images/v5/guide-okladka.webp",
+    "images/v5/guide-spis.webp",
+    "images/v5/las-sciezka-hero-16x9.webp",
+    "images/v5/las-sciezka-hero-4x5.webp",
+    "images/v5/ogrod-lesny-3x2.webp",
+    "images/v5/os-klient-dzisiaj.webp",
+    "images/v5/os-klient-ustalenia.webp",
+    "images/v5/sciezka-swierki-3x2.webp",
+})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -50,6 +66,7 @@ def build(repository, output):
             V14_COMMIT if path in V14_FILES
             else V3_COMMIT if path in V3_FILES
             else V4_COMMIT if path in V4_FILES
+            else V5_COMMIT if path in V5_FILES
             else m["wwwSourceCommit"]
         )
         mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", source, "--", path]).decode().split()[0]
