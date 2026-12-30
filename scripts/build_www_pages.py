@@ -67,6 +67,14 @@ V6_FILES = frozenset({
     "v6/ruch.js",
     "v6/style.css",
 })
+V6_PAGE_COMMIT = "dd7bb30fd5cd9cd55bcec85737be64ae5aa8ee78"
+V6_PAGE_FILES = frozenset({
+    "v6.html",
+    "images/v6/damian-horyzont.webp",
+    "images/v6/damian-jezioro.webp",
+    "images/v6/damian-teren.webp",
+    "images/v6/rzut-studia.webp",
+})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -110,6 +118,7 @@ def build(repository, output):
             else V4_COMMIT if path in V4_FILES
             else V5_COMMIT if path in V5_FILES
             else V6_COMMIT if path in V6_FILES
+            else V6_PAGE_COMMIT if path in V6_PAGE_FILES
             else m["wwwSourceCommit"]
         )
         mode = subprocess.check_output(["git", "-C", str(repository), "ls-tree", source, "--", path]).decode().split()[0]
