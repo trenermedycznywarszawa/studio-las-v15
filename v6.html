@@ -17,6 +17,47 @@
   <meta name="theme-color" content="#F6F7F5">
   <meta name="color-scheme" content="light">
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://trenermedycznywarszawa.github.io/studio-las-v15/#website",
+        "name": "Studio Las — Damian Krawiec",
+        "url": "https://trenermedycznywarszawa.github.io/studio-las-v15/v6.html",
+        "inLanguage": "pl-PL"
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://trenermedycznywarszawa.github.io/studio-las-v15/#studio-las",
+        "name": "Studio Las — Damian Krawiec",
+        "url": "https://trenermedycznywarszawa.github.io/studio-las-v15/v6.html",
+        "telephone": "+48 503 975 998",
+        "email": "trenermedycznywarszawa@gmail.com",
+        "founder": { "@id": "https://trenermedycznywarszawa.github.io/studio-las-v15/o-mnie-v6.html#damian-krawiec" },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ul. Pracka 1J",
+          "postalCode": "05-504",
+          "addressLocality": "Prace Duże",
+          "addressRegion": "mazowieckie",
+          "addressCountry": "PL"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://trenermedycznywarszawa.github.io/studio-las-v15/o-mnie-v6.html#damian-krawiec",
+        "name": "Damian Krawiec",
+        "jobTitle": "Założyciel i trener prowadzący 1:1",
+        "url": "https://trenermedycznywarszawa.github.io/studio-las-v15/o-mnie-v6.html",
+        "image": "https://trenermedycznywarszawa.github.io/studio-las-v15/images/v5/damian-portret-desktop.webp",
+        "worksFor": { "@id": "https://trenermedycznywarszawa.github.io/studio-las-v15/#studio-las" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preload" href="./fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/inter-medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/newsreader-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -812,8 +853,8 @@
        ========================================================================== */
     .founder-grid {
       display: grid;
-      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-      gap: clamp(2rem, 4.5vw, 4.5rem);
+      grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+      gap: clamp(2rem, 4.5vw, 4.25rem);
       align-items: start;
     }
     .founder-media {
@@ -829,12 +870,12 @@
     }
     .founder-card img {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
-      object-position: center 35%;
+      object-position: center 20%;
     }
     .founder-card figcaption {
-      padding: 0.85rem 1.1rem;
+      padding: 0.9rem 1.15rem;
       font-size: 0.84rem;
       color: var(--text-secondary);
       border-top: 1px solid var(--border-hairline);
@@ -842,40 +883,134 @@
     .founder-quote {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: clamp(1.38rem, 2.2vw, 1.82rem);
-      line-height: 1.3;
+      font-size: clamp(1.32rem, 2vw, 1.68rem);
+      line-height: 1.32;
       color: var(--bg-forest);
-      margin-bottom: 1.1rem;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--accent-wood);
+      margin-bottom: 1.15rem;
     }
     .founder-prose {
       display: grid;
-      gap: 0.95rem;
+      gap: 0.92rem;
       color: var(--text-secondary);
-      max-width: 60ch;
+      max-width: 62ch;
     }
-    .cred-list {
-      margin-top: 1.35rem;
+    .founder-prose strong { color: var(--text-primary); font-weight: 500; }
+
+    .founder-comp-band {
+      margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+      background: var(--bg-white);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      box-shadow: var(--elev-card);
+    }
+    .founder-comp-head {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      padding-bottom: 1.05rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--border-hairline);
     }
-    .cred-chip {
-      font-size: 0.84rem;
-      padding: 0.44rem 0.9rem;
-      border-radius: var(--radius-pill);
-      background: var(--bg-white);
-      border: 1px solid var(--border-strong);
+    .founder-comp-head h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+      font-weight: 400;
       color: var(--text-primary);
     }
-    .boundary-callout {
-      margin-top: 1.45rem;
-      padding: 1.2rem 1.35rem;
+    .founder-comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+    .founder-comp-card {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-hairline);
       border-radius: var(--radius-inner);
+      padding: 1.05rem 1.15rem;
+      display: grid;
+      gap: 0.38rem;
+      align-content: start;
+    }
+    .founder-comp-card__tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-forest);
+    }
+    .founder-comp-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+    .founder-comp-card__inst {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .founder-comp-card p:last-child {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.52;
+    }
+    .founder-comp-foot {
+      margin-top: 1.3rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.95rem;
+    }
+    .founder-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    .founder-std-grid {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      align-items: start;
+    }
+    .founder-std-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-card);
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      box-shadow: var(--elev-paper);
+      display: grid;
+      gap: 0.75rem;
+    }
+    .founder-std-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 400;
+    }
+    .founder-std-list {
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+    .founder-std-list strong { color: var(--text-primary); font-weight: 500; }
+    .boundary-callout {
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      border-radius: var(--radius-card);
       background: var(--bg-white);
       border: 1px solid var(--border-strong);
       border-left: 4px solid var(--bg-forest);
       display: grid;
-      gap: 0.45rem;
+      gap: 0.5rem;
       font-size: 0.94rem;
       color: var(--text-secondary);
     }
@@ -1461,6 +1596,8 @@
       .hero-portrait-card { justify-self: start; max-width: 24rem; }
       .section-lead { justify-self: start; }
       .faq-sticky { position: static; }
+      .founder-comp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .founder-std-grid { grid-template-columns: 1fr; }
       .method-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cycle-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .week-days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1480,6 +1617,7 @@
     @media (max-width: 767px) {
       .hud-bar { padding-left: 0.9rem; }
       .hud-cta { padding-inline: 0.9rem; font-size: 0.84rem; }
+      .founder-comp-grid,
       .method-track,
       .cycle-track,
       .week-days,
@@ -1826,76 +1964,140 @@
     </section>
 
     <!-- ====================================================================
-         03 — DAMIAN KRAWIEC — TRENER I CZŁOWIEK (#o-mnie)
+         03 — DAMIAN KRAWIEC — ZAŁOŻYCIEL I PROWADZĄCY 1:1 (#o-mnie)
          ==================================================================== -->
     <section class="section section--alabaster" id="o-mnie" aria-labelledby="o-mnie-title">
-      <div class="container founder-grid">
-        <div class="founder-media">
-          <figure class="founder-card">
-            <img
-              src="./images/v6/damian-horyzont.webp"
-              alt="Damian Krawiec na górskim punkcie widokowym ponad doliną"
-              width="1440"
-              height="903"
-              decoding="async"
-            >
-            <figcaption>
-              Poza salą ruch służy wyjściu w teren, podróżom i odpoczynkowi — tego samego życzę osobom, które prowadzę.
-            </figcaption>
-          </figure>
-          <figure class="founder-card">
-            <img
-              src="./images/v6/damian-jezioro.webp"
-              alt="Damian Krawiec pływający na otwartym jeziorze otoczonym lasem"
-              width="960"
-              height="1280"
-              decoding="async"
-            >
-            <figcaption>
-              Pływanie w otwartym jeziorze — wytrzymałość i wyciszenie układu nerwowego bez wyścigu.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div>
-          <p class="eyebrow">03 · Kto będzie Cię prowadził</p>
-          <h2 class="display-h2" id="o-mnie-title">
-            Damian Krawiec — człowiek i trener w centrum <span class="editorial-italic">relacji</span>.
-          </h2>
-
-          <blockquote class="founder-quote" style="margin-top: 1.35rem;">
-            „Nie prowadzę sali z tłumem i muzyką w tle. Prowadzę konkretnego człowieka tak, by mógł polegać na swoim ciele przez kolejne dziesięciolecia.”
-          </blockquote>
-
-          <div class="founder-prose">
-            <p>
-              W Studio Las od pierwszej rozmowy współpracujesz wyłącznie ze mną — bez przekazywania Cię asystentom. Pracuję z osobami dorosłymi (szczególnie 35–60+), które cenią spokojną rozmowę, zrozumiały plan i szacunek dla swoich realnych możliwości w danym tygodniu.
-            </p>
-            <p>
-              Swoją drogę rozpocząłem na Akademii Wychowania Fizycznego w Warszawie, a wiedzę rozwijam od lat poprzez studia podyplomowe, szkolenia z biomechaniki, pracy z oddechem oraz edukację wokół zdrowia, snu, regeneracji i długowieczności funkcjonalnej. Każde szkolenie traktuję nie jako ozdobę na ścianie, lecz jako narzędzie spokojniejszych decyzji na sali.
-            </p>
+      <div class="container">
+        <div class="founder-grid">
+          <div class="founder-media">
+            <figure class="founder-card">
+              <img
+                src="./v6/assets/szlak.webp"
+                alt="Damian Krawiec na górskim szlaku — portret plenerowy założyciela Studio Las"
+                width="920"
+                height="1227"
+                decoding="async"
+              >
+              <figcaption>
+                <strong>Damian Krawiec</strong> — założyciel i prowadzący Studio Las. Edukacja kierunkowa rozpoczęta w 2009 r.; fotografia z własnej aktywności w górach (zdjęcia ukończonej sali w przygotowaniu).
+              </figcaption>
+            </figure>
           </div>
 
-          <div class="cred-list" aria-label="Wybrane obszary wykształcenia i szkoleń">
-            <span class="cred-chip">Mgr wychowania fizycznego (AWF w Warszawie)</span>
-            <span class="cred-chip">Studia podyplomowe „Fizjoterapia w sporcie”</span>
-            <span class="cred-chip">Szkolenia w Instytucie Sportu – PIB (do doprecyzowania)</span>
-            <span class="cred-chip">Praca z oddechem (PNEO)</span>
-            <span class="cred-chip">Pierwsza pomoc (aktualność do potwierdzenia)</span>
+          <div>
+            <p class="eyebrow">03 · Założyciel i odpowiedzialność 1:1</p>
+            <h2 class="display-h2" id="o-mnie-title">
+              Nazywam się Damian Krawiec — <span class="editorial-italic">człowiek i trener</span> w centrum relacji.
+            </h2>
+
+            <blockquote class="founder-quote" style="margin-top: 1.3rem;">
+              „Sprawność nie jest celem samym w sobie. Jest warunkiem tego, jak długo możesz samodzielnie wchodzić po schodach, wyjeżdżać w teren i prowadzić życie na własnych warunkach.”
+            </blockquote>
+
+            <div class="founder-prose">
+              <p>
+                W Studio Las od pierwszej rozmowy współpracujesz wyłącznie ze mną. Pracuję głównie z dorosłymi w wieku 35–60+, którzy wracają do regularnego ruchu po dłuższej przerwie, spędzają większość dnia za biurkiem albo potrzebują spokojnego wzmocnienia ciała po zakończonej rehabilitacji.
+              </p>
+              <p>
+                <strong>Dlaczego stworzyłem Studio Las:</strong> w codziennej pracy z dorosłymi widziałem, jak łatwo pogubić się między sprzecznymi poradami z sieci a planami niedopasowanymi do realnego tygodnia pracy. Przygotowuję kameralną salę w Pracach Dużych po to, by uwaga należała w danym czasie wyłącznie do jednej osoby — bez pośpiechu i schematów z aplikacji.
+              </p>
+              <p>
+                <strong>Ewolucja podejścia od 2009 roku:</strong> studia magisterskie na warszawskiej AWF (rozpoczęte w 2009 r., dyplom w grudniu 2014 r.) dały mi podstawy fizjologii wysiłku i biomechaniki. Kolejne lata szkoleń specjalistycznych nauczyły mnie upraszczania — wiedza służy jako filtr do spokojnych decyzji i właściwych parametrów treningu, a nie zbiór haseł (czas edukacji nie stanowi tu równoznacznej liczby lat praktyki zawodowej).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-comp-band">
+          <div class="founder-comp-head">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 0.35rem;">Wykształcenie i praktyka · Instytucje oraz 6 obszarów</p>
+              <h3>Kompetencje przełożone na decyzje podczas spotkania</h3>
+            </div>
+            <span style="font-size: 0.84rem; color: var(--text-secondary);">Wyłącznie zweryfikowane kierunki; bez publikacji niepotwierdzonych uprawnień</span>
+          </div>
+
+          <div class="founder-comp-grid">
+            <article class="founder-comp-card">
+              <span class="founder-comp-card__tag">01 · Siła i sprawność</span>
+              <h4>Fundament ruchu 1:1</h4>
+              <p class="founder-comp-card__inst">AWF Warszawa (mgr wych. fiz., 2014) · Akademia Trenerska IS–PIB</p>
+              <p>Dobieram obciążenia i zakres ruchu tak, by budować użyteczną siłę bez przeciążania stawów i wielodniowego zmęczenia.</p>
+            </article>
+
+            <article class="founder-comp-card">
+              <span class="founder-comp-card__tag">02 · Biomechanika</span>
+              <h4>Precyzja ustawienia</h4>
+              <p class="founder-comp-card__inst">Instytut Sportu – PIB: Wzorce ruchowe · Staw skokowy i stopa (2026)</p>
+              <p>Koryguję ustawienie stopy, kolana i tułowia, by krok w terenie i schody dawały więcej pewności i kontroli.</p>
+            </article>
+
+            <article class="founder-comp-card">
+              <span class="founder-comp-card__tag">03 · Wydolność i oddech</span>
+              <h4>Zapas energii i spokój</h4>
+              <p class="founder-comp-card__inst">PNEO Trener Oddechu (06.2026) · Wytrzymałość IS–PIB (2023)</p>
+              <p>Uczysz się regulować oddech w wysiłku i budować wytrzymałość bez wyczerpania odbierającego energię na resztę dnia.</p>
+            </article>
+
+            <article class="founder-comp-card">
+              <span class="founder-comp-card__tag">04 · Komunikacja i motywacja</span>
+              <h4>Rozmowa bez presji</h4>
+              <p class="founder-comp-card__inst">IS–PIB Psychologia: Model i7W · Emocje · Komunikacja celowana (2026)</p>
+              <p>Rozmawiamy szczerze o tym, co jest wykonalne w Twoim tygodniu — plan wspiera regularność zamiast dokładać poczucie winy.</p>
+            </article>
+
+            <article class="founder-comp-card">
+              <span class="founder-comp-card__tag">05 · Regeneracja i styl życia</span>
+              <h4>Dzień poza salą</h4>
+              <p class="founder-comp-card__inst">IS–PIB: Psychodietetyka · Suplementacja · Neuro-optymalizacja (2026)</p>
+              <p>Uwzględniam sen, regenerację i rytm dnia w planie treningowym; w potrzebach klinicznych kieruję do lekarza lub dietetyka.</p>
+            </article>
+
+            <article class="founder-comp-card">
+              <span class="founder-comp-card__tag">06 · Bezpieczeństwo</span>
+              <h4>Granice i reagowanie</h4>
+              <p class="founder-comp-card__inst">Kurs pierwszej pomocy i ratownictwa medycznego (09.2024)</p>
+              <p>Bezpieczeństwo zawsze wyprzedza ambicję ciężaru; pracuję w ramach zaleceń po rehabilitacji i kieruję do specjalisty przy ostrym bólu.</p>
+            </article>
+          </div>
+
+          <div class="founder-comp-foot">
+            <p style="font-size: 0.85rem; color: var(--text-secondary); max-width: 58ch;">
+              Pełną historię od 2009 r., filozofię i publikacje znajdziesz na dedykowanej podstronie, a wykaz zaświadczeń w zewnętrznym archiwum Google Sites.
+            </p>
+            <div class="founder-actions">
+              <a href="./o-mnie-v6.html" class="btn btn--forest btn--sm">
+                <span>Pełna biografia i publikacje</span>
+                <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+              </a>
+              <a
+                href="https://sites.google.com/view/trener-personalny-warszawa/referencje"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline-dark btn--sm"
+              >
+                <span>Zobacz certyfikaty i dyplomy ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-std-grid">
+          <div class="founder-std-card">
+            <h3>Indywidualny standard prowadzenia</h3>
+            <ul class="founder-std-list">
+              <li><strong>Jedna odpowiedzialna osoba:</strong> od pierwszej rozmowy po każde spotkanie i przegląd postępów pracujesz wyłącznie ze mną.</li>
+              <li><strong>Jasne decyzje treningowe:</strong> przed każdym ćwiczeniem wiesz, po co je robimy i jak ustawiamy parametry treningu.</li>
+              <li><strong>Spokojna adaptacja do dnia:</strong> po krótszej nocy czy wyjeździe modyfikujemy obciążenie zamiast „odrabiać zaległości”.</li>
+              <li><strong>Rozwój samodzielności:</strong> uczysz się rozumieć sygnały organizmu na kolejne lata.</li>
+            </ul>
           </div>
 
           <div class="boundary-callout" role="note" aria-label="Granica kompetencji Studio Las">
             <strong>Uczciwa granica kompetencji:</strong>
             <p>
-              Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty. Nie diagnozuję chorób, nie leczę i nie obiecuję cofnięcia procesu starzenia ani gwarantowanych rezultatów. W ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta — gdy wracasz do ruchu po rehabilitacji, pracujemy w ramach otrzymanych zaleceń.
+              Studio Las nie jest podmiotem leczniczym i nie wykonuje zawodu fizjoterapeuty. Nie diagnozuję chorób, nie leczę i nie obiecuję cofnięcia procesu starzenia ani gwarantowanych rezultatów. W ostrym bólu lub po świeżym urazie pierwszym adresem jest lekarz lub fizjoterapeuta — gdy wracasz do ruchu po rehabilitacji, pracujemy bezpiecznie w ramach otrzymanych zaleceń.
             </p>
-          </div>
-
-          <div style="margin-top: 1.35rem;">
-            <a href="./o-mnie.html" class="btn btn--outline-dark btn--sm">
-              <span>Czytaj pełną historię na podstronie „O mnie”</span>
-              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
-            </a>
           </div>
         </div>
       </div>
