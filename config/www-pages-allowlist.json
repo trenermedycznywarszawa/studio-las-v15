@@ -831,9 +831,9 @@
     },
     {
       "path": "v6.html",
-      "sha256": "9f4f97c96c3b6017d45eab6d5574295767ad9c86e68827b86c0f3f6046e3ec55",
+      "sha256": "f667213b970b801320bd1ae031139766fd547fbace476bf27c6c19829f7d94ae",
       "transforms": [],
-      "outputSha256": "9f4f97c96c3b6017d45eab6d5574295767ad9c86e68827b86c0f3f6046e3ec55"
+      "outputSha256": "f667213b970b801320bd1ae031139766fd547fbace476bf27c6c19829f7d94ae"
     },
     {
       "path": "v6/assets/awf.webp",
@@ -1074,5 +1074,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "0979d44909573d98dab9778ff6459f6568417be7da844010e90d9f99a777abf8"
+  "approvedArtifactSha256": "88a09a8d53397988b25066ad82057b6089c2c817ccd5c67f50364dddd09a3202"
 }
