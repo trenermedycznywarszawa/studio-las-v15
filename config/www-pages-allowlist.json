@@ -548,6 +548,30 @@
       "outputSha256": "247a2b89b2bea3ba0e03240070c852f481c9366a4a4349dfc6f8c891b976656b"
     },
     {
+      "path": "images/v6/damian-horyzont.webp",
+      "sha256": "202107eb3c97d6067d39289c55880099f07d97d0a4fdd08060a3d3c2e04b5afc",
+      "transforms": [],
+      "outputSha256": "202107eb3c97d6067d39289c55880099f07d97d0a4fdd08060a3d3c2e04b5afc"
+    },
+    {
+      "path": "images/v6/damian-jezioro.webp",
+      "sha256": "c1fbaaeb656d3fb033e2db74ddce7a2e01bc673e40a8c2a0870a25f6403da448",
+      "transforms": [],
+      "outputSha256": "c1fbaaeb656d3fb033e2db74ddce7a2e01bc673e40a8c2a0870a25f6403da448"
+    },
+    {
+      "path": "images/v6/damian-teren.webp",
+      "sha256": "d3ed198668c0798943096baeaacfc46925d87c825a81dae55886348070ae8d77",
+      "transforms": [],
+      "outputSha256": "d3ed198668c0798943096baeaacfc46925d87c825a81dae55886348070ae8d77"
+    },
+    {
+      "path": "images/v6/rzut-studia.webp",
+      "sha256": "2a01b95785503dc81fd5ba65a33eb6b7bd1b2c277395c088cfc928bce8f810d0",
+      "transforms": [],
+      "outputSha256": "2a01b95785503dc81fd5ba65a33eb6b7bd1b2c277395c088cfc928bce8f810d0"
+    },
+    {
       "path": "index.html",
       "sha256": "5d3aef67917baf63985670f50352b6e2bb7786b1c120066e39f1b9e18ab51753",
       "transforms": [],
@@ -806,6 +830,12 @@
       "outputSha256": "723575762436f25a95f9215fff440767dec679b56c70ae1591310eb7f795f1af"
     },
     {
+      "path": "v6.html",
+      "sha256": "9f4f97c96c3b6017d45eab6d5574295767ad9c86e68827b86c0f3f6046e3ec55",
+      "transforms": [],
+      "outputSha256": "9f4f97c96c3b6017d45eab6d5574295767ad9c86e68827b86c0f3f6046e3ec55"
+    },
+    {
       "path": "v6/assets/awf.webp",
       "sha256": "3d37f981fba03eebb326403c6e6d6d24bfaf465a01dccb71daddfea9f156e70e",
       "transforms": [],
@@ -1044,5 +1074,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "bd530e3f9a9b91f9044657a2e4a832c2a27a2f1345518a178dab8f6325af3001"
+  "approvedArtifactSha256": "0979d44909573d98dab9778ff6459f6568417be7da844010e90d9f99a777abf8"
 }
