@@ -67,9 +67,10 @@ V6_FILES = frozenset({
     "v6/ruch.js",
     "v6/style.css",
 })
-V6_PAGE_COMMIT = "7c1ec7fecc99f45d9f97cbce6d760634792f10ee"
+V6_PAGE_COMMIT = "9927e370ba8ef9506db4d4f7a563600a61471c8e"
 V6_PAGE_FILES = frozenset({
     "v6.html",
+    "o-mnie-v6.html",
     "images/v6/damian-horyzont.webp",
     "images/v6/damian-jezioro.webp",
     "images/v6/damian-teren.webp",

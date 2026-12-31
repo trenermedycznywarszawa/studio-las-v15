@@ -590,6 +590,12 @@
       "outputSha256": "e1877a30d5bc900401d2e4d0776546c7672b76ad2597cda9855b904a22a14b60"
     },
     {
+      "path": "o-mnie-v6.html",
+      "sha256": "79b30ea6b47f6804157137feb5111c407e69f18aae0ab7ab4370bf73c52752a3",
+      "transforms": [],
+      "outputSha256": "79b30ea6b47f6804157137feb5111c407e69f18aae0ab7ab4370bf73c52752a3"
+    },
+    {
       "path": "o-mnie.html",
       "sha256": "5622c61d3f373f61de6efc1577934dd08ec0c6d9c0685e7249115012169df713",
       "transforms": [],
@@ -831,9 +837,9 @@
     },
     {
       "path": "v6.html",
-      "sha256": "f667213b970b801320bd1ae031139766fd547fbace476bf27c6c19829f7d94ae",
+      "sha256": "b3a1bb6fa54b2195d3fe9292354086fbc3db76379e92b94d70f9f8b7b0e36896",
       "transforms": [],
-      "outputSha256": "f667213b970b801320bd1ae031139766fd547fbace476bf27c6c19829f7d94ae"
+      "outputSha256": "b3a1bb6fa54b2195d3fe9292354086fbc3db76379e92b94d70f9f8b7b0e36896"
     },
     {
       "path": "v6/assets/awf.webp",
@@ -1074,5 +1080,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "88a09a8d53397988b25066ad82057b6089c2c817ccd5c67f50364dddd09a3202"
+  "approvedArtifactSha256": "f53cc28f9f35923a0ff4185e1a2b39c6bbec58b48f30f15e766dfc2b041d0800"
 }
