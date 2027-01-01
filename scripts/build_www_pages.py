@@ -76,6 +76,29 @@ V6_PAGE_FILES = frozenset({
     "images/v6/damian-teren.webp",
     "images/v6/rzut-studia.webp",
 })
+PRZEWODNIK_V6_COMMIT = "6cdbaed33c88f0cbee9e16b62582bf4acd02da31"
+PRZEWODNIK_V6_FILES = frozenset({
+    "przewodnik-v6.html",
+    "przewodnik-v6/brand/damian-portrait.webp",
+    "przewodnik-v6/brand/ogrod-lesny.webp",
+    "przewodnik-v6/css/przewodnik-v6.css",
+    "przewodnik-v6/data/book-data.js",
+    "przewodnik-v6/fonts/inter-medium.woff2",
+    "przewodnik-v6/fonts/inter-regular.woff2",
+    "przewodnik-v6/fonts/newsreader-italic.woff2",
+    "przewodnik-v6/fonts/newsreader-medium.woff2",
+    "przewodnik-v6/fonts/newsreader-regular.woff2",
+    "przewodnik-v6/images/cover-editorial-forest.webp",
+    "przewodnik-v6/images/cover-original-art.webp",
+    "przewodnik-v6/js/przewodnik-v6-reader.js",
+    "przewodnik-v6/rozdzialy/lekcja-01-sprawnosc-to-niezaleznosc.html",
+    "przewodnik-v6/rozdzialy/lekcja-10-jak-rozumiec-rpe.html",
+    "przewodnik-v6/rozdzialy/lekcja-30-zrozum-swoj-postep.html",
+    "przewodnik-v6/rozdzialy/slowo-od-autora.html",
+    "przewodnik-v6/vendor/page-flip.LICENSE.txt",
+    "przewodnik-v6/vendor/page-flip.browser.js",
+    "v6.html",
+})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -114,7 +137,8 @@ def build(repository, output):
         path = row["path"]
         # The public homepage and every existing URL stay on the original baseline.
         source = (
-            V14_COMMIT if path in V14_FILES
+            PRZEWODNIK_V6_COMMIT if path in PRZEWODNIK_V6_FILES
+            else V14_COMMIT if path in V14_FILES
             else V3_COMMIT if path in V3_FILES
             else V4_COMMIT if path in V4_FILES
             else V5_COMMIT if path in V5_FILES
