@@ -50,12 +50,16 @@ def verify(bundle):
             html_count+=1;p=References();p.feed(t);refs+=p.refs;css+=p.css
             if any(x in t for x in ["assets/os/","studio-las-config.js","STUDIO_LAS_CONFIG","studio-las-os.html","tools/client-access"]):raise ValueError("OS/admin reference in WWW: "+name)
             if p.scripts:
-                if not name.startswith("v6/"):
+                if name.startswith("v6/"):
+                    allowed_prefix = "v6/"
+                elif name == "przewodnik-v6.html" or name.startswith("przewodnik-v6/"):
+                    allowed_prefix = "przewodnik-v6/"
+                else:
                     raise ValueError("Unreviewed external script in preserved WWW: "+name)
                 for src in p.scripts:
                     target=local_target(name,src)
-                    if target is None or not target.startswith("v6/") or target not in actual:
-                        raise ValueError("Unreviewed external script in v6: "+src)
+                    if target is None or not target.startswith(allowed_prefix) or target not in actual:
+                        raise ValueError(f"Unreviewed external script in {name}: {src}")
             if any("/studio-las-v14/" in u for tag,key,u in refs):legacy_seo.append(name)
             if name=="ankieta-kontakt.html":
                 if len(p.forms)!=1 or p.forms[0].get("action")!=m["ingress"] or p.forms[0].get("method", "").upper()!="POST":raise ValueError("Contact endpoint changed")

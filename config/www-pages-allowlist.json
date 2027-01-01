@@ -776,6 +776,120 @@
       "outputSha256": "739b0bdfff27cccbb37e432a3322c2a71a25dee89fb48c61cf0dc46013a28631"
     },
     {
+      "path": "przewodnik-v6.html",
+      "sha256": "dd7ec05507c47a3dbe53f5de0e390bf4ae66e9efaa9f75f5c9356c4d3cdec1cd",
+      "outputSha256": "dd7ec05507c47a3dbe53f5de0e390bf4ae66e9efaa9f75f5c9356c4d3cdec1cd",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/brand/damian-portrait.webp",
+      "sha256": "42c1696c305a5c2eb54e90bbf7a37373fb338019bfb66bef47d56413f6243ed5",
+      "outputSha256": "42c1696c305a5c2eb54e90bbf7a37373fb338019bfb66bef47d56413f6243ed5",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/brand/ogrod-lesny.webp",
+      "sha256": "b72b7d844748300ab7d8d5ca233edd43e6c503625c49c2e9d88801c6b630f578",
+      "outputSha256": "b72b7d844748300ab7d8d5ca233edd43e6c503625c49c2e9d88801c6b630f578",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/css/przewodnik-v6.css",
+      "sha256": "c619375404ac7135e14303272998b9845ec06341d606d1d76bd3ceccf0111792",
+      "outputSha256": "c619375404ac7135e14303272998b9845ec06341d606d1d76bd3ceccf0111792",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/data/book-data.js",
+      "sha256": "9c32a13018ac520de16115ce7d3b07fd850c00e0094e12806bce7bcc14f555ac",
+      "outputSha256": "9c32a13018ac520de16115ce7d3b07fd850c00e0094e12806bce7bcc14f555ac",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/fonts/inter-medium.woff2",
+      "sha256": "7a2a4832506447653f01c6b5421babc0540dac1c35857a121bfa1336cedd6264",
+      "outputSha256": "7a2a4832506447653f01c6b5421babc0540dac1c35857a121bfa1336cedd6264",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/fonts/inter-regular.woff2",
+      "sha256": "c5ef976fc27b16b9145b977611f41ca32b4838596c35f92615e46521140ccb11",
+      "outputSha256": "c5ef976fc27b16b9145b977611f41ca32b4838596c35f92615e46521140ccb11",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/fonts/newsreader-italic.woff2",
+      "sha256": "b0da16ec656d8d2215e769ab3dec2ed4c68acb46320b145d21aa9ee4b8fe1bf5",
+      "outputSha256": "b0da16ec656d8d2215e769ab3dec2ed4c68acb46320b145d21aa9ee4b8fe1bf5",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/fonts/newsreader-medium.woff2",
+      "sha256": "14f5c8c180231e7c431e9aef60959e902eae34b9f3e1fa9bd0d01e25cb6e5e99",
+      "outputSha256": "14f5c8c180231e7c431e9aef60959e902eae34b9f3e1fa9bd0d01e25cb6e5e99",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/fonts/newsreader-regular.woff2",
+      "sha256": "8896261ca589225395b015bf95e06431d77d3aa9a60ae170a25a317f9fa11cf3",
+      "outputSha256": "8896261ca589225395b015bf95e06431d77d3aa9a60ae170a25a317f9fa11cf3",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/images/cover-editorial-forest.webp",
+      "sha256": "1cae9cbf40f2f77d07d077ad6d7bad9c49fb677071a99385bd7b7b5f808e11f8",
+      "outputSha256": "1cae9cbf40f2f77d07d077ad6d7bad9c49fb677071a99385bd7b7b5f808e11f8",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/images/cover-original-art.webp",
+      "sha256": "15adad74d0d030c1ca99b076ae4806eb92cd729b78d92682782b2d20ce6d9c53",
+      "outputSha256": "15adad74d0d030c1ca99b076ae4806eb92cd729b78d92682782b2d20ce6d9c53",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/js/przewodnik-v6-reader.js",
+      "sha256": "c319131dbee6bcf4d691172d0bebfb3fe9cfa9a1dc761c162019eaa55aef0014",
+      "outputSha256": "c319131dbee6bcf4d691172d0bebfb3fe9cfa9a1dc761c162019eaa55aef0014",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/rozdzialy/lekcja-01-sprawnosc-to-niezaleznosc.html",
+      "sha256": "396133c358dc27a2a7fda576ef6d3ddf3fbb20b3530b4848fc8433104cc2ae2b",
+      "outputSha256": "396133c358dc27a2a7fda576ef6d3ddf3fbb20b3530b4848fc8433104cc2ae2b",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/rozdzialy/lekcja-10-jak-rozumiec-rpe.html",
+      "sha256": "620a380985ca02ab20cf20d69fe59d95b27db0cf2f3c6ef63695ed7c83e3bdc6",
+      "outputSha256": "620a380985ca02ab20cf20d69fe59d95b27db0cf2f3c6ef63695ed7c83e3bdc6",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/rozdzialy/lekcja-30-zrozum-swoj-postep.html",
+      "sha256": "da9960c9b7e52bb47d9f40868207e561db44b1e4ac559af0b57896dbd667fb1d",
+      "outputSha256": "da9960c9b7e52bb47d9f40868207e561db44b1e4ac559af0b57896dbd667fb1d",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/rozdzialy/slowo-od-autora.html",
+      "sha256": "2082d020781466895b57b23fe71e250d98ee5fd9c86013d0dc8bceeabcc6883d",
+      "outputSha256": "2082d020781466895b57b23fe71e250d98ee5fd9c86013d0dc8bceeabcc6883d",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/vendor/page-flip.LICENSE.txt",
+      "sha256": "88d7b609a3be5efa2abe8648ddc35d5489579db5e06299545760df45c2c32d66",
+      "outputSha256": "88d7b609a3be5efa2abe8648ddc35d5489579db5e06299545760df45c2c32d66",
+      "transforms": []
+    },
+    {
+      "path": "przewodnik-v6/vendor/page-flip.browser.js",
+      "sha256": "bbaca0bbef57a22bb66a3fc69d67baf9a17fb9a9c89ec9ed35e2b91abe4bd1e7",
+      "outputSha256": "bbaca0bbef57a22bb66a3fc69d67baf9a17fb9a9c89ec9ed35e2b91abe4bd1e7",
+      "transforms": []
+    },
+    {
       "path": "robots.txt",
       "sha256": "9636ad5ee396fa47072666402fca0f4b09daf29efe0bbea11c3c90c9fa7cc821",
       "transforms": [],
@@ -837,9 +951,9 @@
     },
     {
       "path": "v6.html",
-      "sha256": "b3a1bb6fa54b2195d3fe9292354086fbc3db76379e92b94d70f9f8b7b0e36896",
-      "transforms": [],
-      "outputSha256": "b3a1bb6fa54b2195d3fe9292354086fbc3db76379e92b94d70f9f8b7b0e36896"
+      "sha256": "3db7d625ad9cc156f01170fa9d512d4ab6ddd68827141b51a77cc38d75452c6a",
+      "outputSha256": "3db7d625ad9cc156f01170fa9d512d4ab6ddd68827141b51a77cc38d75452c6a",
+      "transforms": []
     },
     {
       "path": "v6/assets/awf.webp",
@@ -1080,5 +1194,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "f53cc28f9f35923a0ff4185e1a2b39c6bbec58b48f30f15e766dfc2b041d0800"
+  "approvedArtifactSha256": "341fe1ab2c82e07dbe2977560e9d521781264c82f370a2f1174821f55d224aab"
 }
