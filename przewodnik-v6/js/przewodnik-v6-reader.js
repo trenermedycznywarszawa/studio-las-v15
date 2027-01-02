@@ -242,6 +242,121 @@
     return { width: Math.round(h * ratio), height: Math.round(h), portrait: false };
   }
 
+  let touchGuardBound = false;
+  let gesture = { active: false, startX: 0, startY: 0, lock: null, inner: null, multi: false };
+
+  function bindFlipbookTouchGuard() {
+    if (touchGuardBound) return;
+    const host = $("#pvBookStage");
+    if (!host) return;
+    touchGuardBound = true;
+
+    host.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches.length > 1) {
+        gesture = { active: false, startX: 0, startY: 0, lock: "pinch", inner: null, multi: true };
+        e.stopImmediatePropagation();
+        return;
+      }
+      const inner = e.target && e.target.closest ? e.target.closest(".sl-page-inner") : null;
+      if (!inner || !e.touches || !e.touches.length) {
+        gesture = { active: false, startX: 0, startY: 0, lock: null, inner: null, multi: false };
+        return;
+      }
+      const t = e.touches[0];
+      gesture = {
+        active: true,
+        startX: t.clientX,
+        startY: t.clientY,
+        lock: null,
+        inner,
+        multi: false
+      };
+    }, { capture: true, passive: true });
+
+    host.addEventListener("touchmove", (e) => {
+      if (gesture.multi || (e.touches && e.touches.length > 1)) {
+        gesture.lock = "pinch";
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (!gesture.active || !gesture.inner || !e.touches || !e.touches.length) return;
+      const t = e.touches[0];
+      const dx = Math.abs(t.clientX - gesture.startX);
+      const dy = Math.abs(t.clientY - gesture.startY);
+      const canScrollY = gesture.inner.scrollHeight > gesture.inner.clientHeight + 1;
+
+      if (!gesture.lock && (dx >= 6 || dy >= 6)) {
+        if (canScrollY && dy > dx * 1.15) {
+          gesture.lock = "vertical";
+        } else if (dx > dy * 1.15) {
+          gesture.lock = "horizontal";
+        }
+      }
+
+      if (gesture.lock === "vertical") {
+        // Let the browser perform native vertical scrolling inside .sl-page-inner;
+        // prevent StPageFlip from hijacking the gesture into a page turn.
+        e.stopImmediatePropagation();
+      }
+    }, { capture: true, passive: true });
+
+    const endGesture = (e) => {
+      if (gesture.lock === "vertical" || gesture.lock === "pinch") {
+        e.stopImmediatePropagation();
+      } else if (gesture.lock === "horizontal" && state.pageFlip && e.changedTouches && e.changedTouches.length) {
+        const endX = e.changedTouches[0].clientX;
+        const deltaX = endX - gesture.startX;
+        const startPageIdx = state.pageFlip.getCurrentPageIndex();
+        if (Math.abs(deltaX) >= 48) {
+          setTimeout(() => {
+            if (state.pageFlip && state.pageFlip.getCurrentPageIndex() === startPageIdx) {
+              if (deltaX < 0) state.pageFlip.flipNext();
+              else state.pageFlip.flipPrev();
+            }
+          }, 90);
+        }
+      }
+      gesture = { active: false, startX: 0, startY: 0, lock: null, inner: null, multi: false };
+    };
+    host.addEventListener("touchend", endGesture, { capture: true, passive: true });
+    host.addEventListener("touchcancel", endGesture, { capture: true, passive: true });
+  }
+
+  function updateHeaderOffset() {
+    const hdrBar = $(".hud-bar") || $("#hudHeader");
+    const bottom = hdrBar ? Math.ceil(hdrBar.getBoundingClientRect().bottom) : 72;
+    document.documentElement.style.setProperty("--pv-header-offset", bottom + "px");
+    return bottom;
+  }
+
+  function scrollReadingTargetIntoView(targetEl) {
+    if (!targetEl) return;
+    const stage = $("#pvReadingStage");
+    const headerBottom = updateHeaderOffset();
+    const gap = 16;
+
+    // 1. Align outer window so #pvReadingStage starts comfortably below fixed .hud-header
+    if (stage) {
+      const stageRect = stage.getBoundingClientRect();
+      if (stageRect.top < headerBottom + gap || stageRect.top > window.innerHeight * 0.45) {
+        const nextWinY = Math.max(0, window.scrollY + stageRect.top - (headerBottom + gap));
+        window.scrollTo({ top: nextWinY, behavior: "instant" });
+      }
+      // 2. Scroll the inner .pv-reading-stage container so targetEl sits at top + gap
+      const sr = stage.getBoundingClientRect();
+      const tr = targetEl.getBoundingClientRect();
+      const nextStageTop = Math.max(0, stage.scrollTop + (tr.top - sr.top) - gap);
+      stage.scrollTo({ top: nextStageTop, behavior: "instant" });
+    }
+
+    // 3. Final live guarantee: heading never sits behind .hud-header
+    const liveHdrBottom = updateHeaderOffset();
+    const finalTop = targetEl.getBoundingClientRect().top;
+    if (finalTop < liveHdrBottom + gap) {
+      window.scrollBy({ top: finalTop - (liveHdrBottom + gap), behavior: "instant" });
+    }
+  }
+
   function initPageFlip() {
     if (typeof St === "undefined" || !St.PageFlip) return;
     const container = $("#slFlipbook");
@@ -258,13 +373,14 @@
       width: dims.width, height: dims.height, size: "fixed",
       minWidth: 250, maxWidth: 500, minHeight: 355, maxHeight: 710,
       drawShadow: true, maxShadowOpacity: 0.4, showCover: true,
-      mobileScrollSupport: false, usePortrait: dims.portrait,
+      mobileScrollSupport: true, usePortrait: dims.portrait,
       flippingTime: REDUCED_MOTION ? 40 : 680,
       startPage: Math.max(0, state.currentPage - 1),
       autoSize: false, showPageCorners: !REDUCED_MOTION, swipeDistance: 28,
       clickEventForward: true, useMouseEvents: true
     });
     flip.loadFromHTML($$(".sl-page", container));
+    bindFlipbookTouchGuard();
     flip.on("flip", (e) => {
       state.currentPage = e.data + 1;
       updateUI();
@@ -378,7 +494,7 @@
       updateShadow();
     } else {
       const el = document.getElementById("read-p-" + state.currentPage);
-      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+      if (el) requestAnimationFrame(() => scrollReadingTargetIntoView(el));
     }
     save("mode", state.mode);
     updateUI();
@@ -387,18 +503,23 @@
   function jumpToPage(pg, { scrollToReader = true, closeDrawer = true } = {}) {
     const p = Math.max(1, Math.min(state.data.totalPages, parseInt(pg, 10) || 1));
     state.currentPage = p;
-    if (scrollToReader) {
-      const sec = $("#czytnik");
-      if (sec) sec.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
-    }
+    if (closeDrawer) closeDrawers();
     if (state.mode === "book") {
+      if (scrollToReader) {
+        const sec = $("#czytnik");
+        if (sec) sec.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+      }
       if (!state.pageFlip) initPageFlip();
       state.pageFlip.turnToPage(p - 1);
     } else {
       const el = document.getElementById("read-p-" + p);
-      if (el) el.scrollIntoView({ behavior: "auto", block: "start" });
+      if (el) {
+        requestAnimationFrame(() => scrollReadingTargetIntoView(el));
+      } else if (scrollToReader) {
+        const sec = $("#czytnik");
+        if (sec) sec.scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
+      }
     }
-    if (closeDrawer) closeDrawers();
     updateUI();
     save("lastPage", p);
   }
@@ -510,6 +631,11 @@
     const savedPg = load("lastPage", 1);
 
     document.documentElement.style.setProperty("--reader-font-scale", String(state.fontScale));
+    updateHeaderOffset();
+    if (window.ResizeObserver) {
+      const hb = $(".hud-bar") || $("#hudHeader");
+      if (hb) new ResizeObserver(() => updateHeaderOffset()).observe(hb);
+    }
     $("#slScrubber").max = String(d.totalPages);
     $("#slPageInput").max = String(d.totalPages);
     $("#slTotalPages").textContent = "/ " + d.totalPages;
@@ -604,13 +730,18 @@
 
     let rt;
     window.addEventListener("resize", () => {
+      updateHeaderOffset();
       clearTimeout(rt);
       rt = setTimeout(() => {
+        updateHeaderOffset();
         if (state.mode === "book" && state.pageFlip && Math.abs(window.innerWidth - state.lastWidth) > 36) {
           state.lastWidth = window.innerWidth;
           initPageFlip();
         }
       }, 220);
+    });
+    window.addEventListener("orientationchange", () => {
+      setTimeout(() => updateHeaderOffset(), 120);
     });
 
     updateUI();
