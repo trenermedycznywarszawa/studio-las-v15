@@ -795,8 +795,8 @@
     },
     {
       "path": "przewodnik-v6/css/przewodnik-v6.css",
-      "sha256": "a8453770200f8771b217a6be3bad844b4a5096180fca103bb53b56e56102216e",
-      "outputSha256": "a8453770200f8771b217a6be3bad844b4a5096180fca103bb53b56e56102216e",
+      "sha256": "c334968daa6452c74d1d0a76d431ce76beb865674a59dfcf03b57390d4503416",
+      "outputSha256": "c334968daa6452c74d1d0a76d431ce76beb865674a59dfcf03b57390d4503416",
       "transforms": []
     },
     {
@@ -849,8 +849,8 @@
     },
     {
       "path": "przewodnik-v6/js/przewodnik-v6-reader.js",
-      "sha256": "c319131dbee6bcf4d691172d0bebfb3fe9cfa9a1dc761c162019eaa55aef0014",
-      "outputSha256": "c319131dbee6bcf4d691172d0bebfb3fe9cfa9a1dc761c162019eaa55aef0014",
+      "sha256": "85ac80e0716d9f38218f8785f4a827663cff984699c7cbaa2a2639d1b58885e0",
+      "outputSha256": "85ac80e0716d9f38218f8785f4a827663cff984699c7cbaa2a2639d1b58885e0",
       "transforms": []
     },
     {
@@ -1194,5 +1194,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "f82689cc42ec40a7f22529ee4af16a6d06970d522556efa553106ed67e791e62"
+  "approvedArtifactSha256": "c487412027c3a8e0689a098b44b6a0bc0d3b1f6f921bbf9840fa46dbefc7c1c9"
 }
