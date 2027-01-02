@@ -99,6 +99,13 @@ PRZEWODNIK_V6_FILES = frozenset({
     "przewodnik-v6/vendor/page-flip.browser.js",
     "v6.html",
 })
+PRZEWODNIK_Z002_COMMIT = "fa4da6d03cd6c3753fbc04cdad4544d1833224d4"
+PRZEWODNIK_Z002_FILES = frozenset({
+    "przewodnik-v6/css/przewodnik-v6.css",
+    "przewodnik-v6/data/book-data.js",
+    "przewodnik-v6/rozdzialy/lekcja-01-sprawnosc-to-niezaleznosc.html",
+    "przewodnik-v6/rozdzialy/lekcja-30-zrozum-swoj-postep.html",
+})
 FORBIDDEN_ROOTS = {"assets", "tools", "docs", "supabase", "scripts", "demo", "prototypes", "studio-las-v16"}
 FORBIDDEN_FILES = {"studio-las-os.html", "studio-management-os-3.0.html", "studio-las-config.js", "ankieta-pelna.html", "netlify.toml", "deploy-manifest.json"}
 
@@ -137,7 +144,8 @@ def build(repository, output):
         path = row["path"]
         # The public homepage and every existing URL stay on the original baseline.
         source = (
-            PRZEWODNIK_V6_COMMIT if path in PRZEWODNIK_V6_FILES
+            PRZEWODNIK_Z002_COMMIT if path in PRZEWODNIK_Z002_FILES
+            else PRZEWODNIK_V6_COMMIT if path in PRZEWODNIK_V6_FILES
             else V14_COMMIT if path in V14_FILES
             else V3_COMMIT if path in V3_FILES
             else V4_COMMIT if path in V4_FILES
