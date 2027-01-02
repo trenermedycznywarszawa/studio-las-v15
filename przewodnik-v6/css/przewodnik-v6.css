@@ -995,9 +995,25 @@ body { margin: 0; overflow-x: hidden; }
   .sl-mode-btn { min-width: 38px; padding: 0 9px; }
   .sl-scrubber { display: none; }
   .pv-book-stage { min-height: 520px; padding: 18px 8px; }
-  .sl-page-inner { padding: 14px 16px 12px; }
-  .sl-page-title { font-size: 1.15rem; }
-  .sl-body-text { font-size: 0.58rem; line-height: 1.36; }
+  .sl-page-inner {
+    padding: 11px 13px 10px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sl-running-head { margin-bottom: 6px; padding-bottom: 4px; }
+  .sl-running-foot { padding-top: 5px; }
+  .sl-page-title { font-size: 1.08rem; margin-bottom: 3px; }
+  .sl-lead { font-size: 0.72rem; margin-bottom: 5px; line-height: 1.28; }
+  .sl-body-text { font-size: 0.56rem; line-height: 1.32; margin-bottom: 4px; }
+  .sl-rpe-box { padding: 5px 7px; margin-top: 4px; }
+  .sl-rpe-grid { gap: 4px; margin-top: 3px; }
+  .sl-rpe-cell { padding: 3px 2px; }
+  .sl-rpe-cell__num { font-size: 0.88rem; }
+  .sl-callout { padding: 5px 8px; margin-top: 5px; }
+  .sl-callout__text { font-size: 0.54rem; line-height: 1.28; }
+  .sl-prompt { margin-top: 5px; padding-top: 4px; }
+  .sl-prompt__text { font-size: 0.62rem; line-height: 1.24; }
+  .sl-sources-row { margin-top: 4px; }
   .sl-rpe-tabs { grid-template-columns: repeat(2, 1fr); }
 }
 
