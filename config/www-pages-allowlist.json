@@ -795,14 +795,14 @@
     },
     {
       "path": "przewodnik-v6/css/przewodnik-v6.css",
-      "sha256": "c619375404ac7135e14303272998b9845ec06341d606d1d76bd3ceccf0111792",
-      "outputSha256": "c619375404ac7135e14303272998b9845ec06341d606d1d76bd3ceccf0111792",
+      "sha256": "a8453770200f8771b217a6be3bad844b4a5096180fca103bb53b56e56102216e",
+      "outputSha256": "a8453770200f8771b217a6be3bad844b4a5096180fca103bb53b56e56102216e",
       "transforms": []
     },
     {
       "path": "przewodnik-v6/data/book-data.js",
-      "sha256": "9c32a13018ac520de16115ce7d3b07fd850c00e0094e12806bce7bcc14f555ac",
-      "outputSha256": "9c32a13018ac520de16115ce7d3b07fd850c00e0094e12806bce7bcc14f555ac",
+      "sha256": "ef4cefc16924b37875edee4a5a56c04c9aa07a8d0a12e3980c39f4c39b6e867a",
+      "outputSha256": "ef4cefc16924b37875edee4a5a56c04c9aa07a8d0a12e3980c39f4c39b6e867a",
       "transforms": []
     },
     {
@@ -855,8 +855,8 @@
     },
     {
       "path": "przewodnik-v6/rozdzialy/lekcja-01-sprawnosc-to-niezaleznosc.html",
-      "sha256": "396133c358dc27a2a7fda576ef6d3ddf3fbb20b3530b4848fc8433104cc2ae2b",
-      "outputSha256": "396133c358dc27a2a7fda576ef6d3ddf3fbb20b3530b4848fc8433104cc2ae2b",
+      "sha256": "c5854c52d5cf3d296be1e4bdf249d309d490c9176c962797298d30a0f7f31711",
+      "outputSha256": "c5854c52d5cf3d296be1e4bdf249d309d490c9176c962797298d30a0f7f31711",
       "transforms": []
     },
     {
@@ -867,8 +867,8 @@
     },
     {
       "path": "przewodnik-v6/rozdzialy/lekcja-30-zrozum-swoj-postep.html",
-      "sha256": "da9960c9b7e52bb47d9f40868207e561db44b1e4ac559af0b57896dbd667fb1d",
-      "outputSha256": "da9960c9b7e52bb47d9f40868207e561db44b1e4ac559af0b57896dbd667fb1d",
+      "sha256": "bd4f594a2ef1e4e30acfd345cf6529945cab16053756dd0345ab742a4a06245a",
+      "outputSha256": "bd4f594a2ef1e4e30acfd345cf6529945cab16053756dd0345ab742a4a06245a",
       "transforms": []
     },
     {
@@ -1194,5 +1194,5 @@
     ".nojekyll": ""
   },
   "artifactHashDefinition": "SHA256 of UTF-8 JSON sorted path-to-file-SHA256 map, ensure_ascii=false, separators comma and colon; no timestamps, no absolute paths.",
-  "approvedArtifactSha256": "341fe1ab2c82e07dbe2977560e9d521781264c82f370a2f1174821f55d224aab"
+  "approvedArtifactSha256": "f82689cc42ec40a7f22529ee4af16a6d06970d522556efa553106ed67e791e62"
 }
